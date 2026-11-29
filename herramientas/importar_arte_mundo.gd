@@ -16,8 +16,12 @@ const SOLIDOS: Array[Vector2i] = [
 	Vector2i(6, 2),  # derrumbe
 	Vector2i(0, 3), Vector2i(1, 3), Vector2i(2, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(5, 3),  # paredes
 	Vector2i(0, 4), Vector2i(2, 4),  # barandas del puente
+	Vector2i(0, 5),  # roca de la cueva
+	Vector2i(4, 5), Vector2i(6, 5),  # barandas del puente colgante
 ]
-const FILAS := 5
+const FILAS := 6
+## Tiles por fila cuando la fila no está llena.
+const TILES_EN_FILA := {4: 3, 5: 7}
 const TERRAIN_EMPEDRADO := 0
 
 ## Bits de la máscara del arte: N=1, E=2, S=4, O=8 (vecino del mismo terrain)
@@ -46,7 +50,8 @@ func _init() -> void:
 
 	var cuadro := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
 	for y in FILAS:
-		for x in (3 if y == 4 else 8):
+		var en_fila: int = TILES_EN_FILA.get(y, 8)
+		for x in en_fila:
 			var coords := Vector2i(x, y)
 			fuente.create_tile(coords)
 			var datos := fuente.get_tile_data(coords, 0)

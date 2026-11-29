@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Genera las escenas de los mapas del mundo: vereda, pueblo, río y sus interiores.
+"""Genera las escenas de los mapas del mundo: vereda, pueblo, río, las zonas altas
+(nacimiento, páramo, bosque de niebla y cueva) y los interiores.
 
 Escribe en granja-viva/scenes/world/:
   objetos/mundo/*.tscn   edificios, decorado, plantas que se cosechan
@@ -356,16 +357,37 @@ def crear_objetos():
         escena_recolectable(f"silvestre_{nombre}", t + f"silvestre_{nombre}.png", nombre, texto_item, 1, 2, 2,
                             None, (24, 24), True, "recoger", temporadas)
 
+    # Zonas altas: nacimiento, páramo, bosque de niebla y cueva
+    for nombre in ("frailejon", "frailejon_2"):
+        escena_objeto(nombre, (6, 4), None)
+    for nombre in ("arbol_niebla", "arbol_niebla_2"):
+        escena_objeto(nombre, (10, 6), None)
+    escena_objeto("helecho", None, None)
+    escena_objeto("estalagmita", (8, 6), None)
+    escena_objeto("ojo_de_agua", (44, 22), None)
+    escena_objeto("vivero", (44, 8), None)
+    escena_objeto("salida_cueva", None, None)
+    # La niebla flota encima de todo y se mueve despacio
+    e = Escena("Niebla", "Sprite2D")
+    e.nodos[0][5].update(script=e.recurso("Script", "res://scenes/world/objetos/niebla.gd"), z_index=5,
+                         texture=e.recurso("Texture2D", SPR + "niebla.png"))
+    ruta = "res://scenes/world/objetos/mundo/niebla.tscn"
+    e.guardar(RAIZ / ruta.replace("res://", ""))
+    CATALOGO["niebla"] = dict(textura=None, ruta=ruta)
+
     # Mariposas y abejas: escenas con el script Fauna
     for nombre, textura, cantidad, radio, velocidad, aleteo in (
             ("mariposas_amarillas", "mariposa_amarilla", 3, 48.0, 14.0, 7.0),
             ("mariposas_azules", "mariposa_azul", 2, 56.0, 16.0, 6.0),
             ("mariposas_blancas", "mariposa_blanca", 3, 40.0, 12.0, 8.0),
-            ("abejas", "abeja", 6, 28.0, 24.0, 16.0)):
+            ("abejas", "abeja", 6, 28.0, 24.0, 16.0),
+            ("guacharos", "guacharo", 4, 70.0, 30.0, 5.0)):
         e = Escena("".join(x.capitalize() for x in nombre.split("_")), "Node2D")
         e.nodos[0][5].update(script=e.recurso("Script", "res://scenes/world/objetos/fauna.gd"), z_index=2,
                              textura=e.recurso("Texture2D", SPR + f"{textura}.png"), cantidad=cantidad,
                              radio=radio, velocidad=velocidad, aleteo=aleteo)
+        if nombre == "guacharos":
+            e.nodos[0][5]["horario"] = 2  # en la cueva siempre vuelan
         ruta = f"res://scenes/world/objetos/mundo/{nombre}.tscn"
         e.guardar(RAIZ / ruta.replace("res://", ""))
         CATALOGO[nombre] = dict(textura=None, ruta=ruta)
@@ -590,7 +612,7 @@ def vereda():
     m.linea(m.camino, 41, 24, 63, 24)          # ramal hacia Lucía, Ruperta y el cerro
     m.linea(m.camino, 27, 9, 27, 22)           # subida a las cascadas
     m.linea(m.camino, 8, 12, 26, 12)           # hacia la cueva
-    m.linea(m.camino, 18, 1, 18, 11)           # sendero de la quebrada (tapado)
+    m.linea(m.camino, 18, 0, 18, 11)           # sendero de la quebrada: sube al nacimiento
     m.linea(m.camino, 5, 25, 5, 35)            # bajada a la casa de Mateo
     m.linea(m.camino, 5, 35, 18, 35)
     m.linea(m.camino, 50, 25, 50, 35)
@@ -625,13 +647,9 @@ def vereda():
 
     # Cueva y caminos cerrados
     m.poner("Decorado", "boca_cueva", 8, 11.2)
-    m.aviso(8, 12.3, "La reja de la Cueva de los Guácharos está cerrada")
-    for x in range(17, 20):
-        for y in (3, 4):
-            m.objetos_mundo[(x, y)] = (6, 2)
-            m.ocupado.add((x, y))
+    m.aviso(11, 12.6, "Cueva de los Guácharos")
     m.poner("Decorado", "letrero", 19.6, 6.2, "LetreroSendero")
-    m.aviso(18.5, 5.6, "Un derrumbe tapa el sendero de la quebrada. Hay que despejarlo en un convite")
+    m.aviso(20, 7.2, "Sendero de la quebrada: sube al nacimiento")
     for y in (23, 24, 25):
         m.objetos_mundo[(63, y)] = (3, 2)
         m.ocupado.add((63, y))
@@ -694,6 +712,10 @@ def vereda():
 
     m.llegadas["DesdeFinca"] = (2 * T, 24 * T)
     m.llegadas["DesdePueblo"] = (40 * T, 37 * T)
+    m.llegadas["DesdeNacimiento"] = (18 * T + 8, 2 * T)
+    m.llegadas["DesdeCueva"] = (8 * T, 13 * T + 4)
+    m.salida("HaciaNacimiento", 17, 0, 3, 0.5, ruta_mapa("nacimiento"), "DesdeVereda")
+    m.salida("HaciaCueva", 6.5, 11.2, 3, 0.5, ruta_mapa("cueva"), "DesdeVereda")
     m.salida("HaciaFinca", 0, 22, 0.5, 3, "res://scenes/world/finca.tscn", "DesdeVereda")
     m.salida("HaciaPueblo", 38.5, 39.5, 3, 0.5, ruta_mapa("pueblo"), "DesdeVereda")
     return m
@@ -840,6 +862,192 @@ def rio():
 
     m.llegadas["DesdePueblo"] = (33 * T + 8, 29 * T)
     m.salida("HaciaPueblo", 32, 31.5, 3, 0.5, ruta_mapa("pueblo"), "DesdeRio")
+    return m
+
+
+# ---------------------------------------------------------------- zonas altas
+# Siguen el mapa de 9 zonas de docs/historia.md:
+#   Páramo ── Nacimiento ── Bosque de niebla
+#                 │                │ (puente colgante)
+#   Cueva ──── Vereda ───────── Finca
+PAJONAL, MUSGO, PISO_CUEVA, ROCA_CUEVA = (2, 5), (3, 5), (1, 5), (0, 5)
+COLGANTE_NORTE, COLGANTE_TABLON, COLGANTE_SUR = (4, 5), (5, 5), (6, 5)
+
+
+def nieblas(m, cantidad, zona):
+    x0, y0, x1, y1 = zona
+    for i in range(cantidad):
+        m.poner("Niebla", "niebla", m.azar.uniform(x0, x1), m.azar.uniform(y0, y1), f"Niebla{i + 1}")
+
+
+def nacimiento():
+    m = Mapa("nacimiento", "Nacimiento", 48, 36, 404)
+    # El ojo de agua y la quebrada que baja hacia la vereda
+    m.poner("Decorado", "ojo_de_agua", 24, 11)
+    for y in range(11, 36):
+        x = 26 + round(2 * math.sin(y / 4.0)) + (y - 11) // 4
+        m.linea(m.agua, x, y, x + 1, y)
+    # Caminos: subida desde la vereda, al páramo (oeste) y al bosque (este)
+    m.linea(m.camino, 18, 14, 18, 35)
+    m.linea(m.camino, 0, 8, 18, 8)
+    m.linea(m.camino, 18, 8, 18, 14)
+    m.linea(m.camino, 18, 14, 22, 14)
+    m.linea(m.camino, 19, 20, 47, 20)
+    # Vado de piedras para cruzar la quebrada
+    for x in range(19, 48):
+        if (x, 20) in m.agua:
+            m.agua.discard((x, 20))
+            m.camino.discard((x, 20))
+            m.calles[(x, 20)] = (5, 2)
+    for y in range(4, 34):
+        for x in range(8, 40):
+            if m.azar.random() < 0.25 and (x, y) not in m.agua and (x, y) not in m.camino and (x, y) not in m.calles:
+                m.calles[(x, y)] = MUSGO
+    # El vivero de árboles nativos y el monte talado que hay que recuperar
+    m.poner("Decorado", "vivero", 12, 22)
+    m.aviso(12, 23.4, "Vivero de árboles nativos de la Junta")
+    m.aviso(38, 28, "Aquí talaron el monte. Sin árboles, el agua del nacimiento se va secando")
+    m.aviso(24, 13.2, "El nacimiento de la quebrada. De aquí sale el agua de Los Chorros")
+    for x, y in ((8, 16), (10, 27), (22, 28), (14, 31), (5, 12), (40, 10), (42, 14)):
+        m.poner("Plantas", "helecho", x + 0.5, y + 0.9)
+    for x, y in ((21, 16), (24, 27)):
+        m.poner("Plantas", "silvestre_berros", x + 0.5, y + 0.9)
+    m.poner("Fauna", "mariposas_azules", 22, 16)
+    for x, y in ((6, 20), (11, 33), (38, 6), (44, 8)):
+        if (x, y) not in m.ocupado:
+            m.poner("Arboles", "arbol_niebla", x + 0.5, y + 0.85)
+            m.ocupado.update({(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-3, -2, -1, 0)})
+    m.arboles((0, 0, 47, 5), 0.5, tipos=(1, 1, 0))
+    m.arboles((0, 0, 7, 35), 0.45, tipos=(1, 1, 0))
+    m.arboles((40, 22, 47, 35), 0.35, tipos=(1, 2))
+    m.arboles((8, 6, 30, 34), 0.05)
+    m.rocas_y_flores(18, 24)
+
+    m.llegadas["DesdeVereda"] = (18 * T + 8, 33 * T)
+    m.llegadas["DesdeParamo"] = (2 * T, 9 * T)
+    m.llegadas["DesdeBosque"] = (45 * T, 21 * T)
+    m.salida("HaciaVereda", 17, 35.5, 3, 0.5, ruta_mapa("vereda"), "DesdeNacimiento")
+    m.salida("HaciaParamo", 0, 7, 0.5, 3, ruta_mapa("paramo"), "DesdeNacimiento")
+    m.salida("HaciaBosque", 47.5, 19, 0.5, 3, ruta_mapa("bosque_niebla"), "DesdeNacimiento")
+    return m
+
+
+def paramo():
+    m = Mapa("paramo", "Paramo", 56, 36, 505)
+    # La laguna del páramo
+    for y in range(6, 22):
+        for x in range(8, 34):
+            if ((x - 20) / 11.5) ** 2 + ((y - 13) / 6.5) ** 2 <= 1:
+                m.agua.add((x, y))
+                m.ocupado.add((x, y))
+    # Sendero entre los frailejones
+    m.linea(m.camino, 30, 26, 55, 26)
+    m.linea(m.camino, 30, 22, 30, 26)
+    m.linea(m.camino, 22, 22, 30, 22)
+    for y in range(36):
+        for x in range(56):
+            if (x, y) not in m.agua and (x, y) not in m.camino:
+                m.calles[(x, y)] = PAJONAL
+    m.aviso(24, 23.4, "Laguna del páramo. Dicen que hay que llegar antes del amanecer")
+    m.aviso(50, 25, "Páramo de los Frailejones. Aquí nace el agua: no se cultiva, se cuida")
+    libres = [(x, y) for y in range(2, 35) for x in range(1, 55)]
+    m.azar.shuffle(libres)
+    puestos = 0
+    for x, y in libres:
+        if puestos >= 90:
+            break
+        if {(x, y), (x, y - 1), (x + 1, y), (x - 1, y)} & m.ocupado:
+            continue
+        m.poner("Frailejones", m.azar.choice(("frailejon", "frailejon_2")), x + 0.5, y + 0.9)
+        m.ocupado.update({(x, y), (x, y - 1)})
+        puestos += 1
+    nieblas(m, 8, (0, 0, 56, 36))
+
+    m.llegadas["DesdeNacimiento"] = (53 * T, 27 * T)
+    m.salida("HaciaNacimiento", 55.5, 25, 0.5, 3, ruta_mapa("nacimiento"), "DesdeParamo")
+    return m
+
+
+def bosque_niebla():
+    m = Mapa("bosque_niebla", "BosqueNiebla", 48, 40, 606)
+    # Quebrada honda que se cruza por el puente colgante
+    for y in range(40):
+        x = 21 + round(1.5 * math.sin(y / 6.0))
+        for dx in range(3):
+            m.agua.add((x + dx, y))
+            m.ocupado.add((x + dx, y))
+    # Caminos: llega de la finca (sur), cruza el puente y sigue al nacimiento (oeste)
+    m.linea(m.camino, 30, 26, 30, 39)
+    m.linea(m.camino, 8, 26, 30, 26)
+    m.linea(m.camino, 8, 10, 8, 26)
+    m.linea(m.camino, 0, 10, 8, 10)
+    puente = sorted(x for x in range(15, 28) if (x, 26) in m.agua)
+    for x in puente:
+        for y in (25, 26, 27):
+            m.agua.discard((x, y))
+        m.camino.discard((x, 26))
+        m.calles[(x, 25)] = COLGANTE_NORTE
+        m.calles[(x, 26)] = COLGANTE_TABLON
+        m.calles[(x, 27)] = COLGANTE_SUR
+        m.objetos_mundo[(x, 25)] = COLGANTE_NORTE
+        m.objetos_mundo[(x, 27)] = COLGANTE_SUR
+    for y in range(40):
+        for x in range(48):
+            if m.azar.random() < 0.45 and (x, y) not in m.agua and (x, y) not in m.camino and (x, y) not in m.calles:
+                m.calles[(x, y)] = MUSGO
+    m.aviso(27.5, 27.8, "Puente colgante sobre la quebrada")
+    m.aviso(8, 11.6, "Bosque de niebla: aves, orquídeas y leña")
+    for x, y in ((5, 30), (12, 20), (14, 33), (35, 12), (40, 30), (28, 8), (4, 18), (36, 20), (44, 22), (12, 6)):
+        m.poner("Plantas", "helecho", x + 0.5, y + 0.9)
+    m.poner("Fauna", "mariposas_azules", 12, 24)
+    m.poner("Fauna", "mariposas_blancas", 36, 32)
+    for zona, densidad in (((0, 0, 47, 8), 0.45), ((0, 0, 6, 39), 0.4), ((32, 0, 47, 39), 0.25),
+                           ((10, 11, 19, 24), 0.3), ((0, 29, 20, 39), 0.3)):
+        x0, y0, x1, y1 = zona
+        celdas = [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)]
+        m.azar.shuffle(celdas)
+        for x, y in celdas:
+            if m.azar.random() > densidad:
+                continue
+            huella = {(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-3, -2, -1, 0)}
+            if huella & m.ocupado:
+                continue
+            m.poner("Arboles", m.azar.choice(("arbol_niebla", "arbol_niebla_2")), x + 0.5, y + 0.85)
+            m.ocupado.update(huella)
+    m.rocas_y_flores(10, 10)
+    nieblas(m, 10, (0, 0, 48, 40))
+
+    m.llegadas["DesdeFinca"] = (30 * T + 8, 37 * T)
+    m.llegadas["DesdeNacimiento"] = (2 * T, 11 * T)
+    m.salida("HaciaFinca", 29, 39.5, 3, 0.5, "res://scenes/world/finca.tscn", "DesdeBosque")
+    m.salida("HaciaNacimiento", 0, 9, 0.5, 3, ruta_mapa("nacimiento"), "DesdeBosque")
+    return m
+
+
+def cueva():
+    m = Mapa("cueva", "Cueva", 40, 26, 707)
+    for y in range(26):
+        for x in range(40):
+            m.calles[(x, y)] = PISO_CUEVA
+    # Paredes de roca: el borde y algunas salientes
+    for y in range(26):
+        for x in range(40):
+            borde = x < 2 or x > 37 or y < 3 or y > 23
+            saliente = ((x - 14) / 3) ** 2 + ((y - 10) / 4) ** 2 < 1 or ((x - 28) / 4) ** 2 + ((y - 17) / 3) ** 2 < 1
+            if (borde or saliente) and not (y > 22 and 5 <= x <= 7):
+                m.objetos_mundo[(x, y)] = ROCA_CUEVA
+                m.ocupado.add((x, y))
+    m.poner("Decorado", "salida_cueva", 6.5, 26)
+    for x, y in ((10, 6), (20, 5), (33, 6), (24, 12), (9, 18), (35, 21), (20, 20), (31, 10)):
+        if (x, y) not in m.ocupado:
+            m.poner("Decorado", "estalagmita", x + 0.5, y + 0.9)
+    m.poner("Fauna", "guacharos", 22, 8)
+    m.poner("Fauna", "guacharos", 32, 14)
+    m.aviso(6.5, 19, "Cueva de los Guácharos. Más adentro hay minerales, pero hace falta luz")
+    m.aviso(34, 9, "Se oyen los guácharos. Salen de noche a buscar frutas")
+
+    m.llegadas["DesdeVereda"] = (6 * T + 8, 21 * T)
+    m.salida("HaciaVereda", 5, 25.5, 3, 0.5, ruta_mapa("vereda"), "DesdeCueva")
     return m
 
 
@@ -1012,7 +1220,7 @@ def vista_previa(m, salida):
 
 def main():
     crear_objetos()
-    mapas = [vereda(), pueblo(), rio()] + interiores()
+    mapas = [vereda(), pueblo(), rio(), nacimiento(), paramo(), bosque_niebla(), cueva()] + interiores()
     for m in mapas:
         m.armar_suelo() if not m.interior else None
         m.guardar()

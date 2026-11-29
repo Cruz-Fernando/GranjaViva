@@ -6,16 +6,21 @@ Todo el arte es temporal y se dibuja por código (`herramientas/arte_mundo.py`),
 
 ## Cómo se conectan
 
+Siguen el mapa de 9 zonas de [Historia y mundo](historia.md). Todas las salidas funcionan en los dos sentidos.
+
 ```mermaid
-flowchart LR
-  F["Finca La Esperanza"] -- "camino de la casa, borde este" --- V["Vereda Los Chorros"]
+flowchart TB
+  P["Páramo de los Frailejones"] -- "borde este / oeste" --- N["Nacimiento de la quebrada"]
+  N -- "borde este / oeste" --- B["Bosque de niebla"]
+  N -- "sendero de la quebrada" --- V["Vereda Los Chorros"]
+  B -- "puente colgante, borde sur / norte de la finca" --- F["Finca La Esperanza"]
+  C["Cueva de los Guácharos"] -- "boca de la cueva" --- V
+  V -- "camino de la casa, borde oeste / este de la finca" --- F
   V -- "camino real (borde sur)" --- PC["Pueblo Chitaga"]
   PC -- "río arriba (borde este)" --- R["Río Chitaga"]
-  V -. "sendero de la quebrada (cerrado)" .- N["Nacimiento"]
-  V -. "boca de la cueva (cerrada)" .- C["Cueva de los Guácharos"]
 ```
 
-Las salidas cerradas se ven en el mapa (un derrumbe en el sendero, una reja en la cueva) y muestran un aviso al acercarse. Se abren cuando se hagan esos mapas.
+**Las zonas altas están abiertas desde el principio.** La historia dice que el bosque se abre con el puente colgante y el páramo con la Reserva, dos Proyectos de la Junta. Como todavía no hay Tablero de la Junta, por ahora se puede ir a todas; cuando exista, se pueden volver a cerrar con un lindero o un aviso como los de la finca. Sigue cerrado el camino al cerro de la antena, que es parte de la misión de Fernando.
 
 ## Vereda Los Chorros
 
@@ -53,6 +58,27 @@ El río baja frío y rápido desde el páramo, de norte a sur.
 - **Pozos de trucha**: puntos de pesca marcados con piedras y burbujas.
 - **Piedras grandes de lavar**, donde las señoras lavan los domingos.
 - **Se recoge:** berros en la orilla y moras silvestres.
+
+## Nacimiento de la quebrada
+
+Arriba del sendero de la quebrada. El agua de Los Chorros brota de un **ojo de agua** entre piedras con musgo y baja hacia la vereda; se cruza por un vado de piedras.
+
+- **Vivero de árboles nativos** de la Junta, para la historia de recuperar el agua.
+- Un claro donde talaron el monte, con un aviso de por qué se está secando el nacimiento.
+- Helechos, árboles de niebla y berros en la orilla.
+- Sale al oeste hacia el páramo y al este hacia el bosque de niebla.
+
+## Páramo de los Frailejones
+
+Pajonal amarillo, frailejones por todas partes, niebla que va y viene y la **laguna del páramo**. Un sendero lleva hasta la orilla. Es zona protegida: no se cultiva.
+
+## Bosque de niebla
+
+Árboles con musgo colgando y orquídeas, helechos y niebla. Una quebrada honda lo cruza de norte a sur y se pasa por el **puente colgante**. Por el sur baja a la finca (borde norte, por el camino del claro) y por el oeste llega al nacimiento.
+
+## Cueva de los Guácharos
+
+Se entra por la boca de la cueva en la vereda (la reja ya está abierta). Piso de piedra, paredes de roca, estalagmitas y guácharos volando. Un aviso dice que más adentro hay minerales: queda para cuando haya luz y herramientas mejores.
 
 ## Cómo funciona
 
@@ -102,7 +128,7 @@ Las puertas de los edificios y las llegadas (`Llegadas/Salida...`) también sirv
 ## Cómo se rehacen
 
 ```
-python3 herramientas/arte_mundo.py          # dibuja el arte
+python3 herramientas/arte_mundo.py          # dibuja el arte (también el de las zonas altas)
 cd granja-viva
 godot --headless --import
 godot --headless -s ../herramientas/importar_arte_mundo.gd   # arma el TileSet

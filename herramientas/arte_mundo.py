@@ -15,6 +15,8 @@ Uso (desde la raíz del repo):
 Después: herramientas/importar_arte_mundo.gd arma el TileSet.
 """
 
+import math
+
 from arte_temporal import (
     SALIDA, T, Lienzo, CONTORNO,
     PASTO, PASTO_OSC, PASTO_CLA, PASTO_BRILLO,
@@ -266,8 +268,52 @@ def puente(lz, ox, oy, parte):
     lz.rect(ox, oy + y0 - 1 if y0 else oy + 10, ox + 15, oy + y0 - 1 if y0 else oy + 10, CONTORNO)
 
 
+def roca_cueva(lz, ox, oy):
+    """Pared de roca de la cueva: sólida y oscura, con vetas."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, (70, 64, 62), ((58, 52, 52), (84, 78, 74)), 0.35)
+    for cx, cy, r in ((4, 4, 3.2), (12, 6, 2.8), (7, 12, 3.4)):
+        circulo_lleno(lz, ox + cx, oy + cy, r, (78, 72, 70), (54, 48, 48), (100, 94, 88))
+    lz.rect(ox, oy + 15, ox + 15, oy + 15, (36, 32, 32))
+
+
+def piso_cueva(lz, ox, oy):
+    lz.ruido(ox, oy, ox + 15, oy + 15, (96, 84, 72), ((84, 72, 62), (110, 98, 86)), 0.25)
+    for x, y in ((3, 4), (11, 9), (6, 13)):
+        lz.rect(ox + x, oy + y, ox + x + 1, oy + y, (130, 118, 104))
+
+
+def pajonal(lz, ox, oy):
+    """Pasto del páramo: amarillo y alto."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, (168, 160, 92), ((150, 140, 80), (190, 180, 110)), 0.25)
+    for x in range(1, 16, 3):
+        alto = lz.azar.randint(4, 8)
+        lz.rect(ox + x, oy + 15 - alto, ox + x, oy + 15, (204, 194, 120))
+
+
+def musgo(lz, ox, oy):
+    """Suelo húmedo del bosque de niebla y del nacimiento."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, (86, 144, 60), ((74, 128, 52), (100, 158, 68)), 0.3)
+    for x, y in ((3, 4), (11, 2), (7, 10), (13, 12)):
+        lz.rect(ox + x, oy + y, ox + x + 1, oy + y, (66, 118, 52))
+
+
+def puente_colgante(lz, ox, oy, parte):
+    """Puente colgante de tablas y cuerdas que cruza una quebrada de oeste a este."""
+    agua(lz, ox, oy, N | E | S | O)
+    if parte == "tablon":
+        lz.ruido(ox, oy, ox + 15, oy + 15, MADERA_CLA, (MADERA,), 0.15)
+        for x in range(0, 16, 4):
+            lz.rect(ox + x, oy, ox + x, oy + 15, MADERA_OSC)
+        return
+    y = 10 if parte == "norte" else 3
+    lz.rect(ox, oy + y, ox + 15, oy + y + 1, (196, 170, 110))
+    lz.rect(ox, oy + y + 2, ox + 15, oy + y + 2, CONTORNO)
+    for x in (2, 13):
+        lz.rect(ox + x, oy + y - 5, ox + x + 1, oy + y + 2, MADERA_OSC)
+
+
 def atlas_mundo():
-    lz = Lienzo(8 * T, 5 * T, 31)
+    lz = Lienzo(8 * T, 6 * T, 31)
     for m in range(16):
         empedrado(lz, (m % 8) * 16, (m // 8) * 16, m)
     losas(lz, 0, 32)
@@ -291,6 +337,14 @@ def atlas_mundo():
     puente(lz, 0, 64, "norte")
     puente(lz, 16, 64, "tablero")
     puente(lz, 32, 64, "sur")
+    # Fila 5: cueva, páramo, bosque de niebla y puente colgante
+    roca_cueva(lz, 0, 80)
+    piso_cueva(lz, 16, 80)
+    pajonal(lz, 32, 80)
+    musgo(lz, 48, 80)
+    puente_colgante(lz, 64, 80, "norte")
+    puente_colgante(lz, 80, 80, "tablon")
+    puente_colgante(lz, 96, 80, "sur")
     return lz
 
 
@@ -692,10 +746,11 @@ def boca_cueva():
         for x in range(14, 50):
             if ((x - 32) / 17) ** 2 + ((y - 56) / 32) ** 2 <= 1:
                 lz.p(x, y, (24, 20, 22))
-    for x in range(17, 48, 5):
-        lz.rect(x, 28, x + 1, 55, (90, 90, 96))
-    lz.rect(16, 34, 48, 35, (90, 90, 96))
-    lz.rect(16, 46, 48, 47, (90, 90, 96))
+    # La reja ya está abierta: queda recostada a un lado de la entrada
+    for y in range(30, 55, 5):
+        lz.rect(10, y, 15, y, (90, 90, 96))
+    lz.rect(10, 30, 10, 54, (90, 90, 96))
+    lz.rect(15, 30, 15, 54, (90, 90, 96))
     lz.contorno()
     return lz
 
@@ -1184,6 +1239,135 @@ DIBUJOS_ICONO = {
 
 
 # ---------------------------------------------------------------- main
+# ---------------------------------------------------------------- zonas altas
+def frailejon(semilla):
+    """Frailejón del páramo: tronco cubierto de hojas secas y roseta plateada arriba."""
+    lz = Lienzo(20, 32, semilla)
+    lz.rect(8, 12, 11, 31, (110, 92, 70))
+    for y in range(12, 31, 2):
+        lz.rect(7, y, 12, y, (140, 120, 90))
+    for i in range(14):
+        ang = i / 14 * 6.283
+        for r in range(2, 8):
+            x = round(10 + math.cos(ang) * r)
+            y = round(9 + math.sin(ang) * r * 0.6)
+            lz.p(x, y, (176, 190, 160) if r < 6 else (150, 168, 140))
+    circulo_lleno(lz, 10, 9, 2.5, (200, 210, 180), (170, 184, 150), (226, 232, 210))
+    lz.contorno()
+    return lz
+
+
+def helecho(semilla):
+    lz = Lienzo(16, 16, semilla)
+    for ang in (-1.2, -0.6, 0.0, 0.6, 1.2):
+        for r in range(1, 8):
+            x = round(8 + math.sin(ang) * r)
+            y = round(15 - math.cos(ang) * r)
+            lz.p(x, y, (70, 140, 70) if r % 2 else (96, 166, 84))
+            lz.p(x + 1, y, (52, 110, 54))
+    lz.contorno((30, 58, 26))
+    return lz
+
+
+def arbol_niebla(semilla):
+    """Árbol del bosque de niebla: copa oscura, musgo colgando y orquídeas."""
+    lz = Lienzo(36, 56, semilla)
+    sombra(lz, 18, 53, 11, 3)
+    lz.rect(15, 30, 20, 54, (90, 70, 52))
+    lz.rect(15, 30, 16, 54, (116, 96, 70))
+    for y in (34, 40, 46):
+        lz.rect(14, y, 21, y + 1, (92, 130, 70))
+    copa(lz, ((18, 16, 14), (8, 24, 8), (28, 24, 8), (18, 28, 9)), (44, 96, 56), (32, 72, 44), (66, 124, 72), (18, 18))
+    for _ in range(10):
+        x = lz.azar.randint(4, 31)
+        y0 = lz.azar.randint(20, 32)
+        if lz.get(x, y0)[3]:
+            lz.rect(x, y0, x, y0 + lz.azar.randint(3, 7), (120, 150, 90))
+    for x, y in ((21, 38), (13, 44), (22, 48)):
+        lz.p(x, y, (214, 110, 200)); lz.p(x + 1, y, (240, 160, 230)); lz.p(x, y + 1, (190, 80, 170))
+    lz.contorno()
+    return lz
+
+
+def estalagmita(semilla):
+    lz = Lienzo(16, 24, semilla)
+    for y in range(4, 24):
+        ancho = (y - 4) * 6 // 20 + 1
+        for x in range(8 - ancho, 8 + ancho):
+            lz.p(x, y, (120, 112, 104) if x < 8 else (96, 88, 82))
+    lz.contorno((36, 32, 32))
+    return lz
+
+
+def guacharo():
+    """Guácharo, el pájaro nocturno de la cueva: 2 cuadros de 8x8 (alas arriba y abajo)."""
+    lz = Lienzo(16, 8, 3)
+    for cuadro, alas in ((0, -1), (1, 1)):
+        ox = cuadro * 8
+        lz.rect(ox + 3, 3, ox + 4, 5, (150, 84, 50))
+        lz.p(ox + 4, 3, (240, 220, 160))
+        for x in (0, 1, 2, 5, 6, 7):
+            lz.p(ox + x, 4 + alas * (1 if x in (0, 7) else 0), (120, 66, 40))
+    return lz
+
+
+def niebla(semilla):
+    """Nube baja y blanda para el bosque de niebla y el páramo."""
+    lz = Lienzo(96, 32, semilla)
+    for y in range(32):
+        for x in range(96):
+            d = ((x - 48) / 48) ** 2 + ((y - 16) / 16) ** 2
+            if d < 1:
+                alfa = int((1 - d) * 70 * (0.75 + 0.25 * lz.azar.random()))
+                lz.p(x, y, (236, 240, 244, alfa))
+    return lz
+
+
+def ojo_de_agua():
+    """El nacimiento: agua que brota entre piedras con musgo."""
+    lz = Lienzo(48, 32, 41)
+    circulo_lleno(lz, 24, 20, 14, (70, 140, 190), (50, 110, 160), (120, 180, 220))
+    for cx, cy, r in ((10, 12, 6), (36, 10, 7), (24, 7, 5), (8, 24, 5), (40, 24, 5)):
+        circulo_lleno(lz, cx, cy, r, PIEDRA, PIEDRA_OSC, PIEDRA_CLA)
+        lz.rect(cx - 2, cy - r, cx + 2, cy - r + 1, (78, 132, 66))
+    for x in (20, 24, 28):
+        lz.rect(x, 18, x + 1, 22, (220, 240, 250))
+    lz.contorno()
+    return lz
+
+
+def vivero():
+    """Vivero de árboles nativos: bolsas negras con plántulas."""
+    lz = Lienzo(48, 24, 43)
+    lz.rect(2, 20, 45, 23, MADERA)
+    for i, x in enumerate(range(4, 44, 6)):
+        lz.rect(x, 13, x + 4, 20, (40, 40, 44))
+        lz.rect(x + 2, 6 + (i % 2) * 2, x + 2, 13, (70, 130, 60))
+        lz.rect(x, 7 + (i % 2) * 2, x + 4, 9 + (i % 2) * 2, (96, 166, 84))
+    lz.contorno()
+    return lz
+
+
+def salida_cueva():
+    """Claridad de la boca de la cueva vista desde adentro."""
+    lz = Lienzo(48, 40, 44)
+    for y in range(40):
+        for x in range(48):
+            d = ((x - 24) / 24) ** 2 + ((y - 40) / 40) ** 2
+            if d < 1:
+                lz.p(x, y, (250, 240, 200, int((1 - d) * 150)))
+    return lz
+
+
+def zonas_altas():
+    return {
+        "frailejon": frailejon(301), "frailejon_2": frailejon(302), "helecho": helecho(303),
+        "arbol_niebla": arbol_niebla(304), "arbol_niebla_2": arbol_niebla(305),
+        "estalagmita": estalagmita(306), "guacharo": guacharo(), "niebla": niebla(307),
+        "ojo_de_agua": ojo_de_agua(), "vivero": vivero(), "salida_cueva": salida_cueva(),
+    }
+
+
 def main():
     tiles = SALIDA / "tiles" / "temporal"
     SPRITES.mkdir(parents=True, exist_ok=True)
@@ -1210,6 +1394,9 @@ def main():
     for i, tipo in enumerate(("guascas", "hierbabuena", "berros")):
         silvestre(tipo, 220 + i).img.save(SPRITES / f"silvestre_{tipo}.png")
     ceiba().img.save(SPRITES / "ceiba.png")
+
+    for nombre, lz in zonas_altas().items():
+        lz.img.save(SPRITES / f"{nombre}.png")
 
     otros = {
         "cascadas": cascadas(), "boca_cueva": boca_cueva(), "colmena": colmena(),

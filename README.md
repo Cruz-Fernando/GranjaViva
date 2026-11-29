@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede ir a la vereda, al pueblo y al río, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
+**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede recorrer el mundo entero del mapa de la historia: la vereda, el pueblo, el río, el nacimiento de la quebrada, el páramo, el bosque de niebla y la Cueva de los Guácharos, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
 
 ## Cómo abrirlo
 
