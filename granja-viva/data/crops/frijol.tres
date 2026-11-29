@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CultivoData" format=3]
+
+[ext_resource type="Script" path="res://data/cultivo_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/cultivos.png" id="2_etapas"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"frijol"
+nombre = "Fríjol"
+dias_a_cosecha = 10
+rebrota_cada = 0
+producto = &"frijol"
+cantidad_cosecha = 3
+etapas = ExtResource("2_etapas")
+fila_en_hoja = 0
+numero_de_etapas = 5

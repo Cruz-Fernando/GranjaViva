@@ -619,6 +619,186 @@ def matera():
     return lz
 
 
+# ---------------------------------------------------------------- íconos y cultivos
+def icono_azadon(lz, ox, oy):
+    for i in range(10):
+        lz.p(ox + 3 + i, oy + 13 - i, MADERA_CLA)
+        lz.p(ox + 4 + i, oy + 13 - i, MADERA)
+    lz.rect(ox + 10, oy + 1, ox + 14, oy + 3, (170, 176, 184))
+    lz.rect(ox + 12, oy + 3, ox + 14, oy + 6, (140, 146, 156))
+    lz.rect(ox + 10, oy + 1, ox + 14, oy + 1, (220, 224, 230))
+
+
+def icono_regadera(lz, ox, oy):
+    lz.rect(ox + 3, oy + 6, ox + 10, oy + 13, (70, 130, 176))
+    lz.rect(ox + 3, oy + 6, ox + 10, oy + 7, (110, 168, 210))
+    lz.rect(ox + 4, oy + 3, ox + 9, oy + 4, (52, 100, 140))
+    lz.rect(ox + 4, oy + 3, ox + 4, oy + 6, (52, 100, 140))
+    lz.rect(ox + 9, oy + 3, ox + 9, oy + 6, (52, 100, 140))
+    for i in range(4):
+        lz.p(ox + 11 + i, oy + 9 - i, (70, 130, 176))
+    lz.rect(ox + 14, oy + 4, ox + 15, oy + 5, (52, 100, 140))
+
+
+def icono_bolsa(lz, ox, oy, semilla):
+    lz.rect(ox + 3, oy + 5, ox + 12, oy + 14, (214, 190, 140))
+    lz.rect(ox + 4, oy + 3, ox + 11, oy + 5, (190, 164, 112))
+    lz.rect(ox + 5, oy + 4, ox + 10, oy + 4, (150, 120, 80))
+    lz.rect(ox + 5, oy + 8, ox + 10, oy + 12, (240, 230, 200))
+    for x, y in ((6, 9), (8, 10), (9, 9), (7, 11)):
+        lz.p(ox + x, oy + y, semilla)
+
+
+def icono_frijol(lz, ox, oy):
+    for cx, cy in ((5, 6), (10, 7), (7, 11)):
+        lz.rect(ox + cx - 2, oy + cy - 1, ox + cx + 2, oy + cy + 1, (150, 50, 60))
+        lz.rect(ox + cx - 1, oy + cy - 2, ox + cx + 1, oy + cy + 2, (150, 50, 60))
+        lz.p(ox + cx - 1, oy + cy - 1, (210, 120, 120))
+
+
+def icono_mazorca(lz, ox, oy):
+    lz.rect(ox + 5, oy + 2, ox + 10, oy + 12, AMARILLO)
+    for y in range(3, 12, 2):
+        lz.rect(ox + 5, oy + y, ox + 10, oy + y, (214, 170, 40))
+    lz.rect(ox + 3, oy + 8, ox + 5, oy + 14, (120, 170, 70))
+    lz.rect(ox + 10, oy + 8, ox + 12, oy + 14, (100, 150, 60))
+
+
+def icono_pasto(lz, ox, oy):
+    for i, x in enumerate(range(3, 13, 2)):
+        lz.rect(ox + x, oy + 2 + (i % 2) * 2, ox + x, oy + 13, PASTO_CLA if i % 2 else PASTO)
+    lz.rect(ox + 3, oy + 9, ox + 12, oy + 10, (176, 140, 80))
+
+
+def iconos():
+    """Atlas de íconos de 16x16: azadón, regadera, semillas y productos."""
+    lz = Lienzo(8 * T, T, 13)
+    icono_azadon(lz, 0, 0)
+    icono_regadera(lz, 16, 0)
+    icono_bolsa(lz, 32, 0, (150, 50, 60))
+    icono_bolsa(lz, 48, 0, AMARILLO)
+    icono_bolsa(lz, 64, 0, PASTO)
+    icono_frijol(lz, 80, 0)
+    icono_mazorca(lz, 96, 0)
+    icono_pasto(lz, 112, 0)
+    for i in range(8):
+        sub = Lienzo(16, 16)
+        sub.img.paste(lz.img.crop((i * 16, 0, i * 16 + 16, 16)))
+        sub.px = sub.img.load()
+        sub.contorno()
+        lz.img.paste(sub.img, (i * 16, 0))
+    return lz
+
+
+HOJA = (96, 160, 64)
+HOJA_OSC = (68, 122, 46)
+HOJA_CLA = (142, 198, 92)
+CONTORNO_PLANTA = (30, 58, 26)
+
+
+def elipse(lz, cx, cy, rx, ry, base, osc, cla):
+    for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
+        for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
+                luz = (x - cx) / rx + (y - cy) / ry
+                lz.p(x, y, cla if luz < -0.7 else osc if luz > 0.6 else base)
+
+
+def linea(lz, x0, y0, x1, y1, c, grosor=1):
+    pasos = max(abs(x1 - x0), abs(y1 - y0), 1)
+    for i in range(pasos + 1):
+        x = round(x0 + (x1 - x0) * i / pasos)
+        y = round(y0 + (y1 - y0) * i / pasos)
+        for g in range(grosor):
+            lz.p(x, y + g, c)
+
+
+def semilla(lz):
+    elipse(lz, 7.5, 28.5, 3.5, 1.6, ARADA_CLA, ARADA_OSC, (150, 108, 72))
+    lz.p(7, 28, (214, 186, 130))
+
+
+def frijol(lz, etapa):
+    if etapa == 1:
+        linea(lz, 7, 29, 7, 25, HOJA_OSC, 1); linea(lz, 8, 29, 8, 25, HOJA, 1)
+        elipse(lz, 5, 24.5, 2.6, 1.6, HOJA, HOJA_OSC, HOJA_CLA)
+        elipse(lz, 10.5, 24, 2.6, 1.6, HOJA, HOJA_OSC, HOJA_CLA)
+    elif etapa == 2:
+        linea(lz, 7, 29, 7, 24, HOJA_OSC); linea(lz, 8, 29, 8, 24, HOJA)
+        elipse(lz, 7.5, 21.5, 5, 4, HOJA, HOJA_OSC, HOJA_CLA)
+        elipse(lz, 4.5, 24.5, 2.5, 2, HOJA, HOJA_OSC, HOJA_CLA)
+    else:
+        linea(lz, 7, 3, 7, 29, MADERA_OSC); linea(lz, 8, 3, 8, 29, MADERA_CLA)
+        for cy, cx, rx in ((8, 8, 3.5), (13, 6.5, 4.5), (18, 9, 4.5), (23, 7, 5)):
+            elipse(lz, cx, cy, rx, 3.2, HOJA, HOJA_OSC, HOJA_CLA)
+        if etapa == 3:
+            for x, y in ((4, 12), (11, 17), (5, 22), (10, 8)):
+                lz.p(x, y, ROSADO); lz.p(x + 1, y, (250, 190, 210))
+        else:
+            for x, y in ((3, 12), (11, 16), (4, 21), (11, 7), (8, 25)):
+                lz.rect(x, y, x + 1, y + 3, (170, 200, 90))
+                lz.rect(x, y + 1, x + 1, y + 2, (150, 70, 90))
+
+
+def maiz(lz, etapa):
+    tallo, tallo_osc = (126, 176, 72), (96, 146, 56)
+    if etapa == 1:
+        linea(lz, 7, 29, 5, 23, HOJA, 2); linea(lz, 8, 29, 10, 22, HOJA_CLA, 2)
+    elif etapa == 2:
+        linea(lz, 7, 29, 7, 18, tallo_osc); linea(lz, 8, 29, 8, 18, tallo)
+        linea(lz, 7, 25, 2, 21, HOJA, 2); linea(lz, 8, 22, 13, 18, HOJA_CLA, 2)
+        linea(lz, 7, 19, 5, 14, HOJA, 2); linea(lz, 8, 19, 10, 14, HOJA_CLA, 2)
+    else:
+        linea(lz, 7, 29, 7, 6, tallo_osc); linea(lz, 8, 29, 8, 6, tallo)
+        for y, lado in ((26, -1), (22, 1), (18, -1), (14, 1), (10, -1)):
+            linea(lz, 8 if lado > 0 else 7, y, (14 if lado > 0 else 1), y - 4, HOJA_CLA if lado > 0 else HOJA, 2)
+        elipse(lz, 7.5, 4, 2.5, 2.5, (220, 196, 124), (186, 160, 92), (240, 222, 160))
+        if etapa == 4:
+            for cx in (4.5, 10.5):
+                elipse(lz, cx, 17, 1.8, 3.6, AMARILLO, (214, 170, 40), (250, 230, 120))
+                lz.rect(int(cx) - 1, 20, int(cx) + 1, 21, HOJA_OSC)
+
+
+def pasto_corte(lz, etapa):
+    alto = {1: 5, 2: 10, 3: 17, 4: 24}[etapa]
+    for i, x in enumerate((2, 4, 6, 8, 10, 12)):
+        h = alto - (i % 3) * max(1, alto // 6)
+        inclinacion = (x - 7) // 3
+        linea(lz, x, 29, x + inclinacion, 29 - h, HOJA if i % 2 else HOJA_CLA, 1)
+        linea(lz, x + 1, 29, x + 1 + inclinacion, 29 - h + 1, HOJA_OSC, 1)
+    if etapa == 4:
+        for x in (3, 7, 11):
+            lz.p(x + (x - 7) // 3, 29 - alto - 1, (214, 200, 130))
+
+
+def cultivos():
+    """5 etapas de 16x32 por fila: fríjol, maíz y pasto de corte. La base va abajo."""
+    lz = Lienzo(5 * 16, 3 * 32, 17)
+    for fila, dibujar in enumerate((frijol, maiz, pasto_corte)):
+        for etapa in range(5):
+            sub = Lienzo(16, 32, 3)
+            if etapa == 0:
+                semilla(sub)
+                sub.contorno((70, 46, 30))
+            else:
+                dibujar(sub, etapa)
+                sub.contorno(CONTORNO_PLANTA)
+            lz.pegar(sub, etapa * 16, fila * 32)
+    return lz
+
+
+def cursor():
+    lz = Lienzo(16, 16)
+    blanco = (255, 255, 255, 230)
+    for x, y in ((0, 0), (15, 0), (0, 15), (15, 15)):
+        dx = 1 if x == 0 else -1
+        dy = 1 if y == 0 else -1
+        for i in range(4):
+            lz.p(x + dx * i, y, blanco)
+            lz.p(x, y + dy * i, blanco)
+    return lz
+
+
 def main():
     tiles = SALIDA / "tiles" / "temporal"
     sprites = SALIDA / "sprites" / "temporal"
@@ -633,6 +813,9 @@ def main():
     cama().img.save(sprites / "cama.png")
     mesa().img.save(sprites / "mesa.png")
     matera().img.save(sprites / "matera.png")
+    iconos().img.save(sprites / "iconos.png")
+    cultivos().img.save(sprites / "cultivos.png")
+    cursor().img.save(sprites / "cursor.png")
     print("Arte temporal generado en", SALIDA)
 
 
