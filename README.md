@@ -1,6 +1,6 @@
 # GranjaViva
 
-Simulador de granja y vida en 2D, en pixel art, ambientado en una vereda andina de Colombia. Heredas la finca de tu abuela y la sacas adelante cuidando cultivos y animales con criterios reales de zootecnia: nutrición, salud, genética y bienestar.
+Simulador de granja y vida en 2D, en pixel art, ambientado en la vereda Los Chorros, en los Andes colombianos. Diana Valentina, estudiante de zootecnia, recupera la finca de su abuela Inés cuidando cultivos y animales con criterios reales de zootecnia (nutrición, salud, genética y bienestar), y ayuda a la vereda a recuperar el agua de sus tres cascadas.
 
 Inspirado en el género de Stardew Valley, con mundo, personajes e historia propios. Es un proyecto personal para aprender desarrollo de videojuegos.
 
@@ -43,4 +43,5 @@ granja-viva/     proyecto de Godot
 ## Documentación
 
 - [Documento de diseño](docs/diseno.md)
+- [Historia y mundo](docs/historia.md)
 - [Ideas pendientes](docs/PENDIENTES.md)

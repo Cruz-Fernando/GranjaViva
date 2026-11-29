@@ -29,7 +29,9 @@ GranjaViva es un simulador de granja y vida en 2D, en pixel art, donde heredas u
 
 ## Ambientación
 
-El juego ocurre en la vereda ficticia **El Retiro de la Niebla**, en una montaña andina inventada. El personaje (se elige su aspecto al inicio) vuelve de la ciudad para recuperar la finca de su abuela, abandonada hace años.
+El juego ocurre en la vereda **Los Chorros**, cerca de Pueblo Chitaga, en una montaña andina. Diana Valentina, estudiante de zootecnia, vuelve de la ciudad para recuperar la Finca La Esperanza de su abuela Inés, abandonada hace años. La moneda es el **Durazno (Dz)**.
+
+> La historia completa, los personajes con sus casas, los Proyectos de la Junta, las misiones, los festivales y el mapa están en [Historia y mundo](historia.md). Si algo de este documento choca con ella, manda la historia.
 
 **El año: dos lluvias y dos veranos.** En lugar de primavera, verano, otoño e invierno, el año sigue el régimen bimodal de buena parte de los Andes colombianos. Cada temporada dura 28 días de juego.
 
