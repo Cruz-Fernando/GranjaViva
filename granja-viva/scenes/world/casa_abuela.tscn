@@ -2,6 +2,7 @@
 
 [ext_resource type="TileSet" path="res://assets/tiles/temporal/finca_temporal.tres" id="1_jtvam"]
 [ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="2_tt0j0"]
+[ext_resource type="PackedScene" path="res://scenes/world/cama.tscn" id="3_cama"]
 
 [node name="CasaAbuela" type="Node2D" unique_id=1746214280]
 
@@ -22,3 +23,6 @@ position = Vector2(120, 120)
 position = Vector2(120, 152)
 mapa_destino = "res://scenes/world/finca.tscn"
 punto_llegada = "SalidaCasa"
+
+[node name="Cama" parent="." instance=ExtResource("3_cama")]
+position = Vector2(40, 40)
