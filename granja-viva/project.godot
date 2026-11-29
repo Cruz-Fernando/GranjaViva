@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 EventBus="*res://autoload/event_bus.gd"
 TimeManager="*res://autoload/time_manager.gd"
+Partida="*res://autoload/partida.gd"
 
 [display]
 
@@ -35,7 +36,7 @@ enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
 [gui]
 
-theme/custom_font="res://assets/fuentes/PixelifySans.ttf"
+theme/custom_font="res://assets/fuentes/Jersey10.ttf"
 
 [input]
 
@@ -87,12 +88,45 @@ pausa={
 ]
 }
 
+ranura_1={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":49)]
+}
+ranura_2={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":50)]
+}
+ranura_3={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":51)]
+}
+ranura_4={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":52)]
+}
+ranura_5={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":53)]
+}
+ranura_6={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":54)]
+}
+barra_siguiente={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":5)]
+}
+barra_anterior={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":4)]
+}
 [physics]
 
 3d/physics_engine="Jolt Physics"
 
 [rendering]
 
+environment/defaults/default_clear_color=Color(0.08, 0.06, 0.05, 1)
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 2d/snap/snap_2d_transforms_to_pixel=true

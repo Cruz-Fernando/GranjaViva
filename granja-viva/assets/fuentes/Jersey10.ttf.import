@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b3tbo7vt37c8v"
-path="res://.godot/imported/PixelifySans.ttf-d58a4b75f9ee60759329af20accd7655.fontdata"
+uid="uid://boxbyhmf3x7le"
+path="res://.godot/imported/Jersey10.ttf-407a3601d9e6281f72d0b2def781dad9.fontdata"
 
 [deps]
 
-source_file="res://assets/fuentes/PixelifySans.ttf"
-dest_files=["res://.godot/imported/PixelifySans.ttf-d58a4b75f9ee60759329af20accd7655.fontdata"]
+source_file="res://assets/fuentes/Jersey10.ttf"
+dest_files=["res://.godot/imported/Jersey10.ttf-407a3601d9e6281f72d0b2def781dad9.fontdata"]
 
 [params]
 

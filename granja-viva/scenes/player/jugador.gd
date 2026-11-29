@@ -9,6 +9,28 @@ var mirando := Vector2.DOWN
 @onready var _sprite: AnimatedSprite2D = $Sprite
 
 
+func _ready() -> void:
+	add_to_group("jugador")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("usar_herramienta"):
+		get_viewport().set_input_as_handled()
+		EventBus.accion_en_celda.emit(celda_objetivo(), &"usar")
+	elif event.is_action_pressed("interactuar"):
+		# No se marca como atendido: así la cama u otros objetos también lo reciben.
+		EventBus.accion_en_celda.emit(celda_objetivo(), &"interactuar")
+
+
+## La casilla de enfrente: la de los pies más un paso hacia donde mira.
+func celda_objetivo() -> Vector2i:
+	var frente := Vector2i(int(signf(mirando.x)), 0)
+	if absf(mirando.y) >= absf(mirando.x):
+		frente = Vector2i(0, int(signf(mirando.y)))
+	var pies := global_position + Vector2(0, -4)
+	return Vector2i((pies / 16.0).floor()) + frente
+
+
 func _physics_process(_delta: float) -> void:
 	var direccion := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
 	velocity = direccion * velocidad

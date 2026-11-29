@@ -9,3 +9,11 @@ extends Node
 ## [param ruta] es la escena del mapa nuevo y [param llegada] el nombre
 ## del Marker2D (dentro del nodo "Llegadas") donde aparece el jugador.
 signal cambio_de_mapa_pedido(ruta: String, llegada: String)
+
+
+## Diana usa la herramienta (&"usar") o interactúa (&"interactuar") con la casilla
+## que tiene enfrente. Quien maneje esa casilla (por ejemplo el Campo) responde.
+signal accion_en_celda(celda: Vector2i, accion: StringName)
+
+## Texto corto para mostrar en pantalla, como "+3 Fríjol".
+signal mensaje(texto: String)
