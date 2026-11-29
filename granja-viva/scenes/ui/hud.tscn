@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
 [ext_resource type="Script" path="res://scenes/ui/barra.gd" id="2_barra"]
 [ext_resource type="Script" path="res://scenes/ui/mochila.gd" id="3_mochila"]
+[ext_resource type="Script" path="res://scenes/ui/dialogo.gd" id="4_dialogo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 content_margin_left = 8.0
@@ -150,6 +151,9 @@ horizontal_alignment = 1
 
 [node name="Mochila" type="PanelContainer" parent="."]
 script = ExtResource("3_mochila")
+
+[node name="Dialogo" type="PanelContainer" parent="."]
+script = ExtResource("4_dialogo")
 
 [node name="Fundido" type="ColorRect" parent="."]
 unique_name_in_owner = true

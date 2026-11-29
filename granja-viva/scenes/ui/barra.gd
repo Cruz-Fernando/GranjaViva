@@ -42,7 +42,8 @@ func _actualizar() -> void:
 		var icono: TextureRect = ranura.get_node("Icono")
 		var cantidad: Label = ranura.get_node("Cantidad")
 		icono.texture = item.icono
-		ranura.add_theme_stylebox_override("panel", _estilo_elegida if i == Partida.ranura else _estilo_normal)
+		var elegida := i == Partida.ranura and Partida.sostenido == &""
+		ranura.add_theme_stylebox_override("panel", _estilo_elegida if elegida else _estilo_normal)
 		if item.tipo == ItemData.Tipo.HERRAMIENTA:
 			cantidad.text = ""
 			icono.modulate = Color.WHITE

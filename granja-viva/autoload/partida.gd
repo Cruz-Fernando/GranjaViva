@@ -29,6 +29,9 @@ var barra: Array[StringName] = [
 ]
 var ranura := 0
 var recetas: Array[RecetaData] = []
+## Objeto que Diana sacó de la mochila para llevar en la mano (para regalarlo).
+## Mientras tenga uno, la barra no tiene ranura elegida.
+var sostenido: StringName = &""
 
 var _items := {}
 
@@ -53,14 +56,25 @@ func items() -> Array:
 	return _items.values()
 
 
-## El objeto de la ranura elegida en la barra.
+## Lo que Diana tiene en la mano: lo sacado de la mochila o la ranura elegida.
 func item_en_mano() -> ItemData:
+	if sostenido != &"":
+		if inventario.cantidad(sostenido) > 0:
+			return item(sostenido)
+		sostenido = &""
 	return item(barra[ranura]) if ranura < barra.size() else null
 
 
 func elegir_ranura(indice: int) -> void:
+	sostenido = &""
 	ranura = clampi(indice, 0, barra.size() - 1)
 	ranura_cambiada.emit(ranura)
+
+
+## Saca un objeto de la mochila y lo lleva en la mano.
+func sostener(id: StringName) -> void:
+	sostenido = id
+	ranura_cambiada.emit(-1)
 
 
 func mover_ranura(paso: int) -> void:

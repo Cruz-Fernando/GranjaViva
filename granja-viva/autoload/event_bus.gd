@@ -17,3 +17,6 @@ signal accion_en_celda(celda: Vector2i, accion: StringName)
 
 ## Texto corto para mostrar en pantalla, como "+3 Fríjol".
 signal mensaje(texto: String)
+
+## Diana le habla a un vecino. Si tiene un objeto para regalar en la mano, va en [param regalo].
+signal conversacion_pedida(personaje: StringName, regalo: ItemData)

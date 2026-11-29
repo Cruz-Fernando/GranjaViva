@@ -69,6 +69,13 @@ func _actualizar() -> void:
 		_recetas.add_child(boton)
 
 
+## Clic en un objeto: Diana lo lleva en la mano (por ejemplo, para regalarlo).
+func _al_tocar_casilla(evento: InputEvent, item: ItemData) -> void:
+	if evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT:
+		Partida.sostener(item.id)
+		alternar()
+
+
 func _fabricar(receta: RecetaData) -> void:
 	if Partida.fabricar(receta):
 		EventBus.mensaje.emit("+%d %s" % [receta.cantidad, Partida.item(receta.resultado).nombre])
@@ -78,7 +85,9 @@ func _fabricar(receta: RecetaData) -> void:
 func _casilla(item: ItemData, hay: int) -> Control:
 	var caja := PanelContainer.new()
 	caja.custom_minimum_size = Vector2(24, 24)
-	caja.tooltip_text = item.nombre
+	caja.tooltip_text = "%s (clic: llevar en la mano)" % item.nombre
+	caja.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	caja.gui_input.connect(_al_tocar_casilla.bind(item))
 	var estilo := StyleBoxFlat.new()
 	estilo.bg_color = CREMA.darkened(0.08)
 	estilo.set_corner_radius_all(2)
@@ -124,7 +133,7 @@ func _armar() -> void:
 	derecha.add_child(_titulo("Fabricar"))
 	_recetas = VBoxContainer.new()
 	derecha.add_child(_recetas)
-	var ayuda := _titulo("I o Esc para cerrar")
+	var ayuda := _titulo("Clic en un objeto: llevarlo en la mano · I o Esc: cerrar")
 	ayuda.add_theme_font_size_override("font_size", 10)
 	ayuda.modulate.a = 0.7
 	derecha.add_child(ayuda)

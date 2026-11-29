@@ -34,6 +34,12 @@ func _cargar_mapa(ruta: String, llegada: String) -> void:
 	var mapa: Node = load(ruta).instantiate()
 	_mundo.add_child(mapa)
 
+	# Los vecinos que según su horario están en este mapa
+	var gente := GenteEnMapa.new()
+	gente.name = "Gente"
+	gente.ruta_mapa = ruta
+	mapa.add_child(gente)
+
 	var punto := mapa.get_node_or_null("Llegadas/" + llegada) as Marker2D
 	if punto:
 		_jugador.global_position = punto.global_position
