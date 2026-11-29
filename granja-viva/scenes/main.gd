@@ -1,0 +1,65 @@
+extends Node2D
+## Escena raíz del juego: tiene el mapa actual y al jugador.
+##
+## El jugador vive aquí y no dentro de cada mapa, así no se pierde al cambiar
+## de mapa (más adelante tampoco se perderán su inventario ni su energía).
+
+## Mapa con el que empieza el juego.
+@export_file("*.tscn") var mapa_inicial: String = "res://scenes/world/finca.tscn"
+## Punto de llegada del jugador en el mapa inicial.
+@export var llegada_inicial: String = "Inicio"
+
+@onready var _mundo: Node2D = $Mundo
+@onready var _jugador: Jugador = $Jugador
+
+
+func _ready() -> void:
+	EventBus.cambio_de_mapa_pedido.connect(_al_pedir_cambio_de_mapa)
+	_cargar_mapa(mapa_inicial, llegada_inicial)
+
+
+func _al_pedir_cambio_de_mapa(ruta: String, llegada: String) -> void:
+	# La señal llega en plena física (el jugador pisó un Area2D) y en ese momento
+	# Godot no deja borrar nodos de física. call_deferred lo deja para el final del frame.
+	_cargar_mapa.call_deferred(ruta, llegada)
+
+
+func _cargar_mapa(ruta: String, llegada: String) -> void:
+	for mapa_viejo in _mundo.get_children():
+		mapa_viejo.queue_free()
+
+	var mapa: Node = load(ruta).instantiate()
+	_mundo.add_child(mapa)
+
+	var punto := mapa.get_node_or_null("Llegadas/" + llegada) as Marker2D
+	if punto:
+		_jugador.global_position = punto.global_position
+	else:
+		push_warning("El mapa %s no tiene el punto de llegada '%s'" % [ruta, llegada])
+
+	_ajustar_camara(mapa)
+
+
+## Pone los límites de la cámara en los bordes del mapa para que no muestre el vacío.
+## Si el mapa cabe entero en pantalla (como el interior de la casa), la cámara queda libre.
+func _ajustar_camara(mapa: Node) -> void:
+	var camara: Camera2D = _jugador.get_node("Camera2D")
+	var suelo := mapa.get_node_or_null("Suelo") as TileMapLayer
+	var pantalla := get_viewport_rect().size
+	var area := Rect2()
+	if suelo:
+		var celdas := suelo.get_used_rect()
+		var tile := Vector2(suelo.tile_set.tile_size)
+		area = Rect2(Vector2(celdas.position) * tile, Vector2(celdas.size) * tile)
+
+	if suelo and area.size.x >= pantalla.x and area.size.y >= pantalla.y:
+		camara.limit_left = int(area.position.x)
+		camara.limit_top = int(area.position.y)
+		camara.limit_right = int(area.end.x)
+		camara.limit_bottom = int(area.end.y)
+	else:
+		const SIN_LIMITE := 10000000
+		camara.limit_left = -SIN_LIMITE
+		camara.limit_top = -SIN_LIMITE
+		camara.limit_right = SIN_LIMITE
+		camara.limit_bottom = SIN_LIMITE

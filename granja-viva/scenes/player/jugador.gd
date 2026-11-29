@@ -1,3 +1,4 @@
+class_name Jugador
 extends CharacterBody2D
 
 @export var velocidad: float = 80.0  # píxeles por segundo
