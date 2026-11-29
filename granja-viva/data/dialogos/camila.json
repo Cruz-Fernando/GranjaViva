@@ -1,0 +1,155 @@
+{
+  "personaje": "camila",
+  "lineas": [
+    { "id": "camila_saludo_manana", "tipo": "saludo", "texto": "Buenos días. Si viene por algo urgente, dígalo rápido. Si no, siéntese.", "cond": { "hora": [7, 12] } },
+    { "id": "camila_saludo_tarde", "tipo": "saludo", "texto": "Colega. ¿Qué me trae hoy? Que no sea otra cabra con indigestión.", "cond": { "hora": [12, 19], "corazones_min": 4 } },
+    { "id": "camila_saludo_distante", "tipo": "saludo", "texto": "Buenas. Estoy ocupada, pero dígame.", "cond": { "corazones_max": 1 } },
+    { "id": "camila_saludo_noche", "tipo": "saludo", "texto": "¿A esta hora? Ojalá sea un parto, porque si es una visita me voy a dormir.", "cond": { "hora": [19, 24] } },
+    { "id": "camila_saludo_ronda", "tipo": "saludo", "texto": "Voy de ronda por la vereda. Si tiene algo que mostrarme, que sea en el camino.", "cond": { "lugar": "vereda" } },
+    { "id": "camila_saludo_panaderia", "tipo": "saludo", "texto": "Domingo. Mi único desayuno largo de la semana. No me hable de mastitis, por favor.", "cond": { "lugar": "panaderia_mogolla", "dia_semana": "domingo" } },
+    { "id": "camila_saludo_lluvia", "tipo": "saludo", "texto": "Con este barro me van a llegar cojeras toda la semana. Usted revise las pezuñas, ¿sí?", "cond": { "clima": "lluvia" } },
+    { "id": "camila_saludo_molestia", "tipo": "saludo", "texto": "Diana. Usted sabe más que eso. No me haga decirle qué.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "camila_saludo_gratitud", "tipo": "saludo", "texto": "Todavía me acuerdo de lo de ayer. Gracias. No se acostumbre, no lo digo seguido.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
+    { "id": "camila_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias: parásitos y cojeras. Desparasite al empezar la temporada y no deje el ganado en el barro.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "camila_charla_verano", "tipo": "charla", "texto": "En verano el problema es el calor. Sombra, agua limpia y no los mueva al mediodía.", "cond": { "temporada": "verano_grande" } },
+    { "id": "camila_charla_veranillo", "tipo": "charla", "texto": "Veranillo. Buen momento para pesar a los animales y ver cómo va la condición corporal.", "cond": { "temporada": "veranillo" } },
+    { "id": "camila_charla_segundas", "tipo": "charla", "texto": "Con tanta lluvia, revise que el pasto no esté podrido. Un rumen enfermo cuesta más que un bulto de sal.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "camila_charla_sintomas", "tipo": "charla", "texto": "Un animal enfermo no se queja. Se queda quieto, come menos y la mira raro. Aprenda a verlo." },
+    { "id": "camila_charla_termometro", "tipo": "charla", "texto": "Una vaca normal está entre 38 y 39 grados. Si pasa de 39,5, me llama." },
+    { "id": "camila_charla_criollas", "tipo": "charla", "texto": "Las criollas dan menos leche, pero no se enferman con nada. Por algo sobrevivieron quinientos años aquí." },
+    { "id": "camila_charla_remedios", "tipo": "charla", "texto": "Respeto mucho a su abuela. Pero la penca de sábila no cura la mastitis. Eso cúrelo conmigo." },
+    { "id": "camila_charla_calostro", "tipo": "charla", "texto": "Si nace un ternero, calostro en las primeras seis horas. Sin eso no tiene defensas. No se le olvide." },
+    { "id": "camila_charla_bienestar", "tipo": "charla", "texto": "Un animal con miedo produce menos. Trátelos con calma. No es cariño, es ciencia. Bueno, también es cariño." },
+    { "id": "camila_charla_rural", "tipo": "charla", "texto": "Vine por un año. Llevo cinco. Nadie más quería el puesto, y las vacas no esperan.", "cond": { "corazones_min": 4 } },
+    { "id": "camila_charla_cansada", "tipo": "charla", "texto": "Anoche fueron dos partos. Si me ve dormida de pie, no me despierte.", "cond": { "corazones_min": 4 } },
+    { "id": "camila_charla_colega", "tipo": "charla", "texto": "Cuando se gradúe, colega, me ayuda. Esta vereda necesita dos como nosotras.", "cond": { "corazones_min": 6 } },
+    { "id": "camila_charla_fernando", "tipo": "charla", "texto": "Fernando vino a preguntarme si las gallinas muerden. Le dije que sí. Para que se cuide.", "cond": { "corazones_min": 4, "bandera": "fernando_llego" } },
+    { "id": "camila_charla_finca_bien", "tipo": "charla", "texto": "Revisé sus registros. Animales sanos, pesos al día. Así se hace.", "cond": { "bandera": "finca_sana_temporada" }, "peso": 3 },
+    { "id": "camila_charla_aurora", "tipo": "charla", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "camila_charla_resentida", "tipo": "resentido", "texto": "Si viene por un animal, la atiendo. Si viene a conversar, tengo trabajo.", "cond": { "corazones_max": -1 } },
+
+    { "id": "camila_regalo_ama_miel", "tipo": "regalo_ama", "texto": "Miel. Para la garganta de tanto gritarle a la gente que vacune. Gracias, de verdad." },
+    { "id": "camila_regalo_ama", "tipo": "regalo_ama", "texto": "Esto… sí. Esto me gusta mucho. ¿Cómo supo?" },
+    { "id": "camila_regalo_gusta", "tipo": "regalo_gusta", "texto": "Gracias. Así me acuerdo de comer." },
+    { "id": "camila_regalo_neutro", "tipo": "regalo_neutro", "texto": "Ah. Gracias. Lo pongo por aquí." },
+    { "id": "camila_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Un remedio casero? Diana, por favor. Usted estudió esto." },
+    { "id": "camila_regalo_odia", "tipo": "regalo_odia", "texto": "¿Aguardiente? He visto lo que hace en las fincas. No, gracias." },
+    { "id": "camila_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Ni yo me acordaba. Bueno… gracias. Hoy cierro una hora más temprano." },
+
+    { "id": "camila_favor_pide_frasco", "tipo": "favor_pide", "texto": "Necesito que le lleve este frasco a Ruperta. Es para la vaca pinta. Que no se lo eche al queso.", "cond": { "confianza_max": 29 } },
+    { "id": "camila_favor_pide_ternero", "tipo": "favor_pide", "texto": "Mañana vacuno un ternero donde Efraín. ¿Me ayuda a sostenerlo? Esos patean como mulas.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "camila_favor_pide_temperatura", "tipo": "favor_pide", "texto": "Tómeles la temperatura a sus animales dos días y anótela. Quiero ver si usted sabe hacerlo.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "camila_favor_pide_cuidar", "tipo": "favor_pide", "texto": "Tengo una vaca convaleciente de un vecino. ¿Se la cuida en su finca una semana? Confío en usted.", "cond": { "confianza_min": 60 } },
+    { "id": "camila_favor_pide_llamada", "tipo": "favor_pide", "texto": "Si llaman de la vereda mientras estoy en el parto, atienda usted. Lo simple, nada de cirugías.", "cond": { "confianza_min": 60 } },
+    { "id": "camila_favor_gracias", "tipo": "favor_gracias", "texto": "Bien hecho. A tiempo y sin errores. Así da gusto." },
+    { "id": "camila_favor_gracias_2", "tipo": "favor_gracias", "texto": "Gracias, colega. Me salvó la tarde." },
+    { "id": "camila_favor_vencido", "tipo": "favor_vencido", "texto": "No vino. En este oficio, si uno no llega, el animal se muere. No vuelva a decirme que sí si no puede." },
+
+    { "id": "camila_extrana", "tipo": "extrana", "texto": "Hace días no la veía. Pensé que se le había enfermado algo y no me había dicho. Me alegra que no." },
+    { "id": "camila_celos_oficio", "tipo": "celos", "texto": "Supe que compró el remedio donde Aurelio. Allá venden lo que sea sin preguntar. Usted verá." },
+    { "id": "camila_celos_vega", "tipo": "celos", "texto": "¿Llevó la vaca al veterinario de Vega Caliente? Bueno. Cuando se la dañen, me llama.", "cond": { "bandera": "fue_veterinario_vega" } }
+  ],
+  "escenas": [
+    {
+      "id": "camila_primer_caso",
+      "cond": { "corazones_min": 2, "confianza_min": 25, "sin_bandera": "camila_primer_caso_visto" },
+      "pasos": [
+        { "habla": "camila", "texto": "Usted estudia zootecnia, ¿no? A ver. Una vaca deja de comer y está decaída. ¿Qué revisa primero?" },
+        { "opciones": [
+          { "texto": "La temperatura, la boca y la ración.", "efectos": { "confianza": 5, "carino": 5, "bandera": "camila_primer_caso_visto" }, "sigue": "camila_primer_caso_bien" },
+          { "texto": "Le doy un purgante de una vez.", "efectos": { "bandera": "camila_primer_caso_visto" }, "sigue": "camila_primer_caso_mal" },
+          { "texto": "Llamo a la doctora.", "efectos": { "carino": 2, "bandera": "camila_primer_caso_visto" }, "sigue": "camila_primer_caso_llamar" }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_primer_caso_bien",
+      "pasos": [
+        { "habla": "camila", "texto": "Bien. Primero se mira, después se trata. Parece que sí fue a clase." }
+      ]
+    },
+    {
+      "id": "camila_primer_caso_mal",
+      "pasos": [
+        { "habla": "camila", "texto": "No. Si es un problema de dientes o fiebre, el purgante la debilita más. Primero se mira, después se trata." }
+      ]
+    },
+    {
+      "id": "camila_primer_caso_llamar",
+      "pasos": [
+        { "habla": "camila", "texto": "Honesta, por lo menos. Pero a las tres de la mañana no voy a estar. Aprenda a mirar: temperatura, boca, ración." }
+      ]
+    },
+    {
+      "id": "camila_vaca_no_come",
+      "cond": { "corazones_min": 4, "confianza_min": 40, "sin_bandera": "mision_vaca_no_come_abierta" },
+      "pasos": [
+        { "habla": "camila", "texto": "Tengo un caso que quiero que vea usted sola. La vaca de un vecino no come hace tres días." },
+        { "habla": "camila", "texto": "Revise dientes, ración y parásitos. Anote todo. Después me dice qué tiene, y yo le digo si acertó." },
+        { "opciones": [
+          { "texto": "Voy de una vez.", "efectos": { "confianza": 3, "abre_mision": "vaca_no_come", "bandera": "mision_vaca_no_come_abierta" } },
+          { "texto": "¿Y si me equivoco?", "efectos": { "abre_mision": "vaca_no_come", "bandera": "mision_vaca_no_come_abierta" }, "sigue": "camila_vaca_miedo" }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_vaca_miedo",
+      "pasos": [
+        { "habla": "camila", "texto": "Entonces aprende. Yo voy a estar mirando. Nadie se muere por un error si alguien revisa." }
+      ]
+    },
+    {
+      "id": "camila_almuerzo",
+      "cond": { "corazones_min": 6, "confianza_min": 50, "sin_bandera": "camila_almuerzo_visto" },
+      "pasos": [
+        { "habla": "diana", "texto": "Doctora, son las dos y usted no ha almorzado. Venga, la invito a la panadería." },
+        { "habla": "camila", "texto": "Tengo tres fichas por llenar. …Bueno. Media hora." },
+        { "habla": "camila", "texto": "¿Sabe por qué me quedé? El primer mes salvé una vaca que era lo único que tenía una familia." },
+        { "habla": "camila", "texto": "La señora me trajo huevos durante un año. Todos los lunes. Uno no se va de un sitio así." },
+        { "opciones": [
+          { "texto": "Por eso la quieren tanto aquí.", "efectos": { "carino": 8, "bandera": "camila_almuerzo_visto" } },
+          { "texto": "Yo también quiero quedarme por algo así.", "efectos": { "carino": 8, "confianza": 5, "bandera": "camila_almuerzo_visto" } }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_oferta",
+      "cond": { "corazones_min": 8, "confianza_min": 60, "sin_bandera": "camila_secreto_contado" },
+      "pasos": [
+        { "habla": "camila", "texto": "Le cuento algo que no sabe nadie. Una clínica de Bucaramanga me ofreció trabajo." },
+        { "habla": "camila", "texto": "Buen sueldo. Horario fijo. Dormir de noche. ¿Se imagina? Dormir de noche." },
+        { "habla": "camila", "texto": "No le he contestado. Estoy cansada, Diana. Pero no sé si me puedo ir." },
+        { "opciones": [
+          { "texto": "Usted se merece descansar. Pero aquí la necesitamos.", "efectos": { "confianza": 5, "bandera": "camila_secreto_contado" } },
+          { "texto": "¿Y si arreglamos el puesto de salud para que no esté sola?", "efectos": { "confianza": 8, "bandera": "camila_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_auxiliar",
+      "cond": { "corazones_min": 10, "confianza_min": 80, "sin_bandera": "camila_auxiliar_vista" },
+      "pasos": [
+        { "habla": "camila", "texto": "Diana, tengo una propuesta. Formal." },
+        { "habla": "camila", "texto": "Quiero que sea mi auxiliar en la vereda. Usted atiende lo simple y yo lo difícil." },
+        { "habla": "camila", "texto": "Le pago por cada visita y le dejo los remedios más baratos." },
+        { "habla": "camila", "texto": "Y tome. Mi primer maletín. Me lo regaló mi profesor cuando me gradué. Ahora es suyo." },
+        { "opciones": [
+          { "texto": "Acepto, doctora. Bueno… colega.", "efectos": { "carino": 10, "da_objeto": "maletin_doctora", "bandera": "camila_auxiliar_vista" } }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_reconciliacion",
+      "cond": { "corazones_max": -1, "bandera": "registro_sanitario_completo" },
+      "pasos": [
+        { "habla": "diana", "texto": "Doctora, le traje el registro de la vaca que curé. Temperatura, tratamiento, todo." },
+        { "habla": "camila", "texto": "…" },
+        { "habla": "camila", "texto": "Bueno. Esto sí es trabajo. Siéntese, hablemos." },
+        { "opciones": [
+          { "texto": "Gracias por leerlo.", "efectos": { "reconcilia": true, "bandera": "camila_reconciliada" } }
+        ] }
+      ]
+    }
+  ]
+}

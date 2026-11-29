@@ -1,0 +1,157 @@
+{
+  "personaje": "aurelio",
+  "lineas": [
+    { "id": "aurelio_saludo_manana", "tipo": "saludo", "texto": "¡Buenos días, patrona! Llegó la mercancía fresca. Bueno, fresca de la semana pasada.", "cond": { "hora": [7, 12] } },
+    { "id": "aurelio_saludo_tarde", "tipo": "saludo", "texto": "Mi reina, ¿qué va a llevar hoy? Tengo de todo y lo que no tengo se lo consigo.", "cond": { "hora": [12, 19] } },
+    { "id": "aurelio_saludo_cerrado", "tipo": "saludo", "texto": "Ya cerré, mi señora. Pero si es urgente, toque atrás y le abro.", "cond": { "hora": [19, 24], "lugar": "tienda_aurelio" } },
+    { "id": "aurelio_saludo_plaza", "tipo": "saludo", "texto": "¿Leyó el periódico? Dice que va a subir la gasolina. Del mes pasado, pero igual va a subir.", "cond": { "lugar": "plaza" } },
+    { "id": "aurelio_saludo_tejo", "tipo": "saludo", "texto": "¡En la cancha no se habla de negocios! Bueno, un poquito sí.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "aurelio_saludo_domingo", "tipo": "saludo", "texto": "Domingo de mercado, el mejor día. Hoy sí se mueve la plata, patrona.", "cond": { "dia_semana": "domingo", "hora": [7, 13] } },
+    { "id": "aurelio_saludo_lluvia", "tipo": "saludo", "texto": "Llueve y llueve, pero la plata no se moja. Pase, pase.", "cond": { "clima": "lluvia" } },
+    { "id": "aurelio_saludo_distante", "tipo": "saludo", "texto": "Buenas. ¿Va a comprar o a mirar?", "cond": { "corazones_max": 1 } },
+    { "id": "aurelio_saludo_molestia", "tipo": "saludo", "texto": "Ah, usted. Bueno. Los precios están en el tablero.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "aurelio_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi proveedora favorita! Pase, que hoy le tengo una sorpresita.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
+    { "id": "aurelio_charla_tienda", "tipo": "charla", "texto": "Esta tienda la abrió mi abuelo. Tres generaciones vendiendo velas y panela. Eso es historia, patrona." },
+    { "id": "aurelio_charla_rosalba", "tipo": "charla", "texto": "Rosalba dice que ella sabe todo primero. Mentira. Yo leo el periódico. Ella solo oye." },
+    { "id": "aurelio_charla_precios", "tipo": "charla", "texto": "Si me trae producto de calidad buena, le pago mejor. Lo corriente lo vendo, pero barato." },
+    { "id": "aurelio_charla_tablero", "tipo": "charla", "texto": "Mire el tablero de encargos. La gente paga bien por lo que necesita rápido." },
+    { "id": "aurelio_charla_semillas", "tipo": "charla", "texto": "En lluvias se vende la semilla de fríjol como pan caliente. Siembre ya, que después se acaba.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "aurelio_charla_verano", "tipo": "charla", "texto": "En verano grande todo el mundo me compra mangueras. Hasta los que no tienen agua.", "cond": { "temporada": "verano_grande" } },
+    { "id": "aurelio_charla_durazno", "tipo": "charla", "texto": "En el Festival del Durazno vendo mermelada para tres pueblos. Si tiene durazno bueno, tráigamelo.", "cond": { "temporada": "verano_grande" } },
+    { "id": "aurelio_charla_fernando", "tipo": "charla", "texto": "El ingeniero me paga el arriendo puntual. Muy juicioso. Lo único es que no sabe ni prender una vela.", "cond": { "bandera": "fernando_llego" } },
+    { "id": "aurelio_charla_ramon", "tipo": "charla", "texto": "Su abuelo Ramón compraba aquí desde que yo era un pelado. Era de palabra. Eso no se ve mucho.", "cond": { "corazones_min": 3 } },
+    { "id": "aurelio_charla_amigo", "tipo": "charla", "texto": "Usted es de las pocas que paga lo que debe. A usted le fío hasta el alma.", "cond": { "corazones_min": 6 } },
+    { "id": "aurelio_charla_cooperativa", "tipo": "charla", "texto": "La cooperativa está muy bien, patrona. Pero cuando se le acabe la sal a las ocho de la noche, ¿quién le abre?", "cond": { "bandera": "cooperativa_abierta" } },
+    { "id": "aurelio_charla_altamira", "tipo": "charla", "texto": "Los de Altamira compran mucho aquí. Educados. Pero pagan con tarjeta y aquí no hay datáfono.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "aurelio_charla_resentido", "tipo": "resentido", "texto": "Le vendo, porque vender es mi oficio. Pero no me pida rebaja.", "cond": { "corazones_max": -1 } },
+
+    { "id": "aurelio_tienda_resentido", "tipo": "tienda", "texto": "Eso le sale caro, sí. Los precios subieron. Para usted, por lo menos.", "cond": { "corazones_max": -1 } },
+    { "id": "aurelio_tienda_distante", "tipo": "tienda", "texto": "Ese es el precio. No hay rebaja para los que apenas llegan.", "cond": { "corazones_min": 0, "corazones_max": 1 } },
+    { "id": "aurelio_tienda_normal", "tipo": "tienda", "texto": "Eso le sale en lo que dice el tablero. Precio justo, como siempre.", "cond": { "corazones_min": 2, "corazones_max": 3 } },
+    { "id": "aurelio_tienda_amigo", "tipo": "tienda", "texto": "A usted se lo dejo en menos, pero no le cuente a nadie. Ni a Rosalba.", "cond": { "corazones_min": 4, "corazones_max": 7 } },
+    { "id": "aurelio_tienda_cercano", "tipo": "tienda", "texto": "Lléveselo con descuento, y si no le alcanza, lo anoto en el cuaderno rojo.", "cond": { "corazones_min": 8, "confianza_min": 60 } },
+    { "id": "aurelio_tienda_molestia", "tipo": "tienda", "texto": "Hoy los precios están como están. No me mire así.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "aurelio_tienda_regateo_gana", "tipo": "tienda", "texto": "¡Ay, usted sí regatea! Bueno, se lo dejo en menos, pero me arruina.", "cond": { "bandera": "regateo_gano" }, "peso": 3 },
+    { "id": "aurelio_tienda_regateo_pierde", "tipo": "tienda", "texto": "No, no, no. Así no se puede, patrona. El precio es el precio.", "cond": { "bandera": "regateo_perdio" }, "peso": 3 },
+    { "id": "aurelio_tienda_regateo_dos", "tipo": "tienda", "texto": "¿Otra vez rebaja? ¡Hoy ya le rebajé! ¿Usted cree que yo vivo del aire?", "cond": { "bandera": "regateo_segunda_vez" }, "peso": 4 },
+    { "id": "aurelio_tienda_vende_corriente", "tipo": "tienda", "texto": "¿Calidad corriente? Se la recibo, pero barato. Tráigame algo bueno y verá cómo le pago.", "cond": { "bandera": "vende_corriente" }, "peso": 3 },
+    { "id": "aurelio_tienda_vende_excelente", "tipo": "tienda", "texto": "¡Esto es calidad! Mire nada más. Esto lo pago con gusto.", "cond": { "bandera": "vende_excelente" }, "peso": 3 },
+    { "id": "aurelio_tienda_fiado_vence", "tipo": "tienda", "texto": "Patrona, el cuaderno rojo dice que me debe. Y el cuaderno no miente.", "cond": { "bandera": "fiado_vencido" }, "peso": 4 },
+
+    { "id": "aurelio_regalo_ama_mermelada", "tipo": "regalo_ama", "texto": "¡Mermelada de durazno! Esto no lo vendo, esto me lo como yo. Gracias, mi reina." },
+    { "id": "aurelio_regalo_ama", "tipo": "regalo_ama", "texto": "¡Ay, usted sí sabe! Esto vale más que cualquier cosa de la tienda." },
+    { "id": "aurelio_regalo_gusta", "tipo": "regalo_gusta", "texto": "Muy bien, muy bien. Buen producto. Usted trabaja juicioso." },
+    { "id": "aurelio_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, patrona. Lo pongo en la vitrina, a ver si alguien lo compra." },
+    { "id": "aurelio_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto quién me lo compra? Bueno… gracias. Lo guardo por ahí." },
+    { "id": "aurelio_regalo_odia", "tipo": "regalo_odia", "texto": "¡Trucha! ¡No, no, no! ¡Me va a dejar la tienda oliendo a río una semana!" },
+    { "id": "aurelio_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? ¡Nadie se acuerda! Hoy le vendo todo con descuento. Bueno, casi todo." },
+
+    { "id": "aurelio_favor_pide_maiz", "tipo": "favor_pide", "texto": "Necesito diez de maíz para el viernes. Le pago bien si me cumple. Si no, consigo a otro.", "cond": { "confianza_max": 29 } },
+    { "id": "aurelio_favor_pide_huevos", "tipo": "favor_pide", "texto": "Me pidieron huevos de la vereda. ¿Me trae una docena? Que sean de calidad buena, por lo menos.", "cond": { "confianza_max": 29 } },
+    { "id": "aurelio_favor_pide_tienda", "tipo": "favor_pide", "texto": "¿Me cuida la tienda una horita mientras almuerzo? Los precios están en el tablero. No fíe a nadie.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "aurelio_favor_pide_pedido", "tipo": "favor_pide", "texto": "Efraín me encargó sal mineralizada. ¿Se la lleva a la vereda? Usted va para allá.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "aurelio_favor_pide_proveedora", "tipo": "favor_pide", "texto": "Le propongo un negocio: usted me trae huevos todos los lunes y yo le pago mejor que a nadie.", "cond": { "confianza_min": 60 } },
+    { "id": "aurelio_favor_gracias", "tipo": "favor_gracias", "texto": "Cumplió. Eso es lo que me gusta: cuentas claras, amistades largas." },
+    { "id": "aurelio_favor_gracias_2", "tipo": "favor_gracias", "texto": "¡A tiempo y completo! Con usted da gusto hacer negocios, patrona." },
+    { "id": "aurelio_favor_vencido", "tipo": "favor_vencido", "texto": "Le quedé mal al cliente por usted. Eso en mi negocio vale más que la plata." },
+
+    { "id": "aurelio_extrana", "tipo": "extrana", "texto": "¡Patrona! Una semana sin venir. Ya pensaba que le estaba comprando a otro. ¿No, verdad?" },
+    { "id": "aurelio_celos_cooperativa", "tipo": "celos", "texto": "Ya supe que le vendió todo a la cooperativa. ¿Y a mí? ¿Ya no me trae nada? Después de tantos años…" },
+    { "id": "aurelio_celos_mercado", "tipo": "celos", "texto": "Muy bonito el mercado de los domingos, ¿no? Lo malo es que lunes a sábado también hay que comer.", "cond": { "bandera": "vende_mercado" } }
+  ],
+  "escenas": [
+    {
+      "id": "aurelio_primera_compra",
+      "cond": { "sin_bandera": "aurelio_conocido" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "¡Usted es la nieta de Inés! La de la ciudad. Bienvenida a la mejor tienda de Chitaga." },
+        { "habla": "aurelio", "texto": "Bueno, la única. Pero igual es la mejor." },
+        { "habla": "aurelio", "texto": "Le vendo las primeras semillas con precio de bienvenida. Y mire ese tablero: ahí la gente deja encargos." },
+        { "opciones": [
+          { "texto": "Gracias, Don Aurelio. Vengo seguido.", "efectos": { "carino": 3, "bandera": "aurelio_conocido" } },
+          { "texto": "¿Precio de bienvenida? ¿Cuánto me rebaja?", "efectos": { "carino": 1, "confianza": 3, "bandera": "aurelio_conocido" }, "sigue": "aurelio_primera_regateo" }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_primera_regateo",
+      "pasos": [
+        { "habla": "aurelio", "texto": "¡Ja! Igualita a su abuelo. Él también regateaba hasta los fósforos. Me cae bien, patrona." }
+      ]
+    },
+    {
+      "id": "aurelio_cuaderno_rojo",
+      "cond": { "corazones_min": 3, "confianza_min": 30, "sin_bandera": "aurelio_cuaderno_visto" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Venga le muestro algo. Este es el cuaderno rojo. Cuarenta años de fiado." },
+        { "habla": "aurelio", "texto": "Mire, aquí está su abuelo Ramón. Una deuda de cuando fue la sequía grande." },
+        { "habla": "aurelio", "texto": "Mi papá se la perdonó. Dijo que Ramón le había salvado la tienda una vez. Nunca me contó cómo." },
+        { "opciones": [
+          { "texto": "Le voy a preguntar a mi abuela.", "efectos": { "carino": 5, "bandera": "aurelio_cuaderno_visto" } },
+          { "texto": "Entonces le debo una a su familia.", "efectos": { "carino": 5, "confianza": 5, "bandera": "aurelio_cuaderno_visto" } }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_tienda_sola",
+      "cond": { "corazones_min": 5, "confianza_min": 45, "sin_bandera": "aurelio_tienda_sola_vista" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Patrona, a usted le tengo confianza. ¿Me cuida la tienda una hora? Tengo que ir al banco del municipio." },
+        { "habla": "aurelio", "texto": "Los precios están en el tablero. Si alguien pide fiado, dígale que vuelva mañana. Sobre todo Yeison." },
+        { "opciones": [
+          { "texto": "Vaya tranquilo, yo le cuido todo.", "efectos": { "confianza": 8, "bandera": "aurelio_tienda_sola_vista", "abre_mision": "cuidar_tienda" } },
+          { "texto": "Hoy no puedo, Don Aurelio. Otro día.", "efectos": { "bandera": "aurelio_tienda_sola_vista" } }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_deuda",
+      "cond": { "corazones_min": 7, "confianza_min": 60, "sin_bandera": "aurelio_secreto_contado" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Cierre la puerta, patrona. Esto no lo sabe ni Rosalba. Sobre todo no Rosalba." },
+        { "habla": "aurelio", "texto": "Cuando arreglé la tienda saqué un préstamo. Y con la gente vendiendo las fincas, no me alcanza para pagarlo." },
+        { "habla": "aurelio", "texto": "Los de Altamira me ofrecieron comprarme el local. Para una oficina. Tres generaciones, y yo vendiéndola." },
+        { "opciones": [
+          { "texto": "No venda todavía. Déjeme ayudarle.", "efectos": { "confianza": 8, "bandera": "aurelio_secreto_contado" } },
+          { "texto": "Gracias por confiarme esto. No le digo a nadie.", "efectos": { "carino": 3, "confianza": 5, "bandera": "aurelio_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_decision",
+      "cond": { "corazones_min": 9, "confianza_min": 80, "bandera": "aurelio_secreto_contado", "sin_bandera": "aurelio_decidio" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Patrona, tengo que contestarle a Altamira esta semana. ¿Usted qué haría?" },
+        { "opciones": [
+          { "texto": "Quédese. Yo le traigo producto todas las semanas.", "efectos": { "bandera": "aurelio_decidio" }, "sigue": "aurelio_decision_queda" },
+          { "texto": "Haga lo que le dé tranquilidad, Don Aurelio.", "efectos": { "bandera": "aurelio_decidio" }, "sigue": "aurelio_decision_piensa" }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_decision_queda",
+      "pasos": [
+        { "habla": "aurelio", "texto": "Si usted me cumple, yo aguanto. Mi abuelo aguantó la sequía grande. Yo aguanto a Altamira." },
+        { "habla": "aurelio", "texto": "Y si se salva la tienda, a usted le fío para siempre. Lo anoto en el cuaderno rojo, que no miente.", "efectos": { "carino": 10, "confianza": 10 } }
+      ]
+    },
+    {
+      "id": "aurelio_decision_piensa",
+      "pasos": [
+        { "habla": "aurelio", "texto": "Tranquilidad… Hace años que no la tengo, patrona. Voy a aguantar hasta el otro año, a ver.", "efectos": { "carino": 3 } }
+      ]
+    },
+    {
+      "id": "aurelio_reconciliacion",
+      "cond": { "corazones_max": -1, "bandera": "fiado_pagado" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Pagó todo. Y además me compró. Bueno, bueno." },
+        { "habla": "aurelio", "texto": "A ver el cuaderno… Tachado. Borrón y cuenta nueva, patrona." },
+        { "opciones": [
+          { "texto": "Gracias, Don Aurelio.", "efectos": { "reconcilia": true, "bandera": "aurelio_reconciliado" } }
+        ] }
+      ]
+    }
+  ]
+}

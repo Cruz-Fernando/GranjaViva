@@ -1,0 +1,92 @@
+# Doña Ruperta
+
+| | |
+| --- | --- |
+| id | `ruperta` |
+| Edad | 70 |
+| Vive | `casa_ruperta`, en la vereda |
+| Trabaja | `quesera_ruperta` |
+| Cumpleaños | Veranillo 18 |
+| Romance | No |
+
+## Quién es
+
+Ruperta Gélvez tiene tres vacas criollas, una quesera pegada a la casa y fama de hacer el mejor queso campesino de Los Chorros. Es la mejor amiga de la abuela Inés desde la escuela y su rival en todo lo demás, sobre todo en el arequipe. Llevan cincuenta años discutiendo cuál de las dos lo hace mejor.
+
+Viuda, sin hijos, tiene la casa llena de matas y de gatos. Es regañona y orgullosa, pero lo que más quiere es que alguien aprenda lo que ella sabe antes de que se le olvide.
+
+## Cómo es con Diana: la maestra celosa
+
+- Quiere ser **la que le enseña** a Diana. Las recetas de queso y arequipe se aprenden con ella, y cada una sube +4 de cariño.
+- **Celos de maestra:** si Diana aprende una receta de lácteos de otra persona (Rosalba, Inés o un libro), le da celos 1: "Ah, ¿y ahora le enseña la panadera?".
+- **La rivalidad con Inés:** en el Festival del Durazno las dos le piden a Diana que pruebe su arequipe y escoja el mejor. La que pierde queda con molestia 1. Si Diana dice que están iguales, las dos quedan con molestia 1, pero se ríen juntas al otro día.
+- Mide a Diana por la calidad de la leche: le sube cariño cada vez que Diana le muestra leche de calidad excelente.
+
+## Forma de ser
+
+| Rasgo | Valor |
+| --- | --- |
+| Cariño inicial | 3 corazones (es amiga de la abuela) |
+| Confianza inicial | 40 |
+| Perdón | lento |
+| Chisme | 0,7 |
+| Celoso | 0,8 |
+| Valora | tradición, trabajo, animales |
+| Red | `ines`, `rosalba`, `efrain` |
+
+## Regalos
+
+| Ama | Le gusta | Le disgusta | Odia |
+| --- | --- | --- | --- |
+| *Leche* de calidad excelente, *panela*, *flores silvestres* para sus matas | Huevos, maíz, *durazno*, *café tostado de la finca* | *Queso campesino* comprado en tienda ("Eso es caucho") | *Arequipe de Inés* |
+
+## Qué le pide a Diana
+
+| Confianza | Favores |
+| --- | --- |
+| 0 a 29 | No aplica: empieza en 40 |
+| 30 a 59 | Traerle leche, ayudarle a voltear los quesos, llevarle un queso a Inés "sin decir que es mío" |
+| 60 a 79 | Ordeñarle las vacas un día que no puede levantarse, cuidarle la quesera |
+| 80 a 100 | Heredar su cuaderno de recetas |
+
+## Historias por corazones
+
+| Corazones | Confianza | Escena | Qué pasa |
+| --- | --- | --- | --- |
+| 3 | 40 | `ruperta_visita` | Conoce a Diana: "Usted es la nieta de Inés. Tiene los mismos ojos de entrometida" |
+| 4 | 45 | `ruperta_queso` | Abre la misión "El queso de Ruperta" |
+| 6 | 55 | `ruperta_arequipe` | Le enseña el arequipe. Le hace jurar que no le dice a Inés el secreto de la receta |
+| 8 | 65 | `ruperta_ramon` | El secreto |
+| 10 | 80 | `ruperta_cuaderno` | Le entrega su cuaderno de recetas y la *paila de cobre* |
+
+## Secreto
+
+**Ruperta fue novia de Ramón**, el abuelo de Diana, antes de que él se casara con Inés. Por eso empezó la rivalidad del arequipe. Inés lo sabe, pero cree que Ruperta no sabe que ella sabe.
+
+- Si Diana se lo cuenta a Rosalba, el chisme llega a Inés y las dos dejan de hablarse una semana. Ruperta queda con molestia 3. Al final se reconcilian solas con una escena (`ines_ruperta_paz`) en la que las dos se ríen de Ramón.
+- Si Diana se lo guarda, a los 10 corazones Ruperta le pide que le diga a Inés que "el arequipe de ella también es bueno". Es lo más cerca de una disculpa en cincuenta años.
+
+## Celos
+
+Celos de maestra (ver arriba). También se pone celosa si Diana visita a Inés tres días seguidos y a ella no. "Como soy la vieja de la vereda…".
+
+## Resentimiento y reconciliación
+
+**Gesto:** llevarle leche de calidad excelente y pedirle que le enseñe algo. Nadie se le resiste a un alumno humilde.
+
+## Horario
+
+| Hora | Lunes a sábado | Miércoles | Domingo | Con lluvia |
+| --- | --- | --- | --- | --- |
+| 5:30 a 8:00 | `casa_ruperta` (ordeño) | Igual | Igual | Igual |
+| 8:00 a 12:00 | `quesera_ruperta` | `casa_ruperta` (llega Inés de 9:00 a 14:00) | Chiva al pueblo | `quesera_ruperta` |
+| 12:00 a 15:00 | `casa_ruperta` | `casa_ruperta` | `iglesia` 11:00, después `casa_ines` | `casa_ruperta` |
+| 15:00 a 18:00 | `quesera_ruperta` | `quesera_ruperta` | `plaza` y chiva de vuelta | `quesera_ruperta` |
+| 18:00 a 20:00 | `casa_ruperta` | Igual | Igual | Igual |
+
+## Cómo habla
+
+- Regaña para querer: "Venga para acá, que así no se voltea un queso".
+- "Niña" a Diana; a Inés le dice "esa".
+- Usa palabras viejas: "ahoritica", "dizque", "¡Virgen santa!".
+- Cuando habla de Ramón se le suaviza la voz y enseguida se regaña a sí misma.

@@ -1,0 +1,136 @@
+{
+  "personaje": "ines",
+  "lineas": [
+    { "id": "ines_saludo_manana", "tipo": "saludo", "texto": "Buenos días, mija. ¿Ya desayunó? Mire que con el estómago vacío no se trabaja.", "cond": { "hora": [6, 12] } },
+    { "id": "ines_saludo_tarde", "tipo": "saludo", "texto": "Ay, mi niña, qué alegría verla. Siéntese un ratico.", "cond": { "hora": [12, 18] } },
+    { "id": "ines_saludo_noche", "tipo": "saludo", "texto": "¿Y usted qué hace por aquí a esta hora? Venga, que le caliento algo.", "cond": { "hora": [18, 24] } },
+    { "id": "ines_saludo_lluvia", "tipo": "saludo", "texto": "Mija, entre que se moja. Ese aguacero no perdona.", "cond": { "clima": "lluvia" } },
+    { "id": "ines_saludo_misa", "tipo": "saludo", "texto": "Shh, que el padre ya va a empezar. Después hablamos, mija.", "cond": { "lugar": "iglesia", "hora": [6, 7] } },
+    { "id": "ines_saludo_banca", "tipo": "saludo", "texto": "Aquí, bajo la ceiba, se ve pasar todo el pueblo. Siéntese conmigo.", "cond": { "lugar": "plaza", "hora": [11, 13] } },
+    { "id": "ines_saludo_domingo", "tipo": "saludo", "texto": "Domingo de mercado. ¿Me acompaña a escoger las papas? Usted tiene buen ojo.", "cond": { "dia_semana": "domingo", "hora": [7, 11] } },
+    { "id": "ines_saludo_preocupada", "tipo": "saludo", "texto": "¿Otra vez trasnochando? Usted salió igualita a su mamá.", "cond": { "animo": "preocupada" }, "peso": 2 },
+    { "id": "ines_saludo_preocupada_animal", "tipo": "saludo", "texto": "Me dijeron que tiene un animalito enfermo. ¿Ya lo vio la doctora o le preparo algo?", "cond": { "animo": "preocupada", "bandera": "animal_enfermo" }, "peso": 3 },
+    { "id": "ines_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenos días. Ahí sabrá usted lo que hace.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "ines_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi niña! Todavía estoy contenta por lo de ayer. Dios me la bendiga.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
+    { "id": "ines_charla_finca_1", "tipo": "charla", "texto": "Su abuelo decía que la tierra le devuelve a uno lo que uno le da. Ni más, ni menos.", "cond": { "corazones_max": 8 } },
+    { "id": "ines_charla_finca_2", "tipo": "charla", "texto": "No se mate trabajando el primer mes. La finca lleva años esperando; puede esperar un día más.", "cond": { "corazones_max": 8 } },
+    { "id": "ines_charla_libreta", "tipo": "charla", "texto": "Esa libreta tiene cuarenta años de notas. Léala despacio, que ahí está todo lo que aprendí a las malas." },
+    { "id": "ines_charla_remedio", "tipo": "charla", "texto": "Para la diarrea de los terneros, agua de arroz con sal. Eso me lo enseñó mi mamá. La doctora dirá otra cosa." },
+    { "id": "ines_charla_lluvias", "tipo": "charla", "texto": "En lluvias suben los parásitos. Mueva el ganado de potrero, mija, que el barro trae de todo.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "ines_charla_lluvias_2", "tipo": "charla", "texto": "Cuando llueve así, su abuelo se sentaba en el corredor a oír el agua. Decía que era la quebrada contenta.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "ines_charla_verano", "tipo": "charla", "texto": "En verano grande los animales sufren el sol. Sombra y agua fresca, como a uno.", "cond": { "temporada": "verano_grande" } },
+    { "id": "ines_charla_veranillo", "tipo": "charla", "texto": "En veranillo se seca el maíz. Su abuelo lo colgaba en el zarzo y la casa olía a mazorca.", "cond": { "temporada": "veranillo" } },
+    { "id": "ines_charla_chorritas_1", "tipo": "charla", "texto": "Cuando yo era niña vi una Chorrita en el primer chorro. Brillaba como una gota con sol. Nadie me creyó." },
+    { "id": "ines_charla_chorritas_2", "tipo": "charla", "texto": "Las Chorritas solo vuelven donde cuidan el agua. Eso decía mi abuela, y ella no decía mentiras.", "cond": { "corazones_min": 9 } },
+    { "id": "ines_charla_ruperta", "tipo": "charla", "texto": "¿Fue donde Ruperta? Ella dirá que su arequipe es mejor. Pues que diga, que hablar es gratis." },
+    { "id": "ines_charla_gloria", "tipo": "charla", "texto": "Su mamá de niña les ponía nombre a todas las gallinas. Y lloraba cuando se las comíamos.", "cond": { "corazones_min": 9 } },
+    { "id": "ines_charla_ramon", "tipo": "charla", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" } },
+    { "id": "ines_charla_rodillas", "tipo": "charla", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba." },
+    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "sin_bandera": "lucero_parida" } },
+    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
+    { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
+    { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
+
+    { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar." },
+    { "id": "ines_regalo_ama", "tipo": "regalo_ama", "texto": "¡Esto sí es un regalo! Usted sí sabe lo que le gusta a esta vieja." },
+    { "id": "ines_regalo_gusta", "tipo": "regalo_gusta", "texto": "Gracias, mi niña. Con esto le hago algo rico el domingo." },
+    { "id": "ines_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Qué belleza. Se nota que la finca está volviendo a dar." },
+    { "id": "ines_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, mija. Lo que importa es la intención." },
+    { "id": "ines_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ay, mija, cosas de paquete. Eso no alimenta. Pero gracias, se lo doy a los niños de la vecina." },
+    { "id": "ines_regalo_odia", "tipo": "regalo_odia", "texto": "¿Un pino? ¿Usted también? No, mija. Esto se lo devuelve a quien se lo dio." },
+    { "id": "ines_cumpleanos", "tipo": "cumpleanos", "texto": "¡Se acordó! Setenta y cinco… no, setenta y cuatro. Ya ni sé. Venga le doy un abrazo." },
+
+    { "id": "ines_favor_pide_huevos", "tipo": "favor_pide", "texto": "Mija, ¿me trae seis huevos de la finca? Los de la tienda no saben a nada.", "cond": { "confianza_max": 59 } },
+    { "id": "ines_favor_pide_ruperta", "tipo": "favor_pide", "texto": "¿Me hace un favor? Llévele esta razón a Ruperta. Y no la lea, que es cosa de viejas.", "cond": { "confianza_max": 59 } },
+    { "id": "ines_favor_pide_misa", "tipo": "favor_pide", "texto": "El domingo, ¿me acompaña a misa? Las escaleras de la iglesia me tienen cansada.", "cond": { "confianza_min": 60 } },
+    { "id": "ines_favor_pide_remedio", "tipo": "favor_pide", "texto": "Tengo un remedio para la tos de los terneros. ¿Me lo prueba y me cuenta si sirvió?", "cond": { "confianza_min": 60 } },
+    { "id": "ines_favor_gracias", "tipo": "favor_gracias", "texto": "Dios se lo pague, mija. Usted es la alegría de esta casa." },
+    { "id": "ines_favor_gracias_2", "tipo": "favor_gracias", "texto": "Eso es tener palabra. Igualita a su abuelo." },
+    { "id": "ines_favor_vencido", "tipo": "favor_vencido", "texto": "No importa, mija. Usted tiene mucho trabajo. Pero si dice que sí, cumpla, ¿oyó?" },
+
+    { "id": "ines_extrana", "tipo": "extrana", "texto": "¡Por fin! Una semana sin verla. Ya le iba a mandar razón con Yeison. Venga, déjeme mirarla." },
+    { "id": "ines_celos_camila", "tipo": "celos", "texto": "Ya supe que llevó la vaca donde la doctora sin preguntarme. Bueno. Yo qué voy a saber, una vieja." }
+  ],
+  "escenas": [
+    {
+      "id": "ines_llegada",
+      "cond": { "sin_bandera": "prologo_visto" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡{diana}! Ay, mi niña, venga acá. Mírese, ya es toda una mujer." },
+        { "habla": "ines", "texto": "Le traje agua de panela en el termo. El viaje en chiva le revuelve a uno hasta el alma." },
+        { "habla": "diana", "texto": "Abuela, ¿cómo está la finca? En la carta me dijo que estaba muy mal." },
+        { "habla": "ines", "texto": "Enmontada, mija. El corral caído y la quebrada casi seca. Ya la verá." },
+        { "habla": "ines", "texto": "Tome. Las llaves, el azadón de su abuelo y mi libreta. Ahí está todo lo que sé." },
+        { "opciones": [
+          { "texto": "Gracias, abuela. Le prometo que la voy a sacar adelante.", "efectos": { "carino": 5, "confianza": 5, "bandera": "prologo_visto" } },
+          { "texto": "No sé si voy a poder, pero voy a intentarlo.", "efectos": { "carino": 5, "bandera": "prologo_visto" } }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_receta_perdida",
+      "cond": { "corazones_min": 8, "confianza_min": 70, "bandera": "prologo_visto", "sin_bandera": "mision_receta_abierta" },
+      "pasos": [
+        { "habla": "ines", "texto": "Mija, ¿usted se acuerda del sancocho que le hacía de niña? El de los domingos." },
+        { "habla": "ines", "texto": "Perdí la receta. La tenía en la cabeza y se me borró. Solo sé que llevaba cosas de las cuatro temporadas." },
+        { "habla": "ines", "texto": "Si me ayuda a juntar todo, lo preparamos juntas. Así no se pierde otra vez." },
+        { "opciones": [
+          { "texto": "Claro, abuela. Lo hacemos juntas.", "efectos": { "carino": 3, "abre_mision": "receta_perdida", "bandera": "mision_receta_abierta" } }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_foto_ramon",
+      "cond": { "corazones_min": 9, "confianza_min": 70, "sin_bandera": "ines_foto_ramon_vista" },
+      "pasos": [
+        { "habla": "ines", "texto": "Venga le muestro algo. Esta foto es de su abuelo con la primera Blanco Orejinegro de la finca." },
+        { "habla": "ines", "texto": "Le decíamos Paloma. Daba poca leche, pero nunca se enfermó. Como las cosas buenas del campo." },
+        { "habla": "ines", "texto": "Tenga, este era el sombrero de él. Ya es hora de que vuelva a la finca." },
+        { "opciones": [
+          { "texto": "Lo voy a cuidar mucho, abuela.", "efectos": { "carino": 5, "da_objeto": "sombrero_abuelo", "bandera": "ines_foto_ramon_vista" } }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_ojos",
+      "cond": { "corazones_min": 10, "confianza_min": 80, "sin_bandera": "ines_secreto_contado" },
+      "pasos": [
+        { "habla": "ines", "texto": "Mija, le voy a contar algo, pero no se lo diga a su mamá." },
+        { "habla": "ines", "texto": "Me estoy quedando ciega. La doctora del municipio dice que son cataratas." },
+        { "habla": "ines", "texto": "Por eso le di la libreta. Ya no alcanzo a leer mi propia letra." },
+        { "habla": "ines", "texto": "Si Gloria se entera, me lleva a la ciudad. Y yo de aquí no me voy." },
+        { "opciones": [
+          { "texto": "Abuela, eso se opera. Déjeme ayudarla a convencerse.", "efectos": { "confianza": 5, "bandera": "ines_secreto_contado", "abre_mision": "ojos_abuela" } },
+          { "texto": "No le voy a decir a nadie. Se lo prometo.", "efectos": { "carino": 3, "confianza": 5, "bandera": "ines_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_chorritas",
+      "cond": { "corazones_min": 10, "confianza_min": 85, "bandera": "chorritas_vistas", "sin_bandera": "ines_chorritas_vista" },
+      "pasos": [
+        { "habla": "diana", "texto": "Abuela, las vi. Las Chorritas. En el primer chorro, cuando sembré el árbol." },
+        { "habla": "ines", "texto": "…" },
+        { "habla": "ines", "texto": "Setenta años, mija. Setenta años diciendo que las vi, y todos riéndose de la vieja loca." },
+        { "habla": "ines", "texto": "Venga, abráceme. Y no me mire, que estoy llorando como una boba." },
+        { "opciones": [
+          { "texto": "Siempre le creí, abuela.", "efectos": { "carino": 10, "bandera": "ines_chorritas_vista" } }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_banca",
+      "cond": { "animo": "molestia", "lugar": "plaza", "hora": [11, 13] },
+      "pasos": [
+        { "habla": "diana", "texto": "Abuela, le traje almojábanas. ¿Me deja sentarme?" },
+        { "habla": "ines", "texto": "…Siéntese, pues. Y deme una, que con hambre una no puede estar brava." },
+        { "opciones": [
+          { "texto": "Perdóneme, abuela.", "efectos": { "animo": { "molestia": 0 }, "carino": 3 } }
+        ] }
+      ]
+    }
+  ]
+}

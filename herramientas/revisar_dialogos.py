@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Revisa los archivos de diálogo de granja-viva/data/dialogos/.
+
+Comprueba que cada archivo siga el formato de docs/personajes/relaciones.md:
+claves conocidas, ids únicos, textos que caben en la caja de diálogo y
+condiciones con valores válidos.
+
+Uso: python3 herramientas/revisar_dialogos.py [archivo.json ...]
+Sin argumentos revisa todos los .json de la carpeta de diálogos.
+Sale con código 1 si encuentra errores.
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+CARPETA = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "dialogos"
+MAX_LETRAS = 120
+
+TIPOS = {
+    "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",
+    "regalo_disgusta", "regalo_odia", "cumpleanos", "favor_pide",
+    "favor_gracias", "favor_vencido", "tienda", "coqueteo", "celos",
+    "extrana", "resentido",
+}
+TIPOS_MINIMOS = {
+    "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",
+    "regalo_disgusta", "regalo_odia", "cumpleanos",
+}
+ANIMOS = {"molestia", "celos", "gratitud", "extrana", "preocupada", "triste"}
+ROMANCE = {"amigos", "interes", "saliendo", "novios", "casados", "ex", "libre", "con_pareja"}
+TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"}
+DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
+CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
+EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia"}
+MARCAS = {"diana", "regalo"}
+ID_VALIDO = re.compile(r"^[a-z0-9_]+$")
+
+
+def _es_entero(valor) -> bool:
+    return isinstance(valor, int) and not isinstance(valor, bool)
+
+
+def revisar_cond(cond, donde: str, errores: list) -> None:
+    if not isinstance(cond, dict):
+        errores.append(f"{donde}: 'cond' debe ser un objeto")
+        return
+    for clave, valor in cond.items():
+        if clave in ("corazones_min", "corazones_max"):
+            if not _es_entero(valor) or not -3 <= valor <= 10:
+                errores.append(f"{donde}: {clave} debe ser un entero de -3 a 10")
+        elif clave in ("confianza_min", "confianza_max"):
+            if not _es_entero(valor) or not 0 <= valor <= 100:
+                errores.append(f"{donde}: {clave} debe ser un entero de 0 a 100")
+        elif clave == "animo":
+            if valor not in ANIMOS:
+                errores.append(f"{donde}: ánimo desconocido '{valor}'")
+        elif clave == "romance":
+            if valor not in ROMANCE:
+                errores.append(f"{donde}: estado de romance desconocido '{valor}'")
+        elif clave == "temporada":
+            if valor not in TEMPORADAS:
+                errores.append(f"{donde}: temporada desconocida '{valor}'")
+        elif clave == "dia_semana":
+            if valor not in DIAS:
+                errores.append(f"{donde}: día desconocido '{valor}' (minúscula y sin tilde)")
+        elif clave == "clima":
+            if valor not in CLIMAS:
+                errores.append(f"{donde}: clima desconocido '{valor}'")
+        elif clave == "hora":
+            if (not isinstance(valor, list) or len(valor) != 2
+                    or not all(_es_entero(h) and 0 <= h <= 24 for h in valor)
+                    or valor[0] >= valor[1]):
+                errores.append(f"{donde}: hora debe ser [desde, hasta] entre 0 y 24")
+        elif clave in ("lugar", "bandera", "sin_bandera"):
+            if not isinstance(valor, str) or not ID_VALIDO.match(valor):
+                errores.append(f"{donde}: {clave} debe ser un id en minúscula")
+        else:
+            errores.append(f"{donde}: condición desconocida '{clave}'")
+    for rango in ("corazones", "confianza"):
+        minimo, maximo = cond.get(f"{rango}_min"), cond.get(f"{rango}_max")
+        if _es_entero(minimo) and _es_entero(maximo) and minimo > maximo:
+            errores.append(f"{donde}: {rango}_min es mayor que {rango}_max")
+
+
+def revisar_texto(texto, donde: str, errores: list) -> None:
+    if not isinstance(texto, str) or not texto.strip():
+        errores.append(f"{donde}: falta el texto")
+        return
+    for marca in re.findall(r"\{(\w+)\}", texto):
+        if marca not in MARCAS:
+            errores.append(f"{donde}: marca desconocida {{{marca}}}")
+    if len(texto) > MAX_LETRAS:
+        errores.append(f"{donde}: el texto tiene {len(texto)} letras (máximo {MAX_LETRAS})")
+
+
+def revisar_efectos(efectos, donde: str, errores: list) -> None:
+    if not isinstance(efectos, dict):
+        errores.append(f"{donde}: 'efectos' debe ser un objeto")
+        return
+    for clave, valor in efectos.items():
+        if clave not in EFECTOS:
+            errores.append(f"{donde}: efecto desconocido '{clave}'")
+        elif clave in ("carino", "confianza") and not _es_entero(valor):
+            errores.append(f"{donde}: {clave} debe ser un entero")
+        elif clave == "animo":
+            if not isinstance(valor, dict) or not all(
+                    a in ANIMOS and _es_entero(n) and 0 <= n <= 3 for a, n in valor.items()):
+                errores.append(f"{donde}: animo debe ser como {{\"molestia\": 1}} (de 0 a 3)")
+        elif clave == "romance" and valor not in ROMANCE:
+            errores.append(f"{donde}: estado de romance desconocido '{valor}'")
+        elif clave == "reconcilia" and valor is not True:
+            errores.append(f"{donde}: reconcilia solo puede ser true")
+
+
+def revisar_archivo(ruta: Path) -> tuple[list, list]:
+    errores, avisos = [], []
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"{ruta.name}: JSON inválido en la línea {e.lineno}: {e.msg}"], []
+
+    personaje = datos.get("personaje")
+    if personaje != ruta.stem:
+        errores.append(f"{ruta.name}: 'personaje' debe ser '{ruta.stem}', no '{personaje}'")
+    for clave in datos:
+        if clave not in ("personaje", "lineas", "escenas"):
+            errores.append(f"{ruta.name}: clave desconocida '{clave}'")
+
+    ids = set()
+
+    def registrar_id(id_, donde):
+        if not isinstance(id_, str) or not ID_VALIDO.match(id_):
+            errores.append(f"{donde}: id inválido '{id_}'")
+            return
+        if not id_.startswith(f"{ruta.stem}_"):
+            errores.append(f"{donde}: el id '{id_}' debe empezar por '{ruta.stem}_'")
+        if id_ in ids:
+            errores.append(f"{donde}: id repetido '{id_}'")
+        ids.add(id_)
+
+    tipos_vistos = set()
+    for i, linea in enumerate(datos.get("lineas", [])):
+        donde = f"{ruta.name} línea {linea.get('id', i)}"
+        registrar_id(linea.get("id"), donde)
+        for clave in linea:
+            if clave not in ("id", "tipo", "texto", "cond", "peso"):
+                errores.append(f"{donde}: clave desconocida '{clave}'")
+        tipo = linea.get("tipo")
+        if tipo not in TIPOS:
+            errores.append(f"{donde}: tipo desconocido '{tipo}'")
+        tipos_vistos.add(tipo)
+        revisar_texto(linea.get("texto"), donde, errores)
+        if "cond" in linea:
+            revisar_cond(linea["cond"], donde, errores)
+        peso = linea.get("peso", 1)
+        if not isinstance(peso, (int, float)) or isinstance(peso, bool) or peso <= 0:
+            errores.append(f"{donde}: peso debe ser un número mayor que 0")
+
+    faltan = TIPOS_MINIMOS - tipos_vistos
+    if faltan:
+        avisos.append(f"{ruta.name}: faltan líneas de tipo {', '.join(sorted(faltan))}")
+
+    escenas = datos.get("escenas", [])
+    ids_escenas = {e.get("id") for e in escenas}
+    for escena in escenas:
+        donde = f"{ruta.name} escena {escena.get('id')}"
+        registrar_id(escena.get("id"), donde)
+        if "cond" in escena:
+            revisar_cond(escena["cond"], donde, errores)
+        pasos = escena.get("pasos")
+        if not isinstance(pasos, list) or not pasos:
+            errores.append(f"{donde}: necesita al menos un paso")
+            continue
+        for n, paso in enumerate(pasos, 1):
+            donde_paso = f"{donde} paso {n}"
+            if "opciones" in paso:
+                if n != len(pasos):
+                    errores.append(f"{donde_paso}: las opciones deben ser el último paso")
+                for opcion in paso["opciones"]:
+                    revisar_texto(opcion.get("texto"), donde_paso, errores)
+                    if "efectos" in opcion:
+                        revisar_efectos(opcion["efectos"], donde_paso, errores)
+                    sigue = opcion.get("sigue")
+                    if sigue is not None and sigue not in ids_escenas:
+                        errores.append(f"{donde_paso}: 'sigue' apunta a una escena que no existe: '{sigue}'")
+            else:
+                habla = paso.get("habla")
+                if not isinstance(habla, str) or not ID_VALIDO.match(habla):
+                    errores.append(f"{donde_paso}: falta 'habla' con el id de quien habla")
+                revisar_texto(paso.get("texto"), donde_paso, errores)
+                if "efectos" in paso:
+                    revisar_efectos(paso["efectos"], donde_paso, errores)
+    return errores, avisos
+
+
+def main(argumentos: list) -> int:
+    rutas = [Path(a) for a in argumentos] or sorted(CARPETA.glob("*.json"))
+    if not rutas:
+        print(f"No hay archivos de diálogo en {CARPETA}")
+        return 1
+    total_errores = 0
+    for ruta in rutas:
+        errores, avisos = revisar_archivo(ruta)
+        for aviso in avisos:
+            print(f"AVISO  {aviso}")
+        for error in errores:
+            print(f"ERROR  {error}")
+        total_errores += len(errores)
+        if not errores:
+            datos = json.loads(ruta.read_text(encoding="utf-8"))
+            print(f"OK     {ruta.name}: {len(datos.get('lineas', []))} líneas, "
+                  f"{len(datos.get('escenas', []))} escenas")
+    return 1 if total_errores else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
