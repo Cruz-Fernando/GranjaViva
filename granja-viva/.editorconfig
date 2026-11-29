@@ -1,0 +1,10 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+# GDScript usa tabulaciones, igual que el editor de Godot
+[*.{gd,tscn,tres}]
+indent_style = tab
