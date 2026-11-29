@@ -57,8 +57,14 @@ godot --headless -s addons/gut/gut_cmdln.gd
 
 También se pueden correr desde el panel de GUT dentro del editor.
 
+Además hay pruebas que juegan solas (Diana camina, ara, habla con los vecinos y cruza todas las puertas):
+
+```
+bash herramientas/pruebas_juego/correr.sh
+```
+
 ## Documentación
 
 - [Documento de diseño](docs/diseno.md)
 - [Historia y mundo](docs/historia.md)
-- [Ideas pendientes](docs/PENDIENTES.md)
+- [Próximos pasos e ideas pendientes](docs/PENDIENTES.md)

@@ -4,6 +4,18 @@ Aquí van las ideas que surgen pero no son de la fase actual. Nada pasa al MVP s
 
 Formato: `- [fase sugerida] idea · fecha`
 
+## Próximos pasos (en este orden)
+
+Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
+
+1. **Tienda de Don Aurelio.** El mostrador ya existe en `interiores/tienda_aurelio.tscn` y cada objeto tiene `precio_venta`. Falta: con E en el mostrador, una ventana para vender cosechas y comprar semillas, con el precio según el cariño con Aurelio (ver `docs/personajes/relaciones.md`, "Por cariño"). Cierra el ciclo sembrar → vender → comprar.
+2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche, gallinero y corral en la finca. La historia dice que la abuela regala a Lucero preñada.
+3. **Guardado (SaveManager).** Guardar al dormir: Partida (energía, dinero, inventario, cultivos, finca), TimeManager, Gente (relaciones y banderas) y lo recogido en los mapas.
+4. **Clima y radio comunitaria.** WeatherManager con lluvia que riega sola (`CultivosSim.nuevo_dia` ya recibe `llovio`) y la radio de la casa comunal con el pronóstico y los precios.
+5. **Plátano y libreta de campo.** El cuarto cultivo del MVP y la libreta con las fichas de los animales.
+6. **Vecinos:** ver los corazones (libreta de relaciones), encargos (`favor_pide`) y los diálogos de los otros 10 vecinos.
+7. **Tablero de la Junta** con los proyectos que abren zonas (puente colgante → bosque, reserva → páramo).
+
 ## Preguntas abiertas del diseño
 
 - [ ] ¿Los animales pueden morir, o solo enfermar y recuperarse? (recomendado: que no mueran en el MVP)
