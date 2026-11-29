@@ -19,6 +19,9 @@ func _ready() -> void:
 
 
 func _al_pedir_cambio_de_mapa(ruta: String, llegada: String) -> void:
+	if not ResourceLoader.exists(ruta):
+		EventBus.mensaje.emit("Este camino todavía no lleva a ninguna parte.")
+		return
 	# La señal llega en plena física (el jugador pisó un Area2D) y en ese momento
 	# Godot no deja borrar nodos de física. call_deferred lo deja para el final del frame.
 	_cargar_mapa.call_deferred(ruta, llegada)

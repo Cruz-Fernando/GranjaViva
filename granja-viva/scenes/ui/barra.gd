@@ -1,6 +1,6 @@
 extends HBoxContainer
-## Barra de objetos de abajo. Muestra Partida.barra, cuántas semillas quedan
-## y cuál ranura está elegida. Se cambia con las teclas 1 a 6 o la rueda del ratón.
+## Barra de objetos de abajo. Muestra Partida.barra, cuántos quedan de lo que se
+## gasta y cuál ranura está elegida. Se cambia con las teclas 1 a 9 y 0, o la rueda.
 
 const TAMANO_RANURA := Vector2(24, 24)
 const MADERA := Color(0.42, 0.27, 0.15)

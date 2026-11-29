@@ -17,11 +17,21 @@ const SOLIDOS: Array[Vector2i] = [
 	Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1),  # cercas de guadua
 	Vector2i(3, 1),  # arbusto
 	Vector2i(5, 1), Vector2i(6, 1), Vector2i(0, 6),  # paredes y muros interiores
+	# (2, 6) maleza no estorba al caminar; (3, 6) camino de piedra es suelo
 ]
 const FILA_AGUA := 2
 const FILA_CAMINO := 4
+const FILA_CERCA := 7
 const TERRAIN_CAMINO := 0
 const TERRAIN_AGUA := 1
+const TERRAIN_CERCA := 2
+## Tiles de suelo donde se puede arar (además de todo el camino de tierra).
+const ARABLES: Array[Vector2i] = [
+	Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0),  # pastos
+	Vector2i(3, 0), Vector2i(4, 0),  # pasto con flores
+]
+## Datos propios de cada tile que el código puede leer con get_custom_data().
+const DATO_ARABLE := "arable"
 
 ## Bits de la máscara del arte: N=1, E=2, S=4, O=8 (vecino del mismo terrain)
 const LADOS := {
@@ -52,6 +62,13 @@ func _crear_tileset() -> void:
 	ts.add_terrain(0)
 	ts.set_terrain_name(0, TERRAIN_AGUA, "Agua")
 	ts.set_terrain_color(0, TERRAIN_AGUA, Color(0.25, 0.5, 0.7))
+	ts.add_terrain(0)
+	ts.set_terrain_name(0, TERRAIN_CERCA, "Cerca")
+	ts.set_terrain_color(0, TERRAIN_CERCA, Color(0.6, 0.45, 0.25))
+
+	ts.add_custom_data_layer()
+	ts.set_custom_data_layer_name(0, DATO_ARABLE)
+	ts.set_custom_data_layer_type(0, TYPE_BOOL)
 
 	var fuente := TileSetAtlasSource.new()
 	fuente.texture = load("res://assets/tiles/temporal/finca_temporal.png")
@@ -59,18 +76,21 @@ func _crear_tileset() -> void:
 	ts.add_source(fuente, 0)
 
 	var cuadro := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
-	for y in 7:
-		for x in (2 if y == 6 else 8):
+	for y in 9:
+		for x in (4 if y == 6 else 8):
 			var coords := Vector2i(x, y)
 			fuente.create_tile(coords)
 			var datos := fuente.get_tile_data(coords, 0)
 			var es_agua := y == FILA_AGUA or y == FILA_AGUA + 1
-			if coords in SOLIDOS or es_agua:
+			var es_camino := y == FILA_CAMINO or y == FILA_CAMINO + 1
+			var es_cerca := y == FILA_CERCA or y == FILA_CERCA + 1
+			if coords in SOLIDOS or es_agua or es_cerca:
 				datos.add_collision_polygon(0)
 				datos.set_collision_polygon_points(0, 0, cuadro)
-			if es_agua or y == FILA_CAMINO or y == FILA_CAMINO + 1:
-				var terrain := TERRAIN_AGUA if es_agua else TERRAIN_CAMINO
-				var mascara := x + (y % 2) * 8
+			datos.set_custom_data(DATO_ARABLE, coords in ARABLES or es_camino)
+			if es_agua or es_camino or es_cerca:
+				var terrain := TERRAIN_AGUA if es_agua else (TERRAIN_CAMINO if es_camino else TERRAIN_CERCA)
+				var mascara := x + (y - (FILA_AGUA if es_agua else (FILA_CAMINO if es_camino else FILA_CERCA))) * 8
 				datos.terrain_set = 0
 				datos.terrain = terrain
 				for bit in LADOS:

@@ -2,6 +2,7 @@
 class_name Arbol
 extends StaticBody2D
 ## Árbol con colisión solo en el tronco: Diana puede pasar por detrás de la copa.
+## Con el hacha se tala (da leña); los del borde de la finca no se pueden talar.
 ## @tool hace que el tipo elegido en el Inspector se vea también en el editor.
 
 enum Tipo { GUAYACAN, VERDE, NARANJO }
@@ -12,6 +13,11 @@ const TEXTURAS := {
 	Tipo.NARANJO: preload("res://assets/sprites/temporal/arbol_naranjo.png"),
 }
 
+const GOLPES_PARA_TALAR := 4
+const LENA_POR_ARBOL := 5
+
+## Los árboles del borde del mapa no se talan: son el límite de la finca.
+@export var talable := true
 @export var tipo := Tipo.VERDE:
 	set(valor):
 		tipo = valor
@@ -25,3 +31,27 @@ func _ready() -> void:
 
 func _actualizar() -> void:
 	$Sprite2D.texture = TEXTURAS[tipo]
+
+
+## Clave con la que Partida.finca recuerda los golpes y si ya se taló.
+func clave() -> String:
+	return "arbol:" + name
+
+
+func acepta_golpe(item: ItemData) -> bool:
+	return talable and item.herramienta == ItemData.Herramienta.HACHA
+
+
+func golpear() -> void:
+	if Partida.finca.golpear(clave(), GOLPES_PARA_TALAR):
+		Partida.finca.quitar(clave())
+		Partida.inventario.agregar(&"lena", LENA_POR_ARBOL)
+		EventBus.mensaje.emit("+%d Leña" % LENA_POR_ARBOL)
+		queue_free()
+		return
+	# Se sacude con cada golpe
+	var sprite: Sprite2D = $Sprite2D
+	var tween := create_tween()
+	tween.tween_property(sprite, "rotation", 0.06, 0.06)
+	tween.tween_property(sprite, "rotation", -0.04, 0.08)
+	tween.tween_property(sprite, "rotation", 0.0, 0.08)

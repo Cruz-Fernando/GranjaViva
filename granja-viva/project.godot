@@ -112,6 +112,22 @@ ranura_6={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":54)]
 }
+ranura_7={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":55)]
+}
+ranura_8={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":56)]
+}
+ranura_9={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":57)]
+}
+ranura_10={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":48)]
+}
 barra_siguiente={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"button_index":5)]
