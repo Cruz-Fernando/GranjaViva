@@ -15,6 +15,17 @@ const ITEMS: Array[ItemData] = [
 	preload("res://data/items/frijol.tres"),
 	preload("res://data/items/maiz.tres"),
 	preload("res://data/items/pasto_corte.tres"),
+	# Lo que se recoge en el mundo: frutas, plantas silvestres y peces
+	preload("res://data/items/mora.tres"),
+	preload("res://data/items/uchuva.tres"),
+	preload("res://data/items/guayaba.tres"),
+	preload("res://data/items/tomate_arbol.tres"),
+	preload("res://data/items/durazno.tres"),
+	preload("res://data/items/guascas.tres"),
+	preload("res://data/items/hierbabuena.tres"),
+	preload("res://data/items/berros.tres"),
+	preload("res://data/items/trucha.tres"),
+	preload("res://data/items/capitan.tres"),
 ]
 ## Lo que la abuela Inés le deja a Diana para empezar.
 const REGALO_DE_LA_ABUELA := {&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10}

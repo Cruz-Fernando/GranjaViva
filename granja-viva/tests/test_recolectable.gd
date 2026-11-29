@@ -53,3 +53,16 @@ func test_lo_cosechado_se_recuerda_al_volver_al_mapa() -> void:
 	add_child_autofree(otra_vez)
 	var mora: Recolectable = otra_vez.get_node("Plantas/ArbustoMora")
 	assert_false(mora.esta_lista())
+
+
+func test_lo_cosechado_llega_al_inventario() -> void:
+	var antes := Partida.inventario.cantidad(&"mora")
+	_primera("ArbustoMora")._cosechar()
+	assert_gt(Partida.inventario.cantidad(&"mora"), antes)
+	assert_not_null(Partida.item(&"mora"), "La mora debe tener ficha en Partida.ITEMS")
+
+
+func test_todo_lo_que_se_recoge_tiene_ficha() -> void:
+	for id in [&"mora", &"uchuva", &"guayaba", &"tomate_arbol", &"durazno", &"guascas",
+			&"hierbabuena", &"berros", &"trucha", &"capitan"]:
+		assert_not_null(Partida.item(id), "%s no tiene ficha en Partida.ITEMS" % id)

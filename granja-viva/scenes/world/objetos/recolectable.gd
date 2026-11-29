@@ -9,7 +9,7 @@ extends StaticBody2D
 
 ## Id del objeto que recoge Diana (el mismo de data/items/).
 @export var item_id: StringName
-## Nombre que sale en el aviso, como "+3 Mora".
+## Nombre de respaldo para el aviso; normalmente se usa el de la ficha del objeto.
 @export var nombre_item := ""
 @export_range(1, 20) var cantidad_minima := 1
 @export_range(1, 20) var cantidad_maxima := 3
@@ -66,16 +66,10 @@ func _cosechar() -> void:
 
 
 ## Pone lo cosechado en el inventario y avisa en pantalla.
-## Partida y la señal "mensaje" vienen del trabajo de la Fase 1; se buscan por
-## nombre para que este objeto funcione aunque todavía no estén.
 func _dar_a_diana(cuantos: int) -> void:
-	var partida := get_node_or_null("/root/Partida")
-	if partida and "inventario" in partida:
-		partida.inventario.agregar(item_id, cuantos)
-	if EventBus.has_signal("mensaje"):
-		EventBus.emit_signal("mensaje", "+%d %s" % [cuantos, nombre_item])
-	else:
-		print("+%d %s" % [cuantos, nombre_item])
+	Partida.inventario.agregar(item_id, cuantos)
+	var item := Partida.item(item_id)
+	EventBus.mensaje.emit("+%d %s" % [cuantos, item.nombre if item else nombre_item])
 
 
 func _actualizar() -> void:

@@ -8,7 +8,7 @@ Todo el arte es temporal y se dibuja por código (`herramientas/arte_mundo.py`),
 
 ```mermaid
 flowchart LR
-  F["Finca La Esperanza"] -- "borde este" --- V["Vereda Los Chorros"]
+  F["Finca La Esperanza"] -- "camino de la casa, borde este" --- V["Vereda Los Chorros"]
   V -- "camino real (borde sur)" --- PC["Pueblo Chitaga"]
   PC -- "río arriba (borde este)" --- R["Río Chitaga"]
   V -. "sendero de la quebrada (cerrado)" .- N["Nacimiento"]
@@ -57,7 +57,7 @@ El río baja frío y rápido desde el páramo, de norte a sur.
 | Cosa | Funcionamiento |
 | --- | --- |
 | Puertas | Pisar el tapete de la puerta lleva al interior; salir por abajo vuelve afuera, frente a la puerta |
-| Arbustos y árboles con fruta | Con fruta se ven cargados. Con E se cosechan y vuelven a dar a los días que diga cada planta |
+| Arbustos y árboles con fruta | Con fruta se ven cargados. Con E se cosechan, lo recogido entra al inventario y vuelven a dar a los días que diga cada planta |
 | Plantas silvestres | Aparecen en el pasto, se recogen con E, desaparecen y vuelven a salir en el mismo sitio a los dos días |
 | Pesca | En la orilla junto a un pozo de trucha, E lanza; cuando sale "¡Pica!" hay que oprimir E a tiempo. Por ahora no pide caña |
 | Puertas cerradas y caminos tapados | Al acercarse sale un aviso que explica por qué no se puede pasar |
@@ -93,7 +93,6 @@ python3 herramientas/generar_mapas.py /tmp/vistas   # escenas y vistas previas e
 
 ## Pendiente
 
-- [ ] Fichas en `data/items/` para lo que se recoge (mora, uchuva, guayaba, tomate de árbol, durazno, guascas, hierbabuena, berros, trucha, capitán, caña) y registrarlas en `Partida.ITEMS`. Los iconos ya están en `iconos_mundo.png`.
 - Tienda de Don Aurelio: el mapa ya tiene el mostrador; la compra y venta la hace el trabajo de la Fase 1, no el de mapas.
 - [ ] Caña de pesca como premio de la misión de Julián (`requiere_cana` en PuntoPesca).
 - [ ] Temporadas: que la mora, el durazno y los demás den solo en su época.

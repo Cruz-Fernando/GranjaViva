@@ -8,8 +8,6 @@ extends Area2D
 
 ## Peces de este pozo y qué tan seguido salen: {id: peso}.
 @export var peces := {&"trucha": 3, &"capitan": 1}
-## Nombres para el aviso al atrapar.
-@export var nombres := {&"trucha": "Trucha", &"capitan": "Capitán"}
 ## Cuando exista la misión de Julián, la caña será un objeto que hay que tener.
 @export var requiere_cana := false
 
@@ -84,25 +82,18 @@ func _soltar_jugador() -> void:
 		_jugador.set_physics_process(true)
 
 
-## Igual que en Recolectable: Partida y "mensaje" se buscan por nombre
-## mientras llega el trabajo de la Fase 1.
 func _dar_a_diana(pez: StringName) -> void:
-	var partida := get_node_or_null("/root/Partida")
-	if partida and "inventario" in partida:
-		partida.inventario.agregar(pez, 1)
-	_avisar("+1 " + nombres.get(pez, String(pez)))
+	Partida.inventario.agregar(pez, 1)
+	var item := Partida.item(pez)
+	_avisar("+1 " + (item.nombre if item else String(pez)))
 
 
 func _tiene_cana() -> bool:
-	var partida := get_node_or_null("/root/Partida")
-	return partida != null and partida.inventario.cantidad(&"cana_pesca") > 0
+	return Partida.inventario.cantidad(&"cana_pesca") > 0
 
 
 func _avisar(texto: String) -> void:
-	if EventBus.has_signal("mensaje"):
-		EventBus.emit_signal("mensaje", texto)
-	else:
-		print(texto)
+	EventBus.mensaje.emit(texto)
 
 
 func _al_entrar_cuerpo(cuerpo: Node2D) -> void:
