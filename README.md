@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Siguiente: Fase 1 · MVP.** Energía, herramientas y los primeros cultivos.
+**Fase 1 · MVP: en curso.** Ya hay energía, azadón, regadera y tres cultivos (fríjol, maíz y pasto de corte) que crecen los días que se riegan. Falta: la tienda para vender, el plátano, los animales, la radio, el guardado y la libreta de campo.
 
 ## Cómo abrirlo
 
@@ -37,8 +37,9 @@ granja-viva/     proyecto de Godot
 | Acción | Teclado | Ratón |
 | --- | --- | --- |
 | Moverse | WASD o flechas | |
-| Usar herramienta | C | clic izquierdo |
-| Interactuar (dormir en la cama) | E | clic derecho |
+| Usar lo que está en la mano (arar, regar, sembrar) | C | clic izquierdo |
+| Interactuar (cosechar, dormir en la cama) | E | clic derecho |
+| Elegir objeto de la barra | 1 a 6 | rueda |
 | Inventario | I o Tab | |
 | Pausa | Esc | |
 

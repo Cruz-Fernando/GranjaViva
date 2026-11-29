@@ -74,6 +74,21 @@ Un día de juego dura unos 14 minutos reales, de 6:00 a 24:00, y el jugador deci
 | Papa | Frío | 12 | Venta, cocina |
 | Pasto de corte | Todos | Rebrota cada 5 | Forraje para animales |
 
+**Cómo quedó en el juego (Fase 1, primera versión).** Valores iniciales, se ajustan en `data/` desde el Inspector:
+
+| Regla | Valor |
+| --- | --- |
+| Energía máxima | 100 |
+| Azadón / regadera / sembrar / cosechar | 2 / 1 / 0 / 0 de energía |
+| Dormir | llena la energía; si trasnocha (después de medianoche), 70 % |
+| A las 2:00 a. m. | Diana se queda dormida donde esté |
+| Sin energía | no puede usar herramientas, sin otro castigo |
+| Crecimiento | un día por cada noche con la tierra regada; la tierra se seca cada noche |
+| Fríjol / maíz / pasto de corte | 10 / 14 / 8 días; el pasto rebrota cada 5 |
+| Cosecha | 3 fríjoles / 2 mazorcas / 4 de pasto |
+| Regalo de la abuela al empezar | 15 semillas de fríjol, 10 de maíz y 10 de pasto |
+| Zona para arar | el lote de la finca |
+
 **Suelo vivo.** Cada parcela tiene fertilidad y humedad. Sembrar lo mismo seguido gasta el suelo; rotar con leguminosas (fríjol) lo recupera. El estiércol de los animales se composta y vuelve al suelo, así que cultivos y animales se alimentan entre sí.
 
 **Fabricación.** Recetas para compost, bloques nutricionales, ensilaje, cercas, comederos, beneficiadero de café, quesos y arequipe. Las recetas avanzadas se aprenden de vecinos mayores, no de una tienda.
