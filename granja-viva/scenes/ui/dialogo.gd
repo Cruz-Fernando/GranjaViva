@@ -1,7 +1,11 @@
 extends PanelContainer
 ## Caja de diálogo de abajo. Muestra lo que dicen los vecinos letra por letra,
-## con su retrato y su nombre, y las opciones de las escenas.
-## E (o clic) sigue; en las opciones se elige con 1 a 4 o con el ratón.
+## con su retrato y su nombre.
+##
+## Después de cada cosa que dice un vecino en una charla normal, Diana elige
+## entre 3 respuestas: ser amable (suma cariño una vez al día), seguir
+## conversando o despedirse. Las escenas traen sus propias opciones.
+## E (o clic) sigue; las opciones se eligen con 1 a 4 o con el ratón.
 ## Mientras está abierta el juego queda en pausa.
 
 const LETRAS_POR_SEGUNDO := 55.0
@@ -16,6 +20,10 @@ var _personaje: StringName
 var _pasos: Array = []
 var _eligiendo := false
 var _tween: Tween
+## Opciones que se muestran apenas termine de escribirse la frase.
+var _pendientes: Array = []
+## Cuántas veces Diana ha seguido la charla en esta conversación.
+var _respuestas := 0
 
 var _retrato: TextureRect
 var _nombre: Label
@@ -35,19 +43,20 @@ func conversar(id: StringName, regalo: ItemData = null) -> void:
 	if visible:
 		return
 	_personaje = id
+	_respuestas = 0
 	var primera_del_dia := Gente.relaciones.hablar(id)
 	_pasos.clear()
 	if regalo:
 		var tipo := Gente.regalar(id, regalo)
 		if tipo == "":
-			_pasos.append({"habla": id, "texto": "Ya me dio algo hoy, {diana}. Guárdelo para mañana."})
+			_pasos.append({"habla": id, "texto": "Ya me dio algo hoy, {diana}. Guárdelo para mañana.", "respuestas": true})
 		else:
 			Partida.inventario.quitar(regalo.id)
-			_pasos.append({"habla": id, "texto": Gente.decir(id, tipo, regalo.nombre.to_lower())})
+			_pasos.append({"habla": id, "texto": Gente.decir(id, tipo, regalo.nombre.to_lower()), "respuestas": true})
 	else:
 		var escena := Gente.escena_disponible(id)
 		if escena.is_empty():
-			_pasos.append({"habla": id, "texto": Gente.decir(id, "saludo" if primera_del_dia else "charla")})
+			_pasos.append({"habla": id, "texto": Gente.decir(id, "saludo" if primera_del_dia else "charla"), "respuestas": true})
 		else:
 			Gente.relaciones.relacion(id).escena_hoy = true
 			_empezar_escena(escena)
@@ -60,19 +69,25 @@ func conversar(id: StringName, regalo: ItemData = null) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
-	if _eligiendo:
-		for i in _opciones.get_child_count():
+	# Un número elige; si la frase todavía se está escribiendo, la completa y elige de una vez.
+	if _eligiendo or not _pendientes.is_empty():
+		for i in 4:
 			if event.is_action_pressed("ranura_%d" % (i + 1)):
 				get_viewport().set_input_as_handled()
+				if not _eligiendo:
+					_tween.kill()
+					_texto.visible_ratio = 1.0
+					_al_terminar_de_escribir()
 				_elegir(i)
 				return
+	if _eligiendo:
 		return
 	if event.is_action_pressed("interactuar") or event.is_action_pressed("usar_herramienta") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		if _texto.visible_ratio < 1.0:
 			_tween.kill()
 			_texto.visible_ratio = 1.0
-			_seguir.show()
+			_al_terminar_de_escribir()
 		else:
 			_siguiente()
 
@@ -92,7 +107,11 @@ func _siguiente() -> void:
 	if paso.has("efectos"):
 		Gente.aplicar_efectos(_personaje, paso["efectos"])
 	if paso.has("opciones"):
-		_mostrar_opciones(paso["opciones"])
+		_pendientes = paso["opciones"]
+	elif paso.get("respuestas", false):
+		_pendientes = Gente.respuestas_de_diana()
+	if not paso.has("texto"):
+		_al_terminar_de_escribir()
 
 
 func _mostrar(quien: StringName, texto: String) -> void:
@@ -108,7 +127,16 @@ func _mostrar(quien: StringName, texto: String) -> void:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_texto, "visible_ratio", 1.0, texto.length() / LETRAS_POR_SEGUNDO)
-	_tween.tween_callback(_seguir.show)
+	_tween.tween_callback(_al_terminar_de_escribir)
+
+
+## Cuando la frase ya se ve completa: muestra las opciones que esperaban o "E: seguir".
+func _al_terminar_de_escribir() -> void:
+	if _pendientes.is_empty():
+		_seguir.show()
+	else:
+		_mostrar_opciones(_pendientes)
+		_pendientes = []
 
 
 func _mostrar_opciones(opciones: Array) -> void:
@@ -133,7 +161,10 @@ func _mostrar_opciones(opciones: Array) -> void:
 
 
 func _elegir(indice: int) -> void:
-	var opcion: Dictionary = _opciones.get_meta("datos")[indice]
+	var opciones: Array = _opciones.get_meta("datos")
+	if indice >= opciones.size():
+		return
+	var opcion: Dictionary = opciones[indice]
 	_eligiendo = false
 	_opciones.hide()
 	if opcion.has("efectos"):
@@ -143,11 +174,34 @@ func _elegir(indice: int) -> void:
 		var siguiente := Gente.dialogos.escena(_personaje, opcion["sigue"])
 		if not siguiente.is_empty():
 			_empezar_escena(siguiente)
+	if opcion.has("accion"):
+		_responder(opcion["accion"])
+
+
+## Lo que contesta el vecino a la respuesta de Diana en una charla normal.
+func _responder(accion: String) -> void:
+	_respuestas += 1
+	match accion:
+		"amable":
+			Gente.relaciones.responder_amable(_personaje)
+			_pasos.append(_paso_vecino("reaccion_amable"))
+		"mas":
+			_pasos.append(_paso_vecino("charla"))
+		"adios":
+			_pasos.append({"habla": _personaje, "texto": Gente.decir(_personaje, "despedida")})
+
+
+## Lo que dice el vecino y, si la charla no se ha alargado mucho, otra vez las 3 respuestas.
+func _paso_vecino(tipo: String) -> Dictionary:
+	if _respuestas >= Gente.MAX_RESPUESTAS:
+		return {"habla": _personaje, "texto": Gente.decir(_personaje, "cierre")}
+	return {"habla": _personaje, "texto": Gente.decir(_personaje, tipo), "respuestas": true}
 
 
 func _cerrar() -> void:
 	hide()
 	_eligiendo = false
+	_pendientes = []
 	get_tree().paused = false
 
 
@@ -202,7 +256,7 @@ func _armar() -> void:
 	_opciones.hide()
 	columna.add_child(_opciones)
 	_seguir = _etiqueta(MADERA)
-	_seguir.text = "E ▸"
+	_seguir.text = "E: seguir"
 	_seguir.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	columna.add_child(_seguir)
 

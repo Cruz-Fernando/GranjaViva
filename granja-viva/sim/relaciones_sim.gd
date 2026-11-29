@@ -10,6 +10,8 @@ const CARINO_MIN := -30
 const CARINO_MAX := 100
 ## Cariño por hablarle la primera vez en el día.
 const POR_HABLAR := 2
+## Cariño por responderle con amabilidad (una vez al día).
+const POR_AMABILIDAD := 1
 ## Cariño según qué tanto le gusta el regalo.
 const POR_REGALO := {"ama": 8, "gusta": 4, "neutro": 1, "disgusta": -4, "odia": -8}
 ## Ánimo que deja el regalo: [ánimo, cuánto].
@@ -27,6 +29,8 @@ class Relacion:
 	var regalo_hoy := false
 	## Ya tuvo una escena hoy: la siguiente espera a mañana, para no encadenarlas.
 	var escena_hoy := false
+	## Ya le respondió con amabilidad hoy (eso suma cariño una sola vez al día).
+	var amable_hoy := false
 	## Regalos de esta temporada: id del objeto -> veces que se lo ha dado.
 	var regalos_temporada := {}
 	## Las últimas líneas que dijo, para no repetirlas.
@@ -66,6 +70,17 @@ func hablar(id: StringName) -> bool:
 		return false
 	r.hablo_hoy = true
 	_sumar_carino(r, POR_HABLAR)
+	cambio.emit(id)
+	return true
+
+
+## Diana le responde con amabilidad. Suma cariño solo la primera vez del día.
+func responder_amable(id: StringName) -> bool:
+	var r := relacion(id)
+	if r.amable_hoy:
+		return false
+	r.amable_hoy = true
+	_sumar_carino(r, POR_AMABILIDAD)
 	cambio.emit(id)
 	return true
 
@@ -140,6 +155,7 @@ func nuevo_dia() -> void:
 		r.hablo_hoy = false
 		r.regalo_hoy = false
 		r.escena_hoy = false
+		r.amable_hoy = false
 		for animo in r.animos.keys():
 			r.animos[animo] -= r.perdon
 			if r.animos[animo] <= 0.0:

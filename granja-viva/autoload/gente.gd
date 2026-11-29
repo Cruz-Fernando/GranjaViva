@@ -8,6 +8,15 @@ const HORARIOS := "res://data/personajes/horarios.json"
 const DIALOGOS := "res://data/dialogos/"
 const CARPETA_SPRITES := "res://assets/sprites/temporal/personajes/"
 const NOMBRE_DIANA := "Diana"
+## Cuántas veces se puede seguir conversando antes de que el vecino cierre la charla.
+const MAX_RESPUESTAS := 4
+
+## Lo que Diana puede contestar en una charla normal. Se elige una frase de cada grupo.
+const RESPUESTAS_DIANA := {
+	"amable": ["¡Qué gusto encontrarnos!", "Gracias, siempre es bueno hablar con usted.", "Usted siempre me alegra el día.", "Me encanta conversar con usted."],
+	"mas": ["Cuénteme algo más.", "¿Y qué más hay de nuevo?", "¿Cómo ha estado todo por aquí?", "¿Y eso cómo así?"],
+	"adios": ["Bueno, me voy. ¡Que esté bien!", "Sigo con lo mío. Hasta luego.", "Nos vemos, que la finca no se trabaja sola.", "Me voy yendo. ¡Que le vaya bien!"],
+}
 
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
@@ -122,6 +131,15 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 		EventBus.mensaje.emit("Nuevo encargo de %s" % nombre(id))
 
 
+## Las 3 respuestas de Diana para una charla: amable, seguir conversando y despedirse.
+func respuestas_de_diana() -> Array:
+	var opciones := []
+	for accion in ["amable", "mas", "adios"]:
+		var frases: Array = RESPUESTAS_DIANA[accion]
+		opciones.append({"texto": frases[_azar.randi() % frases.size()], "accion": accion})
+	return opciones
+
+
 func _linea_generica(tipo: String) -> String:
 	var genericas := {
 		"saludo": ["Buenas, {diana}. ¿Cómo amaneció?", "¡Quiubo, {diana}! ¿Cómo va esa finca?", "Buenas. Qué gusto verla por aquí."],
@@ -132,6 +150,9 @@ func _linea_generica(tipo: String) -> String:
 		"regalo_disgusta": ["Ehh… gracias. Bueno."],
 		"regalo_odia": ["No, mija, eso no. Pero gracias por la intención."],
 		"cumpleanos": ["¡Se acordó de mi cumpleaños! Qué alegría."],
+		"reaccion_amable": ["Ay, qué querida. Gracias, {diana}.", "Usted siempre tan amable, mija.", "Así da gusto hablar con alguien.", "Qué bonito lo que dice. Gracias."],
+		"despedida": ["Vaya con Dios, {diana}.", "Bueno, que le vaya bien.", "Hasta luego. Salúdeme a la abuela.", "Cuídese, ¿oyó?"],
+		"cierre": ["Bueno, {diana}, la dejo, que tengo cosas que hacer.", "Ya me tengo que ir, mija. Otro día seguimos."],
 	}
 	var opciones: Array = genericas.get(tipo, ["…"])
 	return opciones[_azar.randi() % opciones.size()]

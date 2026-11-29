@@ -95,3 +95,11 @@ func test_una_escena_por_dia() -> void:
 	rel.relacion(&"ines").escena_hoy = true
 	rel.nuevo_dia()
 	assert_false(rel.relacion(&"ines").escena_hoy, "al otro día puede tener otra escena")
+
+
+func test_responder_amable_suma_una_vez_al_dia() -> void:
+	assert_true(rel.responder_amable(&"julian"))
+	assert_false(rel.responder_amable(&"julian"))
+	assert_eq(rel.relacion(&"julian").carino, 1)
+	rel.nuevo_dia()
+	assert_true(rel.responder_amable(&"julian"), "al otro día vuelve a contar")

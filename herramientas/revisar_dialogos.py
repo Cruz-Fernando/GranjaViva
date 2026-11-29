@@ -22,7 +22,7 @@ TIPOS = {
     "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",
     "regalo_disgusta", "regalo_odia", "cumpleanos", "favor_pide",
     "favor_gracias", "favor_vencido", "tienda", "coqueteo", "celos",
-    "extrana", "resentido",
+    "extrana", "resentido", "reaccion_amable", "despedida", "cierre",
 }
 TIPOS_MINIMOS = {
     "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",

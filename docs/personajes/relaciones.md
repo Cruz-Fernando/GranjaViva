@@ -243,7 +243,9 @@ Cada personaje tiene un archivo `granja-viva/data/dialogos/<id>.json`. Cada lín
 }
 ```
 
-**Tipos de línea:** `saludo`, `charla` (lo que dice al hablarle), `regalo_ama`, `regalo_gusta`, `regalo_neutro`, `regalo_disgusta`, `regalo_odia`, `cumpleanos`, `favor_pide`, `favor_gracias`, `favor_vencido`, `tienda`, `coqueteo`, `celos`, `extrana`, `resentido`.
+**Tipos de línea:** `saludo`, `charla` (lo que dice al hablarle), `regalo_ama`, `regalo_gusta`, `regalo_neutro`, `regalo_disgusta`, `regalo_odia`, `cumpleanos`, `favor_pide`, `favor_gracias`, `favor_vencido`, `tienda`, `coqueteo`, `celos`, `extrana`, `resentido`, `reaccion_amable`, `despedida` y `cierre`.
+
+**Responder en una charla.** Después de un saludo, una charla o un regalo, Diana elige entre 3 respuestas: ser amable (+1 de cariño, una vez al día), seguir conversando (el vecino dice otra `charla`) o despedirse. El vecino contesta con `reaccion_amable`, `charla` o `despedida`; si la conversación se alarga, la cierra con `cierre`. Si un archivo no tiene esos tipos, el juego usa frases genéricas.
 
 **Condiciones** (todas opcionales; sin tilde ni eñe en las claves):
 
