@@ -1,0 +1,100 @@
+{
+ "_ayuda": "Pasado a mano desde la sección Horario de cada ficha en docs/personajes/. Cada lista dice desde qué hora (24 h, 7.5 = 7:30) está en qué lugar; null es que no se ve (está en su casa, en la chiva o en un sitio que todavía no tiene mapa). Un día con nombre propio reemplaza a 'semana' ese día. 'requiere_bandera' esconde al personaje hasta que pase algo en la historia.",
+ "lugares": {
+  "iglesia": {"mapa": "res://scenes/world/interiores/iglesia.tscn", "punto": "Puntos/iglesia_banca", "zona": "iglesia"},
+  "casa_ines": {"mapa": "res://scenes/world/interiores/casa_ines.tscn", "punto": "Llegadas/Entrada", "desplazamiento": [0, -36], "zona": "casa_ines"},
+  "casa_lucia": {"mapa": "res://scenes/world/interiores/casa_lucia.tscn", "punto": "Llegadas/Entrada", "desplazamiento": [0, -36], "zona": "casa_lucia"},
+  "casa_julian": {"mapa": "res://scenes/world/interiores/casa_julian.tscn", "punto": "Llegadas/Entrada", "desplazamiento": [0, -36], "zona": "casa_julian"},
+  "plaza": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/plaza_banca_ceiba", "zona": "plaza"},
+  "plaza_ceiba": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/plaza_ceiba", "zona": "plaza"},
+  "mercado": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/mercado_pan", "zona": "mercado"},
+  "mercado_miel": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/mercado_miel", "zona": "mercado"},
+  "mercado_trucha": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/mercado_trucha", "zona": "mercado"},
+  "cancha_tejo": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/cancha_tejo_lanzamiento", "zona": "cancha_tejo"},
+  "parada_chiva": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/parada_chiva", "zona": "plaza"},
+  "tienda_atras": {"mapa": "res://scenes/world/pueblo.tscn", "punto": "Puntos/tienda_aurelio_puerta_atras", "zona": "tienda_aurelio"},
+  "tienda_aurelio": {"mapa": "res://scenes/world/interiores/tienda_aurelio.tscn", "punto": "Puntos/tienda_aurelio_mostrador", "zona": "tienda_aurelio"},
+  "panaderia_mogolla": {"mapa": "res://scenes/world/interiores/panaderia_mogolla.tscn", "punto": "Puntos/panaderia_mogolla_mesa", "zona": "panaderia_mogolla"},
+  "panaderia_mostrador": {"mapa": "res://scenes/world/interiores/panaderia_mogolla.tscn", "punto": "Puntos/panaderia_mogolla_mostrador", "zona": "panaderia_mogolla"},
+  "puesto_salud": {"mapa": "res://scenes/world/interiores/puesto_salud.tscn", "punto": "Puntos/puesto_salud_mesa", "zona": "puesto_salud"},
+  "casa_comunal": {"mapa": "res://scenes/world/interiores/casa_comunal.tscn", "punto": "Puntos/casa_comunal_radio", "zona": "casa_comunal"},
+  "casa_comunal_equipos": {"mapa": "res://scenes/world/interiores/casa_comunal.tscn", "punto": "Puntos/casa_comunal_equipos", "zona": "casa_comunal"},
+  "tablero_junta": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/tablero_junta", "zona": "tablero_junta"},
+  "loma_efrain": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/loma_efrain", "zona": "loma_efrain"},
+  "cerro_antena": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/cerro_antena", "zona": "cerro_antena"},
+  "parada_vereda": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/parada_vereda", "zona": "vereda"},
+  "colmenas": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/colmenas", "zona": "colmenas"},
+  "cascadas": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/cascadas_pozo", "zona": "cascadas"},
+  "casa_mateo": {"mapa": "res://scenes/world/vereda.tscn", "punto": "Puntos/casa_mateo_puerta", "zona": "casa_mateo"},
+  "pozos_trucha": {"mapa": "res://scenes/world/rio.tscn", "punto": "Puntos/pozos_trucha_orilla", "zona": "rio"},
+  "piedras_lavar": {"mapa": "res://scenes/world/rio.tscn", "punto": "Puntos/piedras_lavar", "zona": "rio"}
+ },
+ "personajes": {
+  "ines": {
+   "semana": [[6, "iglesia"], [7, "casa_ines"], [11, "plaza"], [13, "casa_ines"], [16, "panaderia_mogolla"], [18, "casa_ines"], [21, null]],
+   "miercoles": [[6, "iglesia"], [7, null], [16, "casa_ines"], [21, null]],
+   "domingo": [[6, "casa_ines"], [7, "mercado"], [11, "iglesia"], [13, "casa_ines"], [16, "plaza"], [18, "casa_ines"], [21, null]]
+  },
+  "efrain": {
+   "semana": [[5, "loma_efrain"], [8, "casa_comunal_equipos"], [12, null], [17, "tablero_junta"], [19, null]],
+   "viernes": [[5, "loma_efrain"], [8, "casa_comunal_equipos"], [12, null], [17, "tablero_junta"], [19, "cancha_tejo"], [22, null]],
+   "domingo": [[5, "loma_efrain"], [8, null], [12, "plaza"], [15, "iglesia"], [16, "plaza"], [17, null]]
+  },
+  "camila": {
+   "semana": [[7, "puesto_salud"], [19, null]],
+   "martes": [[7, "puesto_salud"], [12, "panaderia_mogolla"], [13, null], [19, null]],
+   "viernes": [[7, "puesto_salud"], [12, "panaderia_mogolla"], [13, null], [19, null]],
+   "sabado": [[7, "puesto_salud"], [17, "plaza"], [19, null]],
+   "domingo": [[7, "panaderia_mogolla"], [12, "plaza"], [13, null], [17, "plaza"], [19, null]]
+  },
+  "aurelio": {
+   "semana": [[6, "tienda_atras"], [7, "tienda_aurelio"], [12, "tienda_atras"], [13, "tienda_aurelio"], [19, "plaza"], [21, null]],
+   "martes": [[6, "tienda_atras"], [7, "tienda_aurelio"], [12, "tienda_atras"], [13, "tienda_aurelio"], [19, "cancha_tejo"], [21, null]],
+   "viernes": [[6, "tienda_atras"], [7, "tienda_aurelio"], [12, "tienda_atras"], [13, "tienda_aurelio"], [19, "cancha_tejo"], [21, null]],
+   "domingo": [[6, "tienda_atras"], [7, "tienda_aurelio"], [13, "iglesia"], [14, "plaza"], [19, "tienda_atras"], [21, null]]
+  },
+  "ruperta": {
+   "semana": [],
+   "domingo": [[11, "iglesia"], [12, "casa_ines"], [15, "plaza"], [18, null]]
+  },
+  "rosalba": {
+   "semana": [[5, "panaderia_mostrador"], [12, null], [14, "panaderia_mostrador"], [19, "plaza"], [21, null]],
+   "martes": [[5, "panaderia_mostrador"], [12, null], [14, "panaderia_mostrador"], [19, "cancha_tejo"], [21, null]],
+   "domingo": [[5, "mercado"], [11, "iglesia"], [12, "mercado"], [14, "plaza"], [19, null]]
+  },
+  "marleny": {
+   "semana": [[12.5, "panaderia_mogolla"], [14, null]],
+   "sabado": [[9, "casa_comunal"], [10, null], [12.5, "plaza"], [14, null]],
+   "domingo": [[11, "iglesia"], [12.5, "mercado"], [14, null]]
+  },
+  "yeison": {
+   "semana": [[9, "parada_vereda"], [12, null], [14, "parada_chiva"], [18, "cancha_tejo"], [22, null]],
+   "jueves": [[17, "parada_chiva"], [18, "cancha_tejo"], [22, null]],
+   "domingo": [[7, "parada_chiva"], [9, "mercado"], [12, "panaderia_mogolla"], [14, "plaza"], [18, null]]
+  },
+  "fernando": {
+   "semana": [[8, "panaderia_mogolla"], [9, "casa_comunal_equipos"], [12, null], [13, "cerro_antena"], [17, "plaza_ceiba"], [19, null]],
+   "sabado": [[8, "panaderia_mogolla"], [9, "cerro_antena"], [17, "plaza_ceiba"], [19, "cancha_tejo"], [22, null]],
+   "domingo": [[9, "mercado"], [13, "plaza_ceiba"], [19, null]]
+  },
+  "mateo": {
+   "semana": [[6, "casa_mateo"], [11, "parada_vereda"], [12, "casa_mateo"], [16, "cascadas"], [18, "casa_mateo"], [22, null]],
+   "viernes": [[6, "casa_mateo"], [11, "parada_vereda"], [12, "casa_mateo"], [16, "cascadas"], [18, "cancha_tejo"], [22, null]],
+   "domingo": [[6, "casa_mateo"], [11, null], [12, "plaza"], [16, "mercado"], [18, null]]
+  },
+  "lucia": {
+   "semana": [[7, "colmenas"], [17, "cascadas"], [19, "casa_lucia"], [21, null]],
+   "martes": [[7, "colmenas"], [11, null], [14, "colmenas"], [17, "cascadas"], [19, "casa_lucia"], [21, null]],
+   "jueves": [[7, "colmenas"], [11, null], [14, "colmenas"], [17, "cascadas"], [19, "casa_lucia"], [21, null]],
+   "domingo": [[11, "mercado_miel"], [17, null], [19, "casa_lucia"], [21, null]]
+  },
+  "julian": {
+   "semana": [[4.5, "pozos_trucha"], [9, "casa_julian"], [15, "pozos_trucha"], [18, "casa_julian"], [21, null]],
+   "domingo": [[4.5, "pozos_trucha"], [9, "piedras_lavar"], [12, "mercado_trucha"], [15, null], [18, "casa_julian"], [21, null]]
+  },
+  "saldana": {
+   "requiere_bandera": "altamira_llego",
+   "semana": [[7, "panaderia_mogolla"], [8, null], [12, "plaza"], [13, null], [17, "plaza_ceiba"], [19, null]]
+  }
+ }
+}

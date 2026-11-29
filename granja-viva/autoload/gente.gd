@@ -1,0 +1,149 @@
+extends Node
+## Los vecinos de la vereda y el pueblo: quiénes son, qué sienten por Diana,
+## dónde están a cada hora y qué dicen. Junta los datos del chat de personajes
+## (data/personajes/ y data/dialogos/) con la simulación en sim/.
+
+const DATOS := "res://data/personajes/personajes.json"
+const HORARIOS := "res://data/personajes/horarios.json"
+const DIALOGOS := "res://data/dialogos/"
+const CARPETA_SPRITES := "res://assets/sprites/temporal/personajes/"
+const NOMBRE_DIANA := "Diana"
+
+var relaciones := RelacionesSim.new()
+var dialogos := Dialogos.new()
+var horarios := Horarios.new()
+var datos := {}
+
+var _azar := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	datos = JSON.parse_string(FileAccess.get_file_as_string(DATOS))
+	for id in datos:
+		var d: Dictionary = datos[id]
+		relaciones.agregar(StringName(id), int(d["carino_inicial"]), int(d["confianza_inicial"]), float(d["perdon"]))
+	horarios.cargar(HORARIOS)
+	dialogos.cargar_carpeta(DIALOGOS)
+	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
+	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
+
+
+func nombre(id: StringName) -> String:
+	return NOMBRE_DIANA if id == &"diana" else datos.get(String(id), {}).get("nombre", String(id))
+
+
+func sprite(id: StringName) -> Texture2D:
+	var ruta := CARPETA_SPRITES + String(id) + ".png"
+	return load(ruta) if ResourceLoader.exists(ruta) else null
+
+
+## Lugar donde está ahora (id de horarios.json), o "" si no se ve.
+func lugar_actual(id: StringName) -> String:
+	return horarios.lugar_de(id, _dia(), _hora(), relaciones.banderas)
+
+
+func es_cumpleanos(id: StringName) -> bool:
+	var cumple: Variant = datos.get(String(id), {}).get("cumpleanos")
+	if not cumple is Dictionary:
+		return false
+	var fecha := TimeManager.fecha
+	return cumple["dia"] == fecha.dia and cumple["temporada"] == _temporada()
+
+
+## Todo lo que los diálogos necesitan saber del momento.
+func contexto(id: StringName) -> Dictionary:
+	var r := relaciones.relacion(id)
+	var lugar := lugar_actual(id)
+	return {
+		"corazones": relaciones.corazones(id),
+		"confianza": r.confianza,
+		"animos": r.animos,
+		"romance": r.romance,
+		"temporada": _temporada(),
+		"clima": "sol",  # todavía no hay clima
+		"hora": _hora(),
+		"lugar": horarios.ubicacion(lugar).get("zona", lugar),
+		"dia_semana": _dia(),
+		"banderas": relaciones.banderas,
+	}
+
+
+## Elige una línea y la recuerda para no repetirla pronto. Devuelve el texto listo.
+func decir(id: StringName, tipo: String, regalo := "") -> String:
+	var r := relaciones.relacion(id)
+	var linea := dialogos.elegir_linea(id, tipo, contexto(id), r.ultimas_lineas, _azar)
+	var texto: String
+	if linea.is_empty():
+		texto = _linea_generica(tipo)
+	else:
+		texto = linea["texto"]
+		r.ultimas_lineas.append(linea["id"])
+		if r.ultimas_lineas.size() > Dialogos.NO_REPETIR:
+			r.ultimas_lineas.pop_front()
+	return preparar(texto, regalo)
+
+
+## Cambia {diana} y {regalo} por los nombres de verdad.
+func preparar(texto: String, regalo := "") -> String:
+	return texto.replace("{diana}", NOMBRE_DIANA).replace("{regalo}", regalo)
+
+
+## Escena que se abre ahora con ese vecino (o vacío). Máximo una por vecino al día.
+func escena_disponible(id: StringName) -> Dictionary:
+	var r := relaciones.relacion(id)
+	if r.escena_hoy:
+		return {}
+	return dialogos.escena_para(id, contexto(id), r.escenas_vistas)
+
+
+## Da un regalo. Devuelve el tipo de línea que hay que decir ("regalo_ama", "cumpleanos"...)
+## o "" si ya recibió uno hoy.
+func regalar(id: StringName, item: ItemData) -> String:
+	var gustos: Dictionary = datos.get(String(id), {}).get("regalos", {})
+	var categoria := RelacionesSim.categoria_de(gustos, item.id)
+	var cumple := es_cumpleanos(id)
+	if relaciones.regalar(id, item.id, categoria, cumple) == null:
+		return ""
+	return "cumpleanos" if cumple else "regalo_" + categoria
+
+
+## Efectos de una escena: los de la relación los guarda RelacionesSim; los objetos
+## que da los pone en la mochila.
+func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
+	var aparte := relaciones.aplicar_efectos(id, efectos)
+	if aparte.has("da_objeto"):
+		var objeto := StringName(aparte["da_objeto"])
+		if Partida.item(objeto):
+			Partida.inventario.agregar(objeto)
+			EventBus.mensaje.emit("+1 %s" % Partida.item(objeto).nombre)
+		else:
+			relaciones.banderas["tiene_" + String(objeto)] = true
+	if aparte.has("abre_mision"):
+		EventBus.mensaje.emit("Nuevo encargo de %s" % nombre(id))
+
+
+func _linea_generica(tipo: String) -> String:
+	var genericas := {
+		"saludo": ["Buenas, {diana}. ¿Cómo amaneció?", "¡Quiubo, {diana}! ¿Cómo va esa finca?", "Buenas. Qué gusto verla por aquí."],
+		"charla": ["Aquí, pues, trabajando. Como siempre.", "Dicen que este año va a llover bonito.", "Salúdeme a doña Inés, ¿oyó?"],
+		"regalo_ama": ["¡Juepucha, esto me encanta! Gracias, {diana}."],
+		"regalo_gusta": ["Ay, qué detalle. Muchas gracias."],
+		"regalo_neutro": ["Gracias, muy amable."],
+		"regalo_disgusta": ["Ehh… gracias. Bueno."],
+		"regalo_odia": ["No, mija, eso no. Pero gracias por la intención."],
+		"cumpleanos": ["¡Se acordó de mi cumpleaños! Qué alegría."],
+	}
+	var opciones: Array = genericas.get(tipo, ["…"])
+	return opciones[_azar.randi() % opciones.size()]
+
+
+func _hora() -> float:
+	return TimeManager.minuto_del_dia / 60.0
+
+
+func _dia() -> String:
+	return Horarios.dia_clave(TimeManager.fecha.dia_de_la_semana())
+
+
+func _temporada() -> String:
+	return ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"][TimeManager.fecha.temporada]

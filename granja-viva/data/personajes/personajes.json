@@ -1,0 +1,427 @@
+{
+ "ines": {
+  "nombre": "Abuela Inés",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "primeras_lluvias",
+   "dia": 20
+  },
+  "carino_inicial": 80,
+  "confianza_inicial": 70,
+  "perdon": 2.0,
+  "chisme": 0.2,
+  "celoso": 0.2,
+  "regalos": {
+   "ama": [
+    "cafe_tostado_de_la_finca",
+    "almojabanas",
+    "hierbabuena"
+   ],
+   "gusta": [
+    "huevos",
+    "leche",
+    "queso_campesino",
+    "durazno",
+    "panela",
+    "maiz",
+    "frijol"
+   ],
+   "disgusta": [
+    "gaseosa",
+    "paquete_de_galletas"
+   ],
+   "odia": [
+    "plantula_de_pino"
+   ]
+  }
+ },
+ "efrain": {
+  "nombre": "Don Efraín",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "veranillo",
+   "dia": 3
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 10,
+  "perdon": 0.5,
+  "chisme": 0.6,
+  "celoso": 0.4,
+  "regalos": {
+   "ama": [
+    "cafe_tostado_de_la_finca",
+    "tamal",
+    "cuerda_de_fique"
+   ],
+   "gusta": [
+    "maiz",
+    "panela",
+    "leche",
+    "queso_campesino"
+   ],
+   "disgusta": [
+    "flores_silvestres",
+    "miel"
+   ],
+   "odia": [
+    "plantula_de_pino"
+   ]
+  }
+ },
+ "camila": {
+  "nombre": "Dra. Camila Ortiz",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "segundas_lluvias",
+   "dia": 14
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 25,
+  "perdon": 1.0,
+  "chisme": 0.3,
+  "celoso": 0.3,
+  "regalos": {
+   "ama": [
+    "miel",
+    "orquidea",
+    "cafe_tostado_de_la_finca"
+   ],
+   "gusta": [
+    "huevos",
+    "queso_campesino",
+    "durazno",
+    "frutas"
+   ],
+   "disgusta": [
+    "remedio_casero"
+   ],
+   "odia": [
+    "aguardiente"
+   ]
+  }
+ },
+ "aurelio": {
+  "nombre": "Don Aurelio",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "verano_grande",
+   "dia": 15
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 20,
+  "perdon": 1.0,
+  "chisme": 0.8,
+  "celoso": 0.6,
+  "regalos": {
+   "ama": [
+    "mermelada_de_durazno",
+    "durazno_de_calidad_excelente",
+    "almojabanas"
+   ],
+   "gusta": [
+    "huevos",
+    "maiz",
+    "frijol",
+    "panela",
+    "cosechas_de_calidad_buena"
+   ],
+   "disgusta": [
+    "cosechas_de_calidad_corriente",
+    "flores_silvestres"
+   ],
+   "odia": [
+    "trucha"
+   ]
+  }
+ },
+ "ruperta": {
+  "nombre": "Doña Ruperta",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "veranillo",
+   "dia": 18
+  },
+  "carino_inicial": 30,
+  "confianza_inicial": 40,
+  "perdon": 0.5,
+  "chisme": 0.7,
+  "celoso": 0.8,
+  "regalos": {
+   "ama": [
+    "leche_de_calidad_excelente",
+    "panela",
+    "flores_silvestres_para_sus_matas"
+   ],
+   "gusta": [
+    "huevos",
+    "maiz",
+    "durazno",
+    "cafe_tostado_de_la_finca"
+   ],
+   "disgusta": [
+    "queso_campesino_comprado_en_tienda"
+   ],
+   "odia": [
+    "arequipe_de_ines"
+   ]
+  }
+ },
+ "rosalba": {
+  "nombre": "Rosalba",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "primeras_lluvias",
+   "dia": 2
+  },
+  "carino_inicial": 20,
+  "confianza_inicial": 20,
+  "perdon": 2.0,
+  "chisme": 1.0,
+  "celoso": 0.5,
+  "regalos": {
+   "ama": [
+    "huevos_de_calidad_excelente",
+    "durazno",
+    "arequipe"
+   ],
+   "gusta": [
+    "leche",
+    "maiz",
+    "miel",
+    "flores_silvestres"
+   ],
+   "disgusta": [
+    "pan_de_vega_caliente"
+   ],
+   "odia": [
+    "mineral_de_la_cueva"
+   ]
+  }
+ },
+ "marleny": {
+  "nombre": "Profe Marleny",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "segundas_lluvias",
+   "dia": 3
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 20,
+  "perdon": 1.0,
+  "chisme": 0.4,
+  "celoso": 0.2,
+  "regalos": {
+   "ama": [
+    "flores_silvestres",
+    "guayaba",
+    "pluma_de_barranquero"
+   ],
+   "gusta": [
+    "huevos",
+    "miel",
+    "durazno",
+    "frutas"
+   ],
+   "disgusta": [
+    "gaseosa"
+   ],
+   "odia": [
+    "plantula_de_pino"
+   ]
+  }
+ },
+ "yeison": {
+  "nombre": "Yeison",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "verano_grande",
+   "dia": 27
+  },
+  "carino_inicial": 20,
+  "confianza_inicial": 30,
+  "perdon": 2.0,
+  "chisme": 0.5,
+  "celoso": 0.1,
+  "regalos": {
+   "ama": [
+    "tamal",
+    "arepa_con_queso",
+    "trucha_frita"
+   ],
+   "gusta": [
+    "casi_cualquier_comida",
+    "durazno",
+    "cafe_tostado_de_la_finca"
+   ],
+   "disgusta": [
+    "flores_silvestres"
+   ],
+   "odia": [
+    "leche"
+   ]
+  }
+ },
+ "fernando": {
+  "nombre": "Fernando",
+  "romance": true,
+  "cumpleanos": {
+   "temporada": "veranillo",
+   "dia": 14
+  },
+  "carino_inicial": 0,
+  "confianza_inicial": 15,
+  "perdon": 1.0,
+  "chisme": 0.4,
+  "celoso": 0.6,
+  "regalos": {
+   "ama": [
+    "cafe_tostado_de_la_finca",
+    "arepa_con_queso",
+    "cuarzo_de_la_cueva"
+   ],
+   "gusta": [
+    "miel",
+    "durazno",
+    "almojabanas",
+    "huevos"
+   ],
+   "disgusta": [
+    "leche_sin_hervir",
+    "aguardiente"
+   ],
+   "odia": [
+    "pasto_corte"
+   ]
+  }
+ },
+ "mateo": {
+  "nombre": "Mateo",
+  "romance": true,
+  "cumpleanos": {
+   "temporada": "primeras_lluvias",
+   "dia": 25
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 15,
+  "perdon": 0.5,
+  "chisme": 0.5,
+  "celoso": 0.9,
+  "regalos": {
+   "ama": [
+    "tamal",
+    "mineral_de_hierro",
+    "arepa_con_huevo"
+   ],
+   "gusta": [
+    "maiz",
+    "huevos",
+    "durazno",
+    "cafe_tostado_de_la_finca"
+   ],
+   "disgusta": [
+    "flores_silvestres",
+    "miel"
+   ],
+   "odia": [
+    "pasto_corte"
+   ]
+  }
+ },
+ "lucia": {
+  "nombre": "Lucía",
+  "romance": true,
+  "cumpleanos": {
+   "temporada": "veranillo",
+   "dia": 7
+  },
+  "carino_inicial": 10,
+  "confianza_inicial": 20,
+  "perdon": 1.0,
+  "chisme": 0.3,
+  "celoso": 0.4,
+  "regalos": {
+   "ama": [
+    "flores_silvestres",
+    "orquidea",
+    "plantula_nativa"
+   ],
+   "gusta": [
+    "durazno",
+    "frutas",
+    "huevos",
+    "cafe_tostado_de_la_finca"
+   ],
+   "disgusta": [
+    "panela"
+   ],
+   "odia": [
+    "veneno_para_plagas",
+    "plantula_de_pino"
+   ]
+  }
+ },
+ "julian": {
+  "nombre": "Julián",
+  "romance": true,
+  "cumpleanos": {
+   "temporada": "segundas_lluvias",
+   "dia": 20
+  },
+  "carino_inicial": 0,
+  "confianza_inicial": 10,
+  "perdon": 0.5,
+  "chisme": 0.0,
+  "celoso": 0.5,
+  "regalos": {
+   "ama": [
+    "cafe_tostado_de_la_finca",
+    "arepa_con_queso",
+    "anzuelo_bueno"
+   ],
+   "gusta": [
+    "maiz",
+    "papa",
+    "huevos",
+    "queso_campesino"
+   ],
+   "disgusta": [
+    "arequipe",
+    "cosas_dulces"
+   ],
+   "odia": [
+    "lata_vieja"
+   ]
+  }
+ },
+ "saldana": {
+  "nombre": "Ing. Rodrigo Saldaña",
+  "romance": false,
+  "cumpleanos": {
+   "temporada": "verano_grande",
+   "dia": 3
+  },
+  "carino_inicial": 0,
+  "confianza_inicial": 5,
+  "perdon": 1.0,
+  "chisme": 0.5,
+  "celoso": 0.0,
+  "regalos": {
+   "ama": [
+    "cafe_tostado_de_la_finca_de_calidad_excelente",
+    "queso_campesino_de_calidad_excelente",
+    "mermelada_de_durazno"
+   ],
+   "gusta": [
+    "frutas",
+    "miel",
+    "almojabanas"
+   ],
+   "disgusta": [
+    "comida_cruda"
+   ],
+   "odia": [
+    "abono_o_compost"
+   ]
+  }
+ }
+}

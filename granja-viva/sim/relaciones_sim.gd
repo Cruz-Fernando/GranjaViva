@@ -1,0 +1,155 @@
+class_name RelacionesSim
+extends RefCounted
+## Lo que cada personaje siente por Diana: cariño (en puntos; 10 puntos son un
+## corazón), confianza (0 a 100) y ánimos (0 a 3), más las banderas de la historia.
+## Las reglas salen de docs/personajes/relaciones.md.
+
+signal cambio(personaje: StringName)
+
+const CARINO_MIN := -30
+const CARINO_MAX := 100
+## Cariño por hablarle la primera vez en el día.
+const POR_HABLAR := 2
+## Cariño según qué tanto le gusta el regalo.
+const POR_REGALO := {"ama": 8, "gusta": 4, "neutro": 1, "disgusta": -4, "odia": -8}
+## Ánimo que deja el regalo: [ánimo, cuánto].
+const ANIMO_POR_REGALO := {"ama": ["gratitud", 1.0], "disgusta": ["molestia", 1.0], "odia": ["molestia", 2.0]}
+
+
+class Relacion:
+	var carino := 0
+	var confianza := 0
+	## Cuántos puntos de ánimo baja cada noche (lento 0,5, normal 1, rápido 2).
+	var perdon := 1.0
+	var animos := {}  # String -> float, de 0 a 3
+	var romance := "amigos"
+	var hablo_hoy := false
+	var regalo_hoy := false
+	## Ya tuvo una escena hoy: la siguiente espera a mañana, para no encadenarlas.
+	var escena_hoy := false
+	## Regalos de esta temporada: id del objeto -> veces que se lo ha dado.
+	var regalos_temporada := {}
+	## Las últimas líneas que dijo, para no repetirlas.
+	var ultimas_lineas: Array[String] = []
+	var escenas_vistas := {}
+
+
+var banderas := {}
+var _relaciones := {}
+
+
+func agregar(id: StringName, carino: int, confianza: int, perdon := 1.0) -> void:
+	var r := Relacion.new()
+	r.carino = carino
+	r.confianza = confianza
+	r.perdon = perdon
+	_relaciones[id] = r
+
+
+func relacion(id: StringName) -> Relacion:
+	return _relaciones.get(id)
+
+
+func ids() -> Array:
+	return _relaciones.keys()
+
+
+## Corazones completos; de -3 a 10. Con -5 puntos ya hay un corazón roto.
+func corazones(id: StringName) -> int:
+	return floori(relacion(id).carino / 10.0)
+
+
+## Hablarle suma cariño solo la primera vez del día. Devuelve true si era la primera.
+func hablar(id: StringName) -> bool:
+	var r := relacion(id)
+	if r.hablo_hoy:
+		return false
+	r.hablo_hoy = true
+	_sumar_carino(r, POR_HABLAR)
+	cambio.emit(id)
+	return true
+
+
+## Qué tan bien le cae un objeto según sus gustos ("ama", "gusta", "neutro", "disgusta", "odia").
+static func categoria_de(gustos: Dictionary, objeto: StringName) -> String:
+	for categoria in ["ama", "gusta", "disgusta", "odia"]:
+		if String(objeto) in gustos.get(categoria, []):
+			return categoria
+	return "neutro"
+
+
+## Recibe un regalo. Devuelve el cariño que cambió, o null si ya recibió uno hoy.
+## El mismo regalo repetido en la temporada vale la mitad cada vez; en su cumpleaños, el doble.
+func regalar(id: StringName, objeto: StringName, categoria: String, es_cumpleanos := false) -> Variant:
+	var r := relacion(id)
+	if r.regalo_hoy:
+		return null
+	r.regalo_hoy = true
+	var veces: int = r.regalos_temporada.get(objeto, 0)
+	r.regalos_temporada[objeto] = veces + 1
+	var cambio_carino := float(POR_REGALO[categoria]) / pow(2, veces)
+	if es_cumpleanos:
+		cambio_carino *= 2
+	var puntos := int(cambio_carino)
+	_sumar_carino(r, puntos)
+	if ANIMO_POR_REGALO.has(categoria):
+		var animo: Array = ANIMO_POR_REGALO[categoria]
+		r.animos[animo[0]] = minf(3.0, r.animos.get(animo[0], 0.0) + animo[1])
+	cambio.emit(id)
+	return puntos
+
+
+## Aplica los efectos de una escena. Devuelve lo que el juego tiene que hacer aparte
+## ("da_objeto", "abre_mision"), porque eso no lo maneja la relación.
+func aplicar_efectos(id: StringName, efectos: Dictionary) -> Dictionary:
+	var r := relacion(id)
+	var aparte := {}
+	for clave in efectos:
+		var valor: Variant = efectos[clave]
+		match clave:
+			"carino":
+				_sumar_carino(r, int(valor))
+			"confianza":
+				r.confianza = clampi(r.confianza + int(valor), 0, 100)
+			"animo":
+				for animo in valor:
+					r.animos[animo] = clampf(float(valor[animo]), 0.0, 3.0)
+			"romance":
+				r.romance = valor
+			"bandera":
+				banderas[valor] = true
+			"reconcilia":
+				if valor:
+					r.carino = maxi(r.carino, 0)
+					r.animos.erase("molestia")
+			"abre_mision":
+				# Todavía no hay misiones: queda la bandera para que las escenas sepan que se abrió.
+				banderas["mision_%s_abierta" % valor] = true
+				aparte[clave] = valor
+			_:
+				aparte[clave] = valor
+	cambio.emit(id)
+	return aparte
+
+
+## Cada noche se olvida un poco el disgusto (según el perdón de cada uno) y se
+## puede volver a hablar y regalar.
+func nuevo_dia() -> void:
+	for id in _relaciones:
+		var r: Relacion = _relaciones[id]
+		r.hablo_hoy = false
+		r.regalo_hoy = false
+		r.escena_hoy = false
+		for animo in r.animos.keys():
+			r.animos[animo] -= r.perdon
+			if r.animos[animo] <= 0.0:
+				r.animos.erase(animo)
+
+
+func nueva_temporada() -> void:
+	for id in _relaciones:
+		_relaciones[id].regalos_temporada.clear()
+
+
+func _sumar_carino(r: Relacion, puntos: int) -> void:
+	r.carino = clampi(r.carino + puntos, CARINO_MIN, CARINO_MAX)
