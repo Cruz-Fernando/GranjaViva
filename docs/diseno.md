@@ -87,7 +87,31 @@ Un día de juego dura unos 14 minutos reales, de 6:00 a 24:00, y el jugador deci
 | Fríjol / maíz / pasto de corte | 10 / 14 / 8 días; el pasto rebrota cada 5 |
 | Cosecha | 3 fríjoles / 2 mazorcas / 4 de pasto |
 | Regalo de la abuela al empezar | 15 semillas de fríjol, 10 de maíz y 10 de pasto |
-| Zona para arar | el lote de la finca |
+| Zona para arar | cualquier pasto o tierra libre de la finca |
+
+**Ganar terreno y construir.**
+
+| Acción | Herramienta | Energía | Da |
+| --- | --- | --- | --- |
+| Talar un árbol (los del borde no se talan) | hacha, 4 golpes | 2 por golpe | 5 leña |
+| Quitar un arbusto | hacha | 2 | 1 leña, 1 fibra |
+| Romper una piedra | pico, 2 golpes | 2 por golpe | 2 piedras |
+| Arrancar maleza | a mano (E) o cualquier herramienta menos la regadera | 0 | 1 fibra |
+| Quitar una cerca o un portón | hacha | 2 | vuelve a la mochila |
+| Quitar camino de piedra / desarar tierra vacía | pico | 2 | vuelve a la mochila / pasto |
+
+| Receta (mochila) | Ingredientes |
+| --- | --- |
+| 2 cercas de madera | 1 leña |
+| 1 portón | 4 leña |
+| 2 caminos de piedra | 1 piedra |
+
+| Terreno por comprar | Precio |
+| --- | --- |
+| El Cafetal viejo (noreste) | 1.000 Dz |
+| La Vega (sureste) | 2.500 Dz |
+
+Diana empieza con 500 Dz.
 
 **Suelo vivo.** Cada parcela tiene fertilidad y humedad. Sembrar lo mismo seguido gasta el suelo; rotar con leguminosas (fríjol) lo recupera. El estiércol de los animales se composta y vuelve al suelo, así que cultivos y animales se alimentan entre sí.
 

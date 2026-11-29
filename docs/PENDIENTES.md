@@ -22,5 +22,12 @@ Formato: `- [fase sugerida] idea · fecha`
 - [ ] Animación de Diana usando herramientas y sonidos
 - [ ] Guardado (SaveManager): Partida y TimeManager tienen todo lo que hay que guardar
 
+## Para los otros chats (mapas y personajes)
+
+- La finca sale al **borde este** por `SalidaVereda`, que lleva a `res://scenes/world/vereda.tscn` al punto `Llegadas/DesdeFinca`. Para volver, la vereda necesita una puerta hacia `res://scenes/world/finca.tscn` con punto de llegada `DesdeVereda`. Mientras la vereda no exista, el camino avisa que todavía no lleva a ninguna parte.
+- **Dinero:** `Partida.dinero`, `Partida.ganar_dinero(n)`, `Partida.gastar_dinero(n)` (devuelve false si no alcanza) y la señal `Partida.dinero_cambiado`. El HUD ya lo muestra.
+- **Objetos y recetas nuevos:** basta con crear el `.tres` en `data/items/` o `data/recetas/`; Partida los carga solos.
+- **Precios de venta:** cada `ItemData` tiene `precio_venta`.
+
 ## Ideas
 
