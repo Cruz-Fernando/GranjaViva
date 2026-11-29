@@ -100,3 +100,15 @@ func test_etapas_van_de_semilla_a_lista() -> void:
 	assert_between(FRIJOL.etapa_para(5), 1, 3)
 	assert_eq(FRIJOL.etapa_para(9), 3, "el día antes de estar lista no se ve lista")
 	assert_eq(FRIJOL.etapa_para(10), 4)
+
+
+func test_desarar_devuelve_la_casilla_a_pasto() -> void:
+	tierra.arar(CELDA)
+	assert_true(tierra.desarar(CELDA))
+	assert_false(tierra.esta_arada(CELDA))
+
+
+func test_no_se_desara_con_algo_sembrado() -> void:
+	tierra.arar(CELDA)
+	tierra.sembrar(CELDA, FRIJOL)
+	assert_false(tierra.desarar(CELDA))

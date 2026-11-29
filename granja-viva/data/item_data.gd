@@ -2,8 +2,10 @@ class_name ItemData
 extends Resource
 ## Ficha de un objeto: herramienta, semilla o producto. Un .tres por objeto en data/items/.
 
-enum Tipo { HERRAMIENTA, SEMILLA, PRODUCTO }
-enum Herramienta { NINGUNA, AZADON, REGADERA }
+enum Tipo { HERRAMIENTA, SEMILLA, PRODUCTO, COLOCABLE }
+enum Herramienta { NINGUNA, AZADON, REGADERA, HACHA, PICO }
+## Cómo se pone en el mundo un objeto colocable.
+enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 
 @export var id: StringName
 @export var nombre: String
@@ -16,3 +18,6 @@ enum Herramienta { NINGUNA, AZADON, REGADERA }
 @export var energia_por_uso: int = 0
 ## Solo semillas: qué cultivo nace.
 @export var cultivo: CultivoData
+## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).
+@export var colocacion: Colocacion = Colocacion.NINGUNA
+@export var escena: PackedScene

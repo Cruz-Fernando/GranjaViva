@@ -40,6 +40,16 @@ func arar(celda: Vector2i) -> bool:
 	return true
 
 
+## Devuelve la casilla a pasto (con el pico). Solo si no tiene nada sembrado.
+func desarar(celda: Vector2i) -> bool:
+	var p := parcela(celda)
+	if p == null or p.cultivo != null:
+		return false
+	_parcelas.erase(celda)
+	cambio.emit(celda)
+	return true
+
+
 func regar(celda: Vector2i) -> bool:
 	var p := parcela(celda)
 	if p == null or p.mojada:

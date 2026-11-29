@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Fase 1 · MVP: en curso.** Ya hay energía, azadón, regadera y tres cultivos (fríjol, maíz y pasto de corte) que crecen los días que se riegan. Falta: la tienda para vender, el plátano, los animales, la radio, el guardado y la libreta de campo.
+**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
 
 ## Cómo abrirlo
 
@@ -37,9 +37,10 @@ granja-viva/     proyecto de Godot
 | Acción | Teclado | Ratón |
 | --- | --- | --- |
 | Moverse | WASD o flechas | |
-| Usar lo que está en la mano (arar, regar, sembrar) | C | clic izquierdo |
-| Interactuar (cosechar, dormir en la cama) | E | clic derecho |
-| Elegir objeto de la barra | 1 a 6 | rueda |
+| Usar lo que está en la mano (arar, regar, sembrar, talar, picar, construir) | C | clic izquierdo |
+| Interactuar (cosechar, arrancar maleza, abrir portones, comprar terrenos, dormir) | E | clic derecho |
+| Elegir objeto de la barra | 1 a 9 y 0 | rueda |
+| Mochila: lo que llevas y fabricar | I o Tab | |
 | Inventario | I o Tab | |
 | Pausa | Esc | |
 

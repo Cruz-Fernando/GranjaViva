@@ -283,8 +283,57 @@ def umbral(lz, ox, oy):
         lz.rect(ox + 2, oy + y, ox + 13, oy + y, (170, 134, 80))
 
 
+def maleza(lz, ox, oy):
+    """Maleza alta sobre pasto: no estorba al caminar pero no deja arar."""
+    pasto(lz, ox, oy, 2)
+    colores = ((128, 146, 52), (150, 160, 64), (104, 128, 44), (176, 170, 84))
+    for x in range(0, 16):
+        if lz.azar.random() < 0.25:
+            continue
+        alto = lz.azar.randint(7, 14)
+        c = lz.azar.choice(colores)
+        inclina = lz.azar.choice((-1, 0, 0, 1))
+        for i in range(alto):
+            y = 15 - i
+            lz.p(ox + x + (inclina if i > alto * 2 // 3 else 0), oy + y, c if i > 1 else (70, 88, 34))
+        if lz.azar.random() < 0.35:
+            lz.p(ox + x + inclina, oy + 15 - alto, (214, 200, 130))
+
+
+def camino_piedra(lz, ox, oy):
+    lz.ruido(ox, oy, ox + 15, oy + 15, TIERRA, (TIERRA_OSC,), 0.15)
+    for x0, y0, w, h in ((0, 0, 7, 6), (8, 1, 7, 5), (1, 8, 6, 7), (9, 8, 6, 6)):
+        lz.rect(ox + x0, oy + y0, ox + x0 + w - 1, oy + y0 + h - 1, (176, 172, 160))
+        lz.rect(ox + x0, oy + y0, ox + x0 + w - 1, oy + y0, (204, 200, 188))
+        lz.rect(ox + x0, oy + y0 + h - 1, ox + x0 + w - 1, oy + y0 + h - 1, (136, 130, 120))
+
+
+def cerca_union(lz, ox, oy, mascara):
+    """Cerca de madera que se une con sus vecinas: poste al centro y travesaños hacia cada lado unido."""
+    if mascara & O:
+        for y in (6, 10):
+            lz.rect(ox, oy + y, ox + 7, oy + y + 1, GUADUA)
+            lz.rect(ox, oy + y, ox + 7, oy + y, GUADUA_CLA)
+            lz.rect(ox, oy + y + 2, ox + 7, oy + y + 2, CONTORNO)
+    if mascara & E:
+        for y in (6, 10):
+            lz.rect(ox + 8, oy + y, ox + 15, oy + y + 1, GUADUA)
+            lz.rect(ox + 8, oy + y, ox + 15, oy + y, GUADUA_CLA)
+            lz.rect(ox + 8, oy + y + 2, ox + 15, oy + y + 2, CONTORNO)
+    if mascara & N:
+        lz.rect(ox + 7, oy, ox + 8, oy + 6, GUADUA)
+        lz.rect(ox + 7, oy, ox + 7, oy + 6, GUADUA_CLA)
+    if mascara & S:
+        lz.rect(ox + 7, oy + 9, ox + 8, oy + 15, GUADUA)
+        lz.rect(ox + 7, oy + 9, ox + 7, oy + 15, GUADUA_CLA)
+    lz.rect(ox + 6, oy + 3, ox + 9, oy + 13, CONTORNO)
+    lz.rect(ox + 7, oy + 4, ox + 8, oy + 13, MADERA)
+    lz.rect(ox + 7, oy + 4, ox + 7, oy + 13, MADERA_CLA)
+    lz.rect(ox + 6, oy + 13, ox + 9, oy + 13, CONTORNO)
+
+
 def atlas_tiles():
-    lz = Lienzo(8 * T, 7 * T, 7)
+    lz = Lienzo(8 * T, 9 * T, 7)
     pasto(lz, 0, 0, 0)
     pasto(lz, 16, 0, 1)
     pasto(lz, 32, 0, 2)
@@ -310,6 +359,11 @@ def atlas_tiles():
         camino(lz, (m % 8) * 16, 64 + (m // 8) * 16, m)
     muro(lz, 0, 96)
     umbral(lz, 16, 96)
+    maleza(lz, 32, 96)
+    camino_piedra(lz, 48, 96)
+    # Cercas: transparentes, se dibujan en la capa de objetos encima del suelo
+    for m in range(16):
+        cerca_union(lz, (m % 8) * 16, 112 + (m // 8) * 16, m)
     return lz
 
 
@@ -670,9 +724,78 @@ def icono_pasto(lz, ox, oy):
     lz.rect(ox + 3, oy + 9, ox + 12, oy + 10, (176, 140, 80))
 
 
+def icono_hacha(lz, ox, oy):
+    for i in range(11):
+        lz.p(ox + 3 + i, oy + 14 - i, MADERA_CLA)
+        lz.p(ox + 4 + i, oy + 14 - i, MADERA)
+    lz.rect(ox + 8, oy + 1, ox + 11, oy + 7, (170, 176, 184))
+    lz.rect(ox + 7, oy + 2, ox + 7, oy + 6, (210, 214, 222))
+    lz.rect(ox + 11, oy + 3, ox + 13, oy + 5, (140, 146, 156))
+
+
+def icono_pico(lz, ox, oy):
+    for i in range(11):
+        lz.p(ox + 7, oy + 4 + i, MADERA_CLA)
+        lz.p(ox + 8, oy + 4 + i, MADERA)
+    for x in range(2, 14):
+        y = 3 + abs(x - 7) // 3
+        lz.rect(ox + x, oy + y, ox + x, oy + y + 1, (160, 166, 176))
+    lz.rect(ox + 6, oy + 2, ox + 9, oy + 4, (120, 126, 136))
+
+
+def icono_lena(lz, ox, oy):
+    for y0 in (4, 8):
+        lz.rect(ox + 2, oy + y0, ox + 13, oy + y0 + 3, MADERA)
+        lz.rect(ox + 2, oy + y0, ox + 13, oy + y0, MADERA_CLA)
+        lz.rect(ox + 13, oy + y0, ox + 14, oy + y0 + 3, (214, 176, 120))
+        lz.p(ox + 13, oy + y0 + 1, MADERA_OSC)
+
+
+def icono_piedra(lz, ox, oy):
+    elipse_simple(lz, ox + 8, oy + 9, 5.5, 4.5, (150, 146, 136), (178, 174, 162))
+
+
+def icono_fibra(lz, ox, oy):
+    for i, x in enumerate(range(3, 13, 2)):
+        lz.rect(ox + x, oy + 3 + (i % 2), ox + x, oy + 13, (196, 186, 120) if i % 2 else (170, 160, 96))
+    lz.rect(ox + 3, oy + 8, ox + 12, oy + 8, MADERA)
+
+
+def icono_cerca(lz, ox, oy):
+    for x in (3, 11):
+        lz.rect(ox + x, oy + 3, ox + x + 1, oy + 14, MADERA)
+        lz.rect(ox + x, oy + 3, ox + x, oy + 14, MADERA_CLA)
+    for y in (5, 10):
+        lz.rect(ox + 1, oy + y, ox + 14, oy + y + 1, GUADUA)
+        lz.rect(ox + 1, oy + y, ox + 14, oy + y, GUADUA_CLA)
+
+
+def icono_porton(lz, ox, oy):
+    lz.rect(ox + 2, oy + 3, ox + 13, oy + 13, MADERA_CLA)
+    for y in (3, 8, 13):
+        lz.rect(ox + 2, oy + y, ox + 13, oy + y, MADERA_OSC)
+    for i in range(10):
+        lz.p(ox + 3 + i, oy + 12 - i, MADERA_OSC)
+
+
+def icono_camino_piedra(lz, ox, oy):
+    lz.rect(ox + 1, oy + 1, ox + 14, oy + 14, TIERRA)
+    for x0, y0 in ((2, 2), (9, 3), (3, 9), (9, 9)):
+        lz.rect(ox + x0, oy + y0, ox + x0 + 4, oy + y0 + 3, (176, 172, 160))
+        lz.rect(ox + x0, oy + y0, ox + x0 + 4, oy + y0, (204, 200, 188))
+
+
+def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
+    for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
+        for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
+            if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
+                lz.p(x, y, cla if (x - cx) + (y - cy) < 0 else osc)
+
+
 def iconos():
-    """Atlas de íconos de 16x16: azadón, regadera, semillas y productos."""
-    lz = Lienzo(8 * T, T, 13)
+    """Atlas de íconos de 16x16. Fila 0: azadón, regadera, semillas y productos.
+    Fila 1: hacha, pico, leña, piedra, fibra, cerca, portón y camino de piedra."""
+    lz = Lienzo(8 * T, 2 * T, 13)
     icono_azadon(lz, 0, 0)
     icono_regadera(lz, 16, 0)
     icono_bolsa(lz, 32, 0, (150, 50, 60))
@@ -681,12 +804,15 @@ def iconos():
     icono_frijol(lz, 80, 0)
     icono_mazorca(lz, 96, 0)
     icono_pasto(lz, 112, 0)
-    for i in range(8):
-        sub = Lienzo(16, 16)
-        sub.img.paste(lz.img.crop((i * 16, 0, i * 16 + 16, 16)))
-        sub.px = sub.img.load()
-        sub.contorno()
-        lz.img.paste(sub.img, (i * 16, 0))
+    for i, f in enumerate((icono_hacha, icono_pico, icono_lena, icono_piedra, icono_fibra, icono_cerca, icono_porton, icono_camino_piedra)):
+        f(lz, i * 16, 16)
+    for fila in range(2):
+        for i in range(8):
+            sub = Lienzo(16, 16)
+            sub.img.paste(lz.img.crop((i * 16, fila * 16, i * 16 + 16, fila * 16 + 16)))
+            sub.px = sub.img.load()
+            sub.contorno()
+            lz.img.paste(sub.img, (i * 16, fila * 16))
     return lz
 
 
@@ -787,6 +913,35 @@ def cultivos():
     return lz
 
 
+def porton(abierto):
+    """Portón de madera de 16x24 (la base abajo). Abierto se ve plegado a un lado."""
+    lz = Lienzo(16, 24, 6)
+    if abierto:
+        lz.rect(0, 8, 3, 23, MADERA_CLA)
+        for y in (8, 15, 22):
+            lz.rect(0, y, 3, y, MADERA_OSC)
+    else:
+        lz.rect(1, 9, 14, 22, MADERA_CLA)
+        for y in (9, 15, 21):
+            lz.rect(1, y, 14, y + 1, MADERA)
+        for i in range(12):
+            lz.p(2 + i, 20 - i, MADERA_OSC)
+    lz.contorno()
+    return lz
+
+
+def letrero():
+    """Letrero de madera de 16x24 para los linderos."""
+    lz = Lienzo(16, 24, 8)
+    lz.rect(7, 12, 8, 23, MADERA)
+    lz.rect(1, 3, 14, 12, MADERA_CLA)
+    lz.rect(1, 12, 14, 12, MADERA_OSC)
+    for y in (6, 9):
+        lz.rect(3, y, 12, y, MADERA_OSC)
+    lz.contorno()
+    return lz
+
+
 def cursor():
     lz = Lienzo(16, 16)
     blanco = (255, 255, 255, 230)
@@ -816,6 +971,9 @@ def main():
     iconos().img.save(sprites / "iconos.png")
     cultivos().img.save(sprites / "cultivos.png")
     cursor().img.save(sprites / "cursor.png")
+    porton(False).img.save(sprites / "porton_cerrado.png")
+    porton(True).img.save(sprites / "porton_abierto.png")
+    letrero().img.save(sprites / "letrero.png")
     print("Arte temporal generado en", SALIDA)
 
 

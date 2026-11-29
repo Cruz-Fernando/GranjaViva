@@ -11,6 +11,7 @@ var _tween_mensaje: Tween
 @onready var _fundido: ColorRect = %Fundido
 @onready var _energia: ProgressBar = %Energia
 @onready var _mensaje: Label = %Mensaje
+@onready var _dinero: Label = %Dinero
 
 
 func _ready() -> void:
@@ -19,6 +20,8 @@ func _ready() -> void:
 	Partida.energia.cambio.connect(_al_cambiar_energia)
 	Partida.ranura_cambiada.connect(_al_cambiar_ranura)
 	EventBus.mensaje.connect(mostrar_mensaje)
+	Partida.dinero_cambiado.connect(_al_cambiar_dinero)
+	_al_cambiar_dinero(Partida.dinero)
 	_actualizar_reloj()
 	_al_cambiar_energia(Partida.energia.actual, Partida.energia.maximo)
 	_mensaje.modulate.a = 0.0
@@ -48,6 +51,10 @@ func _al_empezar_dia(_fecha_nueva: Fecha) -> void:
 func _al_cambiar_energia(actual: int, maximo: int) -> void:
 	_energia.max_value = maximo
 	_energia.value = actual
+
+
+func _al_cambiar_dinero(dinero: int) -> void:
+	_dinero.text = Partida.formatear_dinero(dinero)
 
 
 func _al_cambiar_ranura(_indice: int) -> void:
