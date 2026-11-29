@@ -160,9 +160,48 @@ La Feria ganadera es el festival central del juego: premia lo que enseña la zoo
 
 ## Mundo abierto
 
+> **Fase 0 y MVP:** por ahora cada zona es un mapa aparte y se pasa de uno a otro por puertas y caminos. Cuando haya varias zonas se unen por los bordes para que se sienta como un solo mundo.
+
 El mundo es un mapa abierto que se recorre a pie, sin pantallas de nivel: la finca, la vereda, el pueblo y la montaña están conectados por caminos. Desde el día 1 se puede ir a casi todo; solo las zonas altas esperan a que la comunidad avance.
 
-&#91;embedded content: mapa del mundo abierto · 9 zonas\]
+**Las zonas altas se abren con los Proyectos de la Junta.** Arriba está la tierra fría; abajo, el pueblo y el río.
+
+```mermaid
+flowchart TB
+  P["Páramo de los Frailejones<br/>laguna, frailejones, niebla<br/><i>abre con la Reserva</i>"]
+  N["Nacimiento de la quebrada<br/>donde nace el agua<br/>vivero y árboles nativos"]
+  B["Bosque de niebla<br/>aves, orquídeas, leña<br/><i>abre con el puente colgante</i>"]
+  C["Cueva de los Guácharos<br/>minerales para herramientas<br/>aves nocturnas, sin combate"]
+  V["Vereda Los Chorros<br/>tres cascadas, casa comunal<br/>vecinos y apiario de Lucía<br/>Tablero de la Junta"]
+  F["<b>Finca La Esperanza</b><br/>casa, lote, potrero, cafetal<br/><i>aquí empieza el juego</i>"]
+  R["Río Chitaga<br/>pesca de trucha<br/>casa de Julián"]
+  PC["Pueblo Chitaga<br/>plaza, mercado, cooperativa<br/>tienda, panadería, escuela<br/>puesto de salud animal"]
+  VC["Vega Caliente<br/>segundo pueblo, tierra caliente<br/>cacao y caña"]
+
+  P --- N --- B
+  N -- "sendero de la quebrada" --- V
+  B -- "puente colgante" --- F
+  C --- V --- F
+  V -- "camino real o chiva" --- PC
+  R --- PC
+  PC -.- VC
+
+  style F stroke:#2f7de1,stroke-width:3px
+  style VC stroke-dasharray: 5 5
+```
+
+*Línea punteada: zona para más adelante.*
+
+### Pueblo Chitaga y el río
+
+El nombre viene del municipio y el río Chitagá de Norte de Santander, pero en el juego son una **versión imaginada**: no copiamos su mapa, sus calles ni a su gente, y los diseñamos como queramos.
+
+Así lo imaginamos:
+
+- **El pueblo** está en una ladera, con calles empinadas de piedra que bajan hacia la plaza. Las casas tienen balcones de madera pintados de colores distintos, y cada familia defiende el suyo como el más bonito.
+- **La plaza** tiene una ceiba vieja en el centro, la iglesia blanca a un lado y, al frente, la tienda de Don Aurelio y la panadería La Mogolla. Los domingos se llena de toldos del mercado campesino y la chiva de Yeison se parquea en la esquina.
+- **Los huertos de durazno** cubren las lomas alrededor del pueblo. Por ellos la moneda se llama Durazno, y en Verano grande todo el pueblo huele a mermelada.
+- **El río Chitaga** baja frío y rápido desde el páramo. Un puente de piedra lo cruza a la entrada del pueblo, y río arriba vive Julián, entre pozos de trucha y piedras grandes donde las señoras lavan los domingos.
 
 Cada zona tiene su ciclo de día y noche, clima y vecinos con horario propio. Viajar rápido se gana más adelante con la chiva de Yeison (entre la vereda y el pueblo) y con una mula ensillada (dentro de la vereda).
 

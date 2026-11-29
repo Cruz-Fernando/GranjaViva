@@ -251,7 +251,7 @@ No se pasa a la siguiente fase sin cumplir su puerta. Si una fase se alarga, se 
 **Primeras dos semanas, paso a paso**
 
 - [x] Instalar Godot 4 en CachyOS y crear el repositorio `GranjaViva` en GitHub.
-- [ ] Hacer un tutorial corto de 2D en Godot (movimiento y TileMapLayer).
+- [x] Hacer un tutorial corto de 2D en Godot (movimiento y TileMapLayer).
 - [ ] Crear el autoload `TimeManager` con reloj de día y fin del día al dormir.
 - [ ] Dibujar o descargar un set CC0 de 16x16 para la finca.
 - [ ] Revisar con Diana la lista de rasgos y enfermedades del MVP.
