@@ -20,6 +20,11 @@ func esta_lista(clave: String, dia: int, dias_para_volver: int) -> bool:
 	return dia - _cosechada_el[clave] >= dias_para_volver
 
 
+## true si la planta da en esa temporada. Sin temporadas, da todo el año.
+static func da_en(temporada: Calendario.Temporada, temporadas: Array) -> bool:
+	return temporadas.is_empty() or temporada in temporadas
+
+
 ## Para el SaveManager: el estado como diccionario simple.
 func guardar() -> Dictionary:
 	return _cosechada_el.duplicate()

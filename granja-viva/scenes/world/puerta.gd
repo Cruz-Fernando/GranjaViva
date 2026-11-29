@@ -9,7 +9,13 @@ extends Area2D
 
 
 func _ready() -> void:
-	body_entered.connect(_al_entrar_cuerpo)
+	# Al llegar a un mapa, la física todavía cree que Diana está donde estaba en
+	# el mapa anterior. Si una puerta nueva cae en esas coordenadas viejas, la
+	# devolvería de una vez. Por eso la puerta espera dos cuadros de física.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if is_inside_tree():
+		body_entered.connect(_al_entrar_cuerpo)
 
 
 func _al_entrar_cuerpo(cuerpo: Node2D) -> void:

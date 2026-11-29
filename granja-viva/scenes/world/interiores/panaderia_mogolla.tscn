@@ -86,6 +86,14 @@ position = Vector2(198.0, 138.0)
 [node name="Entrada" type="Marker2D" parent="Llegadas"]
 position = Vector2(120.0, 128.0)
 
+[node name="Puntos" type="Node2D" parent="."]
+
+[node name="panaderia_mogolla_mostrador" type="Marker2D" parent="Puntos"]
+position = Vector2(160.0, 53.0)
+
+[node name="panaderia_mogolla_mesa" type="Marker2D" parent="Puntos"]
+position = Vector2(115.0, 128.0)
+
 [node name="Limites" type="StaticBody2D" parent="."]
 
 [node name="Borde0" type="CollisionShape2D" parent="Limites"]

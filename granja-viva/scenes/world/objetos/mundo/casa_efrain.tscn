@@ -6,6 +6,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(94.0, 30.0)
 
+[sub_resource type="Gradient" id="Gradient_2"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.9, 0.9, 0.88, 0.75, 0.9, 0.9, 0.88, 0)
+
 [node name="CasaEfrain" type="StaticBody2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -16,6 +20,19 @@ offset = Vector2(-52.0, -92.0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.0, -15.0)
 shape = SubResource("RectangleShape2D_1")
+
+[node name="Humo" type="CPUParticles2D" parent="."]
+position = Vector2(28.0, -92.0)
+amount = 6
+lifetime = 2.6
+direction = Vector2(0.0, -1.0)
+spread = 14.0
+gravity = Vector2(5.0, -3.0)
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_2")
 
 [node name="Aviso" parent="." instance=ExtResource("2")]
 position = Vector2(0.0, 6.0)

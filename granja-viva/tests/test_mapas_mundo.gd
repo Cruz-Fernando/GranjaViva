@@ -14,6 +14,8 @@ const MAPAS := [
 	"res://scenes/world/interiores/casa_ines.tscn",
 	"res://scenes/world/interiores/casa_lucia.tscn",
 	"res://scenes/world/interiores/casa_julian.tscn",
+	"res://scenes/world/interiores/iglesia.tscn",
+	"res://scenes/world/interiores/puesto_salud.tscn",
 ]
 
 
@@ -71,3 +73,16 @@ func _posicion_en_mapa(nodo: Node2D, mapa: Node2D) -> Vector2:
 			total += actual.position
 		actual = actual.get_parent()
 	return total
+
+
+func test_llegar_a_un_mapa_no_dispara_su_puerta_de_salida() -> void:
+	# En la iglesia, Diana entra por (120, 160). La salida del puesto de salud está
+	# justo ahí: al cambiar de mapa, la puerta nueva no debe devolverla al pueblo.
+	var main: Node = load("res://scenes/main.tscn").instantiate()
+	add_child_autofree(main)
+	await wait_physics_frames(2)
+	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/interiores/iglesia.tscn", "Entrada")
+	await wait_physics_frames(30)
+	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/interiores/puesto_salud.tscn", "Entrada")
+	await wait_physics_frames(30)
+	assert_eq(main.get_node("Mundo").get_child(0).name, &"PuestoSalud")

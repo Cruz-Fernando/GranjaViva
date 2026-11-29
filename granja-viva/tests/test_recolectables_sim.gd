@@ -34,3 +34,14 @@ func test_se_puede_guardar_y_cargar() -> void:
 	otro.cargar(registro.guardar())
 	assert_false(otro.esta_lista("rio:Berros1", 8, 2))
 	assert_true(otro.esta_lista("rio:Berros1", 9, 2))
+
+
+func test_sin_temporadas_da_todo_el_año() -> void:
+	for temporada in Calendario.Temporada.values():
+		assert_true(RecolectablesSim.da_en(temporada, []))
+
+
+func test_solo_da_en_sus_temporadas() -> void:
+	var lluvias := [Calendario.Temporada.PRIMERAS_LLUVIAS, Calendario.Temporada.SEGUNDAS_LLUVIAS]
+	assert_true(RecolectablesSim.da_en(Calendario.Temporada.PRIMERAS_LLUVIAS, lluvias))
+	assert_false(RecolectablesSim.da_en(Calendario.Temporada.VERANO_GRANDE, lluvias))

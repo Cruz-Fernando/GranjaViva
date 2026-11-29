@@ -15,6 +15,7 @@ cantidad_maxima = 2
 dias_para_volver = 2
 desaparece = true
 verbo = "recoger"
+temporadas = Array[int]([1, 2, 3])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")

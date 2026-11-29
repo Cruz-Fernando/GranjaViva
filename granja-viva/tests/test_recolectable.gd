@@ -12,6 +12,10 @@ func before_each() -> void:
 	add_child_autofree(vereda)
 
 
+func after_each() -> void:
+	TimeManager.fecha = Fecha.new()
+
+
 func _primera(prefijo: String) -> Recolectable:
 	for planta in vereda.get_node("Plantas").get_children():
 		if planta.name.begins_with(prefijo):
@@ -42,9 +46,21 @@ func test_vuelve_a_dar_despues_de_sus_dias() -> void:
 
 
 func test_la_silvestre_desaparece_al_recogerla() -> void:
+	var hierbabuena := _primera("SilvestreHierbabuena")
+	hierbabuena._cosechar()
+	assert_false(hierbabuena.get_node("Sprite2D").visible)
+
+
+func test_fuera_de_temporada_no_da() -> void:
+	# Las guascas brotan con las lluvias; el juego empieza en Verano grande.
+	TimeManager.fecha = Fecha.new(1, Calendario.Temporada.VERANO_GRANDE, 1)
 	var guascas := _primera("SilvestreGuascas")
-	guascas._cosechar()
+	guascas._actualizar()
+	assert_false(guascas.esta_lista())
 	assert_false(guascas.get_node("Sprite2D").visible)
+	TimeManager.fecha = Fecha.new(1, Calendario.Temporada.PRIMERAS_LLUVIAS, 1)
+	guascas._actualizar()
+	assert_true(guascas.esta_lista())
 
 
 func test_lo_cosechado_se_recuerda_al_volver_al_mapa() -> void:

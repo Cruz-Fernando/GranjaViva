@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/mundo/iglesia.png" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(136.0, 34.0)
@@ -17,6 +17,7 @@ offset = Vector2(-72.0, -160.0)
 position = Vector2(0.0, -17.0)
 shape = SubResource("RectangleShape2D_1")
 
-[node name="Aviso" parent="." instance=ExtResource("2")]
-position = Vector2(0.0, 6.0)
-texto = "La iglesia abre para la misa del domingo"
+[node name="Puerta" parent="." instance=ExtResource("2")]
+position = Vector2(0.0, 2.0)
+mapa_destino = "res://scenes/world/interiores/iglesia.tscn"
+punto_llegada = "Entrada"

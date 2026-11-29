@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/fauna.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/mundo/abeja.png" id="2"]
+
+[node name="Abejas" type="Node2D"]
+script = ExtResource("1")
+z_index = 2
+textura = ExtResource("2")
+cantidad = 6
+radio = 28.0
+velocidad = 24.0
+aleteo = 16.0

@@ -15,6 +15,8 @@ extends StaticBody2D
 @export_range(1, 20) var cantidad_maxima := 3
 ## Días que tarda en volver a dar después de cosecharla.
 @export_range(1, 28) var dias_para_volver := 3
+## Temporadas en que da. Vacío: todo el año. Fuera de temporada se ve sin fruta.
+@export var temporadas: Array[Calendario.Temporada] = []
 ## true para las silvestres: al recogerlas no queda nada hasta que vuelvan a salir.
 @export var desaparece := false
 ## Palabra del aviso al acercarse: "E: cosechar", "E: recoger".
@@ -46,6 +48,8 @@ func _exit_tree() -> void:
 
 
 func esta_lista() -> bool:
+	if not RecolectablesSim.da_en(TimeManager.fecha.temporada, temporadas):
+		return false
 	return registro.esta_lista(_clave(), TimeManager.fecha.dia_total(), dias_para_volver)
 
 

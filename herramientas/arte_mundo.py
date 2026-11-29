@@ -344,6 +344,22 @@ def puerta(lz, cx, base, color, osc, ancho=18, alto=40, abierta=False):
     lz.rect(cx + 2, base - alto // 2, cx + 2, base - alto // 2 + 1, AMARILLO)
 
 
+# Edificio -> x de la chimenea dentro del sprite. El humo lo pone Godot.
+CHIMENEAS = {
+    "casa_lucia": 18, "casa_efrain": 76, "casa_ruperta": 70, "casa_mateo": 16, "casa_ines": 78,
+    "panaderia_mogolla": 90, "casa_julian": 56, "quesera_ruperta": 36, "tienda_tejo": 56,
+}
+
+
+def chimenea(lz, x):
+    """Chimenea de ladrillo que sale del techo."""
+    lz.rect(x, 0, x + 7, 12, (150, 70, 50))
+    lz.rect(x, 0, x + 7, 1, (110, 50, 36))
+    for y in (4, 8):
+        lz.rect(x, y, x + 7, y, (120, 56, 40))
+    lz.rect(x + 1, 2, x + 6, 2, (60, 40, 30))
+
+
 def balcon(lz, x0, x1, y, color):
     lz.rect(x0, y + 12, x1, y + 14, MADERA_OSC)
     lz.rect(x0, y, x1, y + 1, MADERA)
@@ -362,11 +378,15 @@ def matas_colgadas(lz, xs, y):
             lz.p(mx + dx, y + dy, c)
 
 
+def edificio_con_chimenea(nombre, *args, **kwargs):
+    return edificio(*args, chimenea_x=CHIMENEAS.get(nombre), **kwargs)
+
+
 def edificio(ancho, alto_muro, pared_c, pared_osc, zocalo, zocalo_osc, *, puerta_c=AZUL_PUERTA,
              puerta_osc=AZUL_PUERTA_OSC, postigo=VERDE_PUERTA, postigo_osc=VERDE_PUERTA_OSC,
              alto_techo=36, pisos=1, color_balcon=None, letrero_txt=None, letrero_fondo=BLANCO,
              puerta_abierta=False, puerta_ancho=18, puerta_x=None, ventanas=None, flores=True,
-             techo_colores=(TEJA, TEJA_OSC, TEJA_CLA), semilla=3):
+             techo_colores=(TEJA, TEJA_OSC, TEJA_CLA), chimenea_x=None, semilla=3):
     """Edificio visto de frente con la base del muro abajo. Devuelve (lienzo, x de la puerta)."""
     alto = alto_techo + alto_muro
     lz = Lienzo(ancho, alto, semilla)
@@ -399,6 +419,8 @@ def edificio(ancho, alto_muro, pared_c, pared_osc, zocalo, zocalo_osc, *, puerta
         lz.rect(x + 1, alto_techo, x + 2, alto - 1, MADERA)
         lz.rect(x + 1, alto_techo, x + 1, alto - 1, MADERA_CLA)
     techo_teja(lz, 0, ancho - 1, alto_techo, techo_colores)
+    if chimenea_x is not None:
+        chimenea(lz, chimenea_x)
     if flores and pisos == 1:
         matas_colgadas(lz, [v + 4 for v in ventanas], alto_techo)
     lz.contorno()
@@ -436,7 +458,8 @@ def casa_julian():
     lz, cx = edificio(80, 54, MADERA_CLA, MADERA, MADERA_OSC, CONTORNO,
                       puerta_c=VERDE_PUERTA, puerta_osc=VERDE_PUERTA_OSC,
                       postigo=AZUL_PUERTA, postigo_osc=AZUL_PUERTA_OSC,
-                      alto_techo=30, ventanas=[10], flores=False, semilla=52)
+                      alto_techo=30, ventanas=[10], flores=False, chimenea_x=CHIMENEAS["casa_julian"],
+                      semilla=52)
     # Tablas verticales
     for x in range(8, 74, 6):
         lz.rect(x, 32, x, 76, MADERA)
@@ -450,24 +473,24 @@ def edificios():
     e["casa_comunal"] = edificio(144, 60, BLANCO, BLANCO_SOMBRA, VERDE_PUERTA, VERDE_PUERTA_OSC,
                                  letrero_txt="CASA COMUNAL", puerta_c=MADERA, puerta_osc=MADERA_OSC,
                                  puerta_ancho=24, ventanas=[16, 46, 82, 112], semilla=11)
-    e["casa_lucia"] = edificio(96, 56, AMARILLO_CASA, AMARILLO_CASA_OSC, MADERA, MADERA_OSC,
+    e["casa_lucia"] = edificio_con_chimenea("casa_lucia", 96, 56, AMARILLO_CASA, AMARILLO_CASA_OSC, MADERA, MADERA_OSC,
                                puerta_c=VERDE_PUERTA, puerta_osc=VERDE_PUERTA_OSC, semilla=12)
-    e["casa_efrain"] = edificio(104, 56, BAHAREQUE, BAHAREQUE_OSC, ROJO, (150, 46, 40),
+    e["casa_efrain"] = edificio_con_chimenea("casa_efrain", 104, 56, BAHAREQUE, BAHAREQUE_OSC, ROJO, (150, 46, 40),
                                 puerta_c=ROJO, puerta_osc=(150, 46, 40), semilla=13)
-    e["casa_ruperta"] = edificio(96, 56, BLANCO, BLANCO_SOMBRA, AZUL_PUERTA, AZUL_PUERTA_OSC,
+    e["casa_ruperta"] = edificio_con_chimenea("casa_ruperta", 96, 56, BLANCO, BLANCO_SOMBRA, AZUL_PUERTA, AZUL_PUERTA_OSC,
                                  puerta_c=MADERA, puerta_osc=MADERA_OSC, semilla=14)
-    e["quesera_ruperta"] = edificio(56, 48, BLANCO, BLANCO_SOMBRA, AZUL_PUERTA, AZUL_PUERTA_OSC,
+    e["quesera_ruperta"] = edificio_con_chimenea("quesera_ruperta", 56, 48, BLANCO, BLANCO_SOMBRA, AZUL_PUERTA, AZUL_PUERTA_OSC,
                                     puerta_c=MADERA, puerta_osc=MADERA_OSC, alto_techo=28,
                                     ventanas=[], flores=False, puerta_ancho=16, semilla=15)
-    e["casa_mateo"] = edificio(88, 54, BAHAREQUE, BAHAREQUE_OSC, VERDE_PUERTA, VERDE_PUERTA_OSC,
+    e["casa_mateo"] = edificio_con_chimenea("casa_mateo", 88, 54, BAHAREQUE, BAHAREQUE_OSC, VERDE_PUERTA, VERDE_PUERTA_OSC,
                                puerta_c=AZUL_PUERTA, puerta_osc=AZUL_PUERTA_OSC, flores=False, semilla=16)
-    e["casa_ines"] = edificio(104, 58, AZUL_CASA, AZUL_CASA_OSC, BLANCO, BLANCO_SOMBRA,
+    e["casa_ines"] = edificio_con_chimenea("casa_ines", 104, 58, AZUL_CASA, AZUL_CASA_OSC, BLANCO, BLANCO_SOMBRA,
                               puerta_c=BLANCO, puerta_osc=BLANCO_SOMBRA, postigo=BLANCO,
                               postigo_osc=BLANCO_SOMBRA, semilla=21)
     e["tienda_aurelio"] = edificio(120, 100, AMARILLO_CASA, AMARILLO_CASA_OSC, ROJO, (150, 46, 40),
                                    pisos=2, color_balcon=VERDE_PUERTA, letrero_txt="TIENDA",
                                    puerta_abierta=True, puerta_ancho=24, semilla=22)
-    e["panaderia_mogolla"] = edificio(120, 100, SALMON, SALMON_OSC, MADERA, MADERA_OSC,
+    e["panaderia_mogolla"] = edificio_con_chimenea("panaderia_mogolla", 120, 100, SALMON, SALMON_OSC, MADERA, MADERA_OSC,
                                       pisos=2, color_balcon=AZUL_PUERTA, letrero_txt="LA MOGOLLA",
                                       letrero_fondo=(250, 236, 200), puerta_abierta=True,
                                       puerta_ancho=24, semilla=23)
@@ -483,7 +506,7 @@ def edificios():
                                 puerta_ancho=24, semilla=27)
     e["casa_yeison"] = edificio(72, 52, SALMON, SALMON_OSC, AZUL_PUERTA, AZUL_PUERTA_OSC,
                                 ventanas=[10], flores=False, semilla=28)
-    e["tienda_tejo"] = edificio(80, 52, AMARILLO_CASA, AMARILLO_CASA_OSC, VERDE_PUERTA, VERDE_PUERTA_OSC,
+    e["tienda_tejo"] = edificio_con_chimenea("tienda_tejo", 80, 52, AMARILLO_CASA, AMARILLO_CASA_OSC, VERDE_PUERTA, VERDE_PUERTA_OSC,
                                 letrero_txt="TEJO", puerta_abierta=True, ventanas=[8], flores=False, semilla=29)
     colores = ((ROJO, BLANCO), (VERDE_PUERTA, AMARILLO_CASA), (AZUL_PUERTA, SALMON))
     for i, (bal, muro) in enumerate(colores):
@@ -617,7 +640,11 @@ def silvestre(tipo, semilla):
 
 # ---------------------------------------------------------------- decorado
 def cascadas():
-    """Peña de 192x112 con tres chorros que caen a un pozo."""
+    """Peña con tres chorros: tira de 3 cuadros de 192x112 para animar el agua."""
+    return tira([cascadas_cuadro(f) for f in range(3)])
+
+
+def cascadas_cuadro(fase):
     lz = Lienzo(192, 112, 71)
     for y in range(0, 96):
         for x in range(192):
@@ -639,17 +666,18 @@ def cascadas():
         ancho = 14 if cx == 96 else 10
         for y in range(4, 100):
             for x in range(cx - ancho // 2, cx + ancho // 2):
-                c = ESPUMA if (x + y // 3) % 5 == 0 else AGUA_CLA if (x + y // 2) % 3 else (170, 210, 236)
+                yy = y - fase * 3
+                c = ESPUMA if (x + yy // 3) % 5 == 0 else AGUA_CLA if (x + yy // 2) % 3 else (170, 210, 236)
                 lz.p(x, y, c)
     # Pozo al pie de la peña
     for y in range(92, 112):
         for x in range(8, 184):
             if ((x - 96) / 90) ** 2 + ((y - 100) / 14) ** 2 <= 1:
-                lz.p(x, y, AGUA if (x + y) % 9 else AGUA_CLA)
+                lz.p(x, y, AGUA if (x + y + fase * 3) % 9 else AGUA_CLA)
     for cx in (40, 96, 152):
-        for dx in range(-9, 10):
+        for dx in range(-9 - fase, 10 + fase):
             lz.p(cx + dx, 96 + (abs(dx) // 4), ESPUMA)
-            lz.p(cx + dx // 2, 98, ESPUMA)
+            lz.p(cx + dx // 2, 98 + fase % 2, ESPUMA)
     lz.contorno()
     return lz
 
@@ -843,6 +871,38 @@ def bocin_tejo():
     return lz
 
 
+def mariposa(color, borde):
+    """Tira de 2 cuadros de 8x8: alas abiertas y cerradas."""
+    cuadros = []
+    for f in range(2):
+        lz = Lienzo(8, 8, 120)
+        if f == 0:
+            for x, y in ((1, 2), (2, 2), (1, 3), (2, 3), (5, 2), (6, 2), (5, 3), (6, 3), (2, 5), (5, 5)):
+                lz.p(x, y, color)
+            for x, y in ((1, 1), (6, 1), (1, 5), (6, 5)):
+                lz.p(x, y, borde)
+        else:
+            for x, y in ((2, 2), (2, 3), (5, 2), (5, 3)):
+                lz.p(x, y, color)
+        lz.rect(3, 2, 4, 5, (40, 30, 30))
+        cuadros.append(lz)
+    return tira(cuadros)
+
+
+def abeja():
+    cuadros = []
+    for f in range(2):
+        lz = Lienzo(8, 8, 121)
+        lz.rect(2, 3, 5, 5, AMARILLO)
+        lz.rect(3, 3, 3, 5, (40, 30, 30))
+        lz.rect(5, 3, 5, 5, (40, 30, 30))
+        alas = ((2, 1), (3, 2), (5, 1), (4, 2)) if f == 0 else ((2, 2), (5, 2))
+        for x, y in alas:
+            lz.p(x, y, (230, 240, 250))
+        cuadros.append(lz)
+    return tira(cuadros)
+
+
 # ---------------------------------------------------------------- muebles
 def mostrador():
     lz = Lienzo(64, 32, 91)
@@ -958,6 +1018,53 @@ def estufa_lena():
     lz.rect(4, 2, 13, 9, NEGRO_SUAVE)
     lz.rect(5, 1, 12, 2, (70, 70, 80))
     lz.rect(18, 4, 27, 9, (150, 110, 70))
+    lz.contorno()
+    return lz
+
+
+def mesa_con(dibujo):
+    """Mesa de 32x24 con algo encima."""
+    lz = Lienzo(32, 24, 97)
+    lz.rect(1, 8, 30, 15, MADERA_CLA)
+    lz.rect(1, 16, 30, 17, MADERA_OSC)
+    for x in (2, 27):
+        lz.rect(x, 17, x + 2, 23, MADERA_OSC)
+    dibujo(lz)
+    lz.contorno()
+    return lz
+
+
+def _radio(lz):
+    lz.rect(4, 2, 17, 11, NEGRO_SUAVE)
+    lz.rect(5, 3, 10, 9, (90, 90, 100))
+    for y in (4, 6, 8):
+        lz.rect(6, y, 9, y, (60, 60, 70))
+    lz.rect(12, 4, 15, 5, ROJO)
+    lz.rect(13, 7, 14, 9, AMARILLO)
+    lz.rect(22, 3, 23, 11, (90, 90, 100))
+    lz.rect(21, 0, 24, 3, NEGRO_SUAVE)
+
+
+def _equipos(lz):
+    lz.rect(3, 0, 16, 9, NEGRO_SUAVE)
+    lz.rect(4, 1, 15, 8, (60, 120, 170))
+    lz.rect(5, 2, 9, 2, (150, 200, 230))
+    lz.rect(8, 10, 11, 11, NEGRO_SUAVE)
+    lz.rect(19, 6, 28, 10, BLANCO_SOMBRA)
+    for x in (20, 24, 27):
+        lz.rect(x, 2, x, 6, NEGRO_SUAVE)
+    lz.p(21, 8, VERDE_PUERTA)
+    lz.p(23, 8, VERDE_PUERTA)
+
+
+def camilla():
+    lz = Lienzo(48, 24, 98)
+    lz.rect(1, 6, 46, 13, (220, 226, 232))
+    lz.rect(1, 6, 46, 7, BLANCO)
+    lz.rect(1, 14, 46, 15, (140, 150, 160))
+    for x in (3, 42):
+        lz.rect(x, 15, x + 2, 23, (140, 150, 160))
+    lz.rect(36, 3, 46, 7, (200, 230, 240))
     lz.contorno()
     return lz
 
@@ -1117,6 +1224,9 @@ def main():
         "horno_barro": horno_barro(), "vitrina_pan": vitrina_pan(), "mesa_larga": mesa_larga(),
         "silla": silla(), "tablero_corcho": tablero_corcho(), "estufa_lena": estufa_lena(),
         "cuadro_virgen": cuadro_virgen(),
+        "radio_cabina": mesa_con(_radio), "equipos_antena": mesa_con(_equipos), "camilla": camilla(),
+        "mariposa_amarilla": mariposa(AMARILLO, NARANJA), "mariposa_azul": mariposa((80, 140, 230), (40, 70, 160)),
+        "mariposa_blanca": mariposa(BLANCO, BLANCO_SOMBRA), "abeja": abeja(),
     }
     for nombre, lz in otros.items():
         lz.img.save(SPRITES / f"{nombre}.png")

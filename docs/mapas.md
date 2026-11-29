@@ -22,7 +22,9 @@ Las salidas cerradas se ven en el mapa (un derrumbe en el sendero, una reja en l
 Montaña verde con cercas de guadua y caminos de tierra. Es el corazón de la vecindad.
 
 - **Las tres cascadas** al norte, cayendo de una peña a un pozo. De ahí sale la quebrada que cruza la vereda.
-- **Casa comunal** con el **Tablero de la Junta** afuera. Se puede entrar: sillas, mesa de reuniones y el tablero de los convites.
+- **Casa comunal** con el **Tablero de la Junta** afuera. Se puede entrar: sillas, mesa de reuniones, el tablero de los convites, la cabina de la **radio comunitaria** y los equipos de la antena de Fernando.
+- **Parada de la chiva** junto a la casa comunal, con banca, letrero y farol.
+- **Potrero de Don Efraín** en la loma, detrás de su casa, con cerca de guadua.
 - **Apiario de Lucía**: su casa (se entra) y colmenas en fila junto a un jardín de flores.
 - Casas de Don Efraín, Doña Ruperta (con su **quesera** al lado) y Mateo, por ahora solo por fuera.
 - Junto a la casa de Mateo, un **lote cercado vacío** reservado para la porqueriza del final de su arco.
@@ -34,9 +36,9 @@ Montaña verde con cercas de guadua y caminos de tierra. Es el corazón de la ve
 En una ladera, con calles empedradas que bajan a la plaza.
 
 - **Plaza** con la ceiba vieja en el centro, bancas y faroles.
-- **Iglesia blanca** a un lado. Junto a ella, la **casa azul de la abuela Inés** (se entra).
+- **Iglesia blanca** a un lado (se entra: bancas, altar y la Virgen). Junto a ella, la **casa azul de la abuela Inés** (se entra).
 - Frente a la iglesia: **tienda de Don Aurelio** y **panadería La Mogolla** (se entra a las dos; la tienda compra y vende).
-- **Escuela** con la **casa de la profe Marleny** al lado, **puesto de salud animal** (la Dra. Camila vive en el segundo piso) y **cooperativa**, por fuera por ahora.
+- **Escuela** con la **casa de la profe Marleny** al lado y **cooperativa**, por fuera por ahora. **Puesto de salud animal** (se entra: camilla, estante de remedios y escritorio; la Dra. Camila vive en el segundo piso).
 - Casas con balcones de madera de colores. La tienda y la panadería tienen segundo piso con cuartos (ahí viven Fernando y el Ing. Saldaña).
 - La **chiva de Yeison** en su parada, con la **casa de Yeison** al lado, y los toldos del mercado en la plaza.
 - **Cancha de tejo** de arcilla con su tiendita, al occidente del pueblo.
@@ -63,7 +65,25 @@ El río baja frío y rápido desde el páramo, de norte a sur.
 | Puertas cerradas y caminos tapados | Al acercarse sale un aviso que explica por qué no se puede pasar |
 | Tienda | Por ahora el mostrador solo muestra un aviso; la compra y venta está pendiente |
 
-Los lugares que propuso el diseño de personajes (quesera, cancha de tejo, casas de Yeison y Marleny, cerro de la antena, lote de la porqueriza) están puestos de forma provisional hasta que se aprueben.
+## Entorno vivo
+
+- Las cascadas tienen el agua en movimiento.
+- Los faroles del pueblo y de la vereda se prenden a las 6:30 p. m. y se apagan a las 6:30 a. m.
+- Las casas con fogón (Lucía, Efraín, Ruperta y su quesera, Mateo, Inés, Julián, la panadería y la tienda del tejo) echan humo por la chimenea.
+- Hay mariposas de día en los jardines y abejas alrededor de las colmenas de Lucía.
+
+## Puntos para los personajes
+
+Cada mapa tiene un nodo `Puntos` con Marker2D donde se paran los personajes según su horario (ver `docs/personajes/`).
+
+| Mapa | Puntos |
+| --- | --- |
+| Vereda | parada_vereda, tablero_junta, cascadas_pozo, colmenas, loma_efrain, cerro_antena, casa_mateo_puerta |
+| Pueblo | plaza_banca_ceiba, plaza_ceiba, mercado_pan, mercado_miel, mercado_trucha, tienda_aurelio_puerta_atras, parada_chiva, cancha_tejo_lanzamiento |
+| Río | pozos_trucha_orilla, piedras_lavar, casa_julian_puerta |
+| Interiores | tienda_aurelio_mostrador, panaderia_mogolla_mostrador, panaderia_mogolla_mesa, casa_comunal_radio, casa_comunal_equipos, iglesia_banca, puesto_salud_mesa |
+
+Las puertas de los edificios y las llegadas (`Llegadas/Salida...`) también sirven como puntos de las rutas.
 
 ## Qué se recoge
 
@@ -71,10 +91,11 @@ Los lugares que propuso el diseño de personajes (quesera, cancha de tejo, casas
 | --- | --- | --- |
 | Mora de Castilla | Arbustos en la vereda, el pueblo y el río | 3 días |
 | Uchuva | Arbustos junto al apiario y en los huertos | 3 días |
-| Guayaba | Guayabos en la vereda | 4 días |
+| Guayaba | Guayabos en la vereda, solo en lluvias | 4 días |
 | Tomate de árbol | Cerca de la casa de Ruperta | 4 días |
-| Durazno | Huertos del pueblo | 5 días |
-| Guascas y hierbabuena | Silvestres en el pasto de la vereda | 2 días |
+| Durazno | Huertos del pueblo, solo en Verano grande y Veranillo | 5 días |
+| Guascas | Silvestres en la vereda; brotan desde las primeras lluvias hasta el fin del año | 2 días |
+| Hierbabuena | Silvestre en el pasto de la vereda | 2 días |
 | Berros | Silvestres en la orilla del río | 2 días |
 | Trucha y capitán | Pozos de trucha del río | Siempre |
 
@@ -95,5 +116,5 @@ python3 herramientas/generar_mapas.py /tmp/vistas   # escenas y vistas previas e
 
 - Tienda de Don Aurelio: el mapa ya tiene el mostrador; la compra y venta la hace el trabajo de la Fase 1, no el de mapas.
 - [ ] Caña de pesca como premio de la misión de Julián (`requiere_cana` en PuntoPesca).
-- [ ] Temporadas: que la mora, el durazno y los demás den solo en su época.
-- [ ] Interiores de la escuela, el puesto de salud, la iglesia y la quesera.
+- [ ] Revisar con Diana las temporadas de cada fruta (ahora son una aproximación).
+- [ ] Interiores de la escuela y la quesera.

@@ -9,26 +9,29 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/toldo_verde.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/toldo_azul.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_1.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_2.tscn" id="11"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/iglesia.tscn" id="12"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_ines.tscn" id="13"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/tienda_aurelio.tscn" id="14"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/panaderia_mogolla.tscn" id="15"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/escuela.tscn" id="16"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_marleny.tscn" id="17"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/cooperativa.tscn" id="18"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/puesto_salud.tscn" id="19"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_3.tscn" id="20"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/chiva.tscn" id="21"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_yeison.tscn" id="22"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/tienda_tejo.tscn" id="23"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/bocin_tejo.tscn" id="24"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbol_durazno.tscn" id="25"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_mora.tscn" id="26"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_uchuva.tscn" id="27"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/arbol.tscn" id="28"]
-[ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="29"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_amarillas.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_blancas.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_azules.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_1.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_2.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/iglesia.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_ines.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/tienda_aurelio.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/panaderia_mogolla.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/escuela.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_marleny.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/cooperativa.tscn" id="21"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/puesto_salud.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_balcon_3.tscn" id="23"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/chiva.tscn" id="24"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/casa_yeison.tscn" id="25"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/tienda_tejo.tscn" id="26"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/bocin_tejo.tscn" id="27"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbol_durazno.tscn" id="28"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_mora.tscn" id="29"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_uchuva.tscn" id="30"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/arbol.tscn" id="31"]
+[ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="32"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(48.0, 8.0)
@@ -77,6 +80,9 @@ y_sort_enabled = true
 [node name="Avisos" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="Fauna" type="Node2D" parent="."]
+y_sort_enabled = true
+
 [node name="Edificios" type="Node2D" parent="."]
 y_sort_enabled = true
 
@@ -123,183 +129,195 @@ position = Vector2(648.0, 490.0)
 position = Vector2(464.0, 499.0)
 texto = "Los domingos hay mercado campesino en la plaza"
 
-[node name="CasaBalcon1" parent="Edificios" instance=ExtResource("10")]
+[node name="MariposasAmarillas" parent="Fauna" instance=ExtResource("10")]
+position = Vector2(736.0, 96.0)
+
+[node name="MariposasBlancas" parent="Fauna" instance=ExtResource("11")]
+position = Vector2(128.0, 320.0)
+
+[node name="MariposasAzules" parent="Fauna" instance=ExtResource("12")]
+position = Vector2(800.0, 480.0)
+
+[node name="CasaBalcon1" parent="Edificios" instance=ExtResource("13")]
 position = Vector2(304.0, 240.0)
 
-[node name="CasaBalcon2" parent="Edificios" instance=ExtResource("11")]
+[node name="CasaBalcon2" parent="Edificios" instance=ExtResource("14")]
 position = Vector2(400.0, 240.0)
 
-[node name="Iglesia" parent="Edificios" instance=ExtResource("12")]
+[node name="Iglesia" parent="Edificios" instance=ExtResource("15")]
 position = Vector2(528.0, 240.0)
 
-[node name="CasaInes" parent="Edificios" instance=ExtResource("13")]
+[node name="CasaInes" parent="Edificios" instance=ExtResource("16")]
 position = Vector2(672.0, 240.0)
 
-[node name="TiendaAurelio" parent="Edificios" instance=ExtResource("14")]
+[node name="TiendaAurelio" parent="Edificios" instance=ExtResource("17")]
 position = Vector2(288.0, 416.0)
 
-[node name="PanaderiaMogolla" parent="Edificios" instance=ExtResource("15")]
+[node name="PanaderiaMogolla" parent="Edificios" instance=ExtResource("18")]
 position = Vector2(784.0, 416.0)
 
-[node name="Escuela" parent="Edificios" instance=ExtResource("16")]
+[node name="Escuela" parent="Edificios" instance=ExtResource("19")]
 position = Vector2(320.0, 672.0)
 
-[node name="CasaMarleny" parent="Edificios" instance=ExtResource("17")]
+[node name="CasaMarleny" parent="Edificios" instance=ExtResource("20")]
 position = Vector2(456.0, 672.0)
 
-[node name="Cooperativa" parent="Edificios" instance=ExtResource("18")]
+[node name="Cooperativa" parent="Edificios" instance=ExtResource("21")]
 position = Vector2(576.0, 672.0)
 
-[node name="PuestoSalud" parent="Edificios" instance=ExtResource("19")]
+[node name="PuestoSalud" parent="Edificios" instance=ExtResource("22")]
 position = Vector2(736.0, 672.0)
 
-[node name="CasaBalcon3" parent="Edificios" instance=ExtResource("20")]
+[node name="CasaBalcon3" parent="Edificios" instance=ExtResource("23")]
 position = Vector2(848.0, 672.0)
 
-[node name="Chiva" parent="Decorado" instance=ExtResource("21")]
+[node name="Chiva" parent="Decorado" instance=ExtResource("24")]
 position = Vector2(104.0, 122.0)
 
 [node name="Aviso2" parent="Avisos" instance=ExtResource("9")]
 position = Vector2(104.0, 134.0)
 texto = "La chiva de Yeison sale para la vereda en la mañana"
 
-[node name="CasaYeison" parent="Edificios" instance=ExtResource("22")]
+[node name="CasaYeison" parent="Edificios" instance=ExtResource("25")]
 position = Vector2(96.0, 240.0)
 
-[node name="TiendaTejo" parent="Edificios" instance=ExtResource("23")]
+[node name="TiendaTejo" parent="Edificios" instance=ExtResource("26")]
 position = Vector2(104.0, 384.0)
 
-[node name="BocinNorte" parent="Decorado" instance=ExtResource("24")]
+[node name="BocinNorte" parent="Decorado" instance=ExtResource("27")]
 position = Vector2(104.0, 458.0)
 
-[node name="BocinSur" parent="Decorado" instance=ExtResource("24")]
+[node name="BocinSur" parent="Decorado" instance=ExtResource("27")]
 position = Vector2(104.0, 643.0)
 
 [node name="Banca4" parent="Decorado" instance=ExtResource("5")]
 position = Vector2(154.0, 534.0)
 
-[node name="ArbolDurazno" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(760.0, 78.0)
 
-[node name="ArbolDurazno2" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno2" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(808.0, 78.0)
 
-[node name="ArbolDurazno3" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno3" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(856.0, 78.0)
 
-[node name="ArbolDurazno4" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno4" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(771.0, 134.0)
 
-[node name="ArbolDurazno5" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno5" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(819.0, 134.0)
 
-[node name="ArbolDurazno6" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno6" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(867.0, 134.0)
 
-[node name="ArbolDurazno7" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno7" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(760.0, 190.0)
 
-[node name="ArbolDurazno8" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno8" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(808.0, 190.0)
 
-[node name="ArbolDurazno9" parent="Plantas" instance=ExtResource("25")]
+[node name="ArbolDurazno9" parent="Plantas" instance=ExtResource("28")]
 position = Vector2(856.0, 190.0)
 
 [node name="Aviso3" parent="Avisos" instance=ExtResource("9")]
 position = Vector2(736.0, 214.0)
 texto = "Huertos de durazno de Pueblo Chitaga"
 
-[node name="ArbustoMora" parent="Plantas" instance=ExtResource("26")]
+[node name="ArbustoMora" parent="Plantas" instance=ExtResource("29")]
 position = Vector2(24.0, 302.0)
 
-[node name="ArbustoMora2" parent="Plantas" instance=ExtResource("26")]
+[node name="ArbustoMora2" parent="Plantas" instance=ExtResource("29")]
 position = Vector2(40.0, 302.0)
 
-[node name="ArbustoMora3" parent="Plantas" instance=ExtResource("26")]
+[node name="ArbustoMora3" parent="Plantas" instance=ExtResource("29")]
 position = Vector2(24.0, 670.0)
 
-[node name="ArbustoMora4" parent="Plantas" instance=ExtResource("26")]
+[node name="ArbustoMora4" parent="Plantas" instance=ExtResource("29")]
 position = Vector2(40.0, 670.0)
 
-[node name="ArbustoUchuva" parent="Plantas" instance=ExtResource("27")]
+[node name="ArbustoUchuva" parent="Plantas" instance=ExtResource("30")]
 position = Vector2(728.0, 78.0)
 
-[node name="ArbustoUchuva2" parent="Plantas" instance=ExtResource("27")]
+[node name="ArbustoUchuva2" parent="Plantas" instance=ExtResource("30")]
 position = Vector2(728.0, 110.0)
 
-[node name="Arbol" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(296.0, 30.0)
 tipo = 2
 
-[node name="Arbol2" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol2" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(600.0, 14.0)
 tipo = 1
 
-[node name="Arbol3" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol3" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(376.0, 14.0)
 tipo = 1
 
-[node name="Arbol4" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol4" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(504.0, 14.0)
 tipo = 2
 
-[node name="Arbol5" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol5" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(440.0, 30.0)
 tipo = 1
 
-[node name="Arbol6" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol6" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(696.0, 14.0)
 tipo = 1
 
-[node name="Arbol7" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol7" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(648.0, 30.0)
 tipo = 1
 
-[node name="Arbol8" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol8" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(552.0, 46.0)
 tipo = 1
 
-[node name="Arbol9" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol9" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(152.0, 30.0)
 tipo = 1
 
-[node name="Arbol10" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol10" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(72.0, 46.0)
 tipo = 1
 
-[node name="Arbol11" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol11" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(24.0, 14.0)
 tipo = 2
 
-[node name="Arbol12" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol12" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(8.0, 622.0)
 tipo = 1
 
-[node name="Arbol13" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol13" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(8.0, 462.0)
 tipo = 1
 
-[node name="Arbol14" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol14" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(8.0, 350.0)
 tipo = 1
 
-[node name="Arbol15" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol15" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(8.0, 526.0)
 tipo = 1
 
-[node name="Arbol16" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol16" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(776.0, 14.0)
 tipo = 1
 
-[node name="Arbol17" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol17" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(904.0, 206.0)
 tipo = 1
 
-[node name="Arbol18" parent="Arboles" instance=ExtResource("28")]
+[node name="Arbol18" parent="Arboles" instance=ExtResource("31")]
 position = Vector2(904.0, 46.0)
 tipo = 1
 
 [node name="Llegadas" type="Node2D" parent="."]
+
+[node name="SalidaIglesia" type="Marker2D" parent="Llegadas"]
+position = Vector2(528.0, 264.0)
 
 [node name="SalidaCasaInes" type="Marker2D" parent="Llegadas"]
 position = Vector2(672.0, 264.0)
@@ -310,15 +328,44 @@ position = Vector2(288.0, 440.0)
 [node name="SalidaPanaderiaMogolla" type="Marker2D" parent="Llegadas"]
 position = Vector2(784.0, 440.0)
 
+[node name="SalidaPuestoSalud" type="Marker2D" parent="Llegadas"]
+position = Vector2(736.0, 696.0)
+
 [node name="DesdeVereda" type="Marker2D" parent="Llegadas"]
 position = Vector2(208.0, 32.0)
 
 [node name="DesdeRio" type="Marker2D" parent="Llegadas"]
 position = Vector2(1000.0, 32.0)
 
+[node name="Puntos" type="Node2D" parent="."]
+
+[node name="plaza_banca_ceiba" type="Marker2D" parent="Puntos"]
+position = Vector2(448.0, 400.0)
+
+[node name="plaza_ceiba" type="Marker2D" parent="Puntos"]
+position = Vector2(528.0, 416.0)
+
+[node name="mercado_pan" type="Marker2D" parent="Puntos"]
+position = Vector2(408.0, 501.0)
+
+[node name="mercado_miel" type="Marker2D" parent="Puntos"]
+position = Vector2(464.0, 501.0)
+
+[node name="mercado_trucha" type="Marker2D" parent="Puntos"]
+position = Vector2(648.0, 501.0)
+
+[node name="tienda_aurelio_puerta_atras" type="Marker2D" parent="Puntos"]
+position = Vector2(288.0, 264.0)
+
+[node name="parada_chiva" type="Marker2D" parent="Puntos"]
+position = Vector2(168.0, 120.0)
+
+[node name="cancha_tejo_lanzamiento" type="Marker2D" parent="Puntos"]
+position = Vector2(104.0, 592.0)
+
 [node name="Salidas" type="Node2D" parent="."]
 
-[node name="HaciaVereda" parent="Salidas" instance=ExtResource("29")]
+[node name="HaciaVereda" parent="Salidas" instance=ExtResource("32")]
 position = Vector2(208.0, 4.0)
 mapa_destino = "res://scenes/world/vereda.tscn"
 punto_llegada = "DesdePueblo"
@@ -326,7 +373,7 @@ punto_llegada = "DesdePueblo"
 [node name="CollisionShape2D" parent="Salidas/HaciaVereda" index="0"]
 shape = SubResource("RectangleShape2D_1")
 
-[node name="HaciaRio" parent="Salidas" instance=ExtResource("29")]
+[node name="HaciaRio" parent="Salidas" instance=ExtResource("32")]
 position = Vector2(1000.0, 4.0)
 mapa_destino = "res://scenes/world/rio.tscn"
 punto_llegada = "DesdePueblo"

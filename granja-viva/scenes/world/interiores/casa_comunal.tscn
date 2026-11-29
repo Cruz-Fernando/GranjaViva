@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/silla.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/matera_decorado.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/radio_cabina.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/equipos_antena.tscn" id="10"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(16.0, 208.0)
@@ -102,15 +104,33 @@ position = Vector2(144.0, 48.0)
 texto = "Tablero de los convites de la Junta"
 
 [node name="MateraDecorado" parent="Muebles" instance=ExtResource("8")]
-position = Vector2(26.0, 64.0)
+position = Vector2(26.0, 154.0)
 
 [node name="MateraDecorado2" parent="Muebles" instance=ExtResource("8")]
-position = Vector2(262.0, 64.0)
+position = Vector2(262.0, 154.0)
+
+[node name="RadioCabina" parent="Muebles" instance=ExtResource("9")]
+position = Vector2(240.0, 58.0)
+
+[node name="Aviso2" parent="Avisos" instance=ExtResource("7")]
+position = Vector2(240.0, 70.0)
+texto = "Radio comunitaria Los Chorros"
+
+[node name="EquiposAntena" parent="Muebles" instance=ExtResource("10")]
+position = Vector2(48.0, 58.0)
 
 [node name="Llegadas" type="Node2D" parent="."]
 
 [node name="Entrada" type="Marker2D" parent="Llegadas"]
 position = Vector2(152.0, 144.0)
+
+[node name="Puntos" type="Node2D" parent="."]
+
+[node name="casa_comunal_radio" type="Marker2D" parent="Puntos"]
+position = Vector2(240.0, 74.0)
+
+[node name="casa_comunal_equipos" type="Marker2D" parent="Puntos"]
+position = Vector2(48.0, 74.0)
 
 [node name="Limites" type="StaticBody2D" parent="."]
 

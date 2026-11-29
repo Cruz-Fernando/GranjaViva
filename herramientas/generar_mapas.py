@@ -22,6 +22,9 @@ from pathlib import Path
 
 from PIL import Image
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from arte_mundo import CHIMENEAS  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent / "granja-viva"
 MUNDO = RAIZ / "scenes" / "world"
 T = 16
@@ -151,8 +154,9 @@ def tam_png(nombre):
         return im.size
 
 
-def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1):
-    """Objeto con sprite y colisión en la base. base=(ancho, alto) o None para no chocar."""
+def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1, script=None, fps=None, extra=None):
+    """Objeto con sprite y colisión en la base. base=(ancho, alto) o None para no chocar.
+    fps anima la tira de cuadros; extra(e) agrega nodos propios del objeto."""
     textura = textura or SPR + f"{nombre}.png"
     ruta_png = RAIZ / textura.replace("res://", "")
     with Image.open(ruta_png) as im:
@@ -160,17 +164,35 @@ def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1):
     ancho //= cuadros
     clase = "".join(p.capitalize() for p in nombre.split("_"))
     e = Escena(clase, "StaticBody2D")
-    sprite = dict(texture=e.recurso("Texture2D", textura), centered=False, offset=(-ancho / 2, -float(alto)))
+    if script:
+        e.nodos[0][5]["script"] = e.recurso("Script", script)
+    sprite = {}
+    if fps:
+        sprite["script"] = e.recurso("Script", "res://scenes/world/objetos/animado.gd")
+    sprite.update(texture=e.recurso("Texture2D", textura), centered=False, offset=(-ancho / 2, -float(alto)))
     if cuadros > 1:
         sprite["hframes"] = cuadros
+    if fps:
+        sprite["cuadros_por_segundo"] = float(fps)
     e.nodo("Sprite2D", "Sprite2D", **sprite)
     if base:
         y = -base[1] / 2 if base_y is None else base_y
         e.nodo("CollisionShape2D", "CollisionShape2D", position=(0.0, float(y)), shape=e.rect(*base))
+    if extra:
+        extra(e)
     ruta = f"res://scenes/world/objetos/mundo/{nombre}.tscn"
     e.guardar(RAIZ / ruta.replace("res://", ""))
     CATALOGO[nombre] = dict(textura=ruta_png, ancho=ancho, alto=alto, ruta=ruta)
     return ruta
+
+
+def luz_farol(e):
+    degradado = e.sub("Gradient", offsets=Crudo("PackedFloat32Array(0, 1)"),
+                      colors=Crudo("PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)"))
+    textura = e.sub("GradientTexture2D", gradient=degradado, fill=1, fill_from=(0.5, 0.5), fill_to=(1.0, 0.5),
+                    width=160, height=160)
+    e.nodo("Luz", "PointLight2D", position=(0.0, -34.0), color=Crudo("Color(1, 0.82, 0.55, 1)"), energy=0.9,
+           texture=textura, enabled=False)
 
 
 PUERTAS = {}  # edificio -> x de la puerta dentro del sprite (de arte_mundo.py)
@@ -186,6 +208,13 @@ def escena_edificio(nombre, puerta_x, interior=None, aviso=None, base=None):
            offset=(-ancho / 2, -float(alto)))
     base = base or (ancho - 10, 30)
     e.nodo("CollisionShape2D", "CollisionShape2D", position=(0.0, -base[1] / 2), shape=e.rect(*base))
+    if nombre in CHIMENEAS:
+        rampa = e.sub("Gradient", offsets=Crudo("PackedFloat32Array(0, 1)"),
+                      colors=Crudo("PackedColorArray(0.9, 0.9, 0.88, 0.75, 0.9, 0.9, 0.88, 0)"))
+        e.nodo("Humo", "CPUParticles2D", position=(CHIMENEAS[nombre] + 4 - ancho / 2, -float(alto)),
+               amount=6, lifetime=2.6, direction=(0.0, -1.0), spread=14.0, gravity=(5.0, -3.0),
+               initial_velocity_min=5.0, initial_velocity_max=9.0, scale_amount_min=2.0,
+               scale_amount_max=4.0, color_ramp=rampa)
     dx = float(puerta_x - ancho // 2)
     if interior:
         e.nodo("Puerta", None, instancia=e.recurso("PackedScene", "res://scenes/world/puerta.tscn"),
@@ -201,8 +230,9 @@ def escena_edificio(nombre, puerta_x, interior=None, aviso=None, base=None):
     return ruta
 
 
+# Temporadas: 0 Verano grande, 1 Primeras lluvias, 2 Veranillo, 3 Segundas lluvias
 def escena_recolectable(nombre, textura, item, nombre_item, minimo, maximo, dias,
-                        base=None, alcance=(36, 36), desaparece=False, verbo="cosechar"):
+                        base=None, alcance=(36, 36), desaparece=False, verbo="cosechar", temporadas=()):
     ruta_png = RAIZ / textura.replace("res://", "")
     with Image.open(ruta_png) as im:
         ancho, alto = im.size
@@ -212,6 +242,8 @@ def escena_recolectable(nombre, textura, item, nombre_item, minimo, maximo, dias
     e.nodos[0][5]["script"] = e.recurso("Script", "res://scenes/world/objetos/recolectable.gd")
     e.nodos[0][5].update(item_id=Nombre(item), nombre_item=nombre_item, cantidad_minima=minimo,
                          cantidad_maxima=maximo, dias_para_volver=dias, desaparece=desaparece, verbo=verbo)
+    if temporadas:
+        e.nodos[0][5]["temporadas"] = Crudo("Array[int]([%s])" % ", ".join(str(t) for t in temporadas))
     e.nodo("Sprite2D", "Sprite2D", texture=e.recurso("Texture2D", textura), centered=False,
            offset=(-ancho / 2, -float(alto)), hframes=2)
     if base:
@@ -271,14 +303,14 @@ def crear_objetos():
         ("panaderia_mogolla", 60, True, None),
         ("escuela", 80, False, "Escuela de Pueblo Chitaga. Hoy no hay clase"),
         ("casa_marleny", 36, False, "Casa de la profe Marleny"),
-        ("puesto_salud", 56, False, "Puesto de salud animal de la Dra. Camila"),
+        ("puesto_salud", 56, True, None),
         ("cooperativa", 64, False, "La cooperativa todavía no abre"),
         ("casa_yeison", 36, False, "Casa de Yeison"),
         ("tienda_tejo", 40, False, "Cancha de tejo. Se juega los viernes por la noche"),
         ("casa_balcon_1", 48, False, "Una casa del pueblo"),
         ("casa_balcon_2", 48, False, "Una casa del pueblo"),
         ("casa_balcon_3", 48, False, "Una casa del pueblo"),
-        ("iglesia", 72, False, "La iglesia abre para la misa del domingo"),
+        ("iglesia", 72, True, None),
         ("casa_julian", 40, True, None),
     ]
     for nombre, px, interior, aviso in edificios:
@@ -296,23 +328,47 @@ def crear_objetos():
         "vitrina_pan": ((48, 18), None), "mesa_larga": ((76, 14), None), "silla": ((12, 6), None),
         "estufa_lena": ((32, 14), None), "tablero_corcho": (None, None), "cuadro_virgen": (None, None),
     }
+    del decorado["cascadas"], decorado["farol"]
     for nombre, (base, base_y) in decorado.items():
         escena_objeto(nombre, base, base_y)
+    escena_objeto("cascadas", (184, 104), -52, cuadros=3, fps=5)
+    escena_objeto("farol", (6, 4), None, script="res://scenes/world/objetos/farol.gd", extra=luz_farol)
+    for nombre in ("radio_cabina", "equipos_antena"):
+        escena_objeto(nombre, (28, 8), None)
+    escena_objeto("camilla", (44, 10), None)
     escena_objeto("cama_decorado", (14, 22), None, "res://assets/sprites/temporal/cama.png")
     escena_objeto("mesa_decorado", (28, 10), None, "res://assets/sprites/temporal/mesa.png")
     escena_objeto("matera_decorado", (10, 6), None, "res://assets/sprites/temporal/matera.png")
 
     t = "res://assets/sprites/temporal/mundo/"
-    escena_recolectable("arbol_durazno", t + "arbol_durazno.png", "durazno", "Durazno", 2, 4, 5, (10, 6), (40, 40))
-    escena_recolectable("arbol_guayabo", t + "arbol_guayabo.png", "guayaba", "Guayaba", 2, 4, 4, (10, 6), (40, 40))
+    # El durazno se cosecha en los tiempos secos y la guayaba con las lluvias
+    escena_recolectable("arbol_durazno", t + "arbol_durazno.png", "durazno", "Durazno", 2, 4, 5, (10, 6), (40, 40),
+                        temporadas=(0, 2))
+    escena_recolectable("arbol_guayabo", t + "arbol_guayabo.png", "guayaba", "Guayaba", 2, 4, 4, (10, 6), (40, 40),
+                        temporadas=(1, 3))
     escena_recolectable("arbol_tomate_arbol", t + "arbol_tomate_arbol.png", "tomate_arbol", "Tomate de árbol",
                         2, 3, 4, (8, 6), (40, 40))
     escena_recolectable("arbusto_mora", t + "arbusto_mora.png", "mora", "Mora", 3, 6, 3, (14, 8), (32, 32))
     escena_recolectable("arbusto_uchuva", t + "arbusto_uchuva.png", "uchuva", "Uchuva", 3, 6, 3, (14, 8), (32, 32))
-    for nombre, item, texto_item in (("guascas", "guascas", "Guascas"), ("hierbabuena", "hierbabuena", "Hierbabuena"),
-                                     ("berros", "berros", "Berros")):
-        escena_recolectable(f"silvestre_{nombre}", t + f"silvestre_{nombre}.png", item, texto_item, 1, 2, 2,
-                            None, (24, 24), True, "recoger")
+    # Las guascas brotan con las lluvias; la hierbabuena y los berros, todo el año
+    for nombre, texto_item, temporadas in (("guascas", "Guascas", (1, 2, 3)), ("hierbabuena", "Hierbabuena", ()),
+                                           ("berros", "Berros", ())):
+        escena_recolectable(f"silvestre_{nombre}", t + f"silvestre_{nombre}.png", nombre, texto_item, 1, 2, 2,
+                            None, (24, 24), True, "recoger", temporadas)
+
+    # Mariposas y abejas: escenas con el script Fauna
+    for nombre, textura, cantidad, radio, velocidad, aleteo in (
+            ("mariposas_amarillas", "mariposa_amarilla", 3, 48.0, 14.0, 7.0),
+            ("mariposas_azules", "mariposa_azul", 2, 56.0, 16.0, 6.0),
+            ("mariposas_blancas", "mariposa_blanca", 3, 40.0, 12.0, 8.0),
+            ("abejas", "abeja", 6, 28.0, 24.0, 16.0)):
+        e = Escena("".join(x.capitalize() for x in nombre.split("_")), "Node2D")
+        e.nodos[0][5].update(script=e.recurso("Script", "res://scenes/world/objetos/fauna.gd"), z_index=2,
+                             textura=e.recurso("Texture2D", SPR + f"{textura}.png"), cantidad=cantidad,
+                             radio=radio, velocidad=velocidad, aleteo=aleteo)
+        ruta = f"res://scenes/world/objetos/mundo/{nombre}.tscn"
+        e.guardar(RAIZ / ruta.replace("res://", ""))
+        CATALOGO[nombre] = dict(textura=None, ruta=ruta)
 
 
 # ---------------------------------------------------------------- mapas
@@ -332,6 +388,7 @@ class Mapa:
         self.ocupado = set()
         self.instancias = []    # (grupo, nombre, objeto, x, y, props)
         self.llegadas = {}
+        self.puntos = {}        # nombre -> (x, y) en píxeles, para las rutas de los personajes
         self.salidas = []
         self.interior = False
 
@@ -384,6 +441,9 @@ class Mapa:
     def aviso(self, x, y, texto):
         self.instancias.append(("Avisos", f"Aviso{len([i for i in self.instancias if i[0] == 'Avisos']) + 1}",
                                 "aviso", round(x * T), round(y * T), {"texto": texto}))
+
+    def punto(self, nombre, x, y):
+        self.puntos[nombre] = (round(x * T), round(y * T))
 
     def salida(self, nombre, x, y, ancho, alto, destino, llegada):
         self.salidas.append((nombre, x * T, y * T, ancho * T, alto * T, destino, llegada))
@@ -487,6 +547,12 @@ class Mapa:
         for nombre, (px, py) in self.llegadas.items():
             e.nodo(nombre, "Marker2D", padre="Llegadas", position=(float(px), float(py)))
 
+        if self.puntos:
+            # Sitios donde los personajes se paran según su horario (docs/personajes/).
+            e.nodo("Puntos", "Node2D")
+            for nombre, (px, py) in self.puntos.items():
+                e.nodo(nombre, "Marker2D", padre="Puntos", position=(float(px), float(py)))
+
         if self.salidas:
             e.nodo("Salidas", "Node2D")
             puerta = e.recurso("PackedScene", "res://scenes/world/puerta.tscn")
@@ -575,8 +641,36 @@ def vereda():
     # Bancas junto al pozo de las cascadas
     m.poner("Decorado", "banca", 24.5, 10.4)
 
+    # Parada de la chiva en la vereda, junto a la casa comunal
+    m.poner("Decorado", "banca", 3, 22.4, "BancaParada")
+    m.poner("Decorado", "letrero", 5.2, 22.5, "LetreroParada")
+    m.aviso(4, 23.2, "Parada de la chiva. Yeison pasa en la mañana")
+    m.poner("Decorado", "farol", 6.4, 22.6)
+    m.poner("Decorado", "farol", 49.5, 22.4)
+
+    # Potrero de Don Efraín en la loma, detrás de su casa
+    m.cerca_rect(20, 5, 26, 10, huecos={(23, 10)})
+    m.area(set(), 21, 6, 25, 9)
+    m.linea(m.camino, 23, 11, 23, 11)
+    m.aviso(23, 11.6, "Potrero de Don Efraín")
+
+    # Bichos
+    m.poner("Fauna", "abejas", 55, 20)
+    m.poner("Fauna", "mariposas_amarillas", 54, 22)
+    m.poner("Fauna", "mariposas_azules", 24, 9)
+    m.poner("Fauna", "mariposas_blancas", 32, 31)
+    m.poner("Fauna", "mariposas_amarillas", 12, 27)
+
+    m.punto("parada_vereda", 3, 23.3)
+    m.punto("tablero_junta", 17, 23.4)
+    m.punto("cascadas_pozo", 26.2, 10.9)
+    m.punto("colmenas", 54.5, 22.2)
+    m.punto("loma_efrain", 23, 8)
+    m.punto("cerro_antena", 61.5, 24.5)
+    m.punto("casa_mateo_puerta", 10.5, 35.4)
+
     # Plantas que se cosechan
-    for x, y in ((2, 22), (3, 22), (8, 26), (9, 26), (30, 26), (31, 26), (14, 13.5), (15, 13.5)):
+    for x, y in ((8, 26), (9, 26), (30, 26), (31, 26), (14, 13.5), (15, 13.5)):
         m.poner("Plantas", "arbusto_mora", x + 0.5, y + 0.9)
     for x, y in ((44, 22), (45, 22), (44, 26), (45, 26), (58, 26)):
         m.poner("Plantas", "arbusto_uchuva", x + 0.5, y + 0.9)
@@ -642,11 +736,22 @@ def pueblo():
     for x, toldo in ((25.5, "toldo_rojo"), (29, "toldo_verde"), (40.5, "toldo_azul")):
         m.poner("Decorado", toldo, x, 30.6)
     m.aviso(29, 31.2, "Los domingos hay mercado campesino en la plaza")
+    m.punto("plaza_banca_ceiba", 28, 25)
+    m.punto("plaza_ceiba", 33, 26)
+    m.punto("mercado_pan", 25.5, 31.3)
+    m.punto("mercado_miel", 29, 31.3)
+    m.punto("mercado_trucha", 40.5, 31.3)
+    m.punto("tienda_aurelio_puerta_atras", 18, 16.5)
+    m.punto("parada_chiva", 10.5, 7.5)
+    m.punto("cancha_tejo_lanzamiento", 6.5, 37)
+    m.poner("Fauna", "mariposas_amarillas", 46, 6)
+    m.poner("Fauna", "mariposas_blancas", 8, 20)
+    m.poner("Fauna", "mariposas_azules", 50, 30)
 
     # Alrededor de la plaza
     m.edificio("casa_balcon_1", 19, 15)
     m.edificio("casa_balcon_2", 25, 15)
-    m.edificio("iglesia", 33, 15)
+    m.edificio("iglesia", 33, 15, "SalidaIglesia")
     m.edificio("casa_ines", 42, 15, "SalidaCasaInes")
     m.edificio("tienda_aurelio", 18, 26, "SalidaTiendaAurelio")
     m.edificio("panaderia_mogolla", 49, 26, "SalidaPanaderiaMogolla")
@@ -655,7 +760,7 @@ def pueblo():
     m.edificio("escuela", 20, 42)
     m.edificio("casa_marleny", 28.5, 42)
     m.edificio("cooperativa", 36, 42)
-    m.edificio("puesto_salud", 46, 42)
+    m.edificio("puesto_salud", 46, 42, "SalidaPuestoSalud")
     m.edificio("casa_balcon_3", 53, 42)
 
     # Parada de la chiva, Yeison y cancha de tejo
@@ -717,6 +822,11 @@ def rio():
     for y in (21, 23.5):
         m.poner("Decorado", "piedra_lavar", orilla[int(y)] + 1.2, y + 0.6)
     m.aviso(orilla[22] + 3.5, 22.6, "Piedras de lavar. Los domingos las señoras lavan aquí")
+    m.punto("pozos_trucha_orilla", orilla[17] + 1.5, 17.6)
+    m.punto("piedras_lavar", orilla[22] + 2.6, 22.6)
+    m.punto("casa_julian_puerta", 37.5, 13.6)
+    m.poner("Fauna", "mariposas_azules", 40, 20)
+    m.poner("Fauna", "mariposas_amarillas", 36, 27)
     for y in (3, 14, 28, 30):
         m.poner("Plantas", "silvestre_berros", orilla[y] + 0.5, y + 0.9)
     for x, y in ((44, 19), (45, 23), (41, 27), (43, 8)):
@@ -778,6 +888,7 @@ def interiores():
     for x in (3, 6.5, 13):
         m.poner("Muebles", "estante_tienda", x, 5)
     m.poner("Muebles", "mostrador", 10, 7.4)
+    m.punto("tienda_aurelio_mostrador", 10, 5.75)
     m.aviso(10, 8.2, "Don Aurelio atiende en el mostrador. Pronto se podrá comprar y vender")
     m.poner("Muebles", "matera_decorado", 1.6, 8.6)
     lista.append(m)
@@ -790,6 +901,8 @@ def interiores():
     m.poner("Muebles", "silla", 2.2, 8.2)
     m.poner("Muebles", "silla", 5.8, 8.2)
     m.aviso(10, 6, "Pan de La Mogolla: almojábanas, mogollas y pan de yuca")
+    m.punto("panaderia_mogolla_mostrador", 10, 3.3)
+    m.punto("panaderia_mogolla_mesa", 7.2, 8.0)
     m.poner("Muebles", "matera_decorado", 12.4, 8.6)
     lista.append(m)
 
@@ -802,8 +915,13 @@ def interiores():
         for x in (3, 5, 13, 15):
             m.poner("Muebles", "silla", x, fila)
     m.aviso(9, 3, "Tablero de los convites de la Junta")
-    m.poner("Muebles", "matera_decorado", 1.6, 4)
-    m.poner("Muebles", "matera_decorado", 16.4, 4)
+    m.poner("Muebles", "matera_decorado", 1.6, 9.6)
+    m.poner("Muebles", "matera_decorado", 16.4, 9.6)
+    m.poner("Muebles", "radio_cabina", 15, 3.6)
+    m.aviso(15, 4.4, "Radio comunitaria Los Chorros")
+    m.poner("Muebles", "equipos_antena", 3, 3.6)
+    m.punto("casa_comunal_radio", 15, 4.6)
+    m.punto("casa_comunal_equipos", 3, 4.6)
     lista.append(m)
 
     m = interior("casa_ines", "CasaInes", 12, 9, 6, (1, 2), "azul", "pueblo", "SalidaCasaInes")
@@ -821,6 +939,27 @@ def interiores():
     m.poner("Muebles", "mesa_decorado", 5, 6.4)
     m.poner("Muebles", "matera_decorado", 10.4, 7.6)
     m.aviso(8.5, 5.2, "Miel del apiario de Lucía")
+    lista.append(m)
+
+    m = interior("iglesia", "Iglesia", 14, 12, 7, (0, 2), "blanca", "pueblo", "SalidaIglesia")
+    m.poner("Muebles", "cuadro_virgen", 7, 1.7)
+    m.poner("Muebles", "mesa_larga", 7, 4)
+    for y in (6.5, 8, 9.5):
+        for x in (3.5, 10.5):
+            m.poner("Muebles", "banca", x, y)
+    m.poner("Muebles", "matera_decorado", 1.6, 3.6)
+    m.poner("Muebles", "matera_decorado", 12.4, 3.6)
+    m.punto("iglesia_banca", 3.5, 6.8)
+    lista.append(m)
+
+    m = interior("puesto_salud", "PuestoSalud", 14, 10, 7, (0, 2), "blanca", "pueblo", "SalidaPuestoSalud")
+    m.poner("Muebles", "camilla", 4, 5)
+    m.poner("Muebles", "estante_remedios", 10.5, 4.8)
+    m.poner("Muebles", "mesa_decorado", 9.5, 7.5)
+    m.poner("Muebles", "silla", 11.2, 7.6)
+    m.poner("Muebles", "matera_decorado", 1.6, 8.6)
+    m.aviso(4, 6, "Camilla para revisar animales pequeños")
+    m.punto("puesto_salud_mesa", 9.5, 8.3)
     lista.append(m)
 
     m = interior("casa_julian", "CasaJulian", 10, 8, 5, (6, 3), "madera", "rio", "SalidaCasaJulian")

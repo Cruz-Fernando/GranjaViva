@@ -18,6 +18,7 @@ cantidad_maxima = 4
 dias_para_volver = 4
 desaparece = false
 verbo = "cosechar"
+temporadas = Array[int]([1, 3])
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")

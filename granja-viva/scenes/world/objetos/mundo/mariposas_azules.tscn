@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/fauna.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/mundo/mariposa_azul.png" id="2"]
+
+[node name="MariposasAzules" type="Node2D"]
+script = ExtResource("1")
+z_index = 2
+textura = ExtResource("2")
+cantidad = 2
+radio = 56.0
+velocidad = 16.0
+aleteo = 6.0

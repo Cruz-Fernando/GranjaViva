@@ -8,10 +8,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/punto_pesca.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/piedra_lavar.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="8"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/silvestre_berros.tscn" id="9"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_mora.tscn" id="10"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/arbol.tscn" id="11"]
-[ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_azules.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_amarillas.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/silvestre_berros.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/arbusto_mora.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/arbol.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="14"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(48.0, 8.0)
@@ -63,6 +65,9 @@ y_sort_enabled = true
 [node name="Avisos" type="Node2D" parent="."]
 y_sort_enabled = true
 
+[node name="Fauna" type="Node2D" parent="."]
+y_sort_enabled = true
+
 [node name="Plantas" type="Node2D" parent="."]
 y_sort_enabled = true
 
@@ -97,247 +102,253 @@ position = Vector2(371.0, 386.0)
 position = Vector2(408.0, 362.0)
 texto = "Piedras de lavar. Los domingos las señoras lavan aquí"
 
-[node name="SilvestreBerros" parent="Plantas" instance=ExtResource("9")]
+[node name="MariposasAzules" parent="Fauna" instance=ExtResource("9")]
+position = Vector2(640.0, 320.0)
+
+[node name="MariposasAmarillas" parent="Fauna" instance=ExtResource("10")]
+position = Vector2(576.0, 432.0)
+
+[node name="SilvestreBerros" parent="Plantas" instance=ExtResource("11")]
 position = Vector2(408.0, 62.0)
 
-[node name="SilvestreBerros2" parent="Plantas" instance=ExtResource("9")]
+[node name="SilvestreBerros2" parent="Plantas" instance=ExtResource("11")]
 position = Vector2(408.0, 238.0)
 
-[node name="SilvestreBerros3" parent="Plantas" instance=ExtResource("9")]
+[node name="SilvestreBerros3" parent="Plantas" instance=ExtResource("11")]
 position = Vector2(392.0, 462.0)
 
-[node name="SilvestreBerros4" parent="Plantas" instance=ExtResource("9")]
+[node name="SilvestreBerros4" parent="Plantas" instance=ExtResource("11")]
 position = Vector2(376.0, 494.0)
 
-[node name="ArbustoMora" parent="Plantas" instance=ExtResource("10")]
+[node name="ArbustoMora" parent="Plantas" instance=ExtResource("12")]
 position = Vector2(712.0, 318.0)
 
-[node name="ArbustoMora2" parent="Plantas" instance=ExtResource("10")]
+[node name="ArbustoMora2" parent="Plantas" instance=ExtResource("12")]
 position = Vector2(728.0, 382.0)
 
-[node name="ArbustoMora3" parent="Plantas" instance=ExtResource("10")]
+[node name="ArbustoMora3" parent="Plantas" instance=ExtResource("12")]
 position = Vector2(664.0, 446.0)
 
-[node name="ArbustoMora4" parent="Plantas" instance=ExtResource("10")]
+[node name="ArbustoMora4" parent="Plantas" instance=ExtResource("12")]
 position = Vector2(696.0, 142.0)
 
-[node name="Arbol" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(232.0, 238.0)
 tipo = 1
 
-[node name="Arbol2" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol2" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(216.0, 446.0)
 tipo = 2
 
-[node name="Arbol3" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol3" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(104.0, 206.0)
 tipo = 1
 
-[node name="Arbol4" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol4" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(8.0, 270.0)
 tipo = 1
 
-[node name="Arbol5" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol5" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(200.0, 78.0)
 tipo = 0
 
-[node name="Arbol6" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol6" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(8.0, 366.0)
 tipo = 1
 
-[node name="Arbol7" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol7" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(152.0, 446.0)
 tipo = 1
 
-[node name="Arbol8" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol8" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(88.0, 494.0)
 tipo = 2
 
-[node name="Arbol9" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol9" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(136.0, 366.0)
 tipo = 1
 
-[node name="Arbol10" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol10" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(200.0, 14.0)
 tipo = 0
 
-[node name="Arbol11" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol11" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(120.0, 286.0)
 tipo = 0
 
-[node name="Arbol12" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol12" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(184.0, 174.0)
 tipo = 0
 
-[node name="Arbol13" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol13" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(168.0, 286.0)
 tipo = 1
 
-[node name="Arbol14" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol14" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(168.0, 222.0)
 tipo = 1
 
-[node name="Arbol15" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol15" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(72.0, 78.0)
 tipo = 1
 
-[node name="Arbol16" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol16" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(88.0, 398.0)
 tipo = 1
 
-[node name="Arbol17" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol17" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(72.0, 254.0)
 tipo = 1
 
-[node name="Arbol18" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol18" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(72.0, 14.0)
 tipo = 1
 
-[node name="Arbol19" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol19" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(56.0, 174.0)
 tipo = 0
 
-[node name="Arbol20" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol20" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(88.0, 334.0)
 tipo = 0
 
-[node name="Arbol21" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol21" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(8.0, 126.0)
 tipo = 1
 
-[node name="Arbol22" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol22" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(216.0, 334.0)
 tipo = 2
 
-[node name="Arbol23" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol23" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(104.0, 126.0)
 tipo = 1
 
-[node name="Arbol24" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol24" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(136.0, 30.0)
 tipo = 1
 
-[node name="Arbol25" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol25" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(136.0, 510.0)
 tipo = 1
 
-[node name="Arbol26" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol26" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(216.0, 510.0)
 tipo = 1
 
-[node name="Arbol27" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol27" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(216.0, 382.0)
 tipo = 1
 
-[node name="Arbol28" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol28" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(40.0, 414.0)
 tipo = 2
 
-[node name="Arbol29" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol29" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(40.0, 478.0)
 tipo = 1
 
-[node name="Arbol30" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol30" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(24.0, 46.0)
 tipo = 2
 
-[node name="Arbol31" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol31" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(8.0, 206.0)
 tipo = 0
 
-[node name="Arbol32" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol32" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(744.0, 94.0)
 tipo = 1
 
-[node name="Arbol33" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol33" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(472.0, 78.0)
 tipo = 1
 
-[node name="Arbol34" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol34" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(552.0, 14.0)
 tipo = 1
 
-[node name="Arbol35" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol35" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(744.0, 14.0)
 tipo = 1
 
-[node name="Arbol36" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol36" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(616.0, 78.0)
 tipo = 2
 
-[node name="Arbol37" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol37" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(664.0, 78.0)
 tipo = 1
 
-[node name="Arbol38" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol38" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(472.0, 14.0)
 tipo = 1
 
-[node name="Arbol39" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol39" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(568.0, 94.0)
 tipo = 1
 
-[node name="Arbol40" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol40" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(632.0, 14.0)
 tipo = 1
 
-[node name="Arbol41" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol41" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(728.0, 446.0)
 tipo = 1
 
-[node name="Arbol42" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol42" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(728.0, 270.0)
 tipo = 0
 
-[node name="Arbol43" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol43" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(728.0, 174.0)
 tipo = 0
 
-[node name="Arbol44" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol44" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(760.0, 510.0)
 tipo = 1
 
-[node name="Arbol45" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol45" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(744.0, 318.0)
 tipo = 1
 
-[node name="Arbol46" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol46" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(712.0, 494.0)
 tipo = 1
 
-[node name="Arbol47" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol47" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(760.0, 366.0)
 tipo = 1
 
-[node name="Arbol48" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol48" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(472.0, 254.0)
 tipo = 0
 
-[node name="Arbol49" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol49" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(504.0, 446.0)
 tipo = 0
 
-[node name="Arbol50" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol50" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(680.0, 254.0)
 tipo = 0
 
-[node name="Arbol51" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol51" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(472.0, 318.0)
 tipo = 1
 
-[node name="Arbol52" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol52" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(600.0, 478.0)
 tipo = 1
 
-[node name="Arbol53" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol53" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(632.0, 270.0)
 tipo = 0
 
-[node name="Arbol54" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol54" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(664.0, 414.0)
 tipo = 0
 
-[node name="Arbol55" parent="Arboles" instance=ExtResource("11")]
+[node name="Arbol55" parent="Arboles" instance=ExtResource("13")]
 position = Vector2(680.0, 350.0)
 tipo = 1
 
@@ -349,9 +360,20 @@ position = Vector2(592.0, 216.0)
 [node name="DesdePueblo" type="Marker2D" parent="Llegadas"]
 position = Vector2(536.0, 464.0)
 
+[node name="Puntos" type="Node2D" parent="."]
+
+[node name="pozos_trucha_orilla" type="Marker2D" parent="Puntos"]
+position = Vector2(392.0, 282.0)
+
+[node name="piedras_lavar" type="Marker2D" parent="Puntos"]
+position = Vector2(394.0, 362.0)
+
+[node name="casa_julian_puerta" type="Marker2D" parent="Puntos"]
+position = Vector2(600.0, 218.0)
+
 [node name="Salidas" type="Node2D" parent="."]
 
-[node name="HaciaPueblo" parent="Salidas" instance=ExtResource("12")]
+[node name="HaciaPueblo" parent="Salidas" instance=ExtResource("14")]
 position = Vector2(536.0, 508.0)
 mapa_destino = "res://scenes/world/pueblo.tscn"
 punto_llegada = "DesdeRio"
