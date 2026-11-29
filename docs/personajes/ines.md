@@ -1,0 +1,100 @@
+# Abuela Inés
+
+| | |
+| --- | --- |
+| id | `ines` |
+| Edad | 74 |
+| Vive | `casa_ines`, la casa azul junto a la iglesia |
+| Cumpleaños | Primeras lluvias 20 |
+| Romance | No |
+| Fase | 1 (MVP) |
+
+## Quién es
+
+Inés Valentina Pabón nació en la Finca La Esperanza y la trabajó cincuenta años con su esposo Ramón, que murió hace ocho. Crió allá a Gloria, la mamá de Diana, que se fue a estudiar a la ciudad y nunca volvió a vivir en el campo. Cuando las rodillas ya no le dieron para subir al potrero, Inés bajó al pueblo, a la casa azul que era de su mamá. La finca se fue enmontando y ella se lo reprocha todos los días.
+
+Sabe de remedios, cocina como nadie y cuenta los cuentos de las Chorritas, los espíritus del agua que vio de niña en el primer chorro. Nadie le creyó nunca, y ella dejó de insistir. Escribió la carta a Diana porque Diana es la única de la familia que preguntaba por los animales.
+
+## Cómo es con Diana: la abuela que se preocupa
+
+- Es la única que **empieza queriéndola** (8 corazones) y **nunca baja de 4 corazones**, haga lo que haga Diana. Una abuela se enoja, pero no deja de querer.
+- Tiene un ánimo propio, **preocupada**, que se prende cuando Diana trasnocha pasada la medianoche, cuando un animal lleva 2 días enfermo sin tratamiento, o cuando Diana pasa 5 días sin visitarla.
+- Cuando está preocupada, al día siguiente manda con Yeison un remedio o un portacomidas, o aparece en la finca a las 9 "de pasada".
+- Le enseña recetas y remedios. Algunos remedios sirven y otros no, y eso choca con la Dra. Camila (ver [tensiones](README.md#tensiones-entre-personajes)).
+- Con más cariño cuenta más de la familia: el abuelo Ramón, la mamá de Diana de niña, las Chorritas.
+
+## Forma de ser
+
+| Rasgo | Valor |
+| --- | --- |
+| Cariño inicial | 8 corazones (mínimo 4, nunca baja de ahí) |
+| Confianza inicial | 70 |
+| Perdón | rápido |
+| Chisme | 0,2: "La gente habla por no estar callada" |
+| Celoso | 0,2 |
+| Valora | tradición, animales, comunidad |
+| Red | `ruperta`, `efrain`, `rosalba` |
+| Ánimo propio | preocupada |
+
+## Regalos
+
+| Ama | Le gusta | Le disgusta | Odia |
+| --- | --- | --- | --- |
+| *Café tostado de la finca*, *almojábanas*, *hierbabuena* | Huevos, *leche*, *queso campesino*, *durazno*, *panela*, maíz, fríjol | *Gaseosa*, *paquete de galletas* ("cosas de paquete") | *Plántula de pino* |
+
+## Qué le pide a Diana
+
+| Confianza | Favores |
+| --- | --- |
+| 0 a 29 | No aplica: empieza en 70 |
+| 30 a 59 | Traerle huevos o leche de la finca, llevarle un recado a Ruperta |
+| 60 a 79 | Acompañarla a misa del domingo, cuidarle la casa cuando va a la vereda, probar un remedio en un animal |
+| 80 a 100 | Convencerla de operarse los ojos (ver secreto) |
+
+## Historias por corazones
+
+| Corazones | Confianza | Escena | Qué pasa |
+| --- | --- | --- | --- |
+| 8 | — | `ines_llegada` | Prólogo: el termo de agua de panela en la plaza, las llaves y la libreta |
+| 8 | 70 | `ines_receta_perdida` | Abre la misión "La receta perdida" (sancocho de cuatro temporadas) |
+| 9 | 70 | `ines_foto_ramon` | Le muestra a Diana la foto del abuelo Ramón con la primera vaca Blanco Orejinegro. Le regala el *sombrero del abuelo* |
+| 10 | 80 | `ines_ojos` | El secreto. Abre el favor de vida |
+| 10 | 85 | `ines_chorritas` | Solo si Diana ya vio a las Chorritas: Inés llora de alegría porque alguien por fin le cree |
+
+## Secreto
+
+**Se está quedando ciega de cataratas.** Por eso le dio la libreta a Diana: ya no alcanza a leer sus propias notas. No quiere que Gloria se entere, porque la obligaría a irse a la ciudad.
+
+- Si Diana se lo cuenta a Rosalba, el pueblo entero lo sabe y Gloria llama preocupada. Inés pasa a molestia 3, pero perdona rápido.
+- Favor de vida: con confianza 80, Diana puede convencerla de operarse en la ciudad. Inés se va una temporada y vuelve viendo. Al volver dice: "Mija, usted tiene la misma cara de su abuelo. No me había fijado".
+
+## Celos
+
+Se pone un poco celosa (celos 1) si Diana lleva un animal enfermo directo a la Dra. Camila sin preguntarle a ella primero. Se le pasa en un día.
+
+## Resentimiento y reconciliación
+
+No puede quedar resentida porque su cariño nunca baja de 4. Lo más bajo que llega es la molestia 3.
+
+**Gesto:** sentarse con ella en la banca de la plaza a las 11 y regalarle *almojábanas*. Le borra la molestia.
+
+## Horario
+
+| Hora | Lunes a sábado | Miércoles | Domingo | Con lluvia |
+| --- | --- | --- | --- | --- |
+| 6:00 | `iglesia` (misa) | `iglesia` | `casa_ines` | `iglesia` |
+| 7:00 a 11:00 | `casa_ines` (cocina) | Chiva a la vereda | `mercado` | `casa_ines` |
+| 9:00 a 14:00 | | `casa_ruperta` | | |
+| 11:00 a 13:00 | `plaza`, banca de la ceiba | | `iglesia` (misa mayor) | `casa_ines` |
+| 13:00 a 16:00 | `casa_ines` | Chiva al pueblo | `casa_ines` | `casa_ines` |
+| 16:00 a 18:00 | `panaderia_mogolla` | `casa_ines` | `plaza` | `casa_ines` |
+| 18:00 a 21:00 | `casa_ines` | `casa_ines` | `casa_ines` | `casa_ines` |
+
+Se acuesta a las 21:00. Si Diana toca la puerta después, abre en bata y la regaña con cariño.
+
+## Cómo habla
+
+- "Mija", "mi niña", "¡Ave María!", "Dios me la bendiga".
+- Refranes de campo, a veces mal citados a propósito.
+- Habla despacio y con historias. Cuando está preocupada hace preguntas en vez de regañar: "¿Y usted sí comió?".
+- Nunca dice "te quiero": lo dice con comida.
