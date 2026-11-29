@@ -8,7 +8,9 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 ## Estado
 
-**Fase 0 · Preparación.** Meta: el personaje se mueve por la finca y entra a la casa.
+**Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
+
+**Siguiente: Fase 1 · MVP.** Energía, herramientas y los primeros cultivos.
 
 ## Cómo abrirlo
 
@@ -36,9 +38,20 @@ granja-viva/     proyecto de Godot
 | --- | --- | --- |
 | Moverse | WASD o flechas | |
 | Usar herramienta | C | clic izquierdo |
-| Interactuar | E | clic derecho |
+| Interactuar (dormir en la cama) | E | clic derecho |
 | Inventario | I o Tab | |
 | Pausa | Esc | |
+
+## Pruebas
+
+La lógica del juego (calendario, y después genética, nutrición y cultivos) se prueba con [GUT](https://github.com/bitwes/Gut) sin abrir el juego:
+
+```
+cd granja-viva
+godot --headless -s addons/gut/gut_cmdln.gd
+```
+
+También se pueden correr desde el panel de GUT dentro del editor.
 
 ## Documentación
 
