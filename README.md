@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
+**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede ir a la vereda, al pueblo y al río, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
 
 ## Cómo abrirlo
 
@@ -40,7 +40,9 @@ granja-viva/     proyecto de Godot
 | Usar lo que está en la mano (arar, regar, sembrar, talar, picar, construir) | C | clic izquierdo |
 | Interactuar (cosechar, arrancar maleza, abrir portones, comprar terrenos, dormir) | E | clic derecho |
 | Elegir objeto de la barra | 1 a 9 y 0 | rueda |
-| Mochila: lo que llevas y fabricar | I o Tab | |
+| Mochila: lo que llevas y fabricar | I o Tab | clic en un objeto para llevarlo en la mano |
+| Hablar con un vecino / regalarle lo que llevas en la mano | E | clic derecho |
+| Elegir una opción en una conversación | 1 a 4 | clic |
 | Inventario | I o Tab | |
 | Pausa | Esc | |
 

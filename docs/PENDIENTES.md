@@ -29,5 +29,13 @@ Formato: `- [fase sugerida] idea · fecha`
 - **Objetos y recetas nuevos:** basta con crear el `.tres` en `data/items/` o `data/recetas/`; Partida los carga solos.
 - **Precios de venta:** cada `ItemData` tiene `precio_venta`.
 
+## Pendiente de los personajes
+
+- [ ] Diálogos de los otros 10 vecinos (`data/dialogos/<id>.json`)
+- [ ] Mapas para la casa de Efraín, la de Ruperta y su quesera, la escuela, la cooperativa y los huertos
+- [ ] Ver los corazones de cada vecino (una libreta de relaciones)
+- [ ] Encargos (`favor_pide`), chisme, celos y romance: los datos ya están, falta el código
+- [ ] Que los vecinos caminen entre sus puntos en vez de aparecer
+
 ## Ideas
 

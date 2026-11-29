@@ -69,3 +69,27 @@ Cada ficha tiene:
 - **Secreto, celos y reconciliación.**
 - **Horario:** dónde está a cada hora, entre semana, el domingo y cuando llueve.
 - **Cómo habla:** su voz, para escribir sus diálogos.
+
+## En el juego
+
+Lo que ya funciona con estas fichas:
+
+| Parte | Dónde |
+| --- | --- |
+| Cariño, confianza, ánimos, banderas y regalos | `sim/relaciones_sim.gd`, con pruebas en `tests/test_relaciones_sim.gd` |
+| Elegir la línea y recorrer escenas | `sim/dialogos.gd`, con pruebas en `tests/test_dialogos.gd` |
+| Dónde está cada uno a cada hora | `data/personajes/horarios.json` (escrito a mano desde cada ficha) y `sim/horarios.gd` |
+| Nombres, valores iniciales, cumpleaños y regalos | `data/personajes/personajes.json`, generado con `python3 herramientas/datos_personajes.py` |
+| Todo junto | el autoload `Gente` (`autoload/gente.gd`) |
+| Vecinos en los mapas y caja de diálogo | `scenes/personajes/` y `scenes/ui/dialogo.gd` |
+| Sprites temporales | `python3 herramientas/arte_personajes.py` |
+
+Decisiones al pasarlo al juego (se pueden cambiar):
+
+- **Una escena por vecino al día.** La abuela empieza con 8 corazones y 70 de confianza, así que el día 1 encadenaba la llegada, la receta perdida y la foto del abuelo. Ahora cada una espera al día siguiente. Las que siguen con `sigue` no cuentan: son la misma conversación.
+- **Horarios simplificados.** Cada ficha tiene excepciones ("Chiva a la vereda", "Igual", "(atrás)"). Se pasaron a mano: el horario de entre semana, el domingo y los días que cambian (el miércoles de la abuela, los martes y viernes de Camila...). Todavía no hay clima, así que la columna de lluvia no se usa.
+- **Lugares sin mapa.** La casa de Efraín, la de Ruperta y su quesera, la escuela, la cooperativa, los huertos y las casas de Marleny y Yeison todavía no tienen mapa: a esas horas el personaje no se ve. Por eso Ruperta solo aparece los domingos.
+- **Vecinos sin archivo de diálogo** (todos menos Inés, Camila y Aurelio) dicen frases genéricas hasta que tengan el suyo. Basta con crear `data/dialogos/<id>.json`.
+- **"abre_mision"** pone la bandera `mision_<id>_abierta` (así lo esperan las escenas de Camila) y avisa en pantalla; todavía no hay sistema de misiones.
+- **"da_objeto"** pone el objeto en la mochila si existe en `data/items/`; si no existe todavía (el sombrero del abuelo, el maletín), queda la bandera `tiene_<id>`.
+- **Regalar:** se saca el objeto de la mochila con un clic (queda en la mano) y se habla con el vecino. Solo se regalan cosechas, frutas, pescados y otros productos.
