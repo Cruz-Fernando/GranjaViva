@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/arbol.gd" id="1_arbol"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/arbol_verde.png" id="2_textura"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tronco"]
+size = Vector2(10, 6)
+
+[node name="Arbol" type="StaticBody2D"]
+script = ExtResource("1_arbol")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+centered = false
+offset = Vector2(-16, -48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_tronco")

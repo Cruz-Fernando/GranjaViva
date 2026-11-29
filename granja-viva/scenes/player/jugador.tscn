@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d2u5e0f85m8ia"]
 
 [ext_resource type="Script" uid="uid://dkamhxykvshiv" path="res://scenes/player/jugador.gd" id="1_168c5"]
-[ext_resource type="Texture2D" uid="uid://couffrjhbx8gc" path="res://icon.svg" id="1_c8qk1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/temporal/diana_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lhecy"]
 size = Vector2(12, 8)
@@ -10,12 +10,14 @@ size = Vector2(12, 8)
 motion_mode = 1
 script = ExtResource("1_168c5")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=905860691]
-scale = Vector2(0.125, 0.125)
-texture = ExtResource("1_c8qk1")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2_frames")
+animation = &"quieta_abajo"
+offset = Vector2(0, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621055023]
-position = Vector2(0, 4)
+position = Vector2(0, -4)
 shape = SubResource("RectangleShape2D_lhecy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=150060085]
+offset = Vector2(0, -8)

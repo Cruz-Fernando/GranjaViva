@@ -1,15 +1,16 @@
 class_name Cama
-extends Area2D
+extends StaticBody2D
 ## Cama donde Diana duerme. Junto a ella, "interactuar" (E o clic derecho) termina el día.
 
 var _jugador_cerca := false
 
+@onready var _alcance: Area2D = $Alcance
 @onready var _aviso: Label = $Aviso
 
 
 func _ready() -> void:
-	body_entered.connect(_al_entrar_cuerpo)
-	body_exited.connect(_al_salir_cuerpo)
+	_alcance.body_entered.connect(_al_entrar_cuerpo)
+	_alcance.body_exited.connect(_al_salir_cuerpo)
 	_aviso.hide()
 
 

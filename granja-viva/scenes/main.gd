@@ -41,25 +41,23 @@ func _cargar_mapa(ruta: String, llegada: String) -> void:
 
 
 ## Pone los límites de la cámara en los bordes del mapa para que no muestre el vacío.
-## Si el mapa cabe entero en pantalla (como el interior de la casa), la cámara queda libre.
+## Si el mapa cabe entero en pantalla (como el interior de la casa), lo deja centrado y quieto.
 func _ajustar_camara(mapa: Node) -> void:
 	var camara: Camera2D = _jugador.get_node("Camera2D")
 	var suelo := mapa.get_node_or_null("Suelo") as TileMapLayer
-	var pantalla := get_viewport_rect().size
-	var area := Rect2()
-	if suelo:
-		var celdas := suelo.get_used_rect()
-		var tile := Vector2(suelo.tile_set.tile_size)
-		area = Rect2(Vector2(celdas.position) * tile, Vector2(celdas.size) * tile)
+	if suelo == null:
+		return
+	var celdas := suelo.get_used_rect()
+	var tile := Vector2(suelo.tile_set.tile_size)
+	var area := Rect2(Vector2(celdas.position) * tile, Vector2(celdas.size) * tile)
 
-	if suelo and area.size.x >= pantalla.x and area.size.y >= pantalla.y:
-		camara.limit_left = int(area.position.x)
-		camara.limit_top = int(area.position.y)
-		camara.limit_right = int(area.end.x)
-		camara.limit_bottom = int(area.end.y)
-	else:
-		const SIN_LIMITE := 10000000
-		camara.limit_left = -SIN_LIMITE
-		camara.limit_top = -SIN_LIMITE
-		camara.limit_right = SIN_LIMITE
-		camara.limit_bottom = SIN_LIMITE
+	var pantalla := get_viewport_rect().size
+	if area.size.x < pantalla.x:
+		area = area.grow_individual((pantalla.x - area.size.x) / 2, 0, (pantalla.x - area.size.x) / 2, 0)
+	if area.size.y < pantalla.y:
+		area = area.grow_individual(0, (pantalla.y - area.size.y) / 2, 0, (pantalla.y - area.size.y) / 2)
+
+	camara.limit_left = roundi(area.position.x)
+	camara.limit_top = roundi(area.position.y)
+	camara.limit_right = roundi(area.end.x)
+	camara.limit_bottom = roundi(area.end.y)

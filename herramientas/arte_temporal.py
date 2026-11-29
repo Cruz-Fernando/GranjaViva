@@ -1,0 +1,640 @@
+#!/usr/bin/env python3
+"""Arte temporal de GranjaViva, dibujado por código.
+
+Genera los tiles, el sprite de Diana y los objetos (casa, árboles, muebles)
+en pixel art de 16x16 con la paleta del documento de diseño: verdes, terracota
+y colores cálidos. Es arte provisional: en la Fase 4 se cambia por arte hecho
+a mano.
+
+Uso (desde la raíz del repo):
+    python3 herramientas/arte_temporal.py
+
+Después hay que correr herramientas/importar_arte_temporal.gd para que Godot
+arme el TileSet y las animaciones.
+"""
+
+import random
+from pathlib import Path
+
+from PIL import Image
+
+T = 16
+SALIDA = Path(__file__).resolve().parent.parent / "granja-viva" / "assets"
+
+# ---------------------------------------------------------------- paleta
+CONTORNO = (42, 29, 20)
+PASTO = (95, 154, 60)
+PASTO_OSC = (74, 125, 48)
+PASTO_CLA = (124, 184, 74)
+PASTO_BRILLO = (156, 204, 90)
+TIERRA = (185, 138, 86)
+TIERRA_OSC = (154, 110, 66)
+TIERRA_CLA = (208, 163, 108)
+ARADA = (110, 74, 48)
+ARADA_OSC = (85, 55, 34)
+ARADA_CLA = (132, 92, 60)
+MOJADA = (74, 50, 34)
+MOJADA_OSC = (56, 37, 25)
+MOJADA_CLA = (92, 64, 44)
+AGUA = (63, 127, 179)
+AGUA_OSC = (47, 98, 144)
+AGUA_CLA = (111, 168, 214)
+ESPUMA = (205, 230, 242)
+ORILLA = (120, 96, 60)
+BLANCO = (239, 233, 218)
+BLANCO_SOMBRA = (214, 205, 184)
+TEJA = (181, 73, 47)
+TEJA_OSC = (138, 51, 34)
+TEJA_CLA = (208, 101, 63)
+MADERA = (138, 90, 52)
+MADERA_OSC = (106, 66, 38)
+MADERA_CLA = (168, 116, 63)
+VERDE_PUERTA = (63, 125, 95)
+VERDE_PUERTA_OSC = (44, 94, 70)
+AZUL_PUERTA = (59, 110, 165)
+AZUL_PUERTA_OSC = (44, 84, 130)
+VIDRIO = (54, 66, 82)
+VIDRIO_BRILLO = (120, 150, 176)
+GUADUA = (196, 186, 104)
+GUADUA_OSC = (150, 140, 70)
+GUADUA_NUDO = (120, 110, 52)
+GUADUA_CLA = (220, 212, 140)
+ROJO = (204, 62, 56)
+ROSADO = (232, 120, 150)
+AMARILLO = (240, 204, 70)
+LILA = (176, 132, 214)
+NARANJA = (240, 140, 40)
+PARED_INT = (214, 190, 150)
+PARED_INT_OSC = (190, 164, 124)
+
+
+class Lienzo:
+    """Imagen RGBA con ayudas para dibujar píxel a píxel."""
+
+    def __init__(self, ancho, alto, semilla=1):
+        self.img = Image.new("RGBA", (ancho, alto), (0, 0, 0, 0))
+        self.px = self.img.load()
+        self.ancho, self.alto = ancho, alto
+        self.azar = random.Random(semilla)
+
+    def p(self, x, y, c):
+        if 0 <= x < self.ancho and 0 <= y < self.alto:
+            self.px[x, y] = c if len(c) == 4 else c + (255,)
+
+    def get(self, x, y):
+        return self.px[x, y]
+
+    def rect(self, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.p(x, y, c)
+
+    def ruido(self, x0, y0, x1, y1, base, motas, prob):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.p(x, y, self.azar.choice(motas) if self.azar.random() < prob else base)
+
+    def contorno(self, color=CONTORNO):
+        """Dibuja un borde de 1 px alrededor de todo lo que no es transparente."""
+        lleno = {(x, y) for y in range(self.alto) for x in range(self.ancho) if self.px[x, y][3] > 200}
+        for x, y in list(lleno):
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (x + dx, y + dy)
+                if v not in lleno and 0 <= v[0] < self.ancho and 0 <= v[1] < self.alto and self.px[v][3] == 0:
+                    self.p(v[0], v[1], color)
+
+    def pegar(self, otro, x, y):
+        self.img.alpha_composite(otro.img, (x, y))
+
+
+# ---------------------------------------------------------------- tiles
+def pasto(lz, ox, oy, variante):
+    lz.ruido(ox, oy, ox + 15, oy + 15, PASTO, (PASTO_OSC, PASTO_CLA), 0.12)
+    # Matitas en forma de "v"
+    for _ in range(3 + variante):
+        x, y = ox + lz.azar.randint(1, 14), oy + lz.azar.randint(2, 14)
+        c = lz.azar.choice((PASTO_OSC, PASTO_CLA, PASTO_BRILLO))
+        lz.p(x, y, c)
+        lz.p(x - 1, y - 1, c)
+        lz.p(x + 1, y - 1, c)
+
+
+def flores(lz, ox, oy):
+    pasto(lz, ox, oy, 1)
+    for _ in range(4):
+        x, y = ox + lz.azar.randint(2, 13), oy + lz.azar.randint(2, 13)
+        c = lz.azar.choice((ROJO, AMARILLO, LILA, ESPUMA, ROSADO))
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+            lz.p(x + dx, y + dy, c)
+        lz.p(x, y, AMARILLO if c != AMARILLO else NARANJA)
+
+
+def arada(lz, ox, oy, base, osc, cla):
+    lz.ruido(ox, oy, ox + 15, oy + 15, base, (osc, cla), 0.1)
+    for fila in range(0, 16, 4):
+        lz.rect(ox, oy + fila, ox + 15, oy + fila, cla)
+        lz.rect(ox, oy + fila + 3, ox + 15, oy + fila + 3, osc)
+
+
+def guadua_h(lz, ox, y, x0=0, x1=15):
+    lz.rect(ox + x0, y, ox + x1, y + 2, GUADUA)
+    lz.rect(ox + x0, y, ox + x1, y, GUADUA_CLA)
+    lz.rect(ox + x0, y + 2, ox + x1, y + 2, GUADUA_OSC)
+    lz.rect(ox + x0, y - 1, ox + x1, y - 1, CONTORNO)
+    lz.rect(ox + x0, y + 3, ox + x1, y + 3, CONTORNO)
+    for x in range(x0 + 2, x1 + 1, 6):
+        lz.rect(ox + x, y, ox + x, y + 2, GUADUA_NUDO)
+
+
+def poste(lz, ox, oy, x, y0, y1):
+    lz.rect(ox + x - 1, oy + y0, ox + x + 2, oy + y1, CONTORNO)
+    lz.rect(ox + x, oy + y0 + 1, ox + x + 1, oy + y1, MADERA)
+    lz.rect(ox + x, oy + y0 + 1, ox + x, oy + y1, MADERA_CLA)
+
+
+def cerca_h(lz, ox, oy):
+    guadua_h(lz, ox, oy + 6)
+    guadua_h(lz, ox, oy + 11)
+    poste(lz, ox, oy, 7, 3, 15)
+
+
+def cerca_v(lz, ox, oy):
+    lz.rect(ox + 6, oy, ox + 9, oy + 15, CONTORNO)
+    lz.rect(ox + 7, oy, ox + 8, oy + 15, GUADUA)
+    lz.rect(ox + 7, oy, ox + 7, oy + 15, GUADUA_CLA)
+    for y in (3, 9, 15):
+        lz.rect(ox + 7, oy + y, ox + 8, oy + y, GUADUA_NUDO)
+
+
+def cerca_poste(lz, ox, oy):
+    poste(lz, ox, oy, 7, 3, 15)
+
+
+def arbusto(lz, ox, oy):
+    sub = Lienzo(16, 16, 11)
+    for y in range(16):
+        for x in range(16):
+            d = ((x - 7.5) ** 2 + ((y - 9) * 1.25) ** 2) ** 0.5
+            if d <= 6.5:
+                luz = (x - 7.5) + (y - 9)
+                c = (58, 112, 50) if luz > 2 else (78, 140, 62) if luz > -4 else (104, 166, 78)
+                sub.p(x, y, c)
+    for x, y in ((5, 8), (9, 10), (7, 12), (10, 7)):
+        sub.p(x, y, ROJO)
+    sub.contorno()
+    lz.pegar(sub, ox, oy)
+
+
+def piso_madera(lz, ox, oy):
+    lz.ruido(ox, oy, ox + 15, oy + 15, MADERA_CLA, (MADERA,), 0.15)
+    for fila in range(0, 16, 4):
+        lz.rect(ox, oy + fila + 3, ox + 15, oy + fila + 3, MADERA_OSC)
+        corte = (fila * 5) % 16
+        lz.rect(ox + corte, oy + fila, ox + corte, oy + fila + 2, MADERA_OSC)
+
+
+def pared_interior(lz, ox, oy, alta):
+    lz.ruido(ox, oy, ox + 15, oy + 15, PARED_INT, (PARED_INT_OSC,), 0.08)
+    if alta:
+        lz.rect(ox, oy, ox + 15, oy + 3, MADERA_OSC)
+        lz.rect(ox, oy + 1, ox + 15, oy + 1, MADERA)
+    else:
+        lz.rect(ox, oy + 11, ox + 15, oy + 15, VERDE_PUERTA)
+        lz.rect(ox, oy + 11, ox + 15, oy + 11, VERDE_PUERTA_OSC)
+        lz.rect(ox, oy + 15, ox + 15, oy + 15, CONTORNO)
+
+
+def tapete(lz, ox, oy):
+    lz.ruido(ox, oy, ox + 15, oy + 15, (170, 60, 56), ((158, 52, 50),), 0.1)
+    for y in (1, 14):
+        lz.rect(ox, oy + y, ox + 15, oy + y, AMARILLO)
+    for x in range(1, 16, 5):
+        lz.rect(ox + x, oy + 5, ox + x + 2, oy + 10, AMARILLO)
+        lz.rect(ox + x + 1, oy + 6, ox + x + 1, oy + 9, (60, 110, 160))
+
+
+def roca(lz, ox, oy):
+    sub = Lienzo(16, 16, 5)
+    for y in range(16):
+        for x in range(16):
+            d = (((x - 7.5) / 6.5) ** 2 + ((y - 10) / 4.5) ** 2) ** 0.5
+            if d <= 1:
+                sub.p(x, y, (150, 146, 136) if (x + y) > 18 else (178, 174, 162))
+    sub.contorno()
+    lz.pegar(sub, ox, oy)
+
+
+# Bits de vecinos iguales: N=1, E=2, S=4, O=8 (coinciden con los terrains de Godot)
+N, E, S, O = 1, 2, 4, 8
+
+
+def agua(lz, ox, oy, mascara):
+    lz.ruido(ox, oy, ox + 15, oy + 15, AGUA, (AGUA_OSC,), 0.08)
+    for x, y in ((3, 4), (10, 9), (5, 13)):
+        lz.rect(ox + x, oy + y, ox + x + 2, oy + y, AGUA_CLA)
+    # Orillas: pasto, borde de tierra y espuma donde el vecino no es agua
+    for lado, abierto in ((N, not mascara & N), (S, not mascara & S), (E, not mascara & E), (O, not mascara & O)):
+        if not abierto:
+            continue
+        for i in range(16):
+            capas = [PASTO, PASTO_OSC, ORILLA, ESPUMA]
+            for prof, c in enumerate(capas):
+                x, y = {N: (i, prof), S: (i, 15 - prof), E: (15 - prof, i), O: (prof, i)}[lado]
+                lz.p(ox + x, oy + y, c)
+    # Esquinas redondeadas donde se abren dos lados seguidos
+    for (a, b), (cx, cy) in (((N, O), (0, 0)), ((N, E), (15, 0)), ((S, O), (0, 15)), ((S, E), (15, 15))):
+        if not mascara & a and not mascara & b:
+            for dy in range(6):
+                for dx in range(6):
+                    if dx + dy < 6:
+                        x = cx + dx if cx == 0 else cx - dx
+                        y = cy + dy if cy == 0 else cy - dy
+                        lz.p(ox + x, oy + y, PASTO if dx + dy < 4 else ORILLA)
+
+
+def camino(lz, ox, oy, mascara):
+    lz.ruido(ox, oy, ox + 15, oy + 15, TIERRA, (TIERRA_OSC, TIERRA_CLA), 0.15)
+    for _ in range(2):
+        x, y = ox + lz.azar.randint(2, 12), oy + lz.azar.randint(2, 12)
+        lz.rect(x, y, x + 1, y, (160, 150, 140))
+        lz.p(x, y + 1, TIERRA_OSC)
+    for lado in (N, S, E, O):
+        if mascara & lado:
+            continue
+        for i in range(16):
+            prof = lz.azar.choice((1, 2, 2, 3))
+            for d in range(prof + 1):
+                x, y = {N: (i, d), S: (i, 15 - d), E: (15 - d, i), O: (d, i)}[lado]
+                lz.p(ox + x, oy + y, TIERRA_OSC if d == prof else lz.azar.choice((PASTO, PASTO, PASTO_OSC)))
+
+
+def muro(lz, ox, oy):
+    """Muro visto desde arriba: viga de madera oscura con borde claro."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, MADERA_OSC, ((96, 58, 32),), 0.15)
+    lz.rect(ox + 2, oy + 2, ox + 13, oy + 13, (86, 54, 30))
+    lz.rect(ox + 2, oy + 2, ox + 13, oy + 2, MADERA)
+
+
+def umbral(lz, ox, oy):
+    """Piso de la puerta con un tapete de fique."""
+    piso_madera(lz, ox, oy)
+    lz.rect(ox + 1, oy + 3, ox + 14, oy + 14, (196, 160, 100))
+    for y in range(4, 14, 2):
+        lz.rect(ox + 2, oy + y, ox + 13, oy + y, (170, 134, 80))
+
+
+def atlas_tiles():
+    lz = Lienzo(8 * T, 7 * T, 7)
+    pasto(lz, 0, 0, 0)
+    pasto(lz, 16, 0, 1)
+    pasto(lz, 32, 0, 2)
+    flores(lz, 48, 0)
+    flores(lz, 64, 0)
+    arada(lz, 80, 0, ARADA, ARADA_OSC, ARADA_CLA)
+    arada(lz, 96, 0, MOJADA, MOJADA_OSC, MOJADA_CLA)
+    pasto(lz, 112, 0, 0)
+    roca(lz, 112, 0)
+
+    for i, f in enumerate((cerca_h, cerca_v, cerca_poste)):
+        pasto(lz, i * 16, 16, i)
+        f(lz, i * 16, 16)
+    pasto(lz, 48, 16, 2)
+    arbusto(lz, 48, 16)
+    piso_madera(lz, 64, 16)
+    pared_interior(lz, 80, 16, True)
+    pared_interior(lz, 96, 16, False)
+    tapete(lz, 112, 16)
+
+    for m in range(16):
+        agua(lz, (m % 8) * 16, 32 + (m // 8) * 16, m)
+        camino(lz, (m % 8) * 16, 64 + (m // 8) * 16, m)
+    muro(lz, 0, 96)
+    umbral(lz, 16, 96)
+    return lz
+
+
+# ---------------------------------------------------------------- Diana
+PALETA_DIANA = {
+    "K": CONTORNO, "W": (232, 220, 176), "w": (200, 186, 140), "B": (40, 32, 28),
+    "H": (70, 42, 28), "S": (224, 168, 120), "s": (192, 132, 88),
+    "R": (178, 64, 46), "r": (140, 46, 34), "Y": AMARILLO,
+    "P": (61, 90, 138), "p": (46, 68, 108), "O": (110, 70, 40),
+}
+
+CUERPO_ABAJO = """
+................
+......KKKK......
+.....KWWWWK.....
+.....KWWWWK.....
+....KBBBBBBK....
+..KKWWWWWWWWKK..
+.KwwwwwwwwwwwwK.
+..KKHHHHHHHHKK..
+...KHSSSSSSHK...
+...KHKSSSSKHK...
+...KHSSSSSSHK...
+....KKSssSKK....
+...KRRKKKKRRK...
+..KRRRRYYRRRRK..
+.KRRRRRYYRRRRRK.
+.KSRYYYYYYYYRSK.
+.KKRRRRRRRRRRKK.
+..KrrrrrrrrrrK..
+"""
+
+CUERPO_ARRIBA = """
+................
+......KKKK......
+.....KWWWWK.....
+.....KWWWWK.....
+....KBBBBBBK....
+..KKWWWWWWWWKK..
+.KwwwwwwwwwwwwK.
+..KKHHHHHHHHKK..
+...KHHHHHHHHK...
+...KHHHHHHHHK...
+...KHHHHHHHHK...
+....KKHHHHKK....
+...KRRKHHKRRK...
+..KRRRRKHKRRRK..
+.KRRRRRHHRRRRRK.
+.KSRYYYYHYYYRSK.
+.KKRRRRKHKRRRKK.
+..KrrrrrrrrrrK..
+"""
+
+CUERPO_LADO = """
+................
+......KKKK......
+.....KWWWWK.....
+.....KWWWWK.....
+....KBBBBBBK....
+..KKWWWWWWWWKK..
+.KwwwwwwwwwwwwK.
+..KKHHHSSSKKKK..
+....KHHSSSSK....
+....KHHSSKSK....
+....KHHSSSSSK...
+.....KHSSsSK....
+.....KRRKKRK....
+....KHRRRYRRK...
+....KHRRRYRRRK..
+....KRRRRYRSSK..
+....KRRRRRRRRK..
+.....KrrrrrrK...
+"""
+
+PIERNAS = {
+    "frente_quieta": """
+...KPPPPPPPPK...
+...KPPPKKPPPK...
+...KPPK..KPPK...
+...KppK..KppK...
+...KOOK..KOOK...
+...KKKK..KKKK...
+""",
+    "frente_paso_a": """
+...KPPPPPPPPK...
+...KPPPKKPPPK...
+...KPPK..KPPK...
+...KppK..KOOK...
+...KOOK..KKKK...
+...KKKK.........
+""",
+    "frente_paso_b": """
+...KPPPPPPPPK...
+...KPPPKKPPPK...
+...KPPK..KPPK...
+...KOOK..KppK...
+...KKKK..KOOK...
+.........KKKK...
+""",
+    "lado_quieta": """
+.....KPPPPPK....
+.....KPPPPPK....
+.....KPPKPPK....
+.....KppKppK....
+.....KOOKOOK....
+.....KKKKKKKK...
+""",
+    "lado_paso": """
+.....KPPPPPK....
+....KPPPKPPPK...
+...KPPK...KPPK..
+...KppK...KppK..
+..KOOK.....KOOK.
+..KKKK.....KKKK.
+""",
+}
+
+
+def dibujar_texto(lz, ox, oy, texto, paleta):
+    filas = [f for f in texto.strip("\n").split("\n")]
+    for y, fila in enumerate(filas):
+        for x, ch in enumerate(fila):
+            if ch in paleta:
+                lz.p(ox + x, oy + y, paleta[ch])
+
+
+def diana():
+    """Hoja de 4 columnas (cuadros) x 3 filas (abajo, arriba, lado) de 16x24."""
+    lz = Lienzo(4 * 16, 3 * 24)
+    filas = (
+        (CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b")),
+        (CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a")),
+        (CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso")),
+    )
+    for fila, (cuerpo, piernas) in enumerate(filas):
+        for cuadro, nombre in enumerate(piernas):
+            ox, oy = cuadro * 16, fila * 24
+            # En los pasos el cuerpo baja 1 px: se ve el rebote al caminar
+            rebote = 1 if "paso" in nombre else 0
+            dibujar_texto(lz, ox, oy + rebote, cuerpo, PALETA_DIANA)
+            dibujar_texto(lz, ox, oy + 18, PIERNAS[nombre], PALETA_DIANA)
+    return lz
+
+
+# ---------------------------------------------------------------- objetos
+def casa_abuela():
+    """Casa de la abuela vista de frente: 112x96, la base de la pared abajo."""
+    lz = Lienzo(112, 96, 3)
+    # Pared encalada con zócalo verde
+    lz.ruido(6, 38, 105, 95, BLANCO, (BLANCO_SOMBRA,), 0.06)
+    lz.rect(6, 38, 105, 41, BLANCO_SOMBRA)  # sombra del alero
+    lz.rect(6, 84, 105, 95, VERDE_PUERTA)
+    lz.rect(6, 84, 105, 84, VERDE_PUERTA_OSC)
+    # Ventanas con postigos verdes
+    for vx in (18, 78):
+        lz.rect(vx - 1, 50, vx + 16, 67, CONTORNO)
+        lz.rect(vx, 51, vx + 15, 66, VIDRIO)
+        lz.rect(vx + 7, 51, vx + 8, 66, MADERA)
+        lz.rect(vx, 58, vx + 15, 59, MADERA)
+        lz.rect(vx + 2, 52, vx + 4, 54, VIDRIO_BRILLO)
+        for px_ in (vx - 6, vx + 17):
+            lz.rect(px_, 50, px_ + 4, 67, VERDE_PUERTA)
+            lz.rect(px_, 50, px_ + 4, 50, CONTORNO)
+            for y in range(52, 67, 3):
+                lz.rect(px_ + 1, y, px_ + 3, y, VERDE_PUERTA_OSC)
+    # Puerta azul de dos hojas
+    lz.rect(46, 52, 65, 95, CONTORNO)
+    lz.rect(47, 53, 64, 95, AZUL_PUERTA)
+    lz.rect(55, 53, 56, 95, AZUL_PUERTA_OSC)
+    for y in (60, 74, 88):
+        lz.rect(49, y, 53, y, AZUL_PUERTA_OSC)
+        lz.rect(58, y, 62, y, AZUL_PUERTA_OSC)
+    lz.rect(53, 76, 53, 77, AMARILLO)
+    lz.rect(58, 76, 58, 77, AMARILLO)
+    # Chambrana de colores a los lados de la puerta
+    colores = (ROJO, AMARILLO, VERDE_PUERTA, AZUL_PUERTA)
+    for x0, x1 in ((8, 43), (68, 103)):
+        lz.rect(x0, 72, x1, 73, MADERA)
+        lz.rect(x0, 72, x1, 72, MADERA_CLA)
+        lz.rect(x0, 83, x1, 83, MADERA_OSC)
+        for i, x in enumerate(range(x0 + 1, x1, 4)):
+            lz.rect(x, 74, x + 1, 82, colores[i % 4])
+            lz.p(x, 74, CONTORNO)
+    # Pilares de madera del corredor
+    for x in (4, 104):
+        lz.rect(x, 36, x + 3, 95, CONTORNO)
+        lz.rect(x + 1, 36, x + 2, 95, MADERA)
+        lz.rect(x + 1, 36, x + 1, 95, MADERA_CLA)
+    # Techo de teja de barro con alero
+    for y in range(0, 38):
+        margen = max(0, 10 - y // 2)
+        for x in range(margen, 112 - margen):
+            fila = y // 5
+            desfase = 4 if fila % 2 else 0
+            if y % 5 == 4:
+                c = TEJA_OSC
+            elif (x + desfase) % 8 == 0:
+                c = TEJA_OSC
+            elif y % 5 == 0:
+                c = TEJA_CLA
+            else:
+                c = TEJA
+            lz.p(x, y, c)
+    lz.rect(10, 0, 101, 1, (110, 40, 28))  # caballete
+    lz.rect(0, 36, 111, 37, CONTORNO)  # borde del alero
+    # Macetas de geranios colgadas del alero
+    for mx in (14, 36, 72, 94):
+        lz.p(mx + 2, 38, CONTORNO)
+        lz.p(mx + 2, 39, CONTORNO)
+        lz.rect(mx, 43, mx + 4, 46, (176, 92, 56))
+        lz.rect(mx, 46, mx + 4, 46, CONTORNO)
+        for dx, dy, c in ((0, 40, ROJO), (2, 40, ROSADO), (4, 40, ROJO), (1, 41, ROJO), (3, 41, ROSADO), (2, 42, PASTO_OSC)):
+            lz.p(mx + dx, dy, c)
+    lz.contorno()
+    return lz
+
+
+def arbol(tipo, semilla):
+    """Árbol de 32x48 con la base del tronco abajo al centro."""
+    lz = Lienzo(32, 48, semilla)
+    colores = {
+        "guayacan": ((232, 190, 52), (198, 150, 36), (252, 226, 112)),
+        "verde": ((70, 128, 58), (50, 98, 44), (100, 160, 74)),
+        "naranjo": ((62, 120, 54), (44, 92, 40), (92, 150, 68)),
+    }[tipo]
+    base, osc, cla = colores
+    # Sombra en el suelo
+    for y in range(42, 48):
+        for x in range(6, 26):
+            if ((x - 15.5) / 10) ** 2 + ((y - 45) / 3) ** 2 <= 1:
+                lz.p(x, y, (30, 50, 20, 90))
+    # Tronco
+    lz.rect(13, 28, 18, 46, MADERA_OSC)
+    lz.rect(14, 28, 15, 46, MADERA)
+    lz.rect(12, 45, 19, 46, MADERA_OSC)
+    # Copa: varios círculos con luz arriba a la izquierda
+    circulos = ((16, 14, 12), (8, 21, 7.5), (24, 21, 7.5), (16, 24, 8))
+    for y in range(0, 34):
+        for x in range(32):
+            if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos):
+                luz = (x - 16) * 0.6 + (y - 16)
+                if luz < -8 + lz.azar.random() * 4:
+                    c = cla
+                elif luz > 6 + lz.azar.random() * 4:
+                    c = osc
+                else:
+                    c = base
+                lz.p(x, y, c)
+    if tipo == "guayacan":
+        for _ in range(14):
+            x, y = lz.azar.randint(4, 27), lz.azar.randint(4, 28)
+            if lz.get(x, y)[3]:
+                lz.p(x, y, (110, 150, 60))
+    if tipo == "naranjo":
+        for _ in range(9):
+            x, y = lz.azar.randint(5, 26), lz.azar.randint(6, 27)
+            if lz.get(x, y)[3] and lz.get(x + 1, y + 1)[3]:
+                lz.rect(x, y, x + 1, y + 1, NARANJA)
+                lz.p(x, y, (255, 190, 90))
+    lz.contorno()
+    return lz
+
+
+def cama():
+    """Cama de 16x24 vista desde arriba, la base abajo."""
+    lz = Lienzo(16, 24, 2)
+    lz.rect(1, 0, 14, 23, MADERA_OSC)
+    lz.rect(2, 1, 13, 3, MADERA)
+    lz.rect(2, 4, 13, 8, (240, 236, 226))
+    lz.rect(3, 5, 12, 7, (250, 248, 240))
+    lz.rect(2, 9, 13, 21, (178, 64, 46))
+    for y in (11, 15, 19):
+        lz.rect(2, y, 13, y, AMARILLO)
+    lz.rect(2, 9, 13, 9, (140, 46, 34))
+    lz.rect(1, 22, 14, 23, MADERA)
+    lz.contorno()
+    return lz
+
+
+def mesa():
+    """Mesa de 32x24 con un pocillo y una arepa."""
+    lz = Lienzo(32, 24, 4)
+    lz.rect(2, 4, 29, 15, MADERA_CLA)
+    for y in (7, 10, 13):
+        lz.rect(2, y, 29, y, MADERA)
+    lz.rect(2, 16, 29, 18, MADERA_OSC)
+    for x in (3, 26):
+        lz.rect(x, 18, x + 2, 23, MADERA_OSC)
+    lz.rect(8, 6, 11, 9, BLANCO)
+    lz.rect(8, 6, 11, 6, (110, 70, 40))
+    lz.rect(19, 7, 24, 10, (236, 210, 150))
+    lz.rect(20, 8, 23, 9, (220, 190, 120))
+    lz.contorno()
+    return lz
+
+
+def matera():
+    """Matera con helecho de 16x24."""
+    lz = Lienzo(16, 24, 9)
+    lz.rect(4, 16, 11, 23, (176, 92, 56))
+    lz.rect(3, 16, 12, 17, (150, 76, 46))
+    for _ in range(40):
+        x, y = lz.azar.randint(1, 14), lz.azar.randint(2, 15)
+        if ((x - 7.5) / 7) ** 2 + ((y - 10) / 8) ** 2 <= 1:
+            lz.p(x, y, lz.azar.choice((PASTO, PASTO_OSC, PASTO_CLA)))
+    lz.contorno()
+    return lz
+
+
+def main():
+    tiles = SALIDA / "tiles" / "temporal"
+    sprites = SALIDA / "sprites" / "temporal"
+    tiles.mkdir(parents=True, exist_ok=True)
+    sprites.mkdir(parents=True, exist_ok=True)
+
+    atlas_tiles().img.save(tiles / "finca_temporal.png")
+    diana().img.save(sprites / "diana.png")
+    casa_abuela().img.save(sprites / "casa_abuela.png")
+    for i, tipo in enumerate(("guayacan", "verde", "naranjo")):
+        arbol(tipo, 20 + i).img.save(sprites / f"arbol_{tipo}.png")
+    cama().img.save(sprites / "cama.png")
+    mesa().img.save(sprites / "mesa.png")
+    matera().img.save(sprites / "matera.png")
+    print("Arte temporal generado en", SALIDA)
+
+
+if __name__ == "__main__":
+    main()
