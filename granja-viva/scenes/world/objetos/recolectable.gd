@@ -64,6 +64,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _cosechar() -> void:
 	var cuantos := randi_range(cantidad_minima, cantidad_maxima)
+	if not Partida.inventario.cabe(item_id, cuantos):
+		EventBus.mensaje.emit("La mochila está llena.")
+		return
 	registro.cosechar(_clave(), TimeManager.fecha.dia_total())
 	_dar_a_diana(cuantos)
 	_actualizar()
@@ -71,7 +74,7 @@ func _cosechar() -> void:
 
 ## Pone lo cosechado en el inventario y avisa en pantalla.
 func _dar_a_diana(cuantos: int) -> void:
-	Partida.inventario.agregar(item_id, cuantos)
+	Partida.dar(item_id, cuantos)
 	var item := Partida.item(item_id)
 	EventBus.mensaje.emit("+%d %s" % [cuantos, item.nombre if item else nombre_item])
 

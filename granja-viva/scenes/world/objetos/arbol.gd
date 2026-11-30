@@ -45,7 +45,7 @@ func acepta_golpe(item: ItemData) -> bool:
 func golpear() -> void:
 	if Partida.finca.golpear(clave(), GOLPES_PARA_TALAR):
 		Partida.finca.quitar(clave())
-		Partida.inventario.agregar(&"lena", LENA_POR_ARBOL)
+		Partida.dar(&"lena", LENA_POR_ARBOL)
 		EventBus.mensaje.emit("+%d Leña" % LENA_POR_ARBOL)
 		queue_free()
 		return

@@ -26,10 +26,10 @@ func _ready() -> void:
 	var j: Jugador = main.get_node("Jugador")
 	var hud: Node = main.get_node("HUD")
 	var campo: Node = main.get_node("Mundo").get_child(0).get_node("Campo")
-	var ranura := func(id: StringName) -> String: return "ranura_%d" % (Partida.barra.find(id) + 1)
+	var ranura := func(id: StringName) -> String: return "ranura_%d" % (Partida.inventario.buscar(id) + 1)
 	var barra: HBoxContainer = hud.get_node("Barra")
-	_ok(barra.get_child_count() == 10, "la barra tiene 10 ranuras")
-	_ok(barra.get_child(Partida.barra.find(&"semilla_frijol")).get_node("Cantidad").text == "15", "muestra 15 semillas de fríjol")
+	_ok(barra.get_child_count() == 12, "la barra tiene 12 ranuras")
+	_ok(barra.get_child(Partida.inventario.buscar(&"semilla_frijol")).get_node("Cantidad").text == "15", "muestra 15 semillas de fríjol")
 	_ok(hud.get_node("%Energia").value == 100, "energía llena en el HUD")
 
 	# Diana en el lote, mirando hacia abajo: casilla objetivo (22, 6)
@@ -53,7 +53,7 @@ func _ready() -> void:
 	await _pulsar("usar_herramienta")
 	_ok(Partida.cultivos.parcela(celda).cultivo != null, "siembra fríjol")
 	_ok(Partida.inventario.cantidad(&"semilla_frijol") == 14, "gasta una semilla")
-	_ok(barra.get_child(Partida.barra.find(&"semilla_frijol")).get_node("Cantidad").text == "14", "la barra muestra 14")
+	_ok(barra.get_child(Partida.inventario.buscar(&"semilla_frijol")).get_node("Cantidad").text == "14", "la barra muestra 14")
 
 	await _pulsar(ranura.call(&"regadera"))
 	await _pulsar("barra_anterior")
@@ -84,9 +84,9 @@ func _ready() -> void:
 
 	# Fuera del lote no pasa nada
 	Partida.elegir_ranura(-1)
-	Partida.barra.append(&"frijol"); Partida.elegir_ranura(Partida.barra.size() - 1)
+	Partida.inventario.agregar(&"frijol"); Partida.elegir_ranura(Partida.inventario.buscar(&"frijol"))
 	await _esperar(2)
 	_ok(not campo.get_node("Cursor").visible, "con un producto en la mano no hay cursor")
-	Partida.barra.pop_back()
+	Partida.inventario.quitar(&"frijol")
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

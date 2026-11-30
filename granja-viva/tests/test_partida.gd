@@ -27,9 +27,18 @@ func test_carga_todos_los_objetos_de_la_carpeta() -> void:
 		assert_not_null(partida.item(id), "falta %s" % id)
 
 
-func test_todo_lo_de_la_barra_existe() -> void:
-	for id in partida.barra:
-		assert_not_null(partida.item(id), "la barra tiene %s pero no existe en data/items" % id)
+func test_todo_lo_inicial_existe() -> void:
+	for id in partida.HERRAMIENTAS_INICIALES + partida.REGALO_DE_LA_ABUELA.keys():
+		assert_not_null(partida.item(id), "Diana empieza con %s pero no existe en data/items" % id)
+
+
+func test_lo_inicial_cabe_en_la_barra() -> void:
+	assert_true(partida.HERRAMIENTAS_INICIALES.size() + partida.REGALO_DE_LA_ABUELA.size() <= Inventario.ESPACIOS_BARRA)
+
+
+func test_las_herramientas_no_se_apilan() -> void:
+	assert_eq(partida._pila_de(&"azadon"), 1)
+	assert_eq(partida._pila_de(&"frijol"), Inventario.PILA_MAXIMA)
 
 
 func test_las_recetas_usan_objetos_que_existen() -> void:

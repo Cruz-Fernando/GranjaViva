@@ -1,6 +1,6 @@
 extends Node
 ## Estado de la partida que no pertenece a ningún mapa: la energía de Diana,
-## su dinero, su inventario, la tierra y los cambios de la finca, y la barra de objetos.
+## su dinero, su mochila (con la barra de abajo), la tierra y los cambios de la finca.
 ## Sobrevive a los cambios de mapa y más adelante es lo que guardará el SaveManager.
 
 signal ranura_cambiada(indice: int)
@@ -11,7 +11,9 @@ signal dinero_cambiado(dinero: int)
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 
-## Lo que la abuela Inés le deja a Diana para empezar.
+## Con lo que empieza Diana: las herramientas de la abuela en la barra...
+const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
+## ...y lo que la abuela Inés le deja para sembrar.
 const REGALO_DE_LA_ABUELA := {
 	&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10, &"semilla_papa": 5, &"semilla_fresa": 5,
 }
@@ -23,12 +25,7 @@ var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
-## Ids de los objetos en la barra de abajo, en orden (teclas 1 a 9 y 0).
-var barra: Array[StringName] = [
-	&"azadon", &"regadera", &"hacha", &"pico",
-	&"semilla_frijol", &"semilla_maiz", &"semilla_pasto",
-	&"cerca", &"porton", &"camino_piedra",
-]
+## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
 var ranura := 0
 var recetas: Array[RecetaData] = []
 ## Objeto que Diana sacó de la mochila para llevar en la mano (para regalarlo).
@@ -44,6 +41,9 @@ func _ready() -> void:
 		_items[item.id] = item
 	for archivo in _archivos_tres(CARPETA_RECETAS):
 		recetas.append(load(CARPETA_RECETAS + archivo))
+	inventario.pila_de = _pila_de
+	for id in HERRAMIENTAS_INICIALES:
+		inventario.agregar(id)
 	for id in REGALO_DE_LA_ABUELA:
 		inventario.agregar(id, REGALO_DE_LA_ABUELA[id])
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
@@ -64,12 +64,12 @@ func item_en_mano() -> ItemData:
 		if inventario.cantidad(sostenido) > 0:
 			return item(sostenido)
 		sostenido = &""
-	return item(barra[ranura]) if ranura < barra.size() else null
+	return item(inventario.id_en(ranura))
 
 
 func elegir_ranura(indice: int) -> void:
 	sostenido = &""
-	ranura = clampi(indice, 0, barra.size() - 1)
+	ranura = clampi(indice, 0, Inventario.ESPACIOS_BARRA - 1)
 	ranura_cambiada.emit(ranura)
 
 
@@ -80,7 +80,17 @@ func sostener(id: StringName) -> void:
 
 
 func mover_ranura(paso: int) -> void:
-	elegir_ranura(posmod(ranura + paso, barra.size()))
+	elegir_ranura(posmod(ranura + paso, Inventario.ESPACIOS_BARRA))
+
+
+## Le da algo a Diana. Si la mochila se llena, avisa y lo que no cupo se pierde:
+## antes de cosechar o recoger conviene preguntar inventario.cabe().
+## Devuelve cuántos no cupieron.
+func dar(id: StringName, cuantos := 1) -> int:
+	var sobran := inventario.agregar(id, cuantos)
+	if sobran > 0:
+		EventBus.mensaje.emit("La mochila está llena.")
+	return sobran
 
 
 func ganar_dinero(cantidad: int) -> void:
@@ -122,6 +132,14 @@ static func formatear_dinero(cantidad: int) -> String:
 		con_puntos = "." + texto.right(3) + con_puntos
 		texto = texto.left(texto.length() - 3)
 	return ("-" if cantidad < 0 else "") + texto + con_puntos + " Dz"
+
+
+## Las herramientas van de a una por espacio; lo demás se apila.
+func _pila_de(id: StringName) -> int:
+	var ficha := item(id)
+	if ficha and ficha.tipo == ItemData.Tipo.HERRAMIENTA:
+		return 1
+	return Inventario.PILA_MAXIMA
 
 
 func _archivos_tres(carpeta: String) -> Array:

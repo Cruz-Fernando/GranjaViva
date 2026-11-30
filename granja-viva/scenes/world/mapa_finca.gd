@@ -177,7 +177,7 @@ func _quitar_tile(celda: Vector2i, recompensa: Dictionary) -> void:
 func _recompensa(objetos_ganados: Dictionary) -> void:
 	var partes: PackedStringArray = []
 	for id in objetos_ganados:
-		Partida.inventario.agregar(id, objetos_ganados[id])
+		Partida.dar(id, objetos_ganados[id])
 		partes.append("+%d %s" % [objetos_ganados[id], Partida.item(id).nombre])
 	EventBus.mensaje.emit("  ".join(partes))
 

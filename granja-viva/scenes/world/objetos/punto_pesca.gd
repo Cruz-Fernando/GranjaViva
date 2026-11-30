@@ -83,7 +83,7 @@ func _soltar_jugador() -> void:
 
 
 func _dar_a_diana(pez: StringName) -> void:
-	Partida.inventario.agregar(pez, 1)
+	Partida.dar(pez, 1)
 	var item := Partida.item(pez)
 	_avisar("+1 " + (item.nombre if item else String(pez)))
 
