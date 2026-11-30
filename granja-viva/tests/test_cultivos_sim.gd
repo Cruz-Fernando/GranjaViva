@@ -112,3 +112,34 @@ func test_no_se_desara_con_algo_sembrado() -> void:
 	tierra.arar(CELDA)
 	tierra.sembrar(CELDA, FRIJOL)
 	assert_false(tierra.desarar(CELDA))
+
+
+func test_la_papa_se_cosecha_a_los_12_dias_y_se_acaba() -> void:
+	var papa: CultivoData = load("res://data/crops/papa.tres")
+	tierra.arar(CELDA)
+	tierra.sembrar(CELDA, papa)
+	_pasar_dias_regando(11)
+	assert_false(tierra.esta_lista(CELDA))
+	_pasar_dias_regando(1)
+	assert_eq(tierra.cosechar(CELDA), papa)
+	assert_null(tierra.parcela(CELDA).cultivo, "la papa se arranca entera")
+
+
+func test_la_fresa_vuelve_a_dar_cada_4_dias() -> void:
+	var fresa: CultivoData = load("res://data/crops/fresa.tres")
+	tierra.arar(CELDA)
+	tierra.sembrar(CELDA, fresa)
+	_pasar_dias_regando(8)
+	assert_eq(tierra.cosechar(CELDA), fresa)
+	assert_eq(tierra.parcela(CELDA).cultivo, fresa, "la mata se queda sembrada")
+	_pasar_dias_regando(3)
+	assert_false(tierra.esta_lista(CELDA))
+	_pasar_dias_regando(1)
+	assert_true(tierra.esta_lista(CELDA))
+
+
+func test_cada_semilla_da_un_cultivo_cuyo_producto_existe() -> void:
+	for id in ["frijol", "maiz", "pasto", "papa", "fresa"]:
+		var semilla: ItemData = load("res://data/items/semilla_%s.tres" % id)
+		assert_not_null(semilla.cultivo, "semilla_%s sin cultivo" % id)
+		assert_true(ResourceLoader.exists("res://data/items/%s.tres" % semilla.cultivo.producto), "falta el producto de %s" % id)

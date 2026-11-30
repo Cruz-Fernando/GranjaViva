@@ -785,6 +785,41 @@ def icono_camino_piedra(lz, ox, oy):
         lz.rect(ox + x0, oy + y0, ox + x0 + 4, oy + y0, (204, 200, 188))
 
 
+PAPA = (196, 160, 104)
+PAPA_OSC = (160, 124, 76)
+PAPA_CLA = (222, 190, 136)
+FRESA = (214, 52, 60)
+FRESA_OSC = (166, 34, 46)
+FRESA_CLA = (240, 104, 104)
+
+
+def icono_papa(lz, ox, oy):
+    for cx, cy, rx, ry in ((6, 6, 3.5, 2.8), (10, 10, 3.8, 3), (5, 11.5, 2.8, 2.3)):
+        elipse_simple(lz, ox + cx, oy + cy, rx, ry, PAPA_OSC, PAPA_CLA)
+    for x, y in ((5, 6), (10, 9), (5, 12), (11, 11)):
+        lz.p(ox + x, oy + y, PAPA_OSC)
+
+
+def icono_fresa(lz, ox, oy):
+    for y in range(5, 15):
+        medio = (14 - y) * 0.55 if y > 7 else 4.5
+        lz.rect(ox + round(8 - medio), oy + y, ox + round(7 + medio), oy + y, FRESA if y > 6 else FRESA_CLA)
+    for x, y in ((6, 8), (9, 9), (7, 11), (10, 7), (8, 13)):
+        lz.p(ox + x, oy + y, (250, 214, 120))
+    for x0, x1, y in ((4, 11, 4), (6, 9, 3), (7, 8, 2)):
+        lz.rect(ox + x0, oy + y, ox + x1, oy + y, HOJA_CLA if y == 4 else HOJA)
+
+
+def icono_cajon(lz, ox, oy):
+    lz.rect(ox + 1, oy + 5, ox + 14, oy + 14, MADERA)
+    for y in (5, 9, 14):
+        lz.rect(ox + 1, oy + y, ox + 14, oy + y, MADERA_OSC)
+    lz.rect(ox + 1, oy + 6, ox + 14, oy + 6, MADERA_CLA)
+    lz.rect(ox + 3, oy + 2, ox + 12, oy + 4, PAPA)
+    elipse_simple(lz, ox + 6, oy + 3, 2.5, 1.6, PAPA_OSC, PAPA_CLA)
+    elipse_simple(lz, ox + 10, oy + 3, 2.2, 1.6, FRESA_OSC, FRESA_CLA)
+
+
 def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
     for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
         for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
@@ -794,8 +829,9 @@ def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
 
 def iconos():
     """Atlas de íconos de 16x16. Fila 0: azadón, regadera, semillas y productos.
-    Fila 1: hacha, pico, leña, piedra, fibra, cerca, portón y camino de piedra."""
-    lz = Lienzo(8 * T, 2 * T, 13)
+    Fila 1: hacha, pico, leña, piedra, fibra, cerca, portón y camino de piedra.
+    Fila 2: semillas de papa y de fresa, papa, fresa y cajón de envío."""
+    lz = Lienzo(8 * T, 3 * T, 13)
     icono_azadon(lz, 0, 0)
     icono_regadera(lz, 16, 0)
     icono_bolsa(lz, 32, 0, (150, 50, 60))
@@ -806,7 +842,12 @@ def iconos():
     icono_pasto(lz, 112, 0)
     for i, f in enumerate((icono_hacha, icono_pico, icono_lena, icono_piedra, icono_fibra, icono_cerca, icono_porton, icono_camino_piedra)):
         f(lz, i * 16, 16)
-    for fila in range(2):
+    icono_bolsa(lz, 0, 32, PAPA_OSC)
+    icono_bolsa(lz, 16, 32, FRESA)
+    icono_papa(lz, 32, 32)
+    icono_fresa(lz, 48, 32)
+    icono_cajon(lz, 64, 32)
+    for fila in range(3):
         for i in range(8):
             sub = Lienzo(16, 16)
             sub.img.paste(lz.img.crop((i * 16, fila * 16, i * 16 + 16, fila * 16 + 16)))
@@ -897,10 +938,50 @@ def pasto_corte(lz, etapa):
             lz.p(x + (x - 7) // 3, 29 - alto - 1, (214, 200, 130))
 
 
+def papa(lz, etapa):
+    """Mata baja y tupida. Florece en lila y al final asoman las papas en la tierra."""
+    if etapa == 1:
+        linea(lz, 7, 29, 7, 26, HOJA_OSC); linea(lz, 8, 29, 8, 26, HOJA)
+        elipse(lz, 7.5, 24.5, 3.2, 2.2, HOJA, HOJA_OSC, HOJA_CLA)
+        return
+    rx, ry, cy = (4.5, 3.5, 23.5) if etapa == 2 else (6.5, 5, 21)
+    for dx in (-2.5, 2.5):
+        elipse(lz, 7.5 + dx, cy + 1.5, rx * 0.7, ry * 0.8, HOJA, HOJA_OSC, HOJA_CLA)
+    elipse(lz, 7.5, cy - 1.5, rx * 0.8, ry * 0.8, HOJA, HOJA_OSC, HOJA_CLA)
+    if etapa >= 3:
+        for x, y in ((4, 16), (9, 15), (12, 19), (6, 20)):
+            lz.p(x, y, LILA); lz.p(x + 1, y, (226, 206, 240)); lz.p(x, y + 1, LILA)
+    if etapa == 4:
+        for cx in (3.5, 11.5):
+            elipse(lz, cx, 28.5, 2.4, 1.6, PAPA, PAPA_OSC, PAPA_CLA)
+
+
+def fresa(lz, etapa):
+    """Roseta de hojas de tres en tres. Da flores blancas y después fresas rojas."""
+    def hoja(cx, cy, r):
+        elipse(lz, cx, cy, r, r * 0.8, HOJA, HOJA_OSC, HOJA_CLA)
+
+    if etapa == 1:
+        linea(lz, 7, 29, 7, 27, HOJA_OSC)
+        hoja(5.5, 26, 1.8); hoja(9.5, 26, 1.8)
+        return
+    tam = 2.4 if etapa == 2 else 3.2
+    for cx, cy in ((3.5, 26), (11.5, 26), (7.5, 22.5), (4.5, 21.5 if etapa > 2 else 23), (10.5, 21.5 if etapa > 2 else 23)):
+        linea(lz, 7, 29, round(cx), round(cy), HOJA_OSC)
+        hoja(cx, cy, tam)
+    if etapa == 3:
+        for x, y in ((2, 22), (12, 21), (7, 18)):
+            lz.rect(x, y, x + 1, y + 1, BLANCO); lz.p(x, y, AMARILLO)
+    elif etapa == 4:
+        for x, y in ((1, 25), (12, 24), (6, 27), (9, 19)):
+            lz.rect(x, y, x + 2, y + 2, FRESA); lz.p(x + 1, y + 3, FRESA_OSC); lz.p(x, y, FRESA_CLA)
+            lz.p(x + 1, y - 1, HOJA_CLA)
+
+
 def cultivos():
-    """5 etapas de 16x32 por fila: fríjol, maíz y pasto de corte. La base va abajo."""
-    lz = Lienzo(5 * 16, 3 * 32, 17)
-    for fila, dibujar in enumerate((frijol, maiz, pasto_corte)):
+    """5 etapas de 16x32 por fila: fríjol, maíz, pasto de corte, papa y fresa. La base va abajo."""
+    lz = Lienzo(5 * 16, 5 * 32, 17)
+    for fila, dibujar in enumerate((frijol, maiz, pasto_corte, papa, fresa)):
         for etapa in range(5):
             sub = Lienzo(16, 32, 3)
             if etapa == 0:
@@ -942,6 +1023,23 @@ def letrero():
     return lz
 
 
+def cajon_envio():
+    """Cajón de madera de 16x24 (la base abajo) donde se deja lo que se va a vender."""
+    lz = Lienzo(16, 24, 9)
+    lz.rect(1, 10, 14, 22, MADERA)
+    for y in (10, 16, 22):
+        lz.rect(1, y, 14, y, MADERA_OSC)
+    for x in (1, 14):
+        lz.rect(x, 10, x, 22, MADERA_OSC)
+    lz.rect(2, 11, 13, 11, MADERA_CLA)
+    lz.rect(0, 7, 15, 9, MADERA_CLA)
+    lz.rect(0, 9, 15, 9, MADERA_OSC)
+    lz.rect(6, 12, 9, 14, (214, 190, 140))
+    lz.rect(7, 13, 8, 13, MADERA_OSC)
+    lz.contorno()
+    return lz
+
+
 def cursor():
     lz = Lienzo(16, 16)
     blanco = (255, 255, 255, 230)
@@ -974,6 +1072,7 @@ def main():
     porton(False).img.save(sprites / "porton_cerrado.png")
     porton(True).img.save(sprites / "porton_abierto.png")
     letrero().img.save(sprites / "letrero.png")
+    cajon_envio().img.save(sprites / "cajon_envio.png")
     print("Arte temporal generado en", SALIDA)
 
 

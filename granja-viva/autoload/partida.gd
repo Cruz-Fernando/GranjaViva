@@ -12,7 +12,9 @@ const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 
 ## Lo que la abuela Inés le deja a Diana para empezar.
-const REGALO_DE_LA_ABUELA := {&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10}
+const REGALO_DE_LA_ABUELA := {
+	&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10, &"semilla_papa": 5, &"semilla_fresa": 5,
+}
 const DINERO_INICIAL := 500
 
 var energia := Energia.new()
