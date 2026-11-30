@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/arbol.tscn" id="6_kal8l"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/terreno_bloqueado.tscn" id="8_e243x"]
 [ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="10_g1mug"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/cajon_envio.tscn" id="11_cajon"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sier5"]
 size = Vector2(16, 704)
@@ -40,6 +41,9 @@ tile_set = ExtResource("2_amqom")
 
 [node name="CasaAbuela" parent="." unique_id=1645459089 instance=ExtResource("3_wqwum")]
 position = Vector2(232, 160)
+
+[node name="CajonEnvio" parent="." instance=ExtResource("11_cajon")]
+position = Vector2(296, 160)
 
 [node name="Campo" parent="." unique_id=927312779 instance=ExtResource("4_36ck0")]
 y_sort_enabled = true

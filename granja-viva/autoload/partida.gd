@@ -1,10 +1,13 @@
 extends Node
 ## Estado de la partida que no pertenece a ningún mapa: la energía de Diana,
-## su dinero, su mochila (con la barra de abajo), la tierra y los cambios de la finca.
+## su dinero, su mochila (con la barra de abajo), la tierra, los cambios de la finca
+## y el cajón de envío.
 ## Sobrevive a los cambios de mapa y más adelante es lo que guardará el SaveManager.
 
 signal ranura_cambiada(indice: int)
 signal dinero_cambiado(dinero: int)
+## En la noche se vendió lo del cajón de envío. [param vendido] es id -> cantidad.
+signal envio_vendido(total: int, vendido: Dictionary)
 
 ## Cada .tres de estas carpetas se carga solo: para agregar un objeto o una receta
 ## basta con crear el archivo, sin tocar este script.
@@ -23,6 +26,7 @@ var energia := Energia.new()
 var inventario := Inventario.new()
 var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
+var cajon := CajonEnvio.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -33,6 +37,7 @@ var recetas: Array[RecetaData] = []
 var sostenido: StringName = &""
 
 var _items := {}
+var _venta_de_anoche := 0
 
 
 func _ready() -> void:
@@ -107,6 +112,48 @@ func gastar_dinero(cantidad: int) -> bool:
 	return true
 
 
+## Lo que se puede vender: lo que tiene precio y no es una herramienta.
+func se_vende(id: StringName) -> bool:
+	var ficha := item(id)
+	return ficha != null and ficha.precio_venta > 0 and ficha.tipo != ItemData.Tipo.HERRAMIENTA
+
+
+func precio_de(id: StringName) -> int:
+	var ficha := item(id)
+	return ficha.precio_venta if ficha else 0
+
+
+## Pasa al cajón de envío todo lo que hay en un espacio de la mochila.
+## Devuelve false si está vacío o si eso no se vende.
+func enviar_espacio(indice: int) -> bool:
+	var id := inventario.id_en(indice)
+	if not se_vende(id):
+		return false
+	var cuantos := inventario.cantidad_en(indice)
+	inventario.quitar_de(indice, cuantos)
+	cajon.depositar(id, cuantos)
+	return true
+
+
+## Devuelve a la mochila todo lo de un objeto que hay en el cajón, si cabe.
+func sacar_del_cajon(id: StringName) -> bool:
+	var cuantos := cajon.cantidad(id)
+	if cuantos == 0 or not inventario.cabe(id, cuantos):
+		return false
+	cajon.sacar(id, cuantos)
+	inventario.agregar(id, cuantos)
+	return true
+
+
+## Vende lo del cajón y suma los Duraznos. La llama el fin del día.
+func vender_cajon() -> Dictionary:
+	var venta := cajon.vender(precio_de)
+	if venta["total"] > 0:
+		ganar_dinero(venta["total"])
+		envio_vendido.emit(venta["total"], venta["vendido"])
+	return venta
+
+
 func puede_fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		if inventario.cantidad(id) < receta.ingredientes[id]:
@@ -154,7 +201,11 @@ func _archivos_tres(carpeta: String) -> Array:
 func _al_terminar_dia(_fecha: Fecha) -> void:
 	# Todavía no hay clima: nunca llueve. El WeatherManager cambiará esto.
 	cultivos.nuevo_dia(false)
+	_venta_de_anoche = vender_cajon()["total"]
 
 
 func _al_empezar_dia(_fecha: Fecha) -> void:
 	energia.recuperar_al_dormir(TimeManager.trasnocho)
+	if _venta_de_anoche > 0:
+		EventBus.mensaje.emit("El carro de la cooperativa pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
+		_venta_de_anoche = 0

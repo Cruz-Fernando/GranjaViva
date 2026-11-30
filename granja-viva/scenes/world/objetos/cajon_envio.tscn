@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/cajon_envio.gd" id="1_cajon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/cajon_envio.png" id="2_textura"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cajon"]
+size = Vector2(14, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alcance"]
+size = Vector2(40, 40)
+
+[node name="CajonEnvio" type="StaticBody2D"]
+script = ExtResource("1_cajon")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+centered = false
+offset = Vector2(-8, -24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_cajon")
+
+[node name="Alcance" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Alcance"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_alcance")
+
+[node name="Aviso" type="Label" parent="."]
+offset_left = -40.0
+offset_top = -38.0
+offset_right = 40.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.11, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "E: cajón de envío"
+horizontal_alignment = 1
