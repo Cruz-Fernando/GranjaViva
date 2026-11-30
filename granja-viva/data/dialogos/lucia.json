@@ -11,7 +11,7 @@
     { "id": "lucia_charla_flores", "tipo": "charla", "texto": "Si siembra flores en la cerca, las abejas le ayudan con el fríjol y el maíz. Todos ganan." },
     { "id": "lucia_charla_venenos", "tipo": "charla", "texto": "Un solo fumigo mal echado y se me muere medio apiario. Por favor, pregunte antes." },
     { "id": "lucia_charla_pajaros", "tipo": "charla", "texto": "Ese que canta allá es un toche. Siempre llega cuando florece el guamo." },
-    { "id": "lucia_charla_toño", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4} },
+    { "id": "lucia_charla_tono", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4} },
     { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1} },
     { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },
     { "id": "lucia_regalo_gusta", "tipo": "regalo_gusta", "texto": "Qué lindo. Gracias." },

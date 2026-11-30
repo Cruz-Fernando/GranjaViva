@@ -115,7 +115,7 @@ func regalar(id: StringName, objeto: StringName, categoria: String, es_cumpleano
 
 
 ## Aplica los efectos de una escena. Devuelve lo que el juego tiene que hacer aparte
-## ("da_objeto", "abre_mision"), porque eso no lo maneja la relación.
+## ("da_objeto", "abre_mision", "da_animal"), porque eso no lo maneja la relación.
 func aplicar_efectos(id: StringName, efectos: Dictionary) -> Dictionary:
 	var r := relacion(id)
 	var aparte := {}
