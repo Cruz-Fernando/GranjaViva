@@ -57,7 +57,10 @@ func test_no_repite_las_ultimas() -> void:
 func test_la_primera_escena_de_la_abuela_es_la_llegada() -> void:
 	var escena := dialogos.escena_para(&"ines", _ctx({"banderas": {}}))
 	assert_eq(escena.get("id"), "ines_llegada")
-	assert_true(dialogos.escena_para(&"ines", _ctx({"corazones": 2, "confianza": 10})).is_empty(), "con el prólogo visto y poco cariño no hay escena")
+	# El encargo de la cerca es de la historia: no depende del cariño.
+	var poco_carino := _ctx({"corazones": 2, "confianza": 10})
+	assert_eq(dialogos.escena_para(&"ines", poco_carino).get("id"), "ines_encargo_corral")
+	assert_true(dialogos.escena_para(&"ines", poco_carino, {"ines_encargo_corral": true}).is_empty(), "con el prólogo visto y poco cariño no hay escena de corazones")
 
 
 func test_las_escenas_sin_condicion_no_se_abren_solas() -> void:

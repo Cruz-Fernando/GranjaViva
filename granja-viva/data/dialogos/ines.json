@@ -27,7 +27,8 @@
     { "id": "ines_charla_gloria", "tipo": "charla", "texto": "Su mamá de niña les ponía nombre a todas las gallinas. Y lloraba cuando se las comíamos.", "cond": { "corazones_min": 9 } },
     { "id": "ines_charla_ramon", "tipo": "charla", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" } },
     { "id": "ines_charla_rodillas", "tipo": "charla", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba." },
-    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "sin_bandera": "lucero_parida" } },
+    { "id": "ines_charla_cerca", "tipo": "charla", "texto": "¿Y la cerca del corral? Amárrela con fique bien templado. Así la amarraba su abuelo y aguantaba años.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" }, "peso": 2 },
+    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
     { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "lucero_parida" } },
     { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
     { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
@@ -68,6 +69,50 @@
           { "texto": "Gracias, abuela. Le prometo que la voy a sacar adelante.", "efectos": { "carino": 5, "confianza": 5, "bandera": "prologo_visto" } },
           { "texto": "No sé si voy a poder, pero voy a intentarlo.", "efectos": { "carino": 5, "bandera": "prologo_visto" } }
         ] }
+      ]
+    },
+    {
+      "id": "ines_regala_lucero",
+      "cond": { "bandera": "corral_arreglado", "sin_bandera": "lucero_regalada" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡Ave María, mija! Ya me contaron que dejó el corral como nuevo. Ni su abuelo lo habría dejado tan firme." },
+        { "habla": "ines", "texto": "Entonces ya le puedo dar la sorpresa. Tengo una vaca para usted: Lucero, una Blanco Orejinegro." },
+        { "habla": "ines", "texto": "Le puse Lucero porque de noche, en el potrero, era lo único que brillaba. Blanquita, con las orejas negras." },
+        { "habla": "ines", "texto": "Ruperta me la cuidaba con sus vacas. Ya le mandé razón: cuando llegue a la finca, Lucero la está esperando.", "efectos": { "da_animal": { "especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7 }, "bandera": "lucero_regalada" } },
+        { "habla": "ines", "texto": "Y va preñada, mija: la doctora la palpó. Lleva dos meses y pico; le falta, pero el tiempo se pasa volando." },
+        { "habla": "ines", "texto": "Esa raza es de aquí, de ladera: aguanta el sol y la garrapata. Pero preñada pide agua limpia y buen pasto." },
+        { "habla": "ines", "texto": "Y no me la vaya a correr ni a dejar que se golpee. Una vaca preñada se cuida como una mujer en embarazo." },
+        { "opciones": [
+          { "texto": "Gracias, abuela. Se la voy a cuidar como a una reina.", "efectos": { "carino": 5, "confianza": 3 } },
+          { "texto": "¿Y si me toca atender el parto sola?", "efectos": { "carino": 5 }, "sigue": "ines_lucero_parto" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_lucero_parto",
+      "pasos": [
+        { "habla": "ines", "texto": "Para eso estudió, mija. Y lo que no le enseñaron en la universidad, aquí está su abuela para contárselo." },
+        { "habla": "ines", "texto": "Y si se complica, se llama a la doctora Camila. Entre todas, esa cría nace bien. Ya verá." }
+      ]
+    },
+    {
+      "id": "ines_encargo_corral",
+      "cond": { "bandera": "prologo_visto", "sin_bandera": "corral_arreglado" },
+      "pasos": [
+        { "habla": "ines", "texto": "Mija, ¿ya se asomó al corral viejo? Desde que bajé al pueblo nadie le volvió a poner la mano a esa cerca." },
+        { "habla": "ines", "texto": "Son cuatro tramos caídos. Con dos varas cada uno y una cabuya de fique bien amarrada, queda firme otra vez." },
+        { "habla": "diana", "texto": "Las varas las hago con leña del monte, y el fique lo saco de la maleza del lote. Eso sale rápido, abuela." },
+        { "habla": "ines", "texto": "Así me gusta. Y cuando esté firme me avisa, que tengo una sorpresa que necesita casa. No pregunte más." },
+        { "opciones": [
+          { "texto": "Cuente con eso, abuela.", "efectos": { "carino": 2, "abre_mision": "cerca_corral" } },
+          { "texto": "¿Una sorpresa con cuatro patas?", "efectos": { "carino": 2, "abre_mision": "cerca_corral" }, "sigue": "ines_encargo_patas" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_encargo_patas",
+      "pasos": [
+        { "habla": "ines", "texto": "¡Ave María, esta muchacha! Usted arregle la cerca y deje de averiguar, que me daña la sorpresa." }
       ]
     },
     {

@@ -33,7 +33,10 @@ ROMANCE = {"amigos", "interes", "saliendo", "novios", "casados", "ex", "libre", 
 TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"}
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
-EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia"}
+EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
+           "da_animal"}
+# Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
+ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
 ID_VALIDO = re.compile(r"^[a-z0-9_]+$")
 
@@ -112,6 +115,27 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
             errores.append(f"{donde}: estado de romance desconocido '{valor}'")
         elif clave == "reconcilia" and valor is not True:
             errores.append(f"{donde}: reconcilia solo puede ser true")
+        elif clave == "da_animal":
+            revisar_animal(valor, donde, errores)
+
+
+def revisar_animal(valor, donde: str, errores: list) -> None:
+    """da_animal: {"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}."""
+    if not isinstance(valor, dict):
+        errores.append(f"{donde}: da_animal debe ser un objeto")
+        return
+    if valor.get("especie") not in ESPECIES:
+        errores.append(f"{donde}: da_animal necesita 'especie' ({', '.join(sorted(ESPECIES))})")
+    if "raza" in valor and (not isinstance(valor["raza"], str) or not ID_VALIDO.match(valor["raza"])):
+        errores.append(f"{donde}: la raza de da_animal debe ser un id de data/breeds/")
+    if "nombre" in valor and (not isinstance(valor["nombre"], str) or not valor["nombre"].strip()):
+        errores.append(f"{donde}: el nombre de da_animal debe ser un texto")
+    for numero in ("dias_prenez", "edad_dias"):
+        if numero in valor and (not _es_entero(valor[numero]) or valor[numero] < 0):
+            errores.append(f"{donde}: {numero} de da_animal debe ser un entero de 0 en adelante")
+    for clave in valor:
+        if clave not in ("especie", "raza", "nombre", "dias_prenez", "edad_dias"):
+            errores.append(f"{donde}: dato desconocido en da_animal '{clave}'")
 
 
 def revisar_archivo(ruta: Path) -> tuple[list, list]:

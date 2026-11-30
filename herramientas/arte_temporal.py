@@ -1132,6 +1132,29 @@ def porton(abierto):
     return lz
 
 
+def cerca_rota():
+    """Tramo de cerca caído, 16x16: un poste partido, otro ladeado y la guadua en el suelo."""
+    lz = Lienzo(T, T, 35)
+    # guadua caída en diagonal, entre la maleza
+    for i in range(13):
+        x, y = 1 + i, 9 + i // 3
+        lz.p(x, y, GUADUA if i % 5 else GUADUA_NUDO)
+        lz.p(x, y + 1, GUADUA_OSC)
+    # poste partido a la izquierda
+    lz.rect(2, 10, 3, 14, MADERA)
+    lz.rect(2, 10, 2, 14, MADERA_CLA)
+    lz.p(3, 9, MADERA_CLA)
+    # poste ladeado a la derecha
+    for i in range(8):
+        lz.p(12 - i // 3, 14 - i, MADERA)
+        lz.p(13 - i // 3, 14 - i, MADERA_OSC)
+    # matas de pasto alrededor
+    for x, y in ((6, 13), (7, 12), (9, 14), (5, 15), (14, 15)):
+        lz.p(x, y, PASTO_OSC)
+    lz.contorno()
+    return lz
+
+
 def letrero():
     """Letrero de madera de 16x24 para los linderos."""
     lz = Lienzo(16, 24, 8)
@@ -1198,6 +1221,7 @@ def main():
     comedero().img.save(sprites / "comedero.png")
     bebedero().img.save(sprites / "bebedero.png")
     huevo().img.save(sprites / "huevo.png")
+    cerca_rota().img.save(sprites / "cerca_rota.png")
     print("Arte temporal generado en", SALIDA)
 
 

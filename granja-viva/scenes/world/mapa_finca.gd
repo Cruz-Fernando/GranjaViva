@@ -136,6 +136,13 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 	return false
 
 
+## Deja una cerca de madera en la casilla como si Diana la hubiera construido
+## (así se guarda y se vuelve a poner al cargar). La usan los tramos del corral.
+func poner_cerca(celda: Vector2i) -> void:
+	if Partida.finca.colocar(celda, &"cerca"):
+		_poner(celda, Partida.item(&"cerca"))
+
+
 func _construir(celda: Vector2i, item: ItemData) -> void:
 	if not casilla_libre(celda):
 		return

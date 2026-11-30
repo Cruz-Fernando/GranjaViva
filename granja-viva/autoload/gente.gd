@@ -136,6 +136,25 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 			relaciones.banderas["tiene_" + String(objeto)] = true
 	if aparte.has("abre_mision"):
 		EventBus.mensaje.emit("Nuevo encargo de %s" % nombre(id))
+	if aparte.has("da_animal"):
+		var animal := datos_de_animal(aparte["da_animal"])
+		EventBus.animal_llega.emit(StringName(animal.get("especie", "")), animal.get("datos", {}))
+
+
+## Separa el efecto "da_animal" de una escena ({"especie": "vaca", "raza": ...,
+## "nombre": ..., "dias_prenez": 7}) en la especie y los datos que van con
+## EventBus.animal_llega. El JSON trae los números como decimales: los enteros
+## vuelven a ser int.
+static func datos_de_animal(efecto: Dictionary) -> Dictionary:
+	var del_animal := {}
+	for clave in efecto:
+		if clave == "especie":
+			continue
+		var valor: Variant = efecto[clave]
+		if valor is float and is_equal_approx(valor, roundf(valor)):
+			valor = roundi(valor)
+		del_animal[String(clave)] = valor
+	return {"especie": String(efecto.get("especie", "")), "datos": del_animal}
 
 
 ## Las respuestas de Diana para una charla: amable, seguir conversando y despedirse.

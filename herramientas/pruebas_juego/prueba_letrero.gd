@@ -78,7 +78,7 @@ func _ready() -> void:
 	var aviso: Node2D = finca.get_node("Granja/AvisoCorral")
 	j.global_position = aviso.global_position
 	await _esperar(3)
-	_ok(aviso.get_node("Texto").visible and aviso.texto.contains("Lucero"), "en la entrada del corral aparece el aviso")
+	_ok(aviso.get_node("Texto").visible and aviso.texto.contains("tramos de cerca caídos"), "en la entrada del corral aparece el aviso: " + aviso.texto)
 	_ok(finca.has_node("Puntos/corral") and finca.has_node("Puntos/gallinero_puerta"), "los puntos del corral y el gallinero existen")
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
