@@ -15,6 +15,7 @@ var _jugador: Jugador = null
 
 func _ready() -> void:
 	name = String(id).capitalize()
+	add_to_group(Jugador.GRUPO_INTERACTUABLE)
 	_sprite.texture = Gente.sprite(id)
 	_mirar_hacia(Vector2.DOWN)
 	_aviso.hide()

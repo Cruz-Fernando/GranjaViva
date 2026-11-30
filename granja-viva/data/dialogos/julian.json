@@ -1,0 +1,24 @@
+{
+  "personaje": "julian",
+  "lineas": [
+    { "id": "julian_saludo_manana", "tipo": "saludo", "texto": "¿Comió?", "cond": { "hora": [5, 12] } },
+    { "id": "julian_saludo_tarde", "tipo": "saludo", "texto": "Buenas. El río está bajito hoy.", "cond": { "hora": [12, 19] } },
+    { "id": "julian_saludo_noche", "tipo": "saludo", "texto": "Tarde para andar sola. Cuidado con el barranco.", "cond": { "hora": [19, 24] } },
+    { "id": "julian_saludo_distante", "tipo": "saludo", "texto": "Sí.", "cond": { "corazones_max": 1} },
+    { "id": "julian_saludo_cercano", "tipo": "saludo", "texto": "Diana. Venga, siéntese. Está picando la trucha.", "cond": { "corazones_min": 4} },
+    { "id": "julian_charla_trucha", "tipo": "charla", "texto": "La trucha quiere agua fría y limpia. Si el agua cambia, se va. Igual que uno." },
+    { "id": "julian_charla_paramo", "tipo": "charla", "texto": "En el páramo no se camina por donde uno quiere. Se camina por donde el páramo deja." },
+    { "id": "julian_charla_pinos", "tipo": "charla", "texto": "Los pinos secan el agua. Eso no lo dicen en la tableta." },
+    { "id": "julian_charla_cuidado", "tipo": "charla", "texto": "Cuidado." },
+    { "id": "julian_charla_antena", "tipo": "charla", "texto": "La antena del ingeniero va a traer gente. La gente no siempre cuida el río." },
+    { "id": "julian_charla_ovidio", "tipo": "charla", "texto": "Mi papá me enseñó a leer el río. Uno se sienta, no dice nada, y el río va contando.", "cond": { "corazones_min": 4} },
+    { "id": "julian_resentido", "tipo": "resentido", "texto": "No.", "cond": { "corazones_max": -1} },
+    { "id": "julian_regalo_ama", "tipo": "regalo_ama", "texto": "…Gracias. Esto lo voy a guardar." },
+    { "id": "julian_regalo_gusta", "tipo": "regalo_gusta", "texto": "Bueno. Gracias." },
+    { "id": "julian_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias." },
+    { "id": "julian_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Mmm." },
+    { "id": "julian_regalo_odia", "tipo": "regalo_odia", "texto": "No. Eso no." },
+    { "id": "julian_cumpleanos", "tipo": "cumpleanos", "texto": "¿Cómo supo? …Gracias. ¿Comió? Venga, que hay trucha." }
+  ],
+  "escenas": []
+}

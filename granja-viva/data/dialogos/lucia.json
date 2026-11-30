@@ -1,0 +1,24 @@
+{
+  "personaje": "lucia",
+  "lineas": [
+    { "id": "lucia_saludo_manana", "tipo": "saludo", "texto": "Buenos días, Diana. Las abejas ya salieron… hoy madrugaron más que yo.", "cond": { "hora": [5, 12] } },
+    { "id": "lucia_saludo_tarde", "tipo": "saludo", "texto": "Hola. Estoy revisando las colmenas. Hable pasito, ¿sí?", "cond": { "hora": [12, 19] } },
+    { "id": "lucia_saludo_noche", "tipo": "saludo", "texto": "A esta hora las abejas duermen. Yo casi.", "cond": { "hora": [19, 24] } },
+    { "id": "lucia_saludo_distante", "tipo": "saludo", "texto": "Hola. Usted es Diana, ¿cierto? Bienvenida a la vereda.", "cond": { "corazones_max": 1} },
+    { "id": "lucia_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. Le guardé un poquito de miel del panal nuevo.", "cond": { "corazones_min": 4} },
+    { "id": "lucia_charla_bravas", "tipo": "charla", "texto": "Hoy están bravas, no las moleste. Cuando va a llover se ponen así." },
+    { "id": "lucia_charla_cantar", "tipo": "charla", "texto": "Yo les canto cuando abro las colmenas. Mi abuelo Toño decía que así se calman. Y es verdad." },
+    { "id": "lucia_charla_flores", "tipo": "charla", "texto": "Si siembra flores en la cerca, las abejas le ayudan con el fríjol y el maíz. Todos ganan." },
+    { "id": "lucia_charla_venenos", "tipo": "charla", "texto": "Un solo fumigo mal echado y se me muere medio apiario. Por favor, pregunte antes." },
+    { "id": "lucia_charla_pajaros", "tipo": "charla", "texto": "Ese que canta allá es un toche. Siempre llega cuando florece el guamo." },
+    { "id": "lucia_charla_toño", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4} },
+    { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1} },
+    { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },
+    { "id": "lucia_regalo_gusta", "tipo": "regalo_gusta", "texto": "Qué lindo. Gracias." },
+    { "id": "lucia_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, Diana." },
+    { "id": "lucia_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Mmm… gracias. Lo voy a poner por allá." },
+    { "id": "lucia_regalo_odia", "tipo": "regalo_odia", "texto": "No. Eso le hace daño a las abejas. No me lo traiga, por favor." },
+    { "id": "lucia_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Las abejas no saben de cumpleaños… pero yo sí. Gracias." }
+  ],
+  "escenas": []
+}

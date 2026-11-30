@@ -1,0 +1,24 @@
+{
+  "personaje": "rosalba",
+  "lineas": [
+    { "id": "rosalba_saludo_manana", "tipo": "saludo", "texto": "¡Mi amor, buenos días! Llegue, que el pan acaba de salir. ¿Supo lo de anoche?", "cond": { "hora": [5, 12] } },
+    { "id": "rosalba_saludo_tarde", "tipo": "saludo", "texto": "Corazón, siéntese, que tengo mogollas calientes y una noticia que no le va a creer.", "cond": { "hora": [12, 19] } },
+    { "id": "rosalba_saludo_noche", "tipo": "saludo", "texto": "Mamita, ya cerré, pero para usted siempre queda un pancito.", "cond": { "hora": [19, 24] } },
+    { "id": "rosalba_saludo_distante", "tipo": "saludo", "texto": "¡Usted es la nieta de doña Inés! Ay, venga le cuento cómo es todo aquí.", "cond": { "corazones_max": 1} },
+    { "id": "rosalba_saludo_cercana", "tipo": "saludo", "texto": "Mi amor, usted ya es de la casa. Siéntese donde quiera.", "cond": { "corazones_min": 4} },
+    { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca." },
+    { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería." },
+    { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció." },
+    { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos." },
+    { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva." },
+    { "id": "rosalba_charla_cuidar", "tipo": "charla", "texto": "La gente cree que yo chismoseo. No, mamita: yo cuido. Si uno no sabe quién está enfermo, ¿cómo lo ayuda?", "cond": { "corazones_min": 4} },
+    { "id": "rosalba_resentido", "tipo": "resentido", "texto": "Ah, buenas. Ahí tiene el pan. Hoy no tengo noticias para usted.", "cond": { "corazones_max": -1} },
+    { "id": "rosalba_regalo_ama", "tipo": "regalo_ama", "texto": "¡Ay, corazón! ¿Para mí? Con esto le hago algo rico. Venga mañana a probar." },
+    { "id": "rosalba_regalo_gusta", "tipo": "regalo_gusta", "texto": "Mi amor, qué detalle. Gracias." },
+    { "id": "rosalba_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, mamita. Lo guardo aquí atrás." },
+    { "id": "rosalba_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ay… bueno, la intención es lo que cuenta, ¿cierto?" },
+    { "id": "rosalba_regalo_odia", "tipo": "regalo_odia", "texto": "Uy no, mi amor. Eso no me lo traiga más, ¿sí?" },
+    { "id": "rosalba_cumpleanos", "tipo": "cumpleanos", "texto": "¡Se acordó de mi cumpleaños! Ya mismo le cuento a todo el pueblo que usted se acordó." }
+  ],
+  "escenas": []
+}

@@ -1,0 +1,24 @@
+{
+  "personaje": "efrain",
+  "lineas": [
+    { "id": "efrain_saludo_manana", "tipo": "saludo", "texto": "Buenos días, señorita. A esta hora ya uno debería llevar medio día trabajado.", "cond": { "hora": [5, 12] } },
+    { "id": "efrain_saludo_tarde", "tipo": "saludo", "texto": "Buenas tardes. Como presidente de la Junta le pregunto: ¿cómo va esa finca?", "cond": { "hora": [12, 19] } },
+    { "id": "efrain_saludo_noche", "tipo": "saludo", "texto": "Ya es tarde para andar por la vereda. Pero diga, pues.", "cond": { "hora": [19, 24] } },
+    { "id": "efrain_saludo_distante", "tipo": "saludo", "texto": "Señorita. Hablar no cuesta nada. Veremos cuánto le dura.", "cond": { "corazones_max": 1} },
+    { "id": "efrain_saludo_mija", "tipo": "saludo", "texto": "Quiubo, mija. Tarzana ya la reconoce, y esa perra no se equivoca.", "cond": { "corazones_min": 4} },
+    { "id": "efrain_charla_pala", "tipo": "charla", "texto": "Eso no se arregla hablando, se arregla con pala." },
+    { "id": "efrain_charla_tablero", "tipo": "charla", "texto": "El Tablero de la Junta no es de adorno. Lo que se pone ahí es lo que la vereda necesita." },
+    { "id": "efrain_charla_ganado", "tipo": "charla", "texto": "El ganado de la loma no necesita mucho: agua limpia, sal mineralizada y que nadie lo afane." },
+    { "id": "efrain_charla_lluvias", "tipo": "charla", "texto": "Con estas lluvias se cae la cerca de alguien cada semana. Mantenga la suya parada.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3} },
+    { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4} },
+    { "id": "efrain_resentido", "tipo": "resentido", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1} },
+    { "id": "efrain_regalo_ama", "tipo": "regalo_ama", "texto": "Ejem. Esto sí es un regalo de verdad. Gracias, mija." },
+    { "id": "efrain_regalo_gusta", "tipo": "regalo_gusta", "texto": "Esto sirve. Gracias." },
+    { "id": "efrain_regalo_neutro", "tipo": "regalo_neutro", "texto": "Bueno. Gracias." },
+    { "id": "efrain_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y yo qué hago con eso?" },
+    { "id": "efrain_regalo_odia", "tipo": "regalo_odia", "texto": "¿Esto? ¿A mí? Usted sabe lo que esas cosas le hacen al agua. Lléveselo." },
+    { "id": "efrain_cumpleanos", "tipo": "cumpleanos", "texto": "¿Quién le dijo? Ejem… bueno. Gracias. Hace años nadie se acordaba." }
+  ],
+  "escenas": []
+}

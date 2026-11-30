@@ -68,3 +68,13 @@ func test_las_escenas_sin_condicion_no_se_abren_solas() -> void:
 
 func test_buscar_escena_por_id() -> void:
 	assert_eq(dialogos.escena(&"aurelio", "aurelio_primera_regateo").get("id"), "aurelio_primera_regateo")
+
+
+func test_todos_los_vecinos_tienen_lo_basico() -> void:
+	var fichas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/personajes/personajes.json"))
+	var tipos := ["saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro", "regalo_disgusta", "regalo_odia", "cumpleanos"]
+	for clave in fichas:
+		var id := StringName(clave)
+		assert_true(dialogos.tiene(id), "%s no tiene diálogos" % id)
+		for tipo in tipos:
+			assert_false(dialogos.elegir_linea(id, tipo, _ctx({"corazones": 2}), [], azar).is_empty(), "%s no tiene %s" % [id, tipo])

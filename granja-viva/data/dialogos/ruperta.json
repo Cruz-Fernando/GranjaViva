@@ -1,0 +1,24 @@
+{
+  "personaje": "ruperta",
+  "lineas": [
+    { "id": "ruperta_saludo_manana", "tipo": "saludo", "texto": "Niña, ¿ya ordeñó? A esta hora la leche ya debería estar cuajando.", "cond": { "hora": [5, 12] } },
+    { "id": "ruperta_saludo_tarde", "tipo": "saludo", "texto": "Venga para acá, que tengo los quesos al sol y necesito manos.", "cond": { "hora": [12, 19] } },
+    { "id": "ruperta_saludo_noche", "tipo": "saludo", "texto": "¡Virgen santa, a esta hora! Entre, que afuera hace frío.", "cond": { "hora": [19, 24] } },
+    { "id": "ruperta_saludo_distante", "tipo": "saludo", "texto": "Ah, la nieta de esa. Buenas.", "cond": { "corazones_max": 1} },
+    { "id": "ruperta_saludo_cercana", "tipo": "saludo", "texto": "Mi niña. Le guardé un pedacito de queso, pero no le diga a esa.", "cond": { "corazones_min": 4} },
+    { "id": "ruperta_charla_queso", "tipo": "charla", "texto": "El queso campesino no tiene misterio: leche limpia, cuajo bueno y paciencia. Lo que nadie tiene ahoritica es paciencia." },
+    { "id": "ruperta_charla_ines", "tipo": "charla", "texto": "Su abuela dizque hace el mejor arequipe de Los Chorros. Dizque. Dígale que yo dije eso." },
+    { "id": "ruperta_charla_ordeno", "tipo": "charla", "texto": "Antes de ordeñar se lava la ubre y las manos. Si no, la leche se daña y la vaca se enferma." },
+    { "id": "ruperta_charla_criollas", "tipo": "charla", "texto": "Mis tres criollas dan poquita leche, pero buena. Y no se me enferman ni con el páramo encima." },
+    { "id": "ruperta_charla_gatos", "tipo": "charla", "texto": "No le haga caso a los gatos. Se las dan de bravos, pero se comen todo lo que uno les pone." },
+    { "id": "ruperta_charla_ramon", "tipo": "charla", "texto": "Ramón volteaba los quesos así, con una mano… Bueno, ya. ¿Usted qué hace ahí parada?", "cond": { "corazones_min": 5} },
+    { "id": "ruperta_resentido", "tipo": "resentido", "texto": "No, niña. Hoy no estoy para visitas.", "cond": { "corazones_max": -1} },
+    { "id": "ruperta_regalo_ama", "tipo": "regalo_ama", "texto": "¡Virgen santa! Esto sí lo sabe escoger. Ni esa me trae cosas así." },
+    { "id": "ruperta_regalo_gusta", "tipo": "regalo_gusta", "texto": "Ve, qué bien. Gracias, niña." },
+    { "id": "ruperta_regalo_neutro", "tipo": "regalo_neutro", "texto": "Póngalo ahí en la mesa. Gracias." },
+    { "id": "ruperta_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto pa' qué? Bueno, se lo doy a los gatos." },
+    { "id": "ruperta_regalo_odia", "tipo": "regalo_odia", "texto": "¡No me traiga esas cosas a la casa! Lléveselo ahoritica." },
+    { "id": "ruperta_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Ni esa se acordó este año. Venga, niña, que hay arequipe… del mío." }
+  ],
+  "escenas": []
+}

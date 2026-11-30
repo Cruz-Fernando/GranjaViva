@@ -1,0 +1,24 @@
+{
+  "personaje": "marleny",
+  "lineas": [
+    { "id": "marleny_saludo_manana", "tipo": "saludo", "texto": "¡Buenos días, Diana! A esta hora ya tengo a los niños con la tabla del siete.", "cond": { "hora": [5, 12] } },
+    { "id": "marleny_saludo_tarde", "tipo": "saludo", "texto": "¡Buenas tardes! A ver, Diana, una preguntica: ¿qué aprendió hoy?", "cond": { "hora": [12, 19] } },
+    { "id": "marleny_saludo_noche", "tipo": "saludo", "texto": "Estoy corrigiendo cuadernos. Treinta cuadernos. Pero dígame, dígame.", "cond": { "hora": [19, 24] } },
+    { "id": "marleny_saludo_distante", "tipo": "saludo", "texto": "Buenas. Usted es la que llegó a la finca de doña Inés, ¿verdad? Muy bien.", "cond": { "corazones_max": 1} },
+    { "id": "marleny_saludo_cercana", "tipo": "saludo", "texto": "¡Diana! Justo estaba anotando algo que le quería mostrar. En el cuaderno verde.", "cond": { "corazones_min": 4} },
+    { "id": "marleny_charla_aves", "tipo": "charla", "texto": "¿Ha visto el colibrí del páramo? Tiene la garganta como de esmeralda. Anótelo si lo ve." },
+    { "id": "marleny_charla_corrige", "tipo": "charla", "texto": "Se dice \"haya\", no \"haiga\". Perdón, es la costumbre. ¿Qué me decía?" },
+    { "id": "marleny_charla_historia", "tipo": "charla", "texto": "Este pueblo tiene más historia de la que la gente cree. Tengo tres cuadernos solo de eso." },
+    { "id": "marleny_charla_plantas", "tipo": "charla", "texto": "El frailejón crece un centímetro al año. Un centímetro. Por eso no se pisa, ¿cierto?" },
+    { "id": "marleny_charla_huerta", "tipo": "charla", "texto": "Los niños aprenden más con una huerta que con el tablero. Eso lo tengo comprobado." },
+    { "id": "marleny_charla_escuela", "tipo": "charla", "texto": "La escuela de Los Chorros… quedaban cuatro niños. Cuatro. Y la cerraron igual.", "cond": { "corazones_min": 4} },
+    { "id": "marleny_resentido", "tipo": "resentido", "texto": "Buenas, Diana. Tengo mucho que hacer.", "cond": { "corazones_max": -1} },
+    { "id": "marleny_regalo_ama", "tipo": "regalo_ama", "texto": "¡Excelente! ¿Cómo sabía? Esto va directo al cuaderno de cosas bonitas." },
+    { "id": "marleny_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Muy bien! Gracias, Diana." },
+    { "id": "marleny_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Muy amable." },
+    { "id": "marleny_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ehh… gracias. Lo pongo en el escritorio." },
+    { "id": "marleny_regalo_odia", "tipo": "regalo_odia", "texto": "No, Diana. Esto no. Usted sabe por qué." },
+    { "id": "marleny_cumpleanos", "tipo": "cumpleanos", "texto": "¡Mi cumpleaños! Los niños me hicieron una tarjeta y usted se acordó. ¡Qué día tan excelente!" }
+  ],
+  "escenas": []
+}

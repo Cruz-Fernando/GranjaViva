@@ -1,0 +1,24 @@
+{
+  "personaje": "fernando",
+  "lineas": [
+    { "id": "fernando_saludo_manana", "tipo": "saludo", "texto": "Buenos días, Diana. Ya me levanté. Bueno, ya inicié el sistema… digo, ya desayuné.", "cond": { "hora": [5, 12] } },
+    { "id": "fernando_saludo_tarde", "tipo": "saludo", "texto": "¡Diana! Justo estaba aquí con la antena. Ella no coopera, pero yo tampoco.", "cond": { "hora": [12, 19] } },
+    { "id": "fernando_saludo_noche", "tipo": "saludo", "texto": "¿Vio el cielo? En Bucaramanga no se ven estrellas. Aquí se ven todas.", "cond": { "hora": [19, 24] } },
+    { "id": "fernando_saludo_distante", "tipo": "saludo", "texto": "Hola. Soy Fernando, el de la antena. Me dicen \"el ingeniero\", pero dígame Fernando.", "cond": { "corazones_max": 1} },
+    { "id": "fernando_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. ¿Ya me perdonaron sus gallinas?", "cond": { "corazones_min": 4} },
+    { "id": "fernando_charla_gallinas", "tipo": "charla", "texto": "Ayer una gallina me miró fijo. Yo me fui despacito. No sé quién le tenía más miedo a quién." },
+    { "id": "fernando_charla_internet", "tipo": "charla", "texto": "La idea es que la vereda tenga internet comunitario. Para la escuela, para vender, para llamar a la familia." },
+    { "id": "fernando_charla_reiniciar", "tipo": "charla", "texto": "A veces uno tiene que reiniciarse… digo, descansar. Eso aprendí aquí." },
+    { "id": "fernando_charla_contrato", "tipo": "charla", "texto": "Me contrataron por seis meses. Pero no sé, este lugar no cabe en un contrato." },
+    { "id": "fernando_charla_si_a_todo", "tipo": "charla", "texto": "Le dije que sí a don Efraín, a la profe y a Yeison. Para el mismo día. Otra vez." },
+    { "id": "fernando_charla_cielo", "tipo": "charla", "texto": "Trabajé seis años haciendo aplicaciones que no usó nadie. Aquí por lo menos el cielo se mira.", "cond": { "corazones_min": 4} },
+    { "id": "fernando_resentido", "tipo": "resentido", "texto": "Ah. Hola, Diana. Estoy… ocupado con la antena.", "cond": { "corazones_max": -1} },
+    { "id": "fernando_regalo_ama", "tipo": "regalo_ama", "texto": "¿Para mí? Esto es… wow. No tengo palabras. Bueno, sí tengo: gracias." },
+    { "id": "fernando_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Qué bien! Gracias, Diana." },
+    { "id": "fernando_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo dejo aquí, al lado del router." },
+    { "id": "fernando_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ehh… gracias. ¿Esto muerde? Pregunto por las gallinas." },
+    { "id": "fernando_regalo_odia", "tipo": "regalo_odia", "texto": "Uy, no. Esto no, Diana. Pero gracias por pensar en mí." },
+    { "id": "fernando_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó de mi cumpleaños? Ni el calendario del celular se acordó. Gracias." }
+  ],
+  "escenas": []
+}
