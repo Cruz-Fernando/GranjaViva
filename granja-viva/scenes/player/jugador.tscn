@@ -6,6 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lhecy"]
 size = Vector2(12, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zona"]
+size = Vector2(16, 16)
+
 [node name="Jugador" type="CharacterBody2D" unique_id=606180298]
 motion_mode = 1
 script = ExtResource("1_168c5")
@@ -21,3 +24,10 @@ shape = SubResource("RectangleShape2D_lhecy")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=150060085]
 offset = Vector2(0, -8)
+
+[node name="ZonaInteraccion" type="Area2D" parent="."]
+position = Vector2(0, 8)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ZonaInteraccion"]
+shape = SubResource("RectangleShape2D_zona")
