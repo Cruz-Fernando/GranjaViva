@@ -8,8 +8,8 @@ Formato: `- [fase sugerida] idea · fecha`
 
 Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
-1. **Tienda de Don Aurelio.** El mostrador ya existe en `interiores/tienda_aurelio.tscn` y cada objeto tiene `precio_venta`. Falta: con E en el mostrador, una ventana para vender cosechas y comprar semillas, con el precio según el cariño con Aurelio (ver `docs/personajes/relaciones.md`, "Por cariño"). Cierra el ciclo sembrar → vender → comprar.
-2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche, gallinero y corral en la finca. La historia dice que la abuela regala a Lucero preñada.
+1. ~~**Tienda de Don Aurelio.**~~ Hecha: se vende lo cosechado y se compran semillas, con precio según el cariño. Queda para después lo que dice su ficha: regatear una vez al día, el fiado, los celos de negocio y el "precio de bienvenida" de la primera compra.
+2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche. El gallinero y el corral viejo ya están en la finca, con los puntos `Puntos/gallinero_puerta` y `Puntos/corral`; falta arreglar la cerca del corral como misión. La historia dice que la abuela regala a Lucero preñada.
 3. **Guardado (SaveManager).** Guardar al dormir: Partida (energía, dinero, inventario, cultivos, finca), TimeManager, Gente (relaciones y banderas) y lo recogido en los mapas.
 4. **Clima y radio comunitaria.** WeatherManager con lluvia que riega sola (`CultivosSim.nuevo_dia` ya recibe `llovio`) y la radio de la casa comunal con el pronóstico y los precios.
 5. **Plátano y libreta de campo.** El cuarto cultivo del MVP y la libreta con las fichas de los animales.
@@ -25,7 +25,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 ## Pendiente de la Fase 1
 
-- [ ] Tienda de Don Aurelio para vender y comprar semillas (los precios ya están en `data/items/`)
+- [x] Tienda de Don Aurelio para vender y comprar semillas (`precio_venta` y `precio_compra` en `data/items/`)
 - [ ] Plátano (perenne, 32x48, cosecha cada 7 días)
 - [ ] Regadera con capacidad que se llena en la quebrada
 - [ ] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost

@@ -22,6 +22,15 @@ flowchart TB
 
 **Las zonas altas están abiertas desde el principio.** La historia dice que el bosque se abre con el puente colgante y el páramo con la Reserva, dos Proyectos de la Junta. Como todavía no hay Tablero de la Junta, por ahora se puede ir a todas; cuando exista, se pueden volver a cerrar con un lindero o un aviso como los de la finca. Sigue cerrado el camino al cerro de la antena, que es parte de la misión de Fernando.
 
+## Finca La Esperanza
+
+La finca de la abuela, donde empieza el juego. Sus mecánicas (talar, arar, construir, terrenos por comprar) están en el [documento de diseño](diseno.md). Lo que tiene para los animales y para orientarse:
+
+- **Gallinero de la abuela** a la derecha del patio de tierra, con la rampa bajando al patio. Está vacío: un aviso en la puerta lo dice.
+- **Corral viejo**: el encierro de cerca rota al sur del camino. La historia dice que Diana llega y encuentra "el corral caído"; un aviso en la entrada de arriba dice que hay que arreglar la cerca para traer a Lucero. Por dentro sigue enmontado.
+- **Letrero del mapa** junto al camino de la casa, a pocos pasos de donde aparece Diana. Con E abre el mapa completo: las 9 zonas, los caminos numerados y cómo se llega a cada una, con "Usted está aquí". Los datos están en `data/mapa_mundo.json` y `tests/test_mapa_mundo.gd` avisa si se agrega una zona o una salida y no se pone en el letrero.
+- La finca **no tiene generador**: se edita en Godot o con un script que la cargue, la cambie y la guarde.
+
 ## Vereda Los Chorros
 
 Montaña verde con cercas de guadua y caminos de tierra. Es el corazón de la vecindad.
@@ -89,7 +98,8 @@ Se entra por la boca de la cueva en la vereda (la reja ya está abierta). Piso d
 | Plantas silvestres | Aparecen en el pasto, se recogen con E, desaparecen y vuelven a salir en el mismo sitio a los dos días |
 | Pesca | En la orilla junto a un pozo de trucha, E lanza; cuando sale "¡Pica!" hay que oprimir E a tiempo. Por ahora no pide caña |
 | Puertas cerradas y caminos tapados | Al acercarse sale un aviso que explica por qué no se puede pasar |
-| Tienda | Por ahora el mostrador solo muestra un aviso; la compra y venta está pendiente |
+| Tienda | Hablarle a Don Aurelio mientras atiende (7:00 a 12:00 y 13:00 a 19:00) trae la respuesta "Quiero comprar y vender", que abre la tienda. Precios según el cariño (`sim/tienda_sim.gd`) |
+| Letreros con mapa | Con E abren el mapa del mundo (`scenes/ui/mapa_mundo.gd`). Por ahora hay uno, en la finca |
 
 ## Entorno vivo
 
@@ -104,6 +114,7 @@ Cada mapa tiene un nodo `Puntos` con Marker2D donde se paran los personajes seg�
 
 | Mapa | Puntos |
 | --- | --- |
+| Finca | corral, gallinero_puerta |
 | Vereda | parada_vereda, tablero_junta, cascadas_pozo, colmenas, loma_efrain, cerro_antena, casa_mateo_puerta |
 | Pueblo | plaza_banca_ceiba, plaza_ceiba, mercado_pan, mercado_miel, mercado_trucha, tienda_aurelio_puerta_atras, parada_chiva, cancha_tejo_lanzamiento |
 | Río | pozos_trucha_orilla, piedras_lavar, casa_julian_puerta |
