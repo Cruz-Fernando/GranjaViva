@@ -89,6 +89,10 @@ Un día de juego dura unos 14 minutos reales, de 6:00 a 24:00, y el jugador deci
 | Cosecha | 3 fríjoles / 2 mazorcas / 4 de pasto / 3 papas / 2 fresas |
 | Regalo de la abuela al empezar | 15 semillas de fríjol, 10 de maíz, 10 de pasto, 5 papas de semilla y 5 plántulas de fresa |
 | Zona para arar | cualquier pasto o tierra libre de la finca |
+| Mochila | 36 espacios; los 12 primeros son la barra. Se apila hasta 99; las herramientas van de a una |
+| Mochila llena | no se cosecha ni se recoge hasta hacer espacio |
+| Cajón de envío | junto a la casa; lo que se deja se vende esa noche a `precio_venta` (las herramientas no) |
+| Guardado | cada mañana al despertar, en `user://save.json` con número de versión |
 
 **Ganar terreno y construir.**
 

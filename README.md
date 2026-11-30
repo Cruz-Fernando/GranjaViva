@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz y pasto de corte; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede recorrer el mundo entero del mapa de la historia: la vereda, el pueblo, el río, el nacimiento de la quebrada, el páramo, el bosque de niebla y la Cueva de los Guácharos, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. Falta: la tienda, el plátano, los animales, la radio, el guardado y la libreta de campo.
+**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz, pasto de corte, papa y fresa; vende en el cajón de envío; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede recorrer el mundo entero del mapa de la historia: la vereda, el pueblo, el río, el nacimiento de la quebrada, el páramo, el bosque de niebla y la Cueva de los Guácharos, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. La partida se guarda sola cada mañana. Falta: la tienda, el plátano, los animales, la radio y la libreta de campo.
 
 ## Cómo abrirlo
 
@@ -38,13 +38,17 @@ granja-viva/     proyecto de Godot
 | --- | --- | --- |
 | Moverse | WASD o flechas | |
 | Usar lo que está en la mano (arar, regar, sembrar, talar, picar, construir) | C | clic izquierdo |
-| Interactuar (cosechar, arrancar maleza, abrir portones, comprar terrenos, dormir) | E | clic derecho |
-| Elegir objeto de la barra | 1 a 9 y 0 | rueda |
-| Mochila: lo que llevas y fabricar | I o Tab | clic en un objeto para llevarlo en la mano |
+| Interactuar (cosechar, arrancar maleza, abrir portones, comprar terrenos, dormir, abrir el cajón de envío) | E | clic derecho |
+| Elegir objeto de la barra | 1 a 0, - e = | rueda |
+| Mochila: 36 espacios (la primera fila es la barra) y fabricar | I o Tab | clic para mover, clic derecho para llevar en la mano |
+| Cajón de envío: dejar lo que se vende esa noche | E junto al cajón | clic en un espacio |
 | Hablar con un vecino / regalarle lo que llevas en la mano | E | clic derecho |
 | Elegir una opción en una conversación | 1 a 4 | clic |
-| Inventario | I o Tab | |
 | Pausa | Esc | |
+
+## Guardado
+
+La partida se guarda sola cada mañana, al despertar, en `user://save.json` (en Linux, `~/.local/share/godot/app_userdata/GranjaViva/save.json`), y se carga al abrir el juego. Para empezar de cero: `godot --path granja-viva -- --nueva-partida`, o borrar ese archivo.
 
 ## Pruebas
 

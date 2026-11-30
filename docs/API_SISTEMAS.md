@@ -1,0 +1,167 @@
+# API de los sistemas
+
+Señales y funciones públicas de los servicios globales (autoloads) de GranjaViva, para que los mapas, los personajes y la interfaz se conecten sin depender del código interno.
+
+**Regla general:** conéctate a las señales y llama las funciones de esta página. No cambies variables a mano (por ejemplo `Partida.dinero += 10`), porque así nadie se entera del cambio y el HUD queda desactualizado.
+
+**Quién toca qué:** `project.godot`, los autoloads (`autoload/`) y el Input Map los cambia solo el chat de sistemas. Si necesitas una señal, una tecla o una función nueva, anótala en [PENDIENTES.md](PENDIENTES.md) en vez de editarlos.
+
+Los nombres van en español, como el resto del proyecto. Si vienes de un encargo con nombres en inglés, esta es la equivalencia:
+
+| Encargo | En el juego |
+| --- | --- |
+| `hour_changed`, `day_changed`, `season_changed` | `TimeManager.hora_cambiada`, `dia_empezado` (y `dia_terminado`), `temporada_cambiada` |
+| `Wallet.add/spend`, `money_changed` | `Partida.ganar_dinero/gastar_dinero`, `Partida.dinero_cambiado` |
+| `Inventory`, `inventory_changed` | `Partida.inventario`, señales `cambio` y `espacio_cambiado` |
+| `move_up/down/left/right`, `interact`, `use_tool`, `inventory` | `mover_arriba/abajo/izquierda/derecha`, `interactuar`, `usar_herramienta`, `inventario` |
+| `data/items/` | igual: `data/items/` (objetos) y `data/crops/` (cultivos) |
+
+## Orden de carga
+
+`EventBus` → `TimeManager` → `Partida` → `Gente` → `SaveManager`. Cada uno puede usar a los anteriores en su `_ready()`.
+
+## TimeManager: el reloj
+
+Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza de 10 en 10 minutos. Se puede seguir despierto hasta las 2:00 a. m.; a esa hora Diana se queda dormida donde esté. Hay 4 temporadas de 28 días (el clima bimodal de los Andes): Verano grande, Primeras lluvias, Veranillo y Segundas lluvias.
+
+| Señal | Cuándo |
+| --- | --- |
+| `hora_cambiada(minuto_del_dia: int)` | cada 10 minutos de juego. Si necesitas solo las horas en punto: `minuto_del_dia % 60 == 0` |
+| `dia_terminado(fecha: Fecha)` | al dormir o a las 2:00 a. m., con la fecha del día que termina. Aquí se simula la noche (cultivos, vecinos, venta del cajón) |
+| `dia_empezado(fecha: Fecha)` | al despertar, con la fecha nueva. Aquí se guarda la partida |
+| `temporada_cambiada(temporada: Calendario.Temporada)` | el día 1 de cada temporada, antes de `dia_empezado` |
+
+| Miembro | Para qué |
+| --- | --- |
+| `fecha: Fecha` | `dia` (1 a 28), `temporada`, `año`, `texto()`, `dia_de_la_semana()`, `dia_total()` |
+| `minuto_del_dia: int` | minutos desde las 0:00; después de medianoche sigue subiendo (1:00 a. m. = 1500) |
+| `corriendo: bool` | ponlo en `false` mientras haya un menú o una escena para que el reloj no avance |
+| `dormir()` | termina el día (la cama lo llama) |
+| `hora_texto() -> String` | "9:10 a. m." |
+
+`Calendario` (en `sim/calendario.gd`) tiene las constantes: `DIAS_POR_TEMPORADA`, `MINUTO_DESPERTAR`, `MINUTO_LIMITE`, `nombre_temporada()`.
+
+## EventBus: avisos entre sistemas
+
+| Señal | Para qué |
+| --- | --- |
+| `cambio_de_mapa_pedido(ruta, llegada)` | una puerta pide llevar a Diana a otro mapa, al `Marker2D` `Llegadas/<llegada>` |
+| `accion_en_celda(celda: Vector2i, accion: StringName)` | Diana usa la herramienta (`&"usar"`) o interactúa (`&"interactuar"`) con la casilla de enfrente |
+| `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol" |
+| `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
+| `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
+
+## Partida: dinero, mochila, tierra, finca y cajón
+
+### Dinero (Duraznos, Dz)
+
+| Miembro | Para qué |
+| --- | --- |
+| `dinero: int` | saldo actual (solo leer) |
+| `ganar_dinero(cantidad)` | suma |
+| `gastar_dinero(cantidad) -> bool` | cobra si alcanza; devuelve `false` y no cobra si no alcanza |
+| señal `dinero_cambiado(dinero: int)` | cada vez que cambia el saldo |
+| `Partida.formatear_dinero(1500)` | "1.500 Dz" |
+
+### Objetos
+
+| Miembro | Para qué |
+| --- | --- |
+| `item(id) -> ItemData` | la ficha de un objeto (o `null`). Se cargan solas de `data/items/` |
+| `cultivo(id) -> CultivoData` | la ficha de un cultivo. Se cargan solas de `data/crops/` |
+| `items() -> Array` | todas las fichas |
+| `se_vende(id) -> bool` | tiene precio y no es herramienta |
+| `precio_de(id) -> int` | `precio_venta` de la ficha |
+
+Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar código. Las semillas apuntan a su cultivo y el cultivo dice qué producto da.
+
+### Mochila y barra
+
+La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tiene **36 espacios**; los **12 primeros son la barra** de abajo. Lo igual se apila hasta 99 en un espacio y las herramientas van de a una. Al recibir algo, primero se completan las pilas que ya hay y después se usa el primer espacio libre.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.dar(id, cuantos) -> int` | **la forma de darle algo a Diana.** Devuelve cuántos no cupieron y avisa "La mochila está llena" |
+| `inventario.cabe(id, cuantos) -> bool` | pregúntalo antes de cosechar o recoger, para no perder nada |
+| `inventario.cantidad(id) -> int` | total de un objeto sumando todos sus espacios |
+| `inventario.quitar(id, cuantos) -> bool` | gasta si alcanza (empieza por el espacio de más a la izquierda) |
+| `inventario.id_en(i)`, `cantidad_en(i)`, `esta_vacio(i)`, `buscar(id)` | leer espacio por espacio |
+| `inventario.mover(desde, hasta)` | mueve, junta o intercambia (lo usa la mochila) |
+| señal `inventario.cambio(id, cantidad)` | cambió el total de un objeto |
+| señal `inventario.espacio_cambiado(indice)` | cambió un espacio (para redibujar) |
+| `item_en_mano() -> ItemData` | lo que Diana tiene en la mano: lo sacado de la mochila o el de la ranura elegida. Puede ser `null` si la ranura está vacía |
+| `ranura: int`, `elegir_ranura(i)`, `mover_ranura(paso)` | ranura elegida de la barra (0 a 11) |
+| señal `ranura_cambiada(indice)` | cambió lo que hay en la mano (`-1` si se sacó algo de la mochila) |
+| `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
+| `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
+
+### Tierra y cultivos
+
+`Partida.cultivos` (clase `CultivosSim`) guarda las casillas aradas de la finca. El nodo `Campo` las dibuja.
+
+| Miembro | Para qué |
+| --- | --- |
+| `arar(celda)`, `desarar(celda)`, `regar(celda)`, `sembrar(celda, cultivo)` | devuelven `true` si hicieron algo |
+| `esta_lista(celda)`, `cosechar(celda) -> CultivoData` | los que rebrotan (pasto, fresa) se quedan sembrados |
+| `nuevo_dia(llovio)` | lo llama Partida al terminar el día: crece lo regado y la tierra se seca |
+| señal `cambio(celda)` | para redibujar la casilla |
+
+**Dónde se puede arar:** el `MapaFinca` revisa el custom data `arable` del tile en la capa `Suelo` (`es_suelo_firme(celda)`) y que no haya objetos, pisos ni cuerpos encima (`casilla_libre(celda)`). Un mapa nuevo con cultivos necesita ese custom data en su TileSet.
+
+Cultivos de ahora: fríjol, maíz, pasto de corte, papa y fresa.
+
+### Cajón de envío
+
+Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche se vende a `precio_venta` y el dinero se suma antes de guardar.
+
+| Miembro | Para qué |
+| --- | --- |
+| `enviar_espacio(indice) -> bool` | pasa al cajón la pila de un espacio (no herramientas) |
+| `sacar_del_cajon(id) -> bool` | la devuelve a la mochila si cabe |
+| `vender_cajon() -> Dictionary` | `{"total": Dz, "vendido": {id: cantidad}}`. La llama el fin del día |
+| `cajon.contenido()`, `cajon.total(Partida.precio_de)` | lo que hay y cuánto daría |
+| señal `envio_vendido(total, vendido)` | en la noche, si se vendió algo |
+
+Para poner otro cajón en otro mapa basta con instanciar la escena: todos comparten el mismo contenido.
+
+### Energía y finca
+
+- `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
+- `Partida.finca` (clase `FincaSim`): lo talado, quitado, construido y desbloqueado en la finca.
+
+## SaveManager: guardado
+
+Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas.
+
+| Miembro | Para qué |
+| --- | --- |
+| `guardar() -> bool`, `cargar() -> bool`, `existe()`, `borrar()` | manejo del archivo |
+| `datos() -> Dictionary` | todo lo que se guarda |
+| señales `partida_guardada`, `partida_cargada` | por si una escena tiene que redibujarse después de cargar |
+| `activo: bool` | si es `false` no guarda al dormir |
+| `ruta: String` | las pruebas usan otro archivo para no pisar el del jugador |
+
+Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
+
+**Si tu sistema tiene estado que debe sobrevivir** (por ejemplo, animales): dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()`. Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
+
+Hoy se guarda: fecha y hora, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+
+## Input Map
+
+| Acción | Teclado | Ratón |
+| --- | --- | --- |
+| `mover_arriba`, `mover_abajo`, `mover_izquierda`, `mover_derecha` | WASD o flechas | |
+| `usar_herramienta` | C | clic izquierdo |
+| `interactuar` | E | clic derecho |
+| `inventario` | I o Tab | |
+| `pausa` | Esc | |
+| `ranura_1` … `ranura_12` | 1 a 0, - e = | |
+| `barra_siguiente`, `barra_anterior` | | rueda |
+
+Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/objetos/cercania.gd`) para que solo responda el más cercano, y marcar el evento como atendido. El cajón de envío y los recolectables son buenos ejemplos.
+
+## Pruebas
+
+- Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon` y `prueba_guardado`).
