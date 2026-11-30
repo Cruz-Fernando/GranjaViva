@@ -1,8 +1,8 @@
 class_name RazaData
 extends Resource
 ## Ficha de una raza: la plantilla con que nace o llega cada animal. Un .tres por
-## raza en data/breeds/ (gallina_criolla.tres; después blanco_orejinegro.tres para
-## la vaca de leche). AnimalSim y GallineroSim leen estos números cada noche.
+## raza en data/breeds/ (gallina_criolla.tres; blanco_orejinegro.tres para Lucero,
+## la vaca de leche). AnimalSim, GallineroSim y CorralSim leen estos números cada noche.
 ##
 ## La producción del día sigue la fórmula del diseño (docs/diseno.md, "Sistema de
 ## zootecnia"): Producción = Potencial × Nutrición × Salud × Bienestar, con cada
@@ -20,7 +20,8 @@ extends Resource
 @export_multiline var notas: String = ""
 
 @export_group("Producción")
-## Id del objeto que da (huevo; leche para la vaca).
+## Id del objeto que da (huevo; leche para la vaca). Si tiene calidad, el objeto que
+## llega a la mochila es "<producto>_<calidad>" (leche_buena).
 @export var producto: StringName = &"huevo"
 ## Potencial genético: lo que produce en un día perfecto (nutrición, salud y bienestar en 1).
 ## Menos de 1 se lee como probabilidad (0,6 = 60 % de poner un huevo); la parte entera
@@ -29,6 +30,12 @@ extends Resource
 ## Edad desde la que produce. Los animales comprados llegan con esta edad.
 ## Para validar con Diana.
 @export_range(0, 2000) var edad_produccion_dias: int = 150
+## Calidad del producto (docs/diseno.md: corriente, buena, excelente). Sale del cuidado:
+## nutrición × salud × bienestar del animal la noche que produjo. Desde este valor es
+## "buena". Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var umbral_calidad_buena: float = 0.6
+## Desde este valor de nutrición × salud × bienestar es "excelente". Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var umbral_calidad_excelente: float = 0.85
 
 @export_group("Nutrición")
 ## Unidades de alimento (un objeto de la mochila) que come al día. Para validar con Diana.
@@ -73,6 +80,30 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var bienestar_baja_sin_agua: float = 0.25
 ## Cuánto baja el bienestar cada día enfermo. Para validar con Diana.
 @export_range(0.0, 1.0, 0.01) var bienestar_baja_enfermo: float = 0.1
+
+@export_group("Ordeño")
+## Solo animales de leche. Cada noche que la leche del día se queda sin ordeñar
+## (docs/historia.md, labores: "riesgo de mastitis si no se ordeña"), la salud baja
+## esto. 0: no se ordeña (las gallinas). Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var salud_baja_sin_ordeno: float = 0.0
+## Probabilidad de mastitis por cada noche seguida sin ordeñar: con 0,2 es 20 % la
+## primera noche, 40 % la segunda... Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var riesgo_mastitis_por_dia: float = 0.0
+
+@export_group("Reproducción")
+## Días que dura la gestación. 0: la raza no gesta en el juego (las gallinas).
+## El diseño dice que una vaca gesta en una temporada de juego (28 días).
+@export_range(0, 400) var dias_gestacion: int = 0
+
+
+## La calidad de lo que produce según qué tan bien está (nutrición × salud × bienestar):
+## &"corriente", &"buena" o &"excelente".
+func calidad(indice: float) -> StringName:
+	if indice >= umbral_calidad_excelente:
+		return &"excelente"
+	if indice >= umbral_calidad_buena:
+		return &"buena"
+	return &"corriente"
 
 
 ## Qué tan bien le sirve una ración, de 0 a 1: el nutriente que más falte manda.

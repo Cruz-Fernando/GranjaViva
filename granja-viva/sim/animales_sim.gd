@@ -1,8 +1,12 @@
 class_name AnimalesSim
 extends RefCounted
-## Todos los animales de la finca: por ahora el gallinero; después el corral de Lucero.
+## Todos los animales de la finca: el gallinero y el corral de Lucero.
 ## Partida tiene uno (Partida.animales), le pasa la noche con nuevo_dia() y le
 ## entrega los animales que llegan por EventBus.animal_llega.
+##
+## Lucero llega cuando la abuela la regala: EventBus.animal_llega.emit(&"vaca",
+## {"raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 10}). Lo que
+## falte sale de la raza; sin "dias_prenez" llega sin preñez.
 ##
 ## Las razas se cargan solas de data/breeds/ y las instalaciones de
 ## data/instalaciones/: para una raza nueva basta con crear su .tres.
@@ -12,8 +16,10 @@ signal cambio
 
 const CARPETA_RAZAS := "res://data/breeds/"
 const GALLINERO := "res://data/instalaciones/gallinero.tres"
+const CORRAL := "res://data/instalaciones/corral.tres"
 
 var gallinero: GallineroSim
+var corral: CorralSim
 ## El azar de toda la simulación de animales. Las pruebas le ponen semilla.
 var azar := RandomNumberGenerator.new()
 ## El último animal que llegó (para que la tienda diga su nombre).
@@ -29,9 +35,11 @@ func _init() -> void:
 		if archivo.ends_with(".tres"):
 			agregar_raza(load(CARPETA_RAZAS + archivo))
 	gallinero = GallineroSim.new(load(GALLINERO), raza)
+	corral = CorralSim.new(load(CORRAL), raza)
 	azar.randomize()
-	gallinero.azar = azar
-	gallinero.cambio.connect(cambio.emit)
+	for lugar: InstalacionSim in [gallinero, corral]:
+		lugar.azar = azar
+		lugar.cambio.connect(cambio.emit)
 
 
 func raza(id: StringName) -> RazaData:
@@ -54,16 +62,36 @@ func raza_de_especie(especie: StringName) -> RazaData:
 	return null
 
 
-## Hay sitio para [param cuantos] animales de esa especie.
-func cabe(especie: StringName, cuantos := 1) -> bool:
+## La instalación con ese id (InstalacionData.id: &"gallinero", &"corral"), o null.
+## La usan el comedero y el bebedero de cada sitio.
+func instalacion(id: StringName) -> InstalacionSim:
+	match id:
+		&"gallinero":
+			return gallinero
+		&"corral":
+			return corral
+	return null
+
+
+## Dónde vive esa especie, o null si no tiene instalación.
+func instalacion_de(especie: StringName) -> InstalacionSim:
 	match especie:
 		&"gallina":
-			return gallinero.espacio_libre() >= cuantos
-	return false  # El corral de la vaca todavía no existe.
+			return gallinero
+		&"vaca":
+			return corral
+	return null
+
+
+## Hay sitio para [param cuantos] animales de esa especie.
+func cabe(especie: StringName, cuantos := 1) -> bool:
+	var lugar := instalacion_de(especie)
+	return lugar != null and lugar.espacio_libre() >= cuantos
 
 
 ## Recibe un animal que llega (comprado o regalado) y lo mete en su instalación.
-## [param datos] puede traer "raza", "nombre" y "edad_dias"; lo que falte sale de la raza.
+## [param datos] puede traer "raza", "nombre", "edad_dias" y "dias_prenez"; lo que
+## falte sale de la raza (sin "dias_prenez", o con -1, no está preñada).
 ## Devuelve el animal, o null si no hay dónde ponerlo o la raza no existe.
 func recibir(especie: StringName, datos: Dictionary = {}) -> AnimalSim:
 	var ficha := raza(StringName(datos.get("raza", ""))) if datos.has("raza") else raza_de_especie(especie)
@@ -74,10 +102,11 @@ func recibir(especie: StringName, datos: Dictionary = {}) -> AnimalSim:
 	animal.especie = especie
 	animal.raza = ficha.id
 	animal.edad_dias = int(datos.get("edad_dias", ficha.edad_produccion_dias))
-	match especie:
-		&"gallina":
-			animal.nombre = String(datos.get("nombre", gallinero.nombre_libre(ficha)))
-			gallinero.agregar(animal)
+	if datos.has("dias_prenez") and ficha.dias_gestacion > 0:
+		animal.dias_prenez = clampi(int(datos["dias_prenez"]), -1, ficha.dias_gestacion)
+	var lugar := instalacion_de(especie)
+	animal.nombre = String(datos.get("nombre", lugar.nombre_libre(ficha)))
+	lugar.agregar(animal)
 	_siguiente_id += 1
 	ultimo = animal
 	return animal
@@ -86,13 +115,15 @@ func recibir(especie: StringName, datos: Dictionary = {}) -> AnimalSim:
 ## Pasa la noche en todas las instalaciones.
 func nuevo_dia() -> void:
 	gallinero.nuevo_dia()
+	corral.nuevo_dia()
 
 
 ## Para el guardado: solo tipos de JSON.
 func guardar() -> Dictionary:
-	return {"siguiente_id": _siguiente_id, "gallinero": gallinero.guardar()}
+	return {"siguiente_id": _siguiente_id, "gallinero": gallinero.guardar(), "corral": corral.guardar()}
 
 
 func cargar(datos: Dictionary) -> void:
 	_siguiente_id = maxi(1, int(datos.get("siguiente_id", 1)))
 	gallinero.cargar(datos.get("gallinero", {}))
+	corral.cargar(datos.get("corral", {}))

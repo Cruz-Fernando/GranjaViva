@@ -1,14 +1,16 @@
 class_name InstalacionData
 extends Resource
-## Ficha de una instalación para animales: el gallinero y, después, el corral de
-## Lucero. Un .tres por instalación en data/instalaciones/. Dice cuántos animales
-## caben y cuánto guardan el comedero y el bebedero.
+## Ficha de una instalación para animales: el gallinero y el corral de Lucero.
+## Un .tres por instalación en data/instalaciones/. Dice cuántos animales caben
+## y cuánto guardan el comedero y el bebedero.
 ## Todos los números son de juego, para validar con Diana (ver [member notas]).
 
 @export var id: StringName
 @export var nombre: String
 ## Especie que vive aquí (&"gallina", &"vaca").
 @export var especie: StringName = &"gallina"
+## Qué se le echa al comedero, para el aviso ("maíz o concentrado", "pasto de corte").
+@export var alimento_sugerido: String = "maíz o concentrado"
 ## Qué está pendiente de validar con Diana.
 @export_multiline var notas: String = ""
 ## Animales que caben sin hacinamiento. Para validar con Diana.

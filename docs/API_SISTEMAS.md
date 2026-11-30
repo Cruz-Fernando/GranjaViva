@@ -50,7 +50,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol" |
 | `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
 | `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
-| `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"` y `"edad_dias"`. Partida lo mete en su instalación (ver [Animales](#animales)) |
+| `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 
@@ -79,7 +79,7 @@ Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar
 
 **Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz y concentrado de postura.
 
-**Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla).
+**Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla). La vaca **no** se vende: Lucero solo llega como regalo de la abuela.
 
 ### Mochila y barra
 
@@ -132,28 +132,53 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 
 ### Animales
 
-`Partida.animales` (clase `AnimalesSim`) guarda todos los animales de la finca. Por ahora solo el gallinero (`animales.gallinero`, clase `GallineroSim`); el corral de Lucero viene después. Cada noche Partida llama `animales.nuevo_dia()` junto a los cultivos.
+`Partida.animales` (clase `AnimalesSim`) guarda todos los animales de la finca: el gallinero (`animales.gallinero`, clase `GallineroSim`) y el corral de Lucero (`animales.corral`, clase `CorralSim`). Los dos heredan de `InstalacionSim` (animales, comedero, bebedero y la comida de la noche). Cada noche Partida llama `animales.nuevo_dia()` junto a los cultivos.
 
 | Miembro | Para qué |
 | --- | --- |
-| señal `cambio` | cambió un animal, el comedero, el bebedero o los huevos: redibujar |
+| señal `cambio` | cambió un animal, un comedero, un bebedero, los huevos o la leche: redibujar |
 | `recibir(especie, datos) -> AnimalSim` | mete un animal en su instalación (lo usa Partida al oír `animal_llega`). `null` si no hay sitio |
-| `cabe(especie, cuantos) -> bool` | hay sitio. La vaca todavía no tiene corral: siempre `false` |
+| `cabe(especie, cuantos) -> bool` | hay sitio (`&"gallina"`: gallinero; `&"vaca"`: corral, cabe 1) |
+| `instalacion(id) -> InstalacionSim` | `&"gallinero"` o `&"corral"` (lo usan el comedero y el bebedero de cada sitio) |
 | `raza(id) -> RazaData`, `raza_de_especie(especie)` | las razas se cargan solas de `data/breeds/` |
 | `ultimo: AnimalSim` | el último que llegó (la tienda dice su nombre) |
-| `guardar() -> Dictionary`, `cargar(datos)` | listos y probados, solo tipos de JSON. **Todavía no están en el SaveManager** |
+| `guardar() -> Dictionary`, `cargar(datos)` | listos y probados, solo tipos de JSON (incluye el corral). **Todavía no están en el SaveManager** |
+
+| Comedero y bebedero (`InstalacionSim`, común a los dos) | Para qué |
+| --- | --- |
+| `animales: Array[AnimalSim]`, `buscar(id)`, `esta_vacio()`, `espacio_libre()` | los animales del sitio |
+| `echar_alimento(item, cuantos) -> int`, `alimento`, `energia`, `proteina`, `fibra`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
+| `llenar_bebedero() -> bool`, `agua`, `bebedero_lleno()` | el bebedero (se llena con la regadera) |
+| `instalacion: InstalacionData` | capacidades (`data/instalaciones/gallinero.tres`, `corral.tres`) y `alimento_sugerido` para el aviso |
 
 | `animales.gallinero` | Para qué |
 | --- | --- |
-| `gallinas: Array[AnimalSim]`, `buscar(id)`, `esta_vacio()`, `espacio_libre()` | las gallinas |
-| `echar_alimento(item, cuantos) -> int`, `alimento`, `proteina`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
-| `llenar_bebedero() -> bool`, `agua`, `bebedero_lleno()` | el bebedero (se llena con la regadera) |
+| `gallinas` | las mismas de `animales` |
 | `huevos`, `recoger_huevo() -> bool`, `huevos_perdidos` | huevos por recoger. Los que no se recogen se pierden la noche siguiente |
-| `instalacion: InstalacionData` | capacidad del gallinero, del comedero y del bebedero (`data/instalaciones/gallinero.tres`) |
 
-Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `comio_hoy`, `bebio_hoy`). `descripcion(raza)` dice cómo se ve en palabras. Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+| `animales.corral` | Para qué |
+| --- | --- |
+| `vaca() -> AnimalSim` | Lucero, o `null` si todavía no ha llegado |
+| `leche: int`, `hay_leche()`, `calidad` | litros listos para ordeñar (los produjo anoche) y su calidad: `&"corriente"`, `&"buena"` o `&"excelente"` |
+| `ordenar() -> int` | ordeñar (sin eñe en el código): devuelve los litros y deja el corral sin leche hasta mañana. Una vez al día (`ordenada_hoy`). Quien llama mira `inventario.cabe(objeto_leche(), litros)` antes y da la leche con `Partida.dar` |
+| `objeto_leche() -> StringName` | el objeto que va a la mochila: `leche_corriente`, `leche_buena` o `leche_excelente` |
+| `leche_perdida`, `noches_sin_ordenar`, `mastitis_anoche` | para avisar lo que pasó anoche por no ordeñar |
 
-En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja/Comedero` y `Granja/Bebedero` están al lado del gallinero.
+Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+
+**La leche de Lucero.** Cada noche come del pesebre (pasto de corte: energía, proteína y fibra) y bebe; la leche que da queda para ordeñar al día siguiente. La calidad sale de nutrición × salud × bienestar con los umbrales de `blanco_orejinegro.tres`. Si no se ordeña, en la noche se pierde, la salud baja un poco y hay riesgo de mastitis (20 % por cada noche seguida sin ordeñar, para validar con Diana). Con mastitis no da leche y se cura con cuidado.
+
+**Preñez.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño) y ahí se queda: el parto todavía no está en el juego.
+
+**Contrato para que llegue Lucero** (lo emite la escena de la abuela, no los sistemas):
+
+```gdscript
+EventBus.animal_llega.emit(&"vaca", {"raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 10})
+```
+
+Lo que falte sale de la raza: sin `"raza"`, la primera de la especie; sin `"nombre"`, el primero libre de la lista de la raza (Lucero); sin `"dias_prenez"` (o con -1) llega sin preñez. `dias_prenez` se recorta a la duración de la gestación. Si el corral ya tiene vaca, no entra (`cabe(&"vaca")` es `false`).
+
+En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja/Comedero` y `Granja/Bebedero` están al lado del gallinero. El corral es una escena aparte, `scenes/animals/corral_animales.tscn` (la vaca, el pesebre y el bebedero; la vaca solo aparece si está en el corral). Su origen es la esquina de arriba a la izquierda del corral por fuera de la cerca y ocupa 240 × 176 px (15 × 11 casillas). Los nodos `Comedero` y `Bebedero` tienen `instalacion` (`&"gallinero"` o `&"corral"`) para saber de quién son; el pesebre (`scenes/world/objetos/pesebre.tscn`) es el comedero del corral.
 
 ### Energía y finca
 

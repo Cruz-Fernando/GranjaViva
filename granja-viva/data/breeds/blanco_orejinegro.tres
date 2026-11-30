@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="RazaData" format=3]
+
+[ext_resource type="Script" path="res://data/raza_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"blanco_orejinegro"
+especie = &"vaca"
+nombre = "Blanco Orejinegro"
+nombres = PackedStringArray("Lucero", "Paloma", "Canela", "Mariposa", "Estrella")
+notas = "Raza criolla colombiana de doble propósito: rústica, de leche moderada (docs/diseno.md: las criollas rinden menos leche pero toleran mejor el clima y las enfermedades).
+Del diseño: la gestación dura una temporada de juego (28 días).
+Todo lo demás es valor de juego, para validar con Diana:
+- potencial 5 litros de leche en un día perfecto.
+- edad desde la que da leche: 900 días (las que llegan ya son adultas).
+- come 3 unidades de pasto y toma 5 de agua al día.
+- ración: energía 2,0, proteína 9 % y fibra 25 % (el pasto de corte solo la cubre; el maíz o el concentrado solos se quedan cortos de fibra).
+- la nutrición cambia despacio (ajuste 0,3).
+- enferma con salud < 0,4 y se cura con 3 días seguidos de cuidado. Más rústica que la gallina: sin comida la salud baja 0,1 (no 0,15).
+- leche buena desde 0,6 y excelente desde 0,85 de nutrición × salud × bienestar.
+- cada noche sin ordeñar: salud −0,1 y 20 % de mastitis por cada noche seguida.
+- subidas y bajadas diarias de salud y bienestar."
+producto = &"leche"
+potencial = 5.0
+edad_produccion_dias = 900
+umbral_calidad_buena = 0.6
+umbral_calidad_excelente = 0.85
+consumo_diario = 3.0
+agua_diaria = 5.0
+energia_requerida = 2.0
+proteina_requerida = 0.09
+fibra_requerida = 0.25
+ajuste_nutricion = 0.3
+nutricion_minima = 0.5
+umbral_enfermedad = 0.4
+dias_para_recuperarse = 3
+salud_sube_con_cuidado = 0.1
+salud_baja_sin_comida = 0.1
+salud_baja_sin_agua = 0.2
+salud_baja_desnutricion = 0.05
+bienestar_sube_con_cuidado = 0.1
+bienestar_baja_sin_comida = 0.15
+bienestar_baja_sin_agua = 0.25
+bienestar_baja_enfermo = 0.1
+salud_baja_sin_ordeno = 0.1
+riesgo_mastitis_por_dia = 0.2
+dias_gestacion = 28

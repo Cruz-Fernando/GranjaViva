@@ -1,8 +1,11 @@
 extends StaticBody2D
-## Bebedero del gallinero. Se llena con la regadera: usándola de frente (C o clic,
-## como al regar) o con E teniéndola en la mano. Gasta la energía de un uso de
-## la regadera. Sin la regadera, E dice cuánta agua queda.
-## El agua la guarda Partida.animales.gallinero, no este nodo.
+## Bebedero de una instalación (el gallinero o el corral). Se llena con la regadera:
+## usándola de frente (C o clic, como al regar) o con E teniéndola en la mano.
+## Gasta la energía de un uso de la regadera. Sin la regadera, E dice cuánta agua queda.
+## El agua la guarda la instalación de Partida.animales, no este nodo.
+
+## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
+@export var instalacion: StringName = &"gallinero"
 
 var _jugador: Jugador
 
@@ -50,18 +53,23 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Lo usa MapaFinca al usar una herramienta de frente: solo sirve la regadera y
 ## solo si le falta agua (así no gasta energía en balde).
 func acepta_golpe(item: ItemData) -> bool:
-	return item.herramienta == ItemData.Herramienta.REGADERA and not Partida.animales.gallinero.bebedero_lleno()
+	return item.herramienta == ItemData.Herramienta.REGADERA and not sim().bebedero_lleno()
 
 
 ## Llena el bebedero (MapaFinca ya cobró la energía).
 func golpear() -> void:
-	if Partida.animales.gallinero.llenar_bebedero():
+	if sim().llenar_bebedero():
 		EventBus.mensaje.emit("Agua fresca en el bebedero.")
 
 
 func estado() -> String:
-	var gallinero := Partida.animales.gallinero
-	return "Bebedero: %s de %s de agua." % [Comedero.numero(gallinero.agua), Comedero.numero(gallinero.instalacion.capacidad_bebedero)]
+	var lugar := sim()
+	return "Bebedero: %s de %s de agua." % [Comedero.numero(lugar.agua), Comedero.numero(lugar.instalacion.capacidad_bebedero)]
+
+
+## La instalación cuyo bebedero es este.
+func sim() -> InstalacionSim:
+	return Partida.animales.instalacion(instalacion)
 
 
 func _regadera_en_mano() -> ItemData:
@@ -70,7 +78,7 @@ func _regadera_en_mano() -> ItemData:
 
 
 func _actualizar() -> void:
-	_sprite.frame = 1 if Partida.animales.gallinero.agua > 0.0 else 0
+	_sprite.frame = 1 if sim().agua > 0.0 else 0
 
 
 func _al_entrar_cuerpo(cuerpo: Node2D) -> void:

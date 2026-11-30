@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InstalacionData" format=3]
+
+[ext_resource type="Script" path="res://data/instalacion_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"corral"
+nombre = "Corral de Lucero"
+especie = &"vaca"
+alimento_sugerido = "pasto de corte"
+notas = "Para validar con Diana: por ahora cabe 1 vaca, el pesebre guarda 9 unidades de pasto (3 días de Lucero) y el bebedero 10 de agua (2 días)."
+capacidad = 1
+capacidad_comedero = 9.0
+capacidad_bebedero = 10.0

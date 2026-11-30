@@ -1,9 +1,13 @@
 class_name Comedero
 extends StaticBody2D
-## Comedero del gallinero. Con E al lado y un alimento en la mano (maíz,
-## concentrado: lo que tenga nutrientes en su ItemData), Diana echa una unidad
-## de la mochila. Sin alimento en la mano, E dice cuánto queda.
-## Lo que hay adentro lo guarda Partida.animales.gallinero, no este nodo.
+## Comedero de una instalación (el del gallinero o el pesebre del corral). Con E
+## al lado y un alimento en la mano (maíz, concentrado, pasto de corte: lo que tenga
+## nutrientes en su ItemData), Diana echa una unidad de la mochila. Sin alimento en
+## la mano, E dice cuánto queda.
+## Lo que hay adentro lo guarda la instalación de Partida.animales, no este nodo.
+
+## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
+@export var instalacion: StringName = &"gallinero"
 
 var _jugador: Jugador
 
@@ -41,28 +45,33 @@ func _unhandled_input(event: InputEvent) -> void:
 	if alimento:
 		echar(alimento)
 	else:
-		EventBus.mensaje.emit(estado() + " Échele maíz o concentrado con el alimento en la mano.")
+		EventBus.mensaje.emit(estado() + " Échele %s con el alimento en la mano." % sim().instalacion.alimento_sugerido)
+
+
+## La instalación cuyo comedero es este.
+func sim() -> InstalacionSim:
+	return Partida.animales.instalacion(instalacion)
 
 
 ## Echa una unidad del alimento: la gasta de la mochila solo si entró al comedero.
 func echar(alimento: ItemData) -> bool:
-	var gallinero := Partida.animales.gallinero
-	if gallinero.espacio_comedero() < 1.0:
+	var lugar := sim()
+	if lugar.espacio_comedero() < 1.0:
 		EventBus.mensaje.emit("El comedero está lleno.")
 		return false
 	if not Partida.inventario.quitar(alimento.id):
 		return false
-	gallinero.echar_alimento(alimento)
+	lugar.echar_alimento(alimento)
 	EventBus.mensaje.emit("−1 %s. %s" % [alimento.nombre, estado()])
 	return true
 
 
 ## "Comedero: 2,5 de 5 (alcanza para 3 días)".
 func estado() -> String:
-	var gallinero := Partida.animales.gallinero
-	var texto := "Comedero: %s de %s" % [numero(gallinero.alimento), numero(gallinero.instalacion.capacidad_comedero)]
-	if not gallinero.esta_vacio() and gallinero.alimento > 0.0:
-		var dias := floori(gallinero.dias_de_alimento())
+	var lugar := sim()
+	var texto := "Comedero: %s de %s" % [numero(lugar.alimento), numero(lugar.instalacion.capacidad_comedero)]
+	if not lugar.esta_vacio() and lugar.alimento > 0.0:
+		var dias := floori(lugar.dias_de_alimento())
 		texto += " (no alcanza para un día)" if dias < 1 else " (alcanza para %d %s)" % [dias, "día" if dias == 1 else "días"]
 	return texto + "."
 
@@ -73,7 +82,7 @@ func _alimento_en_mano() -> ItemData:
 
 
 func _actualizar() -> void:
-	_sprite.frame = 1 if Partida.animales.gallinero.alimento > 0.0 else 0
+	_sprite.frame = 1 if sim().alimento > 0.0 else 0
 
 
 ## Con una cifra decimal y coma, como se escribe en Colombia: "2,5"; "5" si es entero.

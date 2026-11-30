@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/animals/corral_animales.gd" id="1_corral"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/pesebre.tscn" id="2_pesebre"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/bebedero.tscn" id="3_bebedero"]
+
+[node name="CorralAnimales" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_corral")
+
+[node name="Pesebre" parent="." instance=ExtResource("2_pesebre")]
+position = Vector2(32, 40)
+
+[node name="Bebedero" parent="." instance=ExtResource("3_bebedero")]
+position = Vector2(28, 68)
+instalacion = &"corral"
