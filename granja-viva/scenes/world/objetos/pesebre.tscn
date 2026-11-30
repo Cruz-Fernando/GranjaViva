@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/comedero.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/pesebre.png" id="2_textura"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(28, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_alcance"]
+size = Vector2(48, 36)
+
+[node name="Pesebre" type="StaticBody2D"]
+script = ExtResource("1_script")
+instalacion = &"corral"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+hframes = 2
+offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="Alcance" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Alcance"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_alcance")
+
+[node name="Aviso" type="Label" parent="."]
+z_index = 10
+offset_left = -60.0
+offset_top = -30.0
+offset_right = 60.0
+offset_bottom = -18.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.11, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "E: ver comedero"
+horizontal_alignment = 1

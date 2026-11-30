@@ -937,6 +937,113 @@ def huevo():
     return lz
 
 
+# Blanco Orejinegro: pelo blanco, piel y orejas negras, hocico oscuro.
+VACA = (236, 232, 220)
+VACA_OSC = (198, 192, 178)
+VACA_CLA = (250, 248, 242)
+VACA_NEGRO = (40, 36, 38)
+VACA_HOCICO = (64, 58, 60)
+CUERNO = (222, 210, 176)
+PEZUNA = (52, 44, 40)
+UBRE = (226, 168, 160)
+
+
+def dibujar_vaca(lz, ox, oy, cuadro):
+    """Vaca Blanco Orejinegro de lado mirando a la derecha, en 32x32 con las patas
+    abajo. Cuadros: 0 quieta, 1 paso, 2 come pasto (cabeza abajo)."""
+    # patas: traseras en 8 y 11, delanteras en 20 y 23
+    adelante = (1, -1) if cuadro == 1 else (0, 0)
+    for i, x in enumerate((8, 11, 20, 23)):
+        dx = adelante[i % 2]
+        lz.rect(ox + x + dx, oy + 22, ox + x + dx + 1, oy + 29, VACA_OSC if i % 2 else VACA)
+        lz.rect(ox + x + dx, oy + 30, ox + x + dx + 1, oy + 30, PEZUNA)
+    # cola
+    lz.rect(ox + 4, oy + 13, ox + 4, oy + 23, VACA_OSC)
+    lz.rect(ox + 3, oy + 23, ox + 5, oy + 25, VACA_NEGRO)
+    # cuerpo
+    elipse_simple(lz, ox + 15.5, oy + 17.5, 10.5, 6, VACA_OSC, VACA)
+    lz.rect(ox + 9, oy + 13, ox + 22, oy + 13, VACA_CLA)
+    # ubre
+    lz.rect(ox + 12, oy + 23, ox + 16, oy + 24, UBRE)
+    lz.p(ox + 13, oy + 25, UBRE)
+    lz.p(ox + 15, oy + 25, UBRE)
+    # cabeza
+    hx, hy = (27, 12) if cuadro != 2 else (28, 22)
+    if cuadro != 2:
+        lz.rect(ox + 23, oy + 11, ox + 26, oy + 18, VACA)  # cuello
+    else:
+        lz.rect(ox + 23, oy + 14, ox + 27, oy + 21, VACA)
+    elipse_simple(lz, ox + hx, oy + hy, 2.6, 3.2, VACA_OSC, VACA)
+    lz.rect(ox + hx, oy + hy + 2, ox + hx + 3, oy + hy + 4, VACA_HOCICO)
+    lz.p(ox + hx + 3, oy + hy + 3, VACA_NEGRO)
+    lz.p(ox + hx + 1, oy + hy - 1, VACA_NEGRO)  # ojo
+    # orejas negras y cuernos cortos
+    lz.rect(ox + hx - 4, oy + hy - 2, ox + hx - 2, oy + hy - 1, VACA_NEGRO)
+    lz.p(ox + hx - 1, oy + hy - 4, CUERNO)
+    lz.p(ox + hx, oy + hy - 4, CUERNO)
+    lz.p(ox + hx, oy + hy - 5, CUERNO)
+    if cuadro == 2:
+        for x, y in ((29, 27), (31, 26), (30, 27)):
+            lz.p(ox + x, oy + y, PASTO_CLA)
+
+
+def vaca():
+    """Hoja de la vaca de 32x32: columnas quieta, paso y come pasto."""
+    lz = Lienzo(3 * 32, 32, 35)
+    for cuadro in range(3):
+        sub = Lienzo(32, 32)
+        dibujar_vaca(sub, 0, 0, cuadro)
+        sub.contorno()
+        lz.pegar(sub, cuadro * 32, 0)
+    return lz
+
+
+def pesebre():
+    """Pesebre de tabla para el pasto de corte, 32x16, dos cuadros: vacío y con pasto."""
+    lz = Lienzo(2 * 32, T, 36)
+    for c in range(2):
+        sub = Lienzo(32, T)
+        sub.rect(1, 7, 30, 13, MADERA)
+        sub.rect(1, 7, 30, 7, MADERA_CLA)
+        sub.rect(2, 8, 29, 9, MADERA_OSC)
+        sub.rect(1, 13, 30, 13, MADERA_OSC)
+        for x in (2, 15, 29):
+            sub.rect(x, 13, x + 1, 15, MADERA_OSC)
+        if c == 1:
+            for x in range(2, 30):
+                alto = 4 + (x * 7) % 3
+                for y in range(8 - alto + 2, 9):
+                    sub.p(x, y, PASTO_CLA if (x + y) % 3 else PASTO_OSC)
+        sub.contorno()
+        lz.pegar(sub, c * 32, 0)
+    return lz
+
+
+def iconos_leche():
+    """Íconos de la leche, 16x16 cada uno: corriente, buena (cinta azul) y excelente
+    (cinta dorada con estrella). Un cántaro de aluminio con la leche asomada."""
+    lz = Lienzo(3 * T, T, 37)
+    aluminio, aluminio_osc, aluminio_cla = (176, 184, 192), (130, 138, 148), (214, 220, 226)
+    cintas = (None, AZUL_PUERTA, AMARILLO)
+    for i, cinta in enumerate(cintas):
+        sub = Lienzo(T, T)
+        sub.rect(4, 6, 11, 14, aluminio)
+        sub.rect(4, 6, 5, 14, aluminio_osc)
+        sub.rect(9, 7, 9, 13, aluminio_cla)
+        sub.rect(5, 3, 10, 5, aluminio_osc)
+        sub.rect(6, 2, 9, 3, BLANCO)
+        sub.rect(3, 8, 3, 10, aluminio_osc)
+        sub.rect(12, 8, 12, 10, aluminio_osc)
+        if cinta:
+            sub.rect(4, 10, 11, 11, cinta)
+        if i == 2:
+            for x, y in ((13, 2), (12, 3), (13, 3), (14, 3), (13, 4)):
+                sub.p(x, y, AMARILLO)
+        sub.contorno()
+        lz.pegar(sub, i * T, 0)
+    return lz
+
+
 def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
     for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
         for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
@@ -1198,6 +1305,9 @@ def main():
     comedero().img.save(sprites / "comedero.png")
     bebedero().img.save(sprites / "bebedero.png")
     huevo().img.save(sprites / "huevo.png")
+    vaca().img.save(sprites / "vaca.png")
+    pesebre().img.save(sprites / "pesebre.png")
+    iconos_leche().img.save(sprites / "leche.png")
     print("Arte temporal generado en", SALIDA)
 
 

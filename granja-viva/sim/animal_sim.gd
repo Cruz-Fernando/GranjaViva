@@ -1,6 +1,6 @@
 class_name AnimalSim
 extends RefCounted
-## Ficha de un animal: una gallina del gallinero o, después, Lucero en el corral.
+## Ficha de un animal: una gallina del gallinero o Lucero en el corral.
 ## Cada noche su instalación le dice cuánto comió y bebió y él actualiza su
 ## nutrición, salud y bienestar (de 0 a 1) según su raza (RazaData).
 ##
@@ -20,6 +20,9 @@ var bienestar: float = 1.0
 ## Qué tan bien alimentado está (sube y baja despacio según la ración).
 var nutricion: float = 1.0
 var enfermo: bool = false
+## De qué está enferma: &"" si es por descuido (hambre, sed, desnutrición) o
+## &"mastitis" si fue por no ordeñarla. Cambia los síntomas que se ven.
+var enfermedad: StringName = &""
 ## Si comió y bebió en el último día que pasó (al dormir). Un animal recién
 ## llegado viene comido y bebido.
 var comio_hoy: bool = true
@@ -28,6 +31,9 @@ var bebio_hoy: bool = true
 var dias_de_cuidado: int = 0
 ## Lo que produjo en la última noche (huevos, litros).
 var produjo: int = 0
+## Días de gestación: -1 si no está preñada. Sube cada noche hasta la duración de su
+## raza (RazaData.dias_gestacion) y ahí se queda: el parto todavía no está en el juego.
+var dias_prenez: int = -1
 
 
 ## Pasa un día de su vida. [param fraccion_comida] y [param fraccion_agua] (de 0 a 1)
@@ -68,10 +74,56 @@ func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, fa
 		dias_de_cuidado = dias_de_cuidado + 1 if cuidado else 0
 		if dias_de_cuidado >= ficha.dias_para_recuperarse and salud >= ficha.umbral_enfermedad:
 			enfermo = false
+			enfermedad = &""
 			dias_de_cuidado = 0
 	elif salud < ficha.umbral_enfermedad:
-		enfermo = true
-		dias_de_cuidado = 0
+		enfermar()
+
+	# La gestación avanza sola y se queda en el tope (sin parto por ahora).
+	if esta_prenada():
+		dias_prenez = mini(dias_prenez + 1, ficha.dias_gestacion)
+
+
+## Se enferma (si no lo estaba). [param causa]: &"" por descuido, &"mastitis"...
+## Se cura igual que siempre: unos días seguidos de cuidado.
+func enfermar(causa: StringName = &"") -> void:
+	if enfermo:
+		return
+	enfermo = true
+	enfermedad = causa
+	dias_de_cuidado = 0
+
+
+## La leche de ayer se quedó sin ordeñar [param noches_seguidas] noches: baja la
+## salud y puede darle mastitis, con más probabilidad cuantas más noches seguidas.
+## Devuelve true si le dio mastitis esta noche.
+func quedar_sin_ordenar(ficha: RazaData, noches_seguidas: int, azar: RandomNumberGenerator) -> bool:
+	if ficha == null or noches_seguidas <= 0:
+		return false
+	salud = clampf(salud - ficha.salud_baja_sin_ordeno, 0.0, 1.0)
+	if enfermo:
+		return false
+	if azar.randf() < ficha.riesgo_mastitis_por_dia * noches_seguidas:
+		enfermar(&"mastitis")
+		return true
+	return false
+
+
+func esta_prenada() -> bool:
+	return dias_prenez >= 0
+
+
+## Días que le faltan para cumplir la gestación (0 si ya cumplió o no está preñada).
+func dias_para_parto(ficha: RazaData) -> int:
+	if not esta_prenada() or ficha == null:
+		return 0
+	return maxi(0, ficha.dias_gestacion - dias_prenez)
+
+
+## Qué tan bien está para la calidad de lo que produce (de 0 a 1): la misma
+## fórmula del diseño sin el potencial (nutrición × salud × bienestar).
+func indice_calidad() -> float:
+	return nutricion * salud * bienestar
 
 
 ## Puede producir hoy: ya tiene la edad, no está enfermo, comió y bebió.
@@ -100,7 +152,9 @@ func producir(ficha: RazaData, azar: RandomNumberGenerator) -> int:
 ## Cómo se ve, en palabras: el diseño pide síntomas y no barras de vida.
 func descripcion(ficha: RazaData) -> String:
 	var sintomas: PackedStringArray = []
-	if enfermo:
+	if enfermo and enfermedad == &"mastitis":
+		sintomas.append("tiene la ubre hinchada, caliente y le duele al tocarla")
+	elif enfermo:
 		sintomas.append("está decaída, con las plumas esponjadas" if especie == &"gallina" else "está decaída y sin apetito")
 	if not comio_hoy:
 		sintomas.append("tiene hambre")
@@ -110,13 +164,27 @@ func descripcion(ficha: RazaData) -> String:
 		sintomas.append("se ve flaca")
 	if bienestar < 0.5 and not enfermo:
 		sintomas.append("anda inquieta")
+	var texto := ""
 	if sintomas.is_empty():
 		var animo := "se ve sana y contenta" if nutricion >= 0.8 else "se ve sana; con mejor ración rendiría más"
-		return "%s %s." % [nombre, animo]
-	var texto := "%s %s." % [nombre, ", ".join(sintomas)]
-	if enfermo:
-		texto += " Necesita comida, agua y unos días de cuidado."
-	return texto
+		texto = "%s %s." % [nombre, animo]
+	else:
+		texto = "%s %s." % [nombre, ", ".join(sintomas)]
+		if enfermo:
+			texto += " Necesita comida, agua y unos días de cuidado."
+	return texto + _texto_prenez(ficha)
+
+
+## "Está preñada: le faltan 12 días para el parto." (vacío si no está preñada).
+func _texto_prenez(ficha: RazaData) -> String:
+	if not esta_prenada() or ficha == null or ficha.dias_gestacion <= 0:
+		return ""
+	var faltan := dias_para_parto(ficha)
+	if faltan == 0:
+		return " Ya cumplió el tiempo de preñez: el parto puede venir cualquier día."
+	if faltan == 1:
+		return " Está preñada: le falta 1 día para el parto."
+	return " Está preñada: le faltan %d días para el parto." % faltan
 
 
 ## Para el guardado: solo tipos de JSON.
@@ -124,8 +192,9 @@ func guardar() -> Dictionary:
 	return {
 		"id": id, "nombre": nombre, "especie": String(especie), "raza": String(raza),
 		"edad_dias": edad_dias, "salud": salud, "bienestar": bienestar, "nutricion": nutricion,
-		"enfermo": enfermo, "comio_hoy": comio_hoy, "bebio_hoy": bebio_hoy,
-		"dias_de_cuidado": dias_de_cuidado, "produjo": produjo,
+		"enfermo": enfermo, "enfermedad": String(enfermedad), "comio_hoy": comio_hoy,
+		"bebio_hoy": bebio_hoy, "dias_de_cuidado": dias_de_cuidado, "produjo": produjo,
+		"dias_prenez": dias_prenez,
 	}
 
 
@@ -146,7 +215,9 @@ func cargar(datos: Dictionary) -> void:
 	bienestar = clampf(float(datos.get("bienestar", 1.0)), 0.0, 1.0)
 	nutricion = clampf(float(datos.get("nutricion", 1.0)), 0.0, 1.0)
 	enfermo = bool(datos.get("enfermo", false))
+	enfermedad = StringName(datos.get("enfermedad", "")) if enfermo else &""
 	comio_hoy = bool(datos.get("comio_hoy", true))
 	bebio_hoy = bool(datos.get("bebio_hoy", true))
 	dias_de_cuidado = int(datos.get("dias_de_cuidado", 0))
 	produjo = int(datos.get("produjo", 0))
+	dias_prenez = maxi(-1, int(datos.get("dias_prenez", -1)))

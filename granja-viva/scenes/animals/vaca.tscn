@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/animals/vaca.gd" id="1_vaca"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/vaca.png" id="2_hoja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_patas"]
+size = Vector2(20, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_alcance"]
+radius = 22.0
+
+[node name="Vaca" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_vaca")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_hoja")
+hframes = 3
+offset = Vector2(0, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_patas")
+
+[node name="Alcance" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Alcance"]
+position = Vector2(0, -10)
+shape = SubResource("CircleShape2D_alcance")
+
+[node name="Aviso" type="Label" parent="."]
+z_index = 10
+offset_left = -60.0
+offset_top = -44.0
+offset_right = 60.0
+offset_bottom = -32.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.16, 0.11, 0.08, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 10
+text = "E: vaca"
+horizontal_alignment = 1

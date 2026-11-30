@@ -60,3 +60,8 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
 - [Fase 2] Las gallinas se entran al gallinero de noche y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
 - [Para decidir] Precio del huevo: el `.tres` dice 12 Dz, pero el encargo de Rosalba (3 docenas por 180 Dz) da 5 Dz por huevo. Ajustar uno de los dos con Diana · 30/11/2026
+- [Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1): hoy `dias_prenez` llega a `dias_gestacion` (28) y ahí se queda. Falta la escena del parto, la cría con calostro el primer día y que el corral tenga sitio para las dos · 30/11/2026
+- [Para decidir] Secado y curva de lactancia: en la vida real la vaca se deja de ordeñar unas semanas antes del parto y la leche cambia a lo largo de la lactancia. Hoy Lucero da leche parejo hasta el final de la preñez. Decidir con Diana si se modela y con qué números · 30/11/2026
+- [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026
+- [Fase 2] Calidad de los huevos (corriente, buena, excelente) como la leche: `RazaData.calidad()` ya existe · 30/11/2026
+- [Fase 1] Ordeñar podría gastar energía y usar un balde como herramienta; hoy es gratis con E · 30/11/2026

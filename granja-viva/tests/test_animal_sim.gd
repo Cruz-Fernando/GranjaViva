@@ -1,6 +1,7 @@
 extends GutTest
 ## Pruebas de la ficha de un animal: nutrición, salud, bienestar, enfermar,
-## curarse sin morir y la fórmula de producción del diseño.
+## curarse sin morir, la fórmula de producción del diseño, la calidad, la
+## mastitis por no ordeñar y la preñez.
 ## Usan una raza armada aquí con números fijos, para que no fallen cuando Diana
 ## ajuste gallina_criolla.tres.
 
@@ -179,3 +180,109 @@ func test_la_raza_de_verdad_tiene_lo_necesario() -> void:
 	assert_gt(criolla.proteina_requerida, 0.0, "la postura depende de la proteína")
 	assert_between(criolla.potencial, 0.01, 1.0, "una gallina pone a lo sumo un huevo al día")
 	assert_string_contains(criolla.notas, "para validar con Diana")
+
+
+func test_la_calidad_sale_de_los_umbrales_de_la_raza() -> void:
+	raza.umbral_calidad_buena = 0.6
+	raza.umbral_calidad_excelente = 0.85
+	assert_eq(raza.calidad(0.2), &"corriente")
+	assert_eq(raza.calidad(0.6), &"buena")
+	assert_eq(raza.calidad(0.84), &"buena")
+	assert_eq(raza.calidad(0.85), &"excelente")
+
+
+func test_indice_de_calidad_es_nutricion_por_salud_por_bienestar() -> void:
+	animal.nutricion = 0.5
+	animal.salud = 0.8
+	animal.bienestar = 0.9
+	assert_almost_eq(animal.indice_calidad(), 0.5 * 0.8 * 0.9, 0.0001)
+
+
+func test_sin_ordenar_baja_la_salud_y_el_riesgo_crece_con_las_noches() -> void:
+	raza.salud_baja_sin_ordeno = 0.1
+	raza.riesgo_mastitis_por_dia = 0.2
+	var veces := {1: 0, 3: 0}
+	for noches: int in [1, 3]:
+		for i in 500:
+			if AnimalSim.new().quedar_sin_ordenar(raza, noches, azar):
+				veces[noches] += 1
+	assert_almost_eq(veces[1] / 500.0, 0.2, 0.06, "una noche: 20 %")
+	assert_almost_eq(veces[3] / 500.0, 0.6, 0.06, "tres noches seguidas: 60 %")
+	var vaca := AnimalSim.new()
+	vaca.quedar_sin_ordenar(raza, 1, azar)
+	assert_almost_eq(vaca.salud, 0.9, 0.0001, "la salud baja aunque no enferme")
+	var segura := AnimalSim.new()
+	assert_true(segura.quedar_sin_ordenar(raza, 5, azar), "cinco noches seguidas: seguro")
+	assert_eq(segura.enfermedad, &"mastitis")
+	assert_false(AnimalSim.new().quedar_sin_ordenar(raza, 0, azar), "si se ordeñó no pasa nada")
+
+
+func test_la_mastitis_se_cura_con_cuidado_y_se_nota_en_la_ubre() -> void:
+	animal.especie = &"vaca"
+	animal.enfermar(&"mastitis")
+	assert_true(animal.enfermo)
+	assert_false(animal.puede_producir(raza), "con mastitis no da leche")
+	assert_string_contains(animal.descripcion(raza), "ubre")
+	_cuidar(raza.dias_para_recuperarse)
+	assert_false(animal.enfermo, "se curó")
+	assert_eq(animal.enfermedad, &"", "ya no tiene mastitis")
+	assert_true(animal.puede_producir(raza))
+
+
+func test_enfermar_dos_veces_no_reinicia_nada() -> void:
+	animal.enfermar(&"mastitis")
+	_cuidar(1)
+	animal.enfermar()
+	assert_eq(animal.enfermedad, &"mastitis")
+	assert_eq(animal.dias_de_cuidado, 1)
+
+
+func test_la_prenez_avanza_cada_noche_y_se_queda_en_el_tope() -> void:
+	raza.dias_gestacion = 5
+	animal.dias_prenez = 2
+	_cuidar(2)
+	assert_eq(animal.dias_prenez, 4)
+	assert_eq(animal.dias_para_parto(raza), 1)
+	_descuidar(10)
+	assert_eq(animal.dias_prenez, 5, "avanza aunque la descuiden, pero no pasa del tope")
+	assert_eq(animal.dias_para_parto(raza), 0)
+	assert_string_contains(animal.descripcion(raza), "parto")
+
+
+func test_sin_prenez_no_cuenta_dias() -> void:
+	raza.dias_gestacion = 5
+	_cuidar(3)
+	assert_eq(animal.dias_prenez, -1)
+	assert_false(animal.esta_prenada())
+	assert_false(animal.descripcion(raza).contains("preñada"))
+
+
+func test_la_descripcion_dice_cuanto_falta_para_el_parto() -> void:
+	raza.dias_gestacion = 28
+	animal.dias_prenez = 10
+	assert_string_contains(animal.descripcion(raza), "preñada")
+	assert_string_contains(animal.descripcion(raza), "18 días")
+
+
+func test_guardar_y_cargar_la_prenez_y_la_enfermedad() -> void:
+	animal.dias_prenez = 9
+	animal.enfermar(&"mastitis")
+	var otro := AnimalSim.desde(JSON.parse_string(JSON.stringify(animal.guardar())))
+	assert_eq(otro.dias_prenez, 9)
+	assert_typeof(otro.dias_prenez, TYPE_INT)
+	assert_true(otro.enfermo)
+	assert_eq(otro.enfermedad, &"mastitis")
+	var vieja := AnimalSim.desde({"id": "gallina_1"})
+	assert_eq(vieja.dias_prenez, -1, "un guardado de antes no la deja preñada")
+	assert_eq(vieja.enfermedad, &"")
+
+
+func test_la_raza_de_lucero_tiene_lo_necesario() -> void:
+	var orejinegro: RazaData = load("res://data/breeds/blanco_orejinegro.tres")
+	assert_eq(orejinegro.especie, &"vaca")
+	assert_eq(orejinegro.producto, &"leche")
+	assert_eq(orejinegro.dias_gestacion, 28, "el diseño: una vaca gesta en una temporada (28 días)")
+	assert_gt(orejinegro.fibra_requerida, 0.0, "la vaca necesita fibra")
+	assert_gt(orejinegro.riesgo_mastitis_por_dia, 0.0)
+	assert_lt(orejinegro.umbral_calidad_buena, orejinegro.umbral_calidad_excelente)
+	assert_string_contains(orejinegro.notas, "para validar con Diana")
