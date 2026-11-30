@@ -139,6 +139,12 @@ func _ready() -> void:
 			"Lucero, Blanco Orejinegro, preñada: %s" % [datos])
 	_ok(Gente.relaciones.banderas.has("lucero_regalada"), "queda la bandera lucero_regalada")
 	_ok(_finca().get_node("Granja/AvisoCorral").texto == "Corral de Lucero", "el aviso ya dice 'Corral de Lucero'")
+	# Las dos mitades juntas: la escena de la abuela (historia) y el corral (gameplay).
+	var lucero := Partida.animales.corral.vaca()
+	_ok(lucero != null and lucero.nombre == "Lucero" and lucero.dias_prenez >= 0,
+		"Lucero está en el corral y preñada")
+	await _esperar(1)
+	_ok(_finca().get_node("Granja/CorralAnimales").vaca() != null, "y se ve en el corral de la finca")
 	TimeManager.dormir()
 	await _esperar(2)
 	EventBus.conversacion_pedida.emit(&"ines", null)
