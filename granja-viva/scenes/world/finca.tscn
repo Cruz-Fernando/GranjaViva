@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/terreno_bloqueado.tscn" id="8_e243x"]
 [ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="10_g1mug"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/cajon_envio.tscn" id="11_cajon"]
+[ext_resource type="PackedScene" path="res://scenes/animals/gallinas.tscn" id="12_gallinas"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/comedero.tscn" id="13_comedero"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/bebedero.tscn" id="14_bebedero"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sier5"]
 size = Vector2(16, 704)
@@ -60,6 +63,16 @@ position = Vector2(272, 208)
 [node name="AvisoCorral" parent="Granja" unique_id=1337217153 instance=ExtResource("6_amqom")]
 position = Vector2(464, 400)
 texto = "Corral viejo de la finca. La cerca está caída: hay que arreglarla para traer a Lucero"
+
+[node name="Gallinas" parent="Granja" node_paths=PackedStringArray("gallinero") instance=ExtResource("12_gallinas")]
+position = Vector2(496, 152)
+gallinero = NodePath("../Gallinero")
+
+[node name="Comedero" parent="Granja" instance=ExtResource("13_comedero")]
+position = Vector2(536, 176)
+
+[node name="Bebedero" parent="Granja" instance=ExtResource("14_bebedero")]
+position = Vector2(536, 192)
 
 [node name="Campo" parent="." unique_id=927312779 instance=ExtResource("4_36ck0")]
 

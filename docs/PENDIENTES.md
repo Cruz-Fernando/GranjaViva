@@ -9,7 +9,7 @@ Formato: `- [fase sugerida] idea · fecha`
 Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 1. ~~**Tienda de Don Aurelio.**~~ Hecha: se vende lo cosechado y se compran semillas, con precio según el cariño. Queda para después lo que dice su ficha: regatear una vez al día, el fiado, los celos de negocio y el "precio de bienvenida" de la primera compra.
-2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche. El gallinero y el corral viejo ya están en la finca, con los puntos `Puntos/gallinero_puerta` y `Puntos/corral`; falta arreglar la cerca del corral como misión. La historia dice que la abuela regala a Lucero preñada.
+2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche. **Gallinas hechas** (30/11/2026): se compran donde Aurelio, viven en el gallinero, comen del comedero (maíz o concentrado), beben del bebedero (regadera) y ponen huevos según Potencial × Nutrición × Salud × Bienestar; enferman y se curan, no mueren. Todos sus números están en `data/breeds/gallina_criolla.tres` y `data/instalaciones/gallinero.tres`, **para validar con Diana**. Falta: sumar `Partida.animales` al SaveManager (`guardar()`/`cargar()` ya están probados), Lucero (`blanco_orejinegro.tres`, el corral y la misión de la cerca; la abuela la regala preñada con `EventBus.animal_llega`).
 3. ~~**Guardado (SaveManager).**~~ Hecho: se guarda cada mañana en `user://save.json` (ver [API_SISTEMAS.md](API_SISTEMAS.md)). Cuando lleguen los animales, hay que sumarlos al guardado.
 4. **Clima y radio comunitaria.** WeatherManager con lluvia que riega sola (`CultivosSim.nuevo_dia` ya recibe `llovio`) y la radio de la casa comunal con el pronóstico y los precios.
 5. **Plátano y libreta de campo.** El cuarto cultivo del MVP y la libreta con las fichas de los animales.
@@ -18,8 +18,9 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 ## Preguntas abiertas del diseño
 
-- [ ] ¿Los animales pueden morir, o solo enfermar y recuperarse? (recomendado: que no mueran en el MVP)
-- [ ] ¿Se incluye sacrificio para carne o solo huevos, leche y miel?
+- [x] ¿Los animales pueden morir, o solo enfermar y recuperarse? **Decidido (30/11/2026): en el MVP no mueren; enferman y se recuperan si se cuidan.**
+- [x] ¿Se incluye sacrificio para carne o solo huevos, leche y miel? **Decidido (30/11/2026): por ahora sin sacrificio, solo huevos y leche.**
+- [x] ¿De dónde salen los números de zootecnia? **Decidido (30/11/2026): lo que no esté en `diseno.md` va como parámetro en un `.tres` de `data/` marcado "para validar con Diana". No se inventan cifras como si fueran reales.**
 - [ ] ¿Juego en español con traducción al inglés más adelante?
 - [ ] ¿Un personaje del pueblo inspirado en Diana?
 - [ ] El cajón de envío vende a `precio_venta` y la tienda de Aurelio con los precios de `TiendaSim` (según el cariño). ¿Quedan los dos, o el cajón se quita o paga menos? El diseño habla de la tienda del pueblo y del mercado de los domingos.
@@ -52,3 +53,10 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 ## Ideas
 
+- [Fase 1] Guardar los animales: agregar `Partida.animales.guardar()`/`cargar()` en `SaveManager.datos()` y `aplicar()` (lo hace el chat de sistemas) · 30/11/2026
+- [Fase 1] Para la vaca: nutrientes del pasto de corte y del fríjol en sus `.tres`, y fibra requerida en la raza · 30/11/2026
+- [Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo · 30/11/2026
+- [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
+- [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
+- [Fase 2] Las gallinas se entran al gallinero de noche y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
+- [Para decidir] Precio del huevo: el `.tres` dice 12 Dz, pero el encargo de Rosalba (3 docenas por 180 Dz) da 5 Dz por huevo. Ajustar uno de los dos con Diana · 30/11/2026

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="RazaData" format=3]
+
+[ext_resource type="Script" path="res://data/raza_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gallina_criolla"
+especie = &"gallina"
+nombre = "Gallina criolla"
+nombres = PackedStringArray("Pinta", "Copetona", "Colorada", "Saraviada", "Mariposa", "Carioca", "Pelona", "Mona", "Culeca", "Chiqui", "Pirinola", "Muñeca")
+notas = "Todo es valor de juego, para validar con Diana:
+- potencial 0,5: probabilidad de poner un huevo en un día perfecto.
+- edad de postura 150 días (las compradas llegan ya ponedoras).
+- come 0,12 unidades de alimento y toma 0,25 de agua al día.
+- ración: energía 2,75 y proteína 16 %; no exige fibra.
+- enferma con salud < 0,4 y se cura con 3 días seguidos de cuidado.
+- subidas y bajadas diarias de salud y bienestar."
+producto = &"huevo"
+potencial = 0.5
+edad_produccion_dias = 150
+consumo_diario = 0.12
+agua_diaria = 0.25
+energia_requerida = 2.75
+proteina_requerida = 0.16
+fibra_requerida = 0.0
+ajuste_nutricion = 0.5
+nutricion_minima = 0.5
+umbral_enfermedad = 0.4
+dias_para_recuperarse = 3
+salud_sube_con_cuidado = 0.1
+salud_baja_sin_comida = 0.15
+salud_baja_sin_agua = 0.2
+salud_baja_desnutricion = 0.05
+bienestar_sube_con_cuidado = 0.1
+bienestar_baja_sin_comida = 0.2
+bienestar_baja_sin_agua = 0.25
+bienestar_baja_enfermo = 0.1

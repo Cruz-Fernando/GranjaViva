@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="InstalacionData" format=3]
+
+[ext_resource type="Script" path="res://data/instalacion_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"gallinero"
+nombre = "Gallinero de la abuela"
+especie = &"gallina"
+notas = "Para validar con Diana: caben 8 gallinas, el comedero guarda 5 unidades de alimento y el bebedero 4 de agua."
+capacidad = 8
+capacidad_comedero = 5.0
+capacidad_bebedero = 4.0

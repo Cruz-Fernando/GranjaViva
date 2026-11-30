@@ -50,6 +50,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol" |
 | `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
 | `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
+| `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"` y `"edad_dias"`. Partida lo mete en su instalación (ver [Animales](#animales)) |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 
@@ -70,10 +71,15 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `item(id) -> ItemData` | la ficha de un objeto (o `null`). Se cargan solas de `data/items/` |
 | `cultivo(id) -> CultivoData` | la ficha de un cultivo. Se cargan solas de `data/crops/` |
 | `items() -> Array` | todas las fichas |
-| `se_vende(id) -> bool` | tiene precio y no es herramienta |
+| `se_vende(id) -> bool` | tiene precio y no es herramienta ni animal |
+| `es_animal(id) -> bool` | la ficha es de tipo `ANIMAL` |
 | `precio_de(id) -> int` | `precio_venta` de la ficha |
 
 Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar código. Las semillas apuntan a su cultivo y el cultivo dice qué producto da.
+
+**Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz y concentrado de postura.
+
+**Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla).
 
 ### Mochila y barra
 
@@ -123,6 +129,31 @@ Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo
 | señal `envio_vendido(total, vendido)` | en la noche, si se vendió algo |
 
 Para poner otro cajón en otro mapa basta con instanciar la escena: todos comparten el mismo contenido.
+
+### Animales
+
+`Partida.animales` (clase `AnimalesSim`) guarda todos los animales de la finca. Por ahora solo el gallinero (`animales.gallinero`, clase `GallineroSim`); el corral de Lucero viene después. Cada noche Partida llama `animales.nuevo_dia()` junto a los cultivos.
+
+| Miembro | Para qué |
+| --- | --- |
+| señal `cambio` | cambió un animal, el comedero, el bebedero o los huevos: redibujar |
+| `recibir(especie, datos) -> AnimalSim` | mete un animal en su instalación (lo usa Partida al oír `animal_llega`). `null` si no hay sitio |
+| `cabe(especie, cuantos) -> bool` | hay sitio. La vaca todavía no tiene corral: siempre `false` |
+| `raza(id) -> RazaData`, `raza_de_especie(especie)` | las razas se cargan solas de `data/breeds/` |
+| `ultimo: AnimalSim` | el último que llegó (la tienda dice su nombre) |
+| `guardar() -> Dictionary`, `cargar(datos)` | listos y probados, solo tipos de JSON. **Todavía no están en el SaveManager** |
+
+| `animales.gallinero` | Para qué |
+| --- | --- |
+| `gallinas: Array[AnimalSim]`, `buscar(id)`, `esta_vacio()`, `espacio_libre()` | las gallinas |
+| `echar_alimento(item, cuantos) -> int`, `alimento`, `proteina`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
+| `llenar_bebedero() -> bool`, `agua`, `bebedero_lleno()` | el bebedero (se llena con la regadera) |
+| `huevos`, `recoger_huevo() -> bool`, `huevos_perdidos` | huevos por recoger. Los que no se recogen se pierden la noche siguiente |
+| `instalacion: InstalacionData` | capacidad del gallinero, del comedero y del bebedero (`data/instalaciones/gallinero.tres`) |
+
+Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `comio_hoy`, `bebio_hoy`). `descripcion(raza)` dice cómo se ve en palabras. Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+
+En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja/Comedero` y `Granja/Bebedero` están al lado del gallinero.
 
 ### Energía y finca
 

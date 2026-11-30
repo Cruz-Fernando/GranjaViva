@@ -27,6 +27,14 @@ signal conversacion_pedida(personaje: StringName, regalo: ItemData)
 ## Diana le pide a un tendero comprar y vender. La ventana de la tienda se abre.
 signal tienda_pedida(personaje: StringName)
 
+## Se cumplió una misión de la historia (por ejemplo &"cerca_corral").
+## Quien la escuche puede abrir lo que sigue, como la escena de la abuela.
+signal mision_cumplida(id: StringName)
+
+## Llega un animal a la finca, comprado o regalado. [param especie] es &"gallina"
+## o &"vaca"; [param datos] trae lo que se sepa de él (nombre, raza, dias_prenez...).
+signal animal_llega(especie: StringName, datos: Dictionary)
+
 ## Diana lee un letrero con el mapa. [param desde] es la escena del mapa donde está
 ## el letrero, para marcar "Usted está aquí".
 signal mapa_pedido(desde: String)

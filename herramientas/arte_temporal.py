@@ -820,6 +820,123 @@ def icono_cajon(lz, ox, oy):
     elipse_simple(lz, ox + 10, oy + 3, 2.2, 1.6, FRESA_OSC, FRESA_CLA)
 
 
+HUEVO = (236, 222, 196)
+HUEVO_OSC = (204, 184, 150)
+HUEVO_CLA = (250, 244, 230)
+
+
+def icono_huevo(lz, ox, oy):
+    for cx, cy in ((5.5, 9.5), (10.5, 10.5)):
+        elipse_simple(lz, ox + cx, oy + cy, 2.8, 3.6, HUEVO_OSC, HUEVO)
+        lz.p(ox + int(cx) - 1, oy + int(cy) - 2, HUEVO_CLA)
+
+
+def icono_concentrado(lz, ox, oy):
+    """Bulto de concentrado de postura: costal amarrado con etiqueta verde."""
+    lz.rect(ox + 3, oy + 5, ox + 12, oy + 14, (214, 200, 170))
+    lz.rect(ox + 3, oy + 5, ox + 4, oy + 14, (190, 174, 140))
+    lz.rect(ox + 5, oy + 2, ox + 10, oy + 4, (190, 174, 140))
+    lz.rect(ox + 6, oy + 4, ox + 9, oy + 4, MADERA_OSC)
+    lz.rect(ox + 5, oy + 8, ox + 10, oy + 12, VERDE_PUERTA)
+    lz.rect(ox + 6, oy + 9, ox + 9, oy + 9, AMARILLO)
+    lz.rect(ox + 6, oy + 11, ox + 8, oy + 11, AMARILLO)
+
+
+GALLINAS = (
+    # cuerpo, sombra, luz, cola
+    ((176, 92, 46), (138, 66, 32), (212, 132, 70), (70, 52, 40)),     # colorada
+    ((64, 60, 66), (42, 40, 46), (100, 96, 104), (30, 34, 40)),       # negra
+    ((236, 230, 214), (200, 190, 170), (250, 248, 240), (190, 180, 160)),  # blanca
+)
+CRESTA = (214, 46, 46)
+PICO = (240, 190, 60)
+
+
+def dibujar_gallina(lz, ox, oy, colores, cuadro):
+    """Gallina criolla de lado, mirando a la derecha. Cuadros: 0 quieta, 1 paso, 2 picotea."""
+    cuerpo, sombra, luz, cola = colores
+    # patas
+    pasos = ((6, 8), (7, 9), (6, 8))[cuadro] if cuadro != 1 else (5, 9)
+    for x in pasos:
+        lz.rect(ox + x, oy + 13, ox + x, oy + 15, PICO)
+    # cola levantada
+    for x0, y0, y1 in ((2, 5, 9), (3, 4, 9), (4, 6, 9)):
+        lz.rect(ox + x0, oy + y0, ox + x0, oy + y1, cola)
+    # cuerpo
+    elipse_simple(lz, ox + 7.5, oy + 10, 4.5, 3.2, sombra, cuerpo)
+    lz.rect(ox + 6, oy + 9, ox + 9, oy + 9, luz)
+    # cabeza
+    hx, hy = (11, 6) if cuadro != 2 else (12, 10)
+    elipse_simple(lz, ox + hx, oy + hy, 1.8, 1.8, cuerpo, luz)
+    if cuadro != 2:
+        lz.rect(ox + 10, oy + 7, ox + 11, oy + 9, cuerpo)  # cuello
+    lz.p(ox + hx, oy + hy - 2, CRESTA)
+    lz.p(ox + hx + 1, oy + hy - 2, CRESTA)
+    lz.p(ox + hx - 1, oy + hy - 2, CRESTA)
+    lz.p(ox + hx + 1, oy + hy + 2, CRESTA)
+    lz.p(ox + hx + 1, oy + hy - 1, CONTORNO)  # ojo
+    lz.p(ox + hx + 2, oy + hy, PICO)
+    lz.p(ox + hx + 3, oy + hy, PICO)
+
+
+def gallinas():
+    """Hoja de gallinas de 16x16: columnas quieta, paso y picotea; filas colorada, negra y blanca."""
+    lz = Lienzo(3 * T, len(GALLINAS) * T, 31)
+    for fila, colores in enumerate(GALLINAS):
+        for cuadro in range(3):
+            sub = Lienzo(T, T)
+            dibujar_gallina(sub, 0, 0, colores, cuadro)
+            sub.contorno()
+            lz.pegar(sub, cuadro * T, fila * T)
+    return lz
+
+
+def comedero():
+    """Comedero de tabla de 16x16, dos cuadros: vacío y con alimento."""
+    lz = Lienzo(2 * T, T, 32)
+    for c in range(2):
+        sub = Lienzo(T, T)
+        sub.rect(1, 8, 14, 14, MADERA)
+        sub.rect(1, 8, 14, 8, MADERA_CLA)
+        sub.rect(2, 9, 13, 10, MADERA_OSC)
+        sub.rect(1, 14, 14, 14, MADERA_OSC)
+        for x in (2, 13):
+            sub.rect(x, 14, x, 15, MADERA_OSC)
+        if c == 1:
+            for x in range(2, 14):
+                sub.p(x, 9, AMARILLO if x % 3 else (214, 170, 40))
+                sub.p(x, 8, (214, 170, 40) if x % 2 else AMARILLO)
+        sub.contorno()
+        lz.pegar(sub, c * T, 0)
+    return lz
+
+
+def bebedero():
+    """Bebedero de barro de 16x16, dos cuadros: seco y con agua."""
+    lz = Lienzo(2 * T, T, 33)
+    for c in range(2):
+        sub = Lienzo(T, T)
+        elipse_simple(sub, 7.5, 11.5, 6.5, 3.5, TEJA_OSC, TEJA)
+        elipse_simple(sub, 7.5, 10.5, 5, 2, (110, 70, 48), (128, 84, 58))
+        if c == 1:
+            elipse_simple(sub, 7.5, 10.5, 4.5, 1.6, AGUA_OSC, AGUA)
+            sub.p(6, 10, ESPUMA)
+        sub.contorno()
+        lz.pegar(sub, c * T, 0)
+    return lz
+
+
+def huevo():
+    """Un huevo puesto sobre un poquito de paja, 16x16 con la base abajo."""
+    lz = Lienzo(T, T, 34)
+    for x, y in ((4, 14), (5, 13), (10, 14), (11, 13), (6, 14), (9, 14)):
+        lz.p(x, y, GUADUA)
+    elipse_simple(lz, 7.5, 11, 2.6, 3.2, HUEVO_OSC, HUEVO)
+    lz.p(6, 9, HUEVO_CLA)
+    lz.contorno()
+    return lz
+
+
 def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
     for y in range(int(cy - ry) - 1, int(cy + ry) + 2):
         for x in range(int(cx - rx) - 1, int(cx + rx) + 2):
@@ -830,7 +947,8 @@ def elipse_simple(lz, cx, cy, rx, ry, osc, cla):
 def iconos():
     """Atlas de íconos de 16x16. Fila 0: azadón, regadera, semillas y productos.
     Fila 1: hacha, pico, leña, piedra, fibra, cerca, portón y camino de piedra.
-    Fila 2: semillas de papa y de fresa, papa, fresa y cajón de envío."""
+    Fila 2: semillas de papa y de fresa, papa, fresa, cajón de envío, huevo,
+    concentrado y gallina."""
     lz = Lienzo(8 * T, 3 * T, 13)
     icono_azadon(lz, 0, 0)
     icono_regadera(lz, 16, 0)
@@ -847,6 +965,9 @@ def iconos():
     icono_papa(lz, 32, 32)
     icono_fresa(lz, 48, 32)
     icono_cajon(lz, 64, 32)
+    icono_huevo(lz, 80, 32)
+    icono_concentrado(lz, 96, 32)
+    dibujar_gallina(lz, 112, 32, GALLINAS[0], 0)
     for fila in range(3):
         for i in range(8):
             sub = Lienzo(16, 16)
@@ -1073,6 +1194,10 @@ def main():
     porton(True).img.save(sprites / "porton_abierto.png")
     letrero().img.save(sprites / "letrero.png")
     cajon_envio().img.save(sprites / "cajon_envio.png")
+    gallinas().img.save(sprites / "gallinas.png")
+    comedero().img.save(sprites / "comedero.png")
+    bebedero().img.save(sprites / "bebedero.png")
+    huevo().img.save(sprites / "huevo.png")
     print("Arte temporal generado en", SALIDA)
 
 

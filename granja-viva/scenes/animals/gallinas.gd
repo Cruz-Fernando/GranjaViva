@@ -1,0 +1,110 @@
+extends Node2D
+## Las gallinas y los huevos del gallinero en el mapa. Dibuja lo que guarda
+## Partida.animales.gallinero: una escena Gallina por ficha y un Huevo por cada
+## huevo por recoger. Se redibuja con la señal Partida.animales.cambio.
+## También cambia el aviso del gallinero: ya no dice "vacío" si hay gallinas.
+
+const ESCENA_GALLINA := preload("res://scenes/animals/gallina.tscn")
+const ESCENA_HUEVO := preload("res://scenes/world/objetos/huevo.tscn")
+
+## Corralito donde caminan las gallinas, relativo a este nodo.
+@export var zona := Rect2(-8, 8, 36, 36)
+## Dónde quedan los huevos (los nidos), relativo a este nodo. Si hay más huevos
+## que nidos, los siguientes se corren un poco.
+@export var nidos := PackedVector2Array([Vector2(-8, 10), Vector2(0, 11), Vector2(8, 10), Vector2(16, 11)])
+## Por dónde salen las gallinas que acaban de llegar (la rampa del gallinero).
+@export var puerta := Vector2(-11, 8)
+## El gallinero (edificio) cuyo aviso dice si está vacío.
+@export var gallinero: Node2D
+
+
+func _ready() -> void:
+	Partida.animales.cambio.connect(_actualizar)
+	_actualizar(true)
+
+
+## Gallinas que hay en el mapa, por id.
+func gallinas() -> Dictionary:
+	var por_id := {}
+	for hijo in get_children():
+		if hijo is Gallina and not hijo.is_queued_for_deletion():
+			por_id[hijo.id] = hijo
+	return por_id
+
+
+## Huevos del mapa que todavía no se han recogido.
+func huevos() -> Array[Huevo]:
+	var lista: Array[Huevo] = []
+	for hijo in get_children():
+		if hijo is Huevo and not hijo.recogido and not hijo.is_queued_for_deletion():
+			lista.append(hijo)
+	return lista
+
+
+func _actualizar(al_cargar := false) -> void:
+	var sim := Partida.animales.gallinero
+	var zona_mundo := Rect2(global_position + zona.position, zona.size)
+
+	# Gallinas: quita las que ya no están y pone las que llegaron.
+	var en_mapa := gallinas()
+	for id: String in en_mapa:
+		if sim.buscar(id) == null:
+			en_mapa[id].queue_free()
+		else:
+			en_mapa[id].actualizar()
+	for animal in sim.gallinas:
+		if en_mapa.has(animal.id):
+			continue
+		var gallina: Gallina = ESCENA_GALLINA.instantiate()
+		gallina.id = animal.id
+		gallina.zona = zona_mundo
+		# Al cargar el mapa ya andan por ahí; las que llegan salen por la rampa.
+		gallina.position = _punto_al_azar() if al_cargar else puerta
+		add_child(gallina)
+
+	# Huevos: tantos como diga el gallinero.
+	var puestos := huevos()
+	while puestos.size() > sim.huevos:
+		puestos.pop_back().queue_free()
+	while puestos.size() < sim.huevos:
+		var huevo: Huevo = ESCENA_HUEVO.instantiate()
+		huevo.position = _nido_libre(puestos)
+		add_child(huevo)
+		puestos.append(huevo)
+
+	_actualizar_aviso()
+
+
+func _actualizar_aviso() -> void:
+	var aviso := gallinero.get_node_or_null("Aviso") if gallinero else null
+	if aviso == null:
+		return
+	var sim := Partida.animales.gallinero
+	var texto := ""
+	if sim.esta_vacio():
+		texto = "Gallinero de la abuela. Está vacío: Don Aurelio vende gallinas criollas"
+	else:
+		var cuantas := sim.gallinas.size()
+		texto = "Gallinero de la abuela: %d %s" % [cuantas, "gallina" if cuantas == 1 else "gallinas"]
+		if sim.huevos_perdidos > 0:
+			texto += ". Anoche se dañaron %d %s sin recoger" % [sim.huevos_perdidos, "huevo" if sim.huevos_perdidos == 1 else "huevos"]
+	aviso.texto = texto
+
+
+## El primer nido sin huevo; si todos tienen, uno corrido al lado.
+func _nido_libre(puestos: Array[Huevo]) -> Vector2:
+	var ocupados := {}
+	for huevo in puestos:
+		ocupados[huevo.position] = true
+	for i in puestos.size() + 1:
+		var vuelta := floori(float(i) / nidos.size())
+		var punto := nidos[i % nidos.size()] + Vector2(3, 3) * vuelta
+		if not ocupados.has(punto):
+			return punto
+	return nidos[0]
+
+
+func _punto_al_azar() -> Vector2:
+	return Vector2(
+		roundf(randf_range(zona.position.x, zona.end.x)),
+		roundf(randf_range(zona.position.y, zona.end.y)))

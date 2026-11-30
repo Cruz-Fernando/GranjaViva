@@ -120,6 +120,21 @@ func _ready() -> void:
 	_ok(Partida.dinero == 335 + 180, "4 mazorcas dan 180 Dz: queda con %d" % Partida.dinero)
 	_ok(Partida.inventario.cantidad(&"maiz") == 0, "ya no quedan mazorcas")
 
+	# --- Una gallina: se compra de a una y llega al gallinero, no a la mochila
+	await _esperar(2)
+	var una_gallina := _boton(tienda._comprar, "Gallina criolla", "1")
+	_ok(una_gallina != null and not una_gallina.disabled, "Aurelio vende gallinas criollas")
+	_ok(_boton(tienda._comprar, "Gallina criolla", "×5") == null, "los animales van de a uno")
+	_ok(_tiene_fila(tienda._comprar, "Concentrado de postura"), "y concentrado de postura")
+	var precio_gallina := TiendaSim.precio_compra(Partida.item(&"gallina").precio_compra, Gente.factor_tienda(&"aurelio"))
+	var antes_gallina := Partida.dinero
+	una_gallina.pressed.emit()
+	_ok(Partida.dinero == antes_gallina - precio_gallina, "la gallina cuesta %d Dz: queda con %d" % [precio_gallina, Partida.dinero])
+	_ok(Partida.inventario.cantidad(&"gallina") == 0, "la gallina no entra a la mochila")
+	_ok(Partida.animales.gallinero.gallinas.size() == 1, "llega al gallinero")
+	await _esperar(2)
+	_ok(not _tiene_fila(tienda._vender, "Gallina"), "las gallinas no se venden en la tienda")
+
 	# --- Sin plata, los botones se apagan
 	Partida.gastar_dinero(Partida.dinero - 25)
 	await _esperar(2)

@@ -1,8 +1,12 @@
 class_name ItemData
 extends Resource
 ## Ficha de un objeto: herramienta, semilla o producto. Un .tres por objeto en data/items/.
+## Cualquier objeto con nutrientes (energía, proteína o fibra) sirve de alimento para
+## los animales. Un ANIMAL se compra en la tienda pero nunca entra a la mochila:
+## llega a su instalación (ver Partida.comprar y EventBus.animal_llega).
 
-enum Tipo { HERRAMIENTA, SEMILLA, PRODUCTO, COLOCABLE }
+## ANIMAL va al final para no cambiar el número de los tipos que ya están en los .tres.
+enum Tipo { HERRAMIENTA, SEMILLA, PRODUCTO, COLOCABLE, ANIMAL }
 enum Herramienta { NINGUNA, AZADON, REGADERA, HACHA, PICO }
 ## Cómo se pone en el mundo un objeto colocable.
 enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
@@ -23,3 +27,19 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 ## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).
 @export var colocacion: Colocacion = Colocacion.NINGUNA
 @export var escena: PackedScene
+## Solo animales: la raza del animal que llega al comprarlo.
+@export var raza: RazaData
+
+@export_group("Nutrientes (alimento)")
+## Energía de una unidad como alimento (Mcal de energía metabolizable por kg).
+## 0 en los tres nutrientes: no es alimento. Valores para validar con Diana.
+@export_range(0.0, 10.0, 0.01) var energia: float = 0.0
+## Proteína cruda (fracción: 0,09 = 9 %). Para validar con Diana.
+@export_range(0.0, 1.0, 0.005) var proteina: float = 0.0
+## Fibra (fracción). Para validar con Diana.
+@export_range(0.0, 1.0, 0.005) var fibra: float = 0.0
+
+
+## Sirve para llenar un comedero.
+func es_alimento() -> bool:
+	return energia > 0.0 or proteina > 0.0 or fibra > 0.0

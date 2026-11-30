@@ -145,3 +145,82 @@ func test_no_compra_lo_que_no_cabe_en_la_mochila() -> void:
 		partida.inventario.agregar(StringName("cosa_%d" % i))
 	assert_false(partida.comprar(&"semilla_maiz", 1, 30))
 	assert_eq(partida.dinero, partida.DINERO_INICIAL, "no cobra")
+
+
+# --- Animales: una gallina comprada llega al gallinero, no a la mochila.
+
+## Conecta la partida de la prueba a EventBus.animal_llega en lugar de la global
+## (en la prueba no corre _ready), para no llenar el gallinero de la Partida de verdad.
+func _escuchar_llegadas() -> void:
+	if EventBus.animal_llega.is_connected(Partida._al_llegar_animal):
+		EventBus.animal_llega.disconnect(Partida._al_llegar_animal)
+	EventBus.animal_llega.connect(partida._al_llegar_animal)
+
+
+func _dejar_de_escuchar() -> void:
+	if EventBus.animal_llega.is_connected(partida._al_llegar_animal):
+		EventBus.animal_llega.disconnect(partida._al_llegar_animal)
+	if not EventBus.animal_llega.is_connected(Partida._al_llegar_animal):
+		EventBus.animal_llega.connect(Partida._al_llegar_animal)
+
+
+func test_comprar_una_gallina_la_manda_al_gallinero_y_cobra_su_precio() -> void:
+	_escuchar_llegadas()
+	watch_signals(EventBus)
+	var gallina: ItemData = partida.item(&"gallina")
+	assert_eq(gallina.tipo, ItemData.Tipo.ANIMAL)
+	assert_gt(gallina.precio_compra, 0, "el precio está en gallina.tres")
+	assert_true(partida.comprar(&"gallina", 1, gallina.precio_compra))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL - gallina.precio_compra)
+	assert_eq(partida.inventario.cantidad(&"gallina"), 0, "no entra a la mochila")
+	assert_eq(partida.animales.gallinero.gallinas.size(), 1, "está en el gallinero")
+	assert_signal_emitted_with_parameters(EventBus, "animal_llega", [&"gallina", {"raza": "gallina_criolla"}])
+	_dejar_de_escuchar()
+
+
+func test_sin_sitio_en_el_gallinero_no_cobra() -> void:
+	_escuchar_llegadas()
+	partida.dinero = 100000
+	for i in partida.animales.gallinero.instalacion.capacidad:
+		partida.animales.recibir(&"gallina")
+	assert_false(partida.cabe_animal(partida.item(&"gallina")))
+	assert_false(partida.comprar(&"gallina", 1, 250))
+	assert_eq(partida.dinero, 100000, "no cobra")
+	_dejar_de_escuchar()
+
+
+func test_sin_plata_no_llega_la_gallina() -> void:
+	_escuchar_llegadas()
+	assert_false(partida.comprar(&"gallina", 1, partida.DINERO_INICIAL + 1))
+	assert_true(partida.animales.gallinero.esta_vacio())
+	_dejar_de_escuchar()
+
+
+func test_dar_un_animal_no_lo_mete_a_la_mochila() -> void:
+	_escuchar_llegadas()
+	assert_eq(partida.dar(&"gallina", 2), 0)
+	assert_eq(partida.inventario.cantidad(&"gallina"), 0)
+	assert_eq(partida.animales.gallinero.gallinas.size(), 2)
+	_dejar_de_escuchar()
+
+
+func test_los_animales_no_se_venden_ni_se_envian() -> void:
+	assert_false(partida.se_vende(&"gallina"))
+	assert_false(Gente.le_compra(&"aurelio", partida.item(&"gallina")), "Aurelio no compra gallinas")
+	assert_true(partida.se_vende(&"huevo"), "los huevos sí")
+
+
+func test_el_maiz_y_el_concentrado_son_alimento() -> void:
+	assert_true(partida.item(&"maiz").es_alimento())
+	assert_true(partida.item(&"concentrado").es_alimento())
+	assert_gt(partida.item(&"concentrado").proteina, partida.item(&"maiz").proteina, "el concentrado de postura trae más proteína")
+	assert_gt(partida.item(&"concentrado").precio_compra, 0, "Aurelio lo vende")
+	assert_false(partida.item(&"huevo").es_alimento())
+	assert_false(partida.item(&"azadon").es_alimento())
+
+
+func test_al_terminar_el_dia_pasan_la_noche_los_animales() -> void:
+	var gallina: AnimalSim = partida.animales.recibir(&"gallina")
+	var edad: int = gallina.edad_dias
+	partida._al_terminar_dia(null)
+	assert_eq(gallina.edad_dias, edad + 1)

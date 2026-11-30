@@ -1,7 +1,7 @@
 extends Node
 ## Estado de la partida que no pertenece a ningún mapa: la energía de Diana,
-## su dinero, su mochila (con la barra de abajo), la tierra, los cambios de la finca
-## y el cajón de envío.
+## su dinero, su mochila (con la barra de abajo), la tierra, los cambios de la finca,
+## el cajón de envío y los animales.
 ## Sobrevive a los cambios de mapa y más adelante es lo que guardará el SaveManager.
 
 signal ranura_cambiada(indice: int)
@@ -28,6 +28,7 @@ var inventario := Inventario.new()
 var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 var cajon := CajonEnvio.new()
+var animales := AnimalesSim.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -58,6 +59,7 @@ func _ready() -> void:
 		inventario.agregar(id, REGALO_DE_LA_ABUELA[id])
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
+	EventBus.animal_llega.connect(_al_llegar_animal)
 
 
 func item(id: StringName) -> ItemData:
@@ -99,8 +101,17 @@ func mover_ranura(paso: int) -> void:
 
 ## Le da algo a Diana. Si la mochila se llena, avisa y lo que no cupo se pierde:
 ## antes de cosechar o recoger conviene preguntar inventario.cabe().
-## Devuelve cuántos no cupieron.
+## Devuelve cuántos no cupieron. Un animal no entra a la mochila: llega a su
+## instalación mientras haya sitio.
 func dar(id: StringName, cuantos := 1) -> int:
+	if es_animal(id):
+		var ficha := item(id)
+		var llegan := 0
+		while llegan < cuantos and cabe_animal(ficha, llegan + 1):
+			llegan += 1
+		for i in llegan:
+			EventBus.animal_llega.emit(ficha.raza.especie, {"raza": String(ficha.raza.id)})
+		return cuantos - llegan
 	var sobran := inventario.agregar(id, cuantos)
 	if sobran > 0:
 		EventBus.mensaje.emit("La mochila está llena.")
@@ -123,7 +134,11 @@ func gastar_dinero(cantidad: int) -> bool:
 
 ## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata
 ## o no cabe en la mochila, y no cambia nada.
+## Un animal no va a la mochila: se paga y llega a su instalación por
+## EventBus.animal_llega (false si no hay sitio para él).
 func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
+	if es_animal(id):
+		return _comprar_animales(item(id), cantidad, precio_unidad)
 	if cantidad <= 0 or not inventario.cabe(id, cantidad):
 		return false
 	if not gastar_dinero(cantidad * precio_unidad):
@@ -140,10 +155,21 @@ func vender(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 	return true
 
 
-## Lo que se puede vender: lo que tiene precio y no es una herramienta.
+## Lo que se puede vender: lo que tiene precio y no es una herramienta ni un animal.
 func se_vende(id: StringName) -> bool:
 	var ficha := item(id)
-	return ficha != null and ficha.precio_venta > 0 and ficha.tipo != ItemData.Tipo.HERRAMIENTA
+	return ficha != null and ficha.precio_venta > 0 \
+		and ficha.tipo != ItemData.Tipo.HERRAMIENTA and ficha.tipo != ItemData.Tipo.ANIMAL
+
+
+func es_animal(id: StringName) -> bool:
+	var ficha := item(id)
+	return ficha != null and ficha.tipo == ItemData.Tipo.ANIMAL
+
+
+## Si hay sitio en su instalación para [param cuantos] animales de esa ficha (tipo ANIMAL).
+func cabe_animal(ficha: ItemData, cuantos := 1) -> bool:
+	return ficha != null and ficha.raza != null and animales.cabe(ficha.raza.especie, cuantos)
 
 
 func precio_de(id: StringName) -> int:
@@ -235,6 +261,23 @@ static func formatear_dinero(cantidad: int) -> String:
 	return ("-" if cantidad < 0 else "") + texto + con_puntos + " Dz"
 
 
+func _comprar_animales(ficha: ItemData, cantidad: int, precio_unidad: int) -> bool:
+	if cantidad <= 0 or not cabe_animal(ficha, cantidad):
+		return false
+	if not gastar_dinero(cantidad * precio_unidad):
+		return false
+	for i in cantidad:
+		EventBus.animal_llega.emit(ficha.raza.especie, {"raza": String(ficha.raza.id)})
+	return true
+
+
+## Un animal llega a la finca (comprado o regalado): va a su instalación.
+func _al_llegar_animal(especie: StringName, datos: Dictionary) -> void:
+	var animal := animales.recibir(especie, datos)
+	if animal:
+		EventBus.mensaje.emit("%s llegó al %s." % [animal.nombre, "gallinero" if especie == &"gallina" else "corral"])
+
+
 ## Las herramientas van de a una por espacio; lo demás se apila.
 func _pila_de(id: StringName) -> int:
 	var ficha := item(id)
@@ -255,6 +298,7 @@ func _archivos_tres(carpeta: String) -> Array:
 func _al_terminar_dia(_fecha: Fecha) -> void:
 	# Todavía no hay clima: nunca llueve. El WeatherManager cambiará esto.
 	cultivos.nuevo_dia(false)
+	animales.nuevo_dia()
 	_venta_de_anoche = vender_cajon()["total"]
 
 

@@ -16,3 +16,6 @@ icono = SubResource("AtlasTexture_icono")
 precio_venta = 50
 herramienta = 0
 energia_por_uso = 0
+energia = 3.3
+proteina = 0.09
+fibra = 0.02

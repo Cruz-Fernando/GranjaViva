@@ -70,6 +70,13 @@ func _actualizar() -> void:
 		if item.precio_compra <= 0:
 			continue
 		var precio := TiendaSim.precio_compra(item.precio_compra, f)
+		if item.tipo == ItemData.Tipo.ANIMAL:
+			# Los animales van de a uno y solo si hay sitio en su instalación.
+			var hay_sitio := Partida.cabe_animal(item)
+			var fila_animal := _fila(item, item.nombre if hay_sitio else "%s (no hay sitio)" % item.nombre, precio)
+			fila_animal.add_child(_boton("1", hay_sitio and Partida.dinero >= precio, _comprar_item.bind(item, 1, precio)))
+			_comprar.add_child(fila_animal)
+			continue
 		var fila := _fila(item, item.nombre, precio)
 		fila.add_child(_boton("1", Partida.dinero >= precio, _comprar_item.bind(item, 1, precio)))
 		fila.add_child(_boton("×%d" % DE_A_VARIAS, Partida.dinero >= precio * DE_A_VARIAS, _comprar_item.bind(item, DE_A_VARIAS, precio)))
@@ -94,9 +101,18 @@ func _actualizar() -> void:
 
 
 func _comprar_item(item: ItemData, cantidad: int, precio: int) -> void:
+	var es_animal := item.tipo == ItemData.Tipo.ANIMAL
 	if Partida.comprar(item.id, cantidad, precio):
-		EventBus.mensaje.emit("+%d %s  (−%s)" % [cantidad, item.nombre, Partida.formatear_dinero(cantidad * precio)])
-	elif not Partida.inventario.cabe(item.id, cantidad):
+		if es_animal and Partida.animales.ultimo:
+			# No va a la mochila: llega a su instalación (EventBus.animal_llega).
+			EventBus.mensaje.emit("%s llega a la finca  (−%s)" % [Partida.animales.ultimo.nombre, Partida.formatear_dinero(cantidad * precio)])
+		else:
+			EventBus.mensaje.emit("+%d %s  (−%s)" % [cantidad, item.nombre, Partida.formatear_dinero(cantidad * precio)])
+		if es_animal:
+			_actualizar()
+	elif es_animal and not Partida.cabe_animal(item, cantidad):
+		EventBus.mensaje.emit("No hay sitio para más animales de esos.")
+	elif not es_animal and not Partida.inventario.cabe(item.id, cantidad):
 		EventBus.mensaje.emit("La mochila está llena.")
 
 
