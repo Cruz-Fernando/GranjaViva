@@ -1,0 +1,25 @@
+{
+  "_nota": "Mapa del letrero de la finca. 'celda' es [columna, fila] en una rejilla de 3x3, como el mapa de docs/historia.md. tests/test_mapa_mundo.gd revisa que cada ruta abierta sea una puerta de verdad en los dos sentidos y que no falte ninguna.",
+  "zonas": [
+    {"id": "paramo", "nombre": "Páramo de los Frailejones", "corto": "Páramo", "mapa": "res://scenes/world/paramo.tscn", "celda": [0, 0], "lugares": "Laguna, frailejones y niebla"},
+    {"id": "nacimiento", "nombre": "Nacimiento de la quebrada", "corto": "Nacimiento", "mapa": "res://scenes/world/nacimiento.tscn", "celda": [1, 0], "lugares": "Donde nace el agua"},
+    {"id": "bosque_niebla", "nombre": "Bosque de niebla", "corto": "Bosque", "mapa": "res://scenes/world/bosque_niebla.tscn", "celda": [2, 0], "lugares": "Aves, orquídeas y leña"},
+    {"id": "cueva", "nombre": "Cueva de los Guácharos", "corto": "Cueva", "mapa": "res://scenes/world/cueva.tscn", "celda": [0, 1], "lugares": "Guácharos y minerales"},
+    {"id": "vereda", "nombre": "Vereda Los Chorros", "corto": "Vereda", "mapa": "res://scenes/world/vereda.tscn", "celda": [1, 1], "lugares": "Cascadas, casa comunal y apiario"},
+    {"id": "finca", "nombre": "Finca La Esperanza", "corto": "Finca", "mapa": "res://scenes/world/finca.tscn", "celda": [2, 1], "lugares": "Casa, gallinero y corral"},
+    {"id": "vega_caliente", "nombre": "Vega Caliente", "corto": "Vega Caliente", "mapa": "", "celda": [0, 2], "lugares": "Segundo pueblo. Más adelante", "cerrada": true},
+    {"id": "pueblo", "nombre": "Pueblo Chitaga", "corto": "Pueblo", "mapa": "res://scenes/world/pueblo.tscn", "celda": [1, 2], "lugares": "Plaza, tienda, panadería e iglesia"},
+    {"id": "rio", "nombre": "Río Chitaga", "corto": "Río", "mapa": "res://scenes/world/rio.tscn", "celda": [2, 2], "lugares": "Pesca de trucha y casa de Julián"}
+  ],
+  "rutas": [
+    {"de": "finca", "a": "vereda", "como": "camino de la casa, borde este de la finca"},
+    {"de": "finca", "a": "bosque_niebla", "como": "puente colgante, borde norte de la finca"},
+    {"de": "vereda", "a": "pueblo", "como": "camino real, borde sur de la vereda"},
+    {"de": "vereda", "a": "cueva", "como": "boca de la cueva"},
+    {"de": "vereda", "a": "nacimiento", "como": "sendero de la quebrada"},
+    {"de": "nacimiento", "a": "bosque_niebla", "como": "borde este del nacimiento"},
+    {"de": "nacimiento", "a": "paramo", "como": "borde oeste del nacimiento"},
+    {"de": "pueblo", "a": "rio", "como": "río arriba, borde este del pueblo"},
+    {"de": "pueblo", "a": "vega_caliente", "como": "en la chiva de Yeison (más adelante)", "cerrada": true}
+  ]
+}

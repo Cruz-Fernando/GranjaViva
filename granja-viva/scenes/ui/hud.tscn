@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scenes/ui/mochila.gd" id="3_mochila"]
 [ext_resource type="Script" path="res://scenes/ui/dialogo.gd" id="4_dialogo"]
 [ext_resource type="Script" path="res://scenes/ui/tienda.gd" id="5_tienda"]
+[ext_resource type="Script" path="res://scenes/ui/mapa_mundo.gd" id="6_mapa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 content_margin_left = 8.0
@@ -158,6 +159,9 @@ script = ExtResource("4_dialogo")
 
 [node name="Tienda" type="PanelContainer" parent="."]
 script = ExtResource("5_tienda")
+
+[node name="MapaMundo" type="PanelContainer" parent="."]
+script = ExtResource("6_mapa")
 
 [node name="Fundido" type="ColorRect" parent="."]
 unique_name_in_owner = true
