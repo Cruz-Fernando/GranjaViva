@@ -65,3 +65,30 @@ func test_formato_del_dinero() -> void:
 	assert_eq(partida.formatear_dinero(500), "500 Dz")
 	assert_eq(partida.formatear_dinero(2500), "2.500 Dz")
 	assert_eq(partida.formatear_dinero(1234567), "1.234.567 Dz")
+
+
+func test_comprar_cobra_y_entrega() -> void:
+	assert_true(partida.comprar(&"semilla_maiz", 5, 30))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL - 150)
+	assert_eq(partida.inventario.cantidad(&"semilla_maiz"), 5)
+
+
+func test_si_no_alcanza_no_compra_nada() -> void:
+	assert_false(partida.comprar(&"semilla_maiz", 100, 30))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL)
+	assert_eq(partida.inventario.cantidad(&"semilla_maiz"), 0)
+
+
+func test_vender_entrega_y_cobra() -> void:
+	partida.inventario.agregar(&"maiz", 4)
+	assert_true(partida.vender(&"maiz", 3, 50))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL + 150)
+	assert_eq(partida.inventario.cantidad(&"maiz"), 1)
+
+
+func test_no_vende_lo_que_no_tiene() -> void:
+	partida.inventario.agregar(&"maiz", 2)
+	assert_false(partida.vender(&"maiz", 3, 50))
+	assert_false(partida.vender(&"maiz", 0, 50))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL)
+	assert_eq(partida.inventario.cantidad(&"maiz"), 2)

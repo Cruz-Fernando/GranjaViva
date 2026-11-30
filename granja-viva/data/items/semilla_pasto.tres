@@ -15,6 +15,7 @@ nombre = "Semillas de pasto de corte"
 tipo = 1
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 5
+precio_compra = 15
 herramienta = 0
 energia_por_uso = 0
 cultivo = ExtResource("3_cultivo")

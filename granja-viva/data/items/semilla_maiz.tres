@@ -15,6 +15,7 @@ nombre = "Semillas de maíz"
 tipo = 1
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 12
+precio_compra = 30
 herramienta = 0
 energia_por_uso = 0
 cultivo = ExtResource("3_cultivo")

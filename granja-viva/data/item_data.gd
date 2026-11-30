@@ -13,6 +13,8 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 @export var icono: Texture2D
 ## Precio al vender en la tienda, en Duraznos.
 @export var precio_venta: int = 0
+## Precio normal al comprarlo en la tienda, en Duraznos. 0: la tienda no lo vende.
+@export var precio_compra: int = 0
 ## Solo herramientas: cuál es y cuánta energía gasta cada uso.
 @export var herramienta: Herramienta = Herramienta.NINGUNA
 @export var energia_por_uso: int = 0

@@ -95,6 +95,22 @@ func gastar_dinero(cantidad: int) -> bool:
 	return true
 
 
+## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata y no cambia nada.
+func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
+	if cantidad <= 0 or not gastar_dinero(cantidad * precio_unidad):
+		return false
+	inventario.agregar(id, cantidad)
+	return true
+
+
+## Vende en una tienda: entrega y cobra. Devuelve false si no tiene tantos y no cambia nada.
+func vender(id: StringName, cantidad: int, precio_unidad: int) -> bool:
+	if cantidad <= 0 or not inventario.quitar(id, cantidad):
+		return false
+	ganar_dinero(cantidad * precio_unidad)
+	return true
+
+
 func puede_fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		if inventario.cantidad(id) < receta.ingredientes[id]:
