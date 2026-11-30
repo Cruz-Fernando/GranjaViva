@@ -39,3 +39,16 @@ La tienda tocó archivos de sistemas porque el usuario la pidió aquí. Las dos 
 - Si otro vecino va a tener tienda (Rosalba en la panadería), basta con agregarlo a `Gente.TIENDAS` con el lugar de `horarios.json` donde atiende.
 - El letrero del mapa usa `Cercania` como los recolectables. Cuando entre la `ZonaInteraccion`, se puede meter el letrero al grupo `"interactuable"`.
 - No moví ni renombré ningún Marker2D de los que usan los horarios. En la finca hay un nodo `Puntos` nuevo con `corral` y `gallinero_puerta`.
+
+## Al fusionar con `feat/sistemas` (revisado con 2dee8e4)
+
+Mientras yo trabajaba, sistemas agregó el cajón de envío, el guardado y `Partida.dar()`, `se_vende()` y `precio_de()`. `git merge-tree` marca 4 conflictos, todos de agregar en el mismo sitio; se resuelven conservando los dos lados:
+
+| Archivo | Qué choca | Cómo resolverlo |
+| --- | --- | --- |
+| `scenes/world/finca.tscn` | Su `CajonEnvio` (296, 160) y mi nodo `Granja`, los dos después de `CasaAbuela` | Dejar los dos nodos y los dos `ext_resource` (revisar que no se repitan los id) |
+| `autoload/partida.gd` | Funciones nuevas de los dos al mismo tiempo | Dejar las dos. Después, `comprar()` debería usar `dar()` o `cabe()` para no cobrar lo que no cabe |
+| `tests/test_partida.gd` | Pruebas nuevas al final del archivo | Dejar las dos |
+| `docs/PENDIENTES.md` | Los dos cambiamos la lista de próximos pasos | Juntar a mano |
+
+**Para decidir:** el cajón de envío y la tienda venden lo mismo, con dos precios distintos (`Partida.precio_de()` y los de `TiendaSim`). El diseño dice que se vende en la tienda del pueblo (precio fijo) y en el mercado de los domingos. Hay que escoger si quedan los dos o solo uno.
