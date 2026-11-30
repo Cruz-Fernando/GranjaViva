@@ -152,7 +152,7 @@ Hoy se guarda: fecha y hora, energía, dinero, la mochila espacio por espacio, l
 | Acción | Teclado | Ratón |
 | --- | --- | --- |
 | `mover_arriba`, `mover_abajo`, `mover_izquierda`, `mover_derecha` | WASD o flechas | |
-| `usar_herramienta` | C | clic izquierdo |
+| `usar_herramienta` | C o espacio | clic izquierdo |
 | `interactuar` | E | clic derecho |
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
