@@ -168,3 +168,12 @@ func _dia() -> String:
 
 func _temporada() -> String:
 	return ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"][TimeManager.fecha.temporada]
+
+
+## Para el guardado.
+func guardar() -> Dictionary:
+	return {"relaciones": relaciones.guardar()}
+
+
+func cargar(datos: Dictionary) -> void:
+	relaciones.cargar(datos.get("relaciones", {}))

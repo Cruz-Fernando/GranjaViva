@@ -75,3 +75,32 @@ func desbloquear(id: StringName) -> void:
 
 func esta_desbloqueado(id: StringName) -> bool:
 	return _desbloqueados.has(id)
+
+
+## Para el guardado.
+func guardar() -> Dictionary:
+	var colocados := []
+	for celda: Vector2i in _colocados:
+		colocados.append({"x": celda.x, "y": celda.y, "id": String(_colocados[celda])})
+	return {
+		"quitados": _quitados.keys(),
+		"colocados": colocados,
+		"golpes": _golpes.duplicate(),
+		"desbloqueados": _desbloqueados.keys().map(func(id: StringName) -> String: return String(id)),
+	}
+
+
+func cargar(datos: Dictionary) -> void:
+	_quitados.clear()
+	_colocados.clear()
+	_golpes.clear()
+	_desbloqueados.clear()
+	for clave in datos.get("quitados", []):
+		_quitados[String(clave)] = true
+	for d: Dictionary in datos.get("colocados", []):
+		_colocados[Vector2i(int(d["x"]), int(d["y"]))] = StringName(d["id"])
+	var golpes: Dictionary = datos.get("golpes", {})
+	for clave in golpes:
+		_golpes[String(clave)] = int(golpes[clave])
+	for id in datos.get("desbloqueados", []):
+		_desbloqueados[StringName(id)] = true

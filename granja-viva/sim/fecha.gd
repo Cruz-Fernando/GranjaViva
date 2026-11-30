@@ -47,3 +47,12 @@ func texto() -> String:
 
 func es_igual(otra: Fecha) -> bool:
 	return dia == otra.dia and temporada == otra.temporada and año == otra.año
+
+
+## Para el guardado.
+func guardar() -> Dictionary:
+	return {"dia": dia, "temporada": temporada, "año": año}
+
+
+static func desde(datos: Dictionary) -> Fecha:
+	return Fecha.new(int(datos["dia"]), int(datos["temporada"]) as Calendario.Temporada, int(datos["año"]))

@@ -15,7 +15,13 @@ extends Node2D
 
 func _ready() -> void:
 	EventBus.cambio_de_mapa_pedido.connect(_al_pedir_cambio_de_mapa)
+	# Solo la partida de verdad lee y escribe el guardado; las pruebas que
+	# instancian esta escena dentro de otra no lo tocan. Se carga antes del
+	# mapa para que la finca se arme como Diana la dejó.
+	var cargada := get_tree().current_scene == self and SaveManager.empezar()
 	_cargar_mapa(mapa_inicial, llegada_inicial)
+	if cargada:
+		EventBus.mensaje.emit("Partida cargada: %s" % TimeManager.fecha.texto())
 
 
 func _al_pedir_cambio_de_mapa(ruta: String, llegada: String) -> void:

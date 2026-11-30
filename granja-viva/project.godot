@@ -21,6 +21,7 @@ EventBus="*res://autoload/event_bus.gd"
 TimeManager="*res://autoload/time_manager.gd"
 Partida="*res://autoload/partida.gd"
 Gente="*res://autoload/gente.gd"
+SaveManager="*res://autoload/save_manager.gd"
 
 [display]
 

@@ -13,6 +13,7 @@ signal envio_vendido(total: int, vendido: Dictionary)
 ## basta con crear el archivo, sin tocar este script.
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
+const CARPETA_CULTIVOS := "res://data/crops/"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -37,6 +38,7 @@ var recetas: Array[RecetaData] = []
 var sostenido: StringName = &""
 
 var _items := {}
+var _cultivos := {}
 var _venta_de_anoche := 0
 
 
@@ -46,6 +48,9 @@ func _ready() -> void:
 		_items[item.id] = item
 	for archivo in _archivos_tres(CARPETA_RECETAS):
 		recetas.append(load(CARPETA_RECETAS + archivo))
+	for archivo in _archivos_tres(CARPETA_CULTIVOS):
+		var ficha: CultivoData = load(CARPETA_CULTIVOS + archivo)
+		_cultivos[ficha.id] = ficha
 	inventario.pila_de = _pila_de
 	for id in HERRAMIENTAS_INICIALES:
 		inventario.agregar(id)
@@ -57,6 +62,10 @@ func _ready() -> void:
 
 func item(id: StringName) -> ItemData:
 	return _items.get(id)
+
+
+func cultivo(id: StringName) -> CultivoData:
+	return _cultivos.get(id)
 
 
 func items() -> Array:
@@ -169,6 +178,32 @@ func fabricar(receta: RecetaData) -> bool:
 		inventario.quitar(id, receta.ingredientes[id])
 	inventario.agregar(receta.resultado, receta.cantidad)
 	return true
+
+
+## Para el guardado: todo lo de Partida como diccionario simple.
+func guardar() -> Dictionary:
+	return {
+		"energia": energia.actual,
+		"dinero": dinero,
+		"ranura": ranura,
+		"inventario": inventario.guardar(),
+		"cultivos": cultivos.guardar(),
+		"finca": finca.guardar(),
+		"cajon": cajon.guardar(),
+	}
+
+
+func cargar(datos: Dictionary) -> void:
+	energia.actual = clampi(int(datos.get("energia", energia.maximo)), 0, energia.maximo)
+	energia.cambio.emit(energia.actual, energia.maximo)
+	dinero = int(datos.get("dinero", DINERO_INICIAL))
+	dinero_cambiado.emit(dinero)
+	inventario.cargar(datos.get("inventario", []))
+	cultivos.cargar(datos.get("cultivos", []), cultivo)
+	finca.cargar(datos.get("finca", {}))
+	cajon.cargar(datos.get("cajon", {}))
+	_venta_de_anoche = 0
+	elegir_ranura(int(datos.get("ranura", 0)))
 
 
 ## "1.500 Dz": separador de miles con punto, como en Colombia.
