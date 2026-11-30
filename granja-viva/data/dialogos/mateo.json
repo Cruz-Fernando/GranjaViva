@@ -1,0 +1,24 @@
+{
+  "personaje": "mateo",
+  "lineas": [
+    { "id": "mateo_saludo_manana", "tipo": "saludo", "texto": "Uy, la de la ciudad madrugó. ¿Ya le dio comida a las gallinas o todavía las está buscando?", "cond": { "hora": [5, 12] } },
+    { "id": "mateo_saludo_tarde", "tipo": "saludo", "texto": "Quiubo. Estoy cuadrándole el motor a una moto. Si no explota, buena tarde.", "cond": { "hora": [12, 19] } },
+    { "id": "mateo_saludo_noche", "tipo": "saludo", "texto": "A esta hora solo quedamos los del tejo y los borrachos. ¿Usted de cuáles es?", "cond": { "hora": [19, 24] } },
+    { "id": "mateo_saludo_distante", "tipo": "saludo", "texto": "Uy, la doctora de la ciudad ensuciándose las botas.", "cond": { "corazones_max": 1} },
+    { "id": "mateo_saludo_cercano", "tipo": "saludo", "texto": "Quiubo, Diana. Ya no la puedo molestar con lo de la ciudad: usted ya tiene más barro que yo.", "cond": { "corazones_min": 4} },
+    { "id": "mateo_charla_motos", "tipo": "charla", "texto": "Esa moto de Yeison está fundida. Le digo y no me cree. Ya verá cuando lo deje en la curva." },
+    { "id": "mateo_charla_tejo", "tipo": "charla", "texto": "En el tejo nadie me gana. Bueno, don Efraín una vez. Pero porque es mi padrino." },
+    { "id": "mateo_charla_papa", "tipo": "charla", "texto": "Le ayudo a mi mamá con la papa y las gallinas. No es mucho, pero ahí vamos." },
+    { "id": "mateo_charla_ciudad", "tipo": "charla", "texto": "Yo me quiero ir a la ciudad a ser alguien. Usted hizo al revés. No le entiendo." },
+    { "id": "mateo_charla_chiva", "tipo": "charla", "texto": "Cada vez que pasa la chiva de Yeison, me dan ganas de subirme y no bajarme." },
+    { "id": "mateo_charla_cascadas", "tipo": "charla", "texto": "…A veces vengo a mirar las cascadas. No le diga a nadie.", "cond": { "corazones_min": 4} },
+    { "id": "mateo_resentido", "tipo": "resentido", "texto": "Ajá. ¿Qué quiere?", "cond": { "corazones_max": -1} },
+    { "id": "mateo_regalo_ama", "tipo": "regalo_ama", "texto": "¿En serio? ¿Para mí? Uy, Diana… gracias. De verdad." },
+    { "id": "mateo_regalo_gusta", "tipo": "regalo_gusta", "texto": "Bacano. Gracias." },
+    { "id": "mateo_regalo_neutro", "tipo": "regalo_neutro", "texto": "Ah, bueno. Gracias." },
+    { "id": "mateo_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto? ¿Me lo mandó la de la ciudad o la tía?" },
+    { "id": "mateo_regalo_odia", "tipo": "regalo_odia", "texto": "No, ni de riesgos. Guárdeselo." },
+    { "id": "mateo_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Mi mamá y usted, nadie más se acordó. Gracias, Diana." }
+  ],
+  "escenas": []
+}

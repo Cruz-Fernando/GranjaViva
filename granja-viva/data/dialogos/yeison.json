@@ -1,0 +1,24 @@
+{
+  "personaje": "yeison",
+  "lineas": [
+    { "id": "yeison_saludo_manana", "tipo": "saludo", "texto": "¡Doña Diana! Súbase que La Consentida no espera… bueno, sí espera, porque voy tarde.", "cond": { "hora": [5, 12] } },
+    { "id": "yeison_saludo_tarde", "tipo": "saludo", "texto": "¡Quiubo! ¿Oyó la que pusieron en la radio? \"Mi chiva y yo, pa' donde vamos\". Un temazo.", "cond": { "hora": [12, 19] } },
+    { "id": "yeison_saludo_noche", "tipo": "saludo", "texto": "Uy, a esta hora ya La Consentida está dormida. Yo no, yo nunca.", "cond": { "hora": [19, 24] } },
+    { "id": "yeison_saludo_distante", "tipo": "saludo", "texto": "¡Usted es la nueva! Yo soy Yeison, el de la chiva. Me conocen en tres pueblos.", "cond": { "corazones_max": 1} },
+    { "id": "yeison_saludo_cercana", "tipo": "saludo", "texto": "¡Doña Diana, mi pasajera favorita! No le diga a doña Ruperta.", "cond": { "corazones_min": 4} },
+    { "id": "yeison_charla_bulto", "tipo": "charla", "texto": "Hoy subí un bulto de concentrado que pesaba como trescientos kilos. Bueno, cuarenta. Pero se sentía como trescientos." },
+    { "id": "yeison_charla_encargos", "tipo": "charla", "texto": "Si necesita algo del pueblo, me dice y se lo subo. Gallinas, bultos, razones… lo que sea." },
+    { "id": "yeison_charla_tio", "tipo": "charla", "texto": "La Consentida era de mi tío. Él la pintó así de amarillo, rojo y azul. Dice que para que la vieran llegar." },
+    { "id": "yeison_charla_vega", "tipo": "charla", "texto": "Los jueves voy hasta Vega Caliente. Allá hace un calor que uno suda hasta las ideas." },
+    { "id": "yeison_charla_gallinas", "tipo": "charla", "texto": "Una vez se me soltaron seis gallinas en plena curva. Todavía hay una por ahí, viviendo libre." },
+    { "id": "yeison_charla_leer", "tipo": "charla", "texto": "¿Que si leo el periódico? Jaja, yo leo la carretera, doña Diana. ¿Le cuento un chiste mejor?", "cond": { "corazones_min": 4} },
+    { "id": "yeison_resentido", "tipo": "resentido", "texto": "Ah, sí. Buenas. Voy de afán.", "cond": { "corazones_max": -1} },
+    { "id": "yeison_regalo_ama", "tipo": "regalo_ama", "texto": "¡Nooo, doña Diana! ¡Esto es lo mejor que me han dado en tres pueblos!" },
+    { "id": "yeison_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Uy, buenísimo! Para el camino. Gracias." },
+    { "id": "yeison_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo llevo en la guantera." },
+    { "id": "yeison_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Jaja… ehh, ¿esto se come o se monta?" },
+    { "id": "yeison_regalo_odia", "tipo": "regalo_odia", "texto": "No, no, doña Diana. Eso ni en la parrilla de la chiva." },
+    { "id": "yeison_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? ¡Hoy La Consentida va con bocina todo el camino!" }
+  ],
+  "escenas": []
+}

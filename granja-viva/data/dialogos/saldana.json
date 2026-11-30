@@ -1,0 +1,24 @@
+{
+  "personaje": "saldana",
+  "lineas": [
+    { "id": "saldana_saludo_manana", "tipo": "saludo", "texto": "Buenos días, señorita Diana. Madrugar aquí es otra cosa: la neblina no deja ver la tableta.", "cond": { "hora": [5, 12] } },
+    { "id": "saldana_saludo_tarde", "tipo": "saludo", "texto": "Buenas tardes. Con todo respeto, ¿tiene un minuto? Traigo unos números.", "cond": { "hora": [12, 19] } },
+    { "id": "saldana_saludo_noche", "tipo": "saludo", "texto": "Buenas noches. Estoy en los cuartos de doña Rosalba. El pan me está arruinando la dieta.", "cond": { "hora": [19, 24] } },
+    { "id": "saldana_saludo_distante", "tipo": "saludo", "texto": "Señorita Diana. Rodrigo Saldaña, de Inversiones Altamira. Mucho gusto.", "cond": { "corazones_max": 1} },
+    { "id": "saldana_saludo_cercano", "tipo": "saludo", "texto": "Diana. Ya digo \"ahoritica\", qué peligro. Buenas.", "cond": { "corazones_min": 4} },
+    { "id": "saldana_charla_numeros", "tipo": "charla", "texto": "Con todo respeto, los números no mienten. Una hectárea de pino rinde más que una de potrero." },
+    { "id": "saldana_charla_barro", "tipo": "charla", "texto": "Estas botas eran nuevas. Ya no sé de qué color eran." },
+    { "id": "saldana_charla_progreso", "tipo": "charla", "texto": "Altamira quiere traer progreso a regiones que no producen. Eso es lo que yo creo." },
+    { "id": "saldana_charla_hijas", "tipo": "charla", "texto": "Mis hijas están en Bogotá. Les mando fotos de las montañas. Dicen que parezco otro." },
+    { "id": "saldana_charla_tableta", "tipo": "charla", "texto": "Aquí tengo todo: suelos, lluvias, precios. Bueno, casi todo. La señal se va mucho." },
+    { "id": "saldana_charla_duda", "tipo": "charla", "texto": "Hay cosas que no caben en la hoja de cálculo. Lo estoy aprendiendo tarde.", "cond": { "corazones_min": 4} },
+    { "id": "saldana_resentido", "tipo": "resentido", "texto": "Señorita. Tengo una reunión. Con permiso.", "cond": { "corazones_max": -1} },
+    { "id": "saldana_regalo_ama", "tipo": "regalo_ama", "texto": "Esto es… muy generoso, Diana. No me lo esperaba. Gracias." },
+    { "id": "saldana_regalo_gusta", "tipo": "regalo_gusta", "texto": "Muy amable, gracias." },
+    { "id": "saldana_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo anoto." },
+    { "id": "saldana_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ah. Ehh… gracias. Lo dejo aquí." },
+    { "id": "saldana_regalo_odia", "tipo": "regalo_odia", "texto": "Con todo respeto, no puedo aceptar esto." },
+    { "id": "saldana_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Nadie aquí tenía por qué saberlo. Gracias, Diana. De verdad." }
+  ],
+  "escenas": []
+}
