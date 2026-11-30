@@ -27,9 +27,18 @@ func test_carga_todos_los_objetos_de_la_carpeta() -> void:
 		assert_not_null(partida.item(id), "falta %s" % id)
 
 
-func test_todo_lo_de_la_barra_existe() -> void:
-	for id in partida.barra:
-		assert_not_null(partida.item(id), "la barra tiene %s pero no existe en data/items" % id)
+func test_todo_lo_inicial_existe() -> void:
+	for id in partida.HERRAMIENTAS_INICIALES + partida.REGALO_DE_LA_ABUELA.keys():
+		assert_not_null(partida.item(id), "Diana empieza con %s pero no existe en data/items" % id)
+
+
+func test_lo_inicial_cabe_en_la_barra() -> void:
+	assert_true(partida.HERRAMIENTAS_INICIALES.size() + partida.REGALO_DE_LA_ABUELA.size() <= Inventario.ESPACIOS_BARRA)
+
+
+func test_las_herramientas_no_se_apilan() -> void:
+	assert_eq(partida._pila_de(&"azadon"), 1)
+	assert_eq(partida._pila_de(&"frijol"), Inventario.PILA_MAXIMA)
 
 
 func test_las_recetas_usan_objetos_que_existen() -> void:
@@ -92,3 +101,47 @@ func test_no_vende_lo_que_no_tiene() -> void:
 	assert_false(partida.vender(&"maiz", 0, 50))
 	assert_eq(partida.dinero, partida.DINERO_INICIAL)
 	assert_eq(partida.inventario.cantidad(&"maiz"), 2)
+
+
+func test_enviar_un_espacio_lo_pasa_al_cajon() -> void:
+	partida.inventario.agregar(&"frijol", 6)
+	assert_true(partida.enviar_espacio(0))
+	assert_true(partida.inventario.esta_vacio(0))
+	assert_eq(partida.cajon.cantidad(&"frijol"), 6)
+
+
+func test_las_herramientas_y_lo_vacio_no_se_envian() -> void:
+	partida.inventario.agregar(&"azadon")
+	assert_false(partida.enviar_espacio(0), "una herramienta no se vende")
+	assert_false(partida.enviar_espacio(5), "un espacio vacío")
+	assert_true(partida.cajon.esta_vacio())
+
+
+func test_sacar_del_cajon_lo_devuelve_a_la_mochila() -> void:
+	partida.inventario.agregar(&"papa", 3)
+	partida.enviar_espacio(0)
+	assert_true(partida.sacar_del_cajon(&"papa"))
+	assert_eq(partida.inventario.cantidad(&"papa"), 3)
+	assert_true(partida.cajon.esta_vacio())
+
+
+func test_vender_el_cajon_suma_duraznos() -> void:
+	partida.inventario.agregar(&"frijol", 2)
+	partida.inventario.agregar(&"papa", 1)
+	partida.enviar_espacio(0)
+	partida.enviar_espacio(1)
+	var antes: int = partida.dinero
+	watch_signals(partida)
+	var venta: Dictionary = partida.vender_cajon()
+	var esperado: int = 2 * partida.item(&"frijol").precio_venta + partida.item(&"papa").precio_venta
+	assert_eq(venta["total"], esperado)
+	assert_eq(partida.dinero, antes + esperado)
+	assert_signal_emitted(partida, "envio_vendido")
+	assert_true(partida.cajon.esta_vacio())
+
+
+func test_no_compra_lo_que_no_cabe_en_la_mochila() -> void:
+	for i in Inventario.ESPACIOS:
+		partida.inventario.agregar(StringName("cosa_%d" % i))
+	assert_false(partida.comprar(&"semilla_maiz", 1, 30))
+	assert_eq(partida.dinero, partida.DINERO_INICIAL, "no cobra")

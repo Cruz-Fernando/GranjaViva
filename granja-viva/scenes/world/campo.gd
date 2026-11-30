@@ -38,8 +38,12 @@ func _process(_delta: float) -> void:
 func intentar_cosechar(celda: Vector2i) -> bool:
 	if not Partida.cultivos.esta_lista(celda):
 		return false
+	var listo := Partida.cultivos.parcela(celda).cultivo
+	if not Partida.inventario.cabe(listo.producto, listo.cantidad_cosecha):
+		EventBus.mensaje.emit("La mochila está llena.")
+		return true
 	var cultivo := Partida.cultivos.cosechar(celda)
-	Partida.inventario.agregar(cultivo.producto, cultivo.cantidad_cosecha)
+	Partida.dar(cultivo.producto, cultivo.cantidad_cosecha)
 	EventBus.mensaje.emit("+%d %s" % [cultivo.cantidad_cosecha, Partida.item(cultivo.producto).nombre])
 	return true
 

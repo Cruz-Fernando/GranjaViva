@@ -98,3 +98,30 @@ func nuevo_dia(llovio := false) -> void:
 			p.dias += 1
 		p.mojada = llovio
 		cambio.emit(celda)
+
+
+## Para el guardado: una entrada por casilla arada. El cultivo va por su id.
+func guardar() -> Array:
+	var datos := []
+	for celda: Vector2i in _parcelas:
+		var p: Parcela = _parcelas[celda]
+		datos.append({
+			"x": celda.x, "y": celda.y, "mojada": p.mojada,
+			"cultivo": String(p.cultivo.id) if p.cultivo else "", "dias": p.dias,
+		})
+	return datos
+
+
+## [param buscar_cultivo] recibe un id y devuelve su CultivoData (o null si ya no existe).
+func cargar(datos: Array, buscar_cultivo: Callable) -> void:
+	var antes := _parcelas.keys()
+	_parcelas.clear()
+	for d: Dictionary in datos:
+		var p := Parcela.new()
+		p.mojada = bool(d["mojada"])
+		p.dias = int(d["dias"])
+		if String(d["cultivo"]) != "":
+			p.cultivo = buscar_cultivo.call(StringName(d["cultivo"]))
+		_parcelas[Vector2i(int(d["x"]), int(d["y"]))] = p
+	for celda in antes + _parcelas.keys():
+		cambio.emit(celda)

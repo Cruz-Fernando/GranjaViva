@@ -68,3 +68,18 @@ func dormir() -> void:
 
 func hora_texto() -> String:
 	return Calendario.formatear_hora(minuto_del_dia)
+
+
+## Para el guardado.
+func guardar() -> Dictionary:
+	return {"fecha": fecha.guardar(), "minuto": minuto_del_dia, "trasnocho": trasnocho}
+
+
+## Deja el reloj en la fecha y la hora guardadas. Solo avisa hora_cambiada:
+## no es un día ni una temporada nuevos, así que nada se simula otra vez.
+func cargar(datos: Dictionary) -> void:
+	fecha = Fecha.desde(datos["fecha"])
+	minuto_del_dia = int(datos.get("minuto", Calendario.MINUTO_DESPERTAR))
+	trasnocho = bool(datos.get("trasnocho", false))
+	_acumulado = 0.0
+	hora_cambiada.emit(minuto_del_dia)

@@ -43,6 +43,6 @@ func acepta_golpe(item: ItemData) -> bool:
 
 func golpear() -> void:
 	Partida.finca.retirar(celda)
-	Partida.inventario.agregar(&"porton")
+	Partida.dar(&"porton")
 	EventBus.mensaje.emit("+1 Portón")
 	queue_free()

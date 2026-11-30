@@ -130,7 +130,7 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	if aparte.has("da_objeto"):
 		var objeto := StringName(aparte["da_objeto"])
 		if Partida.item(objeto):
-			Partida.inventario.agregar(objeto)
+			Partida.dar(objeto)
 			EventBus.mensaje.emit("+1 %s" % Partida.item(objeto).nombre)
 		else:
 			relaciones.banderas["tiene_" + String(objeto)] = true
@@ -198,3 +198,12 @@ func _dia() -> String:
 
 func _temporada() -> String:
 	return ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"][TimeManager.fecha.temporada]
+
+
+## Para el guardado.
+func guardar() -> Dictionary:
+	return {"relaciones": relaciones.guardar()}
+
+
+func cargar(datos: Dictionary) -> void:
+	relaciones.cargar(datos.get("relaciones", {}))

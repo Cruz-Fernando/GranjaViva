@@ -169,3 +169,54 @@ func nueva_temporada() -> void:
 
 func _sumar_carino(r: Relacion, puntos: int) -> void:
 	r.carino = clampi(r.carino + puntos, CARINO_MIN, CARINO_MAX)
+
+
+## Para el guardado: banderas y, por personaje, todo lo que cambia al jugar.
+func guardar() -> Dictionary:
+	var gente := {}
+	for id: StringName in _relaciones:
+		var r: Relacion = _relaciones[id]
+		gente[String(id)] = {
+			"carino": r.carino, "confianza": r.confianza, "perdon": r.perdon,
+			"animos": r.animos.duplicate(), "romance": r.romance,
+			"hablo_hoy": r.hablo_hoy, "regalo_hoy": r.regalo_hoy,
+			"escena_hoy": r.escena_hoy, "amable_hoy": r.amable_hoy,
+			"regalos_temporada": _con_claves_texto(r.regalos_temporada),
+			"ultimas_lineas": Array(r.ultimas_lineas),
+			"escenas_vistas": _con_claves_texto(r.escenas_vistas),
+		}
+	return {"banderas": banderas.duplicate(true), "gente": gente}
+
+
+## Solo carga a los personajes que ya existen (los agrega Gente desde los datos):
+## si alguien se quitó del juego, su parte del guardado se ignora.
+func cargar(datos: Dictionary) -> void:
+	banderas = datos.get("banderas", {}).duplicate(true)
+	var gente: Dictionary = datos.get("gente", {})
+	for id_texto in gente:
+		var r := relacion(StringName(id_texto))
+		if r == null:
+			continue
+		var d: Dictionary = gente[id_texto]
+		r.carino = int(d["carino"])
+		r.confianza = int(d["confianza"])
+		r.perdon = float(d["perdon"])
+		r.animos = d["animos"].duplicate()
+		r.romance = String(d["romance"])
+		r.hablo_hoy = bool(d["hablo_hoy"])
+		r.regalo_hoy = bool(d["regalo_hoy"])
+		r.escena_hoy = bool(d["escena_hoy"])
+		r.amable_hoy = bool(d["amable_hoy"])
+		r.regalos_temporada.clear()
+		for objeto in d["regalos_temporada"]:
+			r.regalos_temporada[StringName(objeto)] = int(d["regalos_temporada"][objeto])
+		r.ultimas_lineas.assign(d["ultimas_lineas"])
+		r.escenas_vistas = d["escenas_vistas"].duplicate()
+		cambio.emit(StringName(id_texto))
+
+
+static func _con_claves_texto(diccionario: Dictionary) -> Dictionary:
+	var copia := {}
+	for clave in diccionario:
+		copia[String(clave)] = diccionario[clave]
+	return copia

@@ -1,32 +1,36 @@
 extends Node
 ## Estado de la partida que no pertenece a ningún mapa: la energía de Diana,
-## su dinero, su inventario, la tierra y los cambios de la finca, y la barra de objetos.
+## su dinero, su mochila (con la barra de abajo), la tierra, los cambios de la finca
+## y el cajón de envío.
 ## Sobrevive a los cambios de mapa y más adelante es lo que guardará el SaveManager.
 
 signal ranura_cambiada(indice: int)
 signal dinero_cambiado(dinero: int)
+## En la noche se vendió lo del cajón de envío. [param vendido] es id -> cantidad.
+signal envio_vendido(total: int, vendido: Dictionary)
 
 ## Cada .tres de estas carpetas se carga solo: para agregar un objeto o una receta
 ## basta con crear el archivo, sin tocar este script.
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
+const CARPETA_CULTIVOS := "res://data/crops/"
 
-## Lo que la abuela Inés le deja a Diana para empezar.
-const REGALO_DE_LA_ABUELA := {&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10}
+## Con lo que empieza Diana: las herramientas de la abuela en la barra...
+const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
+## ...y lo que la abuela Inés le deja para sembrar.
+const REGALO_DE_LA_ABUELA := {
+	&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10, &"semilla_papa": 5, &"semilla_fresa": 5,
+}
 const DINERO_INICIAL := 500
 
 var energia := Energia.new()
 var inventario := Inventario.new()
 var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
+var cajon := CajonEnvio.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
-## Ids de los objetos en la barra de abajo, en orden (teclas 1 a 9 y 0).
-var barra: Array[StringName] = [
-	&"azadon", &"regadera", &"hacha", &"pico",
-	&"semilla_frijol", &"semilla_maiz", &"semilla_pasto",
-	&"cerca", &"porton", &"camino_piedra",
-]
+## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
 var ranura := 0
 var recetas: Array[RecetaData] = []
 ## Objeto que Diana sacó de la mochila para llevar en la mano (para regalarlo).
@@ -34,6 +38,8 @@ var recetas: Array[RecetaData] = []
 var sostenido: StringName = &""
 
 var _items := {}
+var _cultivos := {}
+var _venta_de_anoche := 0
 
 
 func _ready() -> void:
@@ -42,6 +48,12 @@ func _ready() -> void:
 		_items[item.id] = item
 	for archivo in _archivos_tres(CARPETA_RECETAS):
 		recetas.append(load(CARPETA_RECETAS + archivo))
+	for archivo in _archivos_tres(CARPETA_CULTIVOS):
+		var ficha: CultivoData = load(CARPETA_CULTIVOS + archivo)
+		_cultivos[ficha.id] = ficha
+	inventario.pila_de = _pila_de
+	for id in HERRAMIENTAS_INICIALES:
+		inventario.agregar(id)
 	for id in REGALO_DE_LA_ABUELA:
 		inventario.agregar(id, REGALO_DE_LA_ABUELA[id])
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
@@ -50,6 +62,10 @@ func _ready() -> void:
 
 func item(id: StringName) -> ItemData:
 	return _items.get(id)
+
+
+func cultivo(id: StringName) -> CultivoData:
+	return _cultivos.get(id)
 
 
 func items() -> Array:
@@ -62,12 +78,12 @@ func item_en_mano() -> ItemData:
 		if inventario.cantidad(sostenido) > 0:
 			return item(sostenido)
 		sostenido = &""
-	return item(barra[ranura]) if ranura < barra.size() else null
+	return item(inventario.id_en(ranura))
 
 
 func elegir_ranura(indice: int) -> void:
 	sostenido = &""
-	ranura = clampi(indice, 0, barra.size() - 1)
+	ranura = clampi(indice, 0, Inventario.ESPACIOS_BARRA - 1)
 	ranura_cambiada.emit(ranura)
 
 
@@ -78,7 +94,17 @@ func sostener(id: StringName) -> void:
 
 
 func mover_ranura(paso: int) -> void:
-	elegir_ranura(posmod(ranura + paso, barra.size()))
+	elegir_ranura(posmod(ranura + paso, Inventario.ESPACIOS_BARRA))
+
+
+## Le da algo a Diana. Si la mochila se llena, avisa y lo que no cupo se pierde:
+## antes de cosechar o recoger conviene preguntar inventario.cabe().
+## Devuelve cuántos no cupieron.
+func dar(id: StringName, cuantos := 1) -> int:
+	var sobran := inventario.agregar(id, cuantos)
+	if sobran > 0:
+		EventBus.mensaje.emit("La mochila está llena.")
+	return sobran
 
 
 func ganar_dinero(cantidad: int) -> void:
@@ -95,9 +121,12 @@ func gastar_dinero(cantidad: int) -> bool:
 	return true
 
 
-## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata y no cambia nada.
+## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata
+## o no cabe en la mochila, y no cambia nada.
 func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
-	if cantidad <= 0 or not gastar_dinero(cantidad * precio_unidad):
+	if cantidad <= 0 or not inventario.cabe(id, cantidad):
+		return false
+	if not gastar_dinero(cantidad * precio_unidad):
 		return false
 	inventario.agregar(id, cantidad)
 	return true
@@ -109,6 +138,48 @@ func vender(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 		return false
 	ganar_dinero(cantidad * precio_unidad)
 	return true
+
+
+## Lo que se puede vender: lo que tiene precio y no es una herramienta.
+func se_vende(id: StringName) -> bool:
+	var ficha := item(id)
+	return ficha != null and ficha.precio_venta > 0 and ficha.tipo != ItemData.Tipo.HERRAMIENTA
+
+
+func precio_de(id: StringName) -> int:
+	var ficha := item(id)
+	return ficha.precio_venta if ficha else 0
+
+
+## Pasa al cajón de envío todo lo que hay en un espacio de la mochila.
+## Devuelve false si está vacío o si eso no se vende.
+func enviar_espacio(indice: int) -> bool:
+	var id := inventario.id_en(indice)
+	if not se_vende(id):
+		return false
+	var cuantos := inventario.cantidad_en(indice)
+	inventario.quitar_de(indice, cuantos)
+	cajon.depositar(id, cuantos)
+	return true
+
+
+## Devuelve a la mochila todo lo de un objeto que hay en el cajón, si cabe.
+func sacar_del_cajon(id: StringName) -> bool:
+	var cuantos := cajon.cantidad(id)
+	if cuantos == 0 or not inventario.cabe(id, cuantos):
+		return false
+	cajon.sacar(id, cuantos)
+	inventario.agregar(id, cuantos)
+	return true
+
+
+## Vende lo del cajón y suma los Duraznos. La llama el fin del día.
+func vender_cajon() -> Dictionary:
+	var venta := cajon.vender(precio_de)
+	if venta["total"] > 0:
+		ganar_dinero(venta["total"])
+		envio_vendido.emit(venta["total"], venta["vendido"])
+	return venta
 
 
 func puede_fabricar(receta: RecetaData) -> bool:
@@ -128,6 +199,32 @@ func fabricar(receta: RecetaData) -> bool:
 	return true
 
 
+## Para el guardado: todo lo de Partida como diccionario simple.
+func guardar() -> Dictionary:
+	return {
+		"energia": energia.actual,
+		"dinero": dinero,
+		"ranura": ranura,
+		"inventario": inventario.guardar(),
+		"cultivos": cultivos.guardar(),
+		"finca": finca.guardar(),
+		"cajon": cajon.guardar(),
+	}
+
+
+func cargar(datos: Dictionary) -> void:
+	energia.actual = clampi(int(datos.get("energia", energia.maximo)), 0, energia.maximo)
+	energia.cambio.emit(energia.actual, energia.maximo)
+	dinero = int(datos.get("dinero", DINERO_INICIAL))
+	dinero_cambiado.emit(dinero)
+	inventario.cargar(datos.get("inventario", []))
+	cultivos.cargar(datos.get("cultivos", []), cultivo)
+	finca.cargar(datos.get("finca", {}))
+	cajon.cargar(datos.get("cajon", {}))
+	_venta_de_anoche = 0
+	elegir_ranura(int(datos.get("ranura", 0)))
+
+
 ## "1.500 Dz": separador de miles con punto, como en Colombia.
 static func formatear_dinero(cantidad: int) -> String:
 	var texto := str(absi(cantidad))
@@ -136,6 +233,14 @@ static func formatear_dinero(cantidad: int) -> String:
 		con_puntos = "." + texto.right(3) + con_puntos
 		texto = texto.left(texto.length() - 3)
 	return ("-" if cantidad < 0 else "") + texto + con_puntos + " Dz"
+
+
+## Las herramientas van de a una por espacio; lo demás se apila.
+func _pila_de(id: StringName) -> int:
+	var ficha := item(id)
+	if ficha and ficha.tipo == ItemData.Tipo.HERRAMIENTA:
+		return 1
+	return Inventario.PILA_MAXIMA
 
 
 func _archivos_tres(carpeta: String) -> Array:
@@ -150,7 +255,11 @@ func _archivos_tres(carpeta: String) -> Array:
 func _al_terminar_dia(_fecha: Fecha) -> void:
 	# Todavía no hay clima: nunca llueve. El WeatherManager cambiará esto.
 	cultivos.nuevo_dia(false)
+	_venta_de_anoche = vender_cajon()["total"]
 
 
 func _al_empezar_dia(_fecha: Fecha) -> void:
 	energia.recuperar_al_dormir(TimeManager.trasnocho)
+	if _venta_de_anoche > 0:
+		EventBus.mensaje.emit("El carro de la cooperativa pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
+		_venta_de_anoche = 0

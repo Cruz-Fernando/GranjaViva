@@ -96,6 +96,8 @@ func _actualizar() -> void:
 func _comprar_item(item: ItemData, cantidad: int, precio: int) -> void:
 	if Partida.comprar(item.id, cantidad, precio):
 		EventBus.mensaje.emit("+%d %s  (−%s)" % [cantidad, item.nombre, Partida.formatear_dinero(cantidad * precio)])
+	elif not Partida.inventario.cabe(item.id, cantidad):
+		EventBus.mensaje.emit("La mochila está llena.")
 
 
 func _vender_item(item: ItemData, cantidad: int, precio: int) -> void:
