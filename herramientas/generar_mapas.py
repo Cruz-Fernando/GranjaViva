@@ -196,6 +196,17 @@ def luz_farol(e):
            texture=textura, enabled=False)
 
 
+def alcance_letrero_mapa(e):
+    """Zona donde Diana puede leer el letrero y el aviso "E: ver el mapa"."""
+    e.nodo("Alcance", "Area2D")
+    e.nodo("CollisionShape2D", "CollisionShape2D", padre="Alcance", position=(0.0, -4.0), shape=e.rect(40, 36))
+    etiqueta = estilo_etiqueta(80)
+    etiqueta["offset_top"] = -44.0
+    etiqueta["offset_bottom"] = -32.0
+    etiqueta["text"] = "E: ver el mapa"
+    e.nodo("Aviso", "Label", **props_godot(etiqueta))
+
+
 PUERTAS = {}  # edificio -> x de la puerta dentro del sprite (de arte_mundo.py)
 
 
@@ -317,6 +328,8 @@ def crear_objetos():
     for nombre, px, interior, aviso in edificios:
         base = (136, 34) if nombre == "iglesia" else None
         escena_edificio(nombre, px, interior, aviso, base)
+    # De la finca: el gallinero de la abuela, vacío hasta que lleguen las gallinas
+    escena_edificio("gallinero", 13, None, "Gallinero de la abuela. Está vacío: todavía no hay gallinas", (36, 12))
 
     decorado = {
         "ceiba": ((26, 12), -6), "cascadas": ((184, 104), -52), "boca_cueva": ((60, 46), -24),
@@ -334,6 +347,8 @@ def crear_objetos():
         escena_objeto(nombre, base, base_y)
     escena_objeto("cascadas", (184, 104), -52, cuadros=3, fps=5)
     escena_objeto("farol", (6, 4), None, script="res://scenes/world/objetos/farol.gd", extra=luz_farol)
+    escena_objeto("letrero_mapa", (22, 6), None, script="res://scenes/world/objetos/letrero_mapa.gd",
+                  extra=alcance_letrero_mapa)
     for nombre in ("radio_cabina", "equipos_antena"):
         escena_objeto(nombre, (28, 8), None)
     escena_objeto("camilla", (44, 10), None)

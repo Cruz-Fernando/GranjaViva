@@ -794,6 +794,70 @@ def letrero_madera():
     return lz
 
 
+def gallinero():
+    """Gallinero de la abuela: casita de tablas sobre pilotes, techo de teja,
+    ventana de malla y una rampa para que suban las gallinas. 48x48."""
+    lz = Lienzo(48, 48, 77)
+    lz.rect(6, 45, 41, 47, (60, 96, 50))  # sombra en el pasto
+    for x in (7, 18, 29, 39):
+        lz.rect(x, 38, x + 1, 46, MADERA_OSC)
+    # paredes de tablas verticales
+    for x in range(5, 43):
+        c = MADERA_CLA if x % 4 == 0 else (MADERA if x % 4 != 3 else MADERA_OSC)
+        lz.rect(x, 20, x, 38, c)
+    lz.rect(5, 38, 42, 38, CONTORNO)
+    # ventana de malla
+    lz.rect(26, 24, 38, 32, (52, 40, 32))
+    for x in range(27, 38, 2):
+        lz.rect(x, 25, x, 31, (170, 170, 160))
+    for y in range(26, 32, 2):
+        lz.rect(27, y, 37, y, (150, 150, 140))
+    lz.rect(25, 23, 39, 23, MADERA_OSC)
+    lz.rect(25, 33, 39, 33, MADERA_OSC)
+    # puertica y rampa con travesaños
+    lz.rect(10, 27, 17, 37, (60, 44, 34))
+    lz.rect(10, 27, 17, 27, MADERA_OSC)
+    for i in range(9):
+        lz.rect(10 - i, 38 + i // 2 * 1, 17 - i, 38 + i // 2 * 1, MADERA if i % 2 else MADERA_CLA)
+    # techo de teja a dos aguas
+    techo = Lienzo(48, 22, 78)
+    techo_teja(techo, 0, 47, 22)
+    lz.pegar(techo, 0, 0)
+    # una pluma y paja asomada
+    lz.p(20, 40, BLANCO)
+    lz.p(21, 41, BLANCO_SOMBRA)
+    for x in (12, 14, 16):
+        lz.p(x, 37, AMARILLO_CASA)
+    lz.contorno()
+    return lz
+
+
+def letrero_mapa():
+    """Letrero de la finca con el mapa de la vereda pintado. 32x32."""
+    lz = Lienzo(32, 32, 79)
+    for x in (5, 25):
+        lz.rect(x, 18, x + 1, 31, MADERA_OSC)
+    lz.rect(1, 2, 30, 21, MADERA)
+    lz.rect(1, 2, 30, 2, MADERA_CLA)
+    lz.rect(3, 4, 28, 19, (226, 212, 172))  # papel
+    # monte arriba, la quebrada y los caminos
+    lz.rect(3, 4, 28, 7, (150, 186, 120))
+    lz.rect(3, 14, 28, 19, (180, 206, 140))
+    for x, y in ((9, 5), (10, 6), (11, 7), (11, 8), (12, 9), (12, 10), (13, 11), (13, 12), (14, 13), (14, 14),
+                 (15, 15), (16, 16), (17, 17), (18, 18), (19, 19)):
+        lz.p(x, y, AGUA)
+    lz.rect(6, 11, 25, 11, TIERRA_OSC)
+    lz.rect(21, 8, 21, 17, TIERRA_OSC)
+    # casitas y "usted está aquí"
+    for x, y, c in ((6, 9, BLANCO), (17, 15, BLANCO), (24, 13, ROJO)):
+        lz.rect(x, y, x + 2, y + 1, c)
+    lz.p(25, 9, ROJO)
+    lz.rect(24, 10, 26, 10, ROJO)
+    lz.p(25, 11, ROJO)
+    lz.contorno()
+    return lz
+
+
 def banca():
     lz = Lienzo(32, 16, 76)
     lz.rect(1, 2, 30, 5, MADERA)
@@ -1414,6 +1478,7 @@ def main():
         "radio_cabina": mesa_con(_radio), "equipos_antena": mesa_con(_equipos), "camilla": camilla(),
         "mariposa_amarilla": mariposa(AMARILLO, NARANJA), "mariposa_azul": mariposa((80, 140, 230), (40, 70, 160)),
         "mariposa_blanca": mariposa(BLANCO, BLANCO_SOMBRA), "abeja": abeja(),
+        "gallinero": gallinero(), "letrero_mapa": letrero_mapa(),
     }
     for nombre, lz in otros.items():
         lz.img.save(SPRITES / f"{nombre}.png")

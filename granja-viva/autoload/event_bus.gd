@@ -23,3 +23,7 @@ signal conversacion_pedida(personaje: StringName, regalo: ItemData)
 
 ## Diana le pide a un tendero comprar y vender. La ventana de la tienda se abre.
 signal tienda_pedida(personaje: StringName)
+
+## Diana lee un letrero con el mapa. [param desde] es la escena del mapa donde está
+## el letrero, para marcar "Usted está aquí".
+signal mapa_pedido(desde: String)
