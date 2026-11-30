@@ -18,6 +18,13 @@ const RESPUESTAS_DIANA := {
 	"adios": ["Bueno, me voy. ¡Que esté bien!", "Sigo con lo mío. Hasta luego.", "Nos vemos, que la finca no se trabaja sola.", "Me voy yendo. ¡Que le vaya bien!"],
 }
 
+## Vecinos que atienden una tienda: el lugar de horarios.json donde atienden y el
+## letrero. Solo venden y compran cuando están ahí (no a la hora del almuerzo).
+const TIENDAS := {
+	&"aurelio": {"lugar": "tienda_aurelio", "nombre": "Tienda de Don Aurelio"},
+}
+const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tienda"}
+
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
 var horarios := Horarios.new()
@@ -131,13 +138,36 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 		EventBus.mensaje.emit("Nuevo encargo de %s" % nombre(id))
 
 
-## Las 3 respuestas de Diana para una charla: amable, seguir conversando y despedirse.
-func respuestas_de_diana() -> Array:
+## Las respuestas de Diana para una charla: amable, seguir conversando y despedirse.
+## Si el vecino está atendiendo su tienda, una cuarta: comprar y vender.
+func respuestas_de_diana(id := &"") -> Array:
 	var opciones := []
 	for accion in ["amable", "mas", "adios"]:
 		var frases: Array = RESPUESTAS_DIANA[accion]
 		opciones.append({"texto": frases[_azar.randi() % frases.size()], "accion": accion})
+	if atiende_tienda(id):
+		opciones.append(RESPUESTA_TIENDA)
 	return opciones
+
+
+## Está en su tienda, a la hora en que atiende.
+func atiende_tienda(id: StringName) -> bool:
+	return TIENDAS.has(id) and lugar_actual(id) == TIENDAS[id]["lugar"]
+
+
+## Cuánto se multiplica el precio normal en la tienda de este vecino (ver TiendaSim).
+func factor_tienda(id: StringName) -> float:
+	var r := relaciones.relacion(id)
+	return TiendaSim.factor(relaciones.corazones(id), r.animos.get("molestia", 0.0))
+
+
+## Lo que el tendero le recibe a Diana: cosechas y lo que recoge, menos lo que odia
+## (a Don Aurelio no le entra una trucha a la tienda).
+func le_compra(id: StringName, item: ItemData) -> bool:
+	if item.tipo != ItemData.Tipo.PRODUCTO or item.precio_venta <= 0:
+		return false
+	var gustos: Dictionary = datos.get(String(id), {}).get("regalos", {})
+	return RelacionesSim.categoria_de(gustos, item.id) != "odia"
 
 
 func _linea_generica(tipo: String) -> String:

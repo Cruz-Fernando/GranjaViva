@@ -71,7 +71,7 @@ position = Vector2(160.0, 118.0)
 
 [node name="Aviso1" parent="Avisos" instance=ExtResource("6")]
 position = Vector2(160.0, 131.0)
-texto = "Don Aurelio atiende en el mostrador. Pronto se podrá comprar y vender"
+texto = "Don Aurelio atiende de 7:00 a 19:00. Háblele para comprar y vender"
 
 [node name="MateraDecorado" parent="Muebles" instance=ExtResource("7")]
 position = Vector2(26.0, 138.0)

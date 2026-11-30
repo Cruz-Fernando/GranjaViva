@@ -20,3 +20,6 @@ signal mensaje(texto: String)
 
 ## Diana le habla a un vecino. Si tiene un objeto para regalar en la mano, va en [param regalo].
 signal conversacion_pedida(personaje: StringName, regalo: ItemData)
+
+## Diana le pide a un tendero comprar y vender. La ventana de la tienda se abre.
+signal tienda_pedida(personaje: StringName)

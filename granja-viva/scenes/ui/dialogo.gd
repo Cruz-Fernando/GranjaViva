@@ -24,6 +24,8 @@ var _tween: Tween
 var _pendientes: Array = []
 ## Cuántas veces Diana ha seguido la charla en esta conversación.
 var _respuestas := 0
+## Diana pidió comprar y vender: al cerrar el diálogo se abre la tienda.
+var _abrir_tienda := false
 
 var _retrato: TextureRect
 var _nombre: Label
@@ -44,6 +46,7 @@ func conversar(id: StringName, regalo: ItemData = null) -> void:
 		return
 	_personaje = id
 	_respuestas = 0
+	_abrir_tienda = false
 	var primera_del_dia := Gente.relaciones.hablar(id)
 	_pasos.clear()
 	if regalo:
@@ -109,7 +112,7 @@ func _siguiente() -> void:
 	if paso.has("opciones"):
 		_pendientes = paso["opciones"]
 	elif paso.get("respuestas", false):
-		_pendientes = Gente.respuestas_de_diana()
+		_pendientes = Gente.respuestas_de_diana(_personaje)
 	if not paso.has("texto"):
 		_al_terminar_de_escribir()
 
@@ -189,6 +192,8 @@ func _responder(accion: String) -> void:
 			_pasos.append(_paso_vecino("charla"))
 		"adios":
 			_pasos.append({"habla": _personaje, "texto": Gente.decir(_personaje, "despedida")})
+		"tienda":
+			_abrir_tienda = true
 
 
 ## Lo que dice el vecino y, si la charla no se ha alargado mucho, otra vez las 3 respuestas.
@@ -203,6 +208,9 @@ func _cerrar() -> void:
 	_eligiendo = false
 	_pendientes = []
 	get_tree().paused = false
+	if _abrir_tienda:
+		_abrir_tienda = false
+		EventBus.tienda_pedida.emit(_personaje)
 
 
 func _ubicar() -> void:

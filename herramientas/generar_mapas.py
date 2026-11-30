@@ -1097,7 +1097,7 @@ def interiores():
         m.poner("Muebles", "estante_tienda", x, 5)
     m.poner("Muebles", "mostrador", 10, 7.4)
     m.punto("tienda_aurelio_mostrador", 10, 5.75)
-    m.aviso(10, 8.2, "Don Aurelio atiende en el mostrador. Pronto se podrá comprar y vender")
+    m.aviso(10, 8.2, "Don Aurelio atiende de 7:00 a 19:00. Háblele para comprar y vender")
     m.poner("Muebles", "matera_decorado", 1.6, 8.6)
     lista.append(m)
 
