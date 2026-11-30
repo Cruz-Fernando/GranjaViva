@@ -53,7 +53,7 @@ func alternar() -> void:
 	visible = not visible
 	get_tree().paused = visible
 	_agarrado = -1
-	_nota.text = ""
+	_avisar("")
 	if visible:
 		_actualizar()
 		_centrar.call_deferred()
@@ -131,7 +131,12 @@ func _actualizar_cajon() -> void:
 
 func _sacar_del_cajon(id: StringName) -> void:
 	if not Partida.sacar_del_cajon(id):
-		_nota.text = "No cabe en la mochila."
+		_avisar("No cabe en la mochila.")
+
+
+func _avisar(texto: String) -> void:
+	_nota.text = texto
+	_nota.visible = texto != ""
 
 
 func _actualizar_espacios() -> void:
@@ -153,7 +158,7 @@ func _al_tocar_espacio(evento: InputEvent, indice: int) -> void:
 	if _modo == Modo.CAJON:
 		if evento.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT] and not Partida.inventario.esta_vacio(indice):
 			var id := Partida.inventario.id_en(indice)
-			_nota.text = "" if Partida.enviar_espacio(indice) else "%s no se vende." % Partida.item(id).nombre
+			_avisar("" if Partida.enviar_espacio(indice) else "%s no se vende." % Partida.item(id).nombre)
 		return
 	match evento.button_index:
 		MOUSE_BUTTON_LEFT:
