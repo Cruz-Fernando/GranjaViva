@@ -8,6 +8,8 @@ extends RefCounted
 enum Temporada { VERANO_GRANDE, PRIMERAS_LLUVIAS, VERANILLO, SEGUNDAS_LLUVIAS }
 
 const NOMBRES_TEMPORADA: Array[String] = ["Verano grande", "Primeras lluvias", "Veranillo", "Segundas lluvias"]
+## Los ids de cada temporada en los datos (diálogos, radio, clima).
+const IDS_TEMPORADA: Array[String] = ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"]
 const DIAS_SEMANA: Array[String] = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 
 const DIAS_POR_TEMPORADA := 28
@@ -36,3 +38,8 @@ static func formatear_hora(minuto_del_dia: int) -> String:
 
 static func nombre_temporada(temporada: Temporada) -> String:
 	return NOMBRES_TEMPORADA[temporada]
+
+
+## "primeras_lluvias": el id que usan los datos.
+static func id_temporada(temporada: Temporada) -> String:
+	return IDS_TEMPORADA[temporada]

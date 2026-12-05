@@ -4,7 +4,7 @@ extends GutTest
 ## editar un mapa en Godot, esta prueba lo avisa.
 
 const CARPETAS := ["res://scenes/world/", "res://scenes/world/interiores/"]
-const NO_SON_MAPAS := ["puerta.tscn", "campo.tscn"]
+const NO_SON_MAPAS := ["puerta.tscn", "campo.tscn", "lluvia.tscn"]
 
 
 func _mapas() -> Array:

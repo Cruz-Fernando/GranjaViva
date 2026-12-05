@@ -52,6 +52,8 @@ func _ready() -> void:
 
 	var dinero := Partida.dinero
 	var fecha := TimeManager.fecha
+	var clima := Clima.guardar()
+	_ok(leido["clima"] == clima, "el guardado lleva el clima del día nuevo")
 	TimeManager.avanzar_minutos(200)
 
 	# --- Se revuelve todo
@@ -62,11 +64,13 @@ func _ready() -> void:
 	Gente.relaciones.relacion(&"ines").carino = -10
 	Gente.relaciones.banderas.clear()
 	Recolectable.registro.cargar({})
+	Clima.poner(ClimaSim.NUBLADO if clima["hoy"] != ClimaSim.NUBLADO else ClimaSim.SOL)
 
 	# --- Se carga
 	_ok(SaveManager.cargar(), "carga sin errores")
 	_ok(TimeManager.fecha.es_igual(fecha) and TimeManager.minuto_del_dia == Calendario.MINUTO_DESPERTAR, "fecha %s a las 6:00 a. m." % TimeManager.fecha.texto())
 	_ok(Partida.dinero == dinero, "dinero %d (venta del cajón incluida)" % Partida.dinero)
+	_ok(Clima.guardar() == clima, "el clima de hoy y el pronóstico: %s" % [clima])
 	_ok(Partida.energia.actual == Partida.energia.maximo, "energía llena después de dormir")
 	_ok(Partida.inventario.id_en(30) == &"semilla_papa" and Partida.inventario.cantidad_en(30) == 5, "las papas de semilla siguen en el espacio 30")
 	_ok(Partida.inventario.id_en(0) == &"azadon", "el azadón sigue en la barra")

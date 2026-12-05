@@ -7,7 +7,7 @@ extends GutTest
 const DATOS := "res://data/mapa_mundo.json"
 const CARPETA := "res://scenes/world/"
 ## Escenas de esa carpeta que no son zonas del mundo (casa_abuela es un interior).
-const NO_SON_ZONAS := ["puerta.tscn", "campo.tscn", "casa_abuela.tscn"]
+const NO_SON_ZONAS := ["puerta.tscn", "campo.tscn", "lluvia.tscn", "casa_abuela.tscn"]
 
 var datos: Dictionary
 

@@ -76,7 +76,8 @@ func contexto(id: StringName) -> Dictionary:
 		"animos": r.animos,
 		"romance": r.romance,
 		"temporada": _temporada(),
-		"clima": "sol",  # todavía no hay clima
+		"clima": Clima.hoy,
+		"clima_manana": Clima.manana,
 		"hora": _hora(),
 		"lugar": horarios.ubicacion(lugar).get("zona", lugar),
 		"dia_semana": _dia(),
@@ -216,7 +217,7 @@ func _dia() -> String:
 
 
 func _temporada() -> String:
-	return ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"][TimeManager.fecha.temporada]
+	return Calendario.id_temporada(TimeManager.fecha.temporada)
 
 
 ## Para el guardado.

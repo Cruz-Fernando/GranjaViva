@@ -53,6 +53,7 @@ func _cargar_mapa(ruta: String, llegada: String) -> void:
 		push_warning("El mapa %s no tiene el punto de llegada '%s'" % [ruta, llegada])
 
 	_ajustar_camara(mapa)
+	EventBus.mapa_cargado.emit(ruta)
 
 
 ## Pone los límites de la cámara en los bordes del mapa para que no muestre el vacío.

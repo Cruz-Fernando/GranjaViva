@@ -298,8 +298,9 @@ func _archivos_tres(carpeta: String) -> Array:
 
 
 func _al_terminar_dia(_fecha: Fecha) -> void:
-	# Todavía no hay clima: nunca llueve. El WeatherManager cambiará esto.
-	cultivos.nuevo_dia(false)
+	# El clima de mañana ya se sabe (Clima cambia al amanecer, después de esto):
+	# si llueve, la lluvia de la madrugada riega y los cultivos amanecen mojados.
+	cultivos.nuevo_dia(Clima.llueve_manana())
 	animales.nuevo_dia()
 	_venta_de_anoche = vender_cajon()["total"]
 
