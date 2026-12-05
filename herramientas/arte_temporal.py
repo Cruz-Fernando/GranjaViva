@@ -491,20 +491,260 @@ def dibujar_texto(lz, ox, oy, texto, paleta):
 
 
 def diana():
-    """Hoja de 4 columnas (cuadros) x 3 filas (abajo, arriba, lado) de 16x24."""
-    lz = Lienzo(4 * 16, 3 * 24)
+    """Hoja de 5 columnas x 3 filas (abajo, arriba, lado) de 16x24. Columnas 0 a 3:
+    caminar (quieta, paso, quieta, paso). Columna 4: respirar (el cuerpo baja 1 px
+    con las piernas quietas); con la 0 hace la animación de quieta."""
+    lz = Lienzo(5 * 16, 3 * 24)
     filas = (
-        (CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b")),
-        (CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a")),
-        (CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso")),
+        (CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta")),
+        (CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta")),
+        (CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta")),
     )
     for fila, (cuerpo, piernas) in enumerate(filas):
         for cuadro, nombre in enumerate(piernas):
             ox, oy = cuadro * 16, fila * 24
-            # En los pasos el cuerpo baja 1 px: se ve el rebote al caminar
-            rebote = 1 if "paso" in nombre else 0
+            # En los pasos (y al respirar) el cuerpo baja 1 px: se ve el rebote
+            rebote = 1 if "paso" in nombre or cuadro == 4 else 0
             dibujar_texto(lz, ox, oy + rebote, cuerpo, PALETA_DIANA)
             dibujar_texto(lz, ox, oy + 18, PIERNAS[nombre], PALETA_DIANA)
+    return lz
+
+
+# ---------------------------------------------------------------- Diana trabajando
+# Cuadros de 32x32 con Diana (16x24) en el mismo sitio que en su hoja de caminar:
+# x de 8 a 23 y los pies en y = 27. Así, centrados, los pies no saltan al cambiar
+# de animación. Lo que sobra alrededor es para la herramienta.
+ACCION = 32
+DIANA_X, DIANA_Y = 8, 4
+METAL = (170, 176, 184)
+METAL_OSC = (140, 146, 156)
+METAL_CLA = (220, 224, 230)
+REGADERA = (70, 130, 176)
+REGADERA_OSC = (52, 100, 140)
+REGADERA_CLA = (110, 168, 210)
+PIEL = PALETA_DIANA["S"]
+RUANA = PALETA_DIANA["R"]
+
+# Filas de las piernas que se quitan al bajar el cuerpo (dobla las rodillas)
+PIERNAS_DOBLADAS = {0: (), 1: (2,), 2: (2, 3), 3: (1, 2, 3)}
+
+# Dónde caen las manos en cada cuerpo: se pintan de ruana cuando agarran algo
+MANOS = {"abajo": ((2, 15), (13, 15)), "arriba": (), "lado": ((11, 15), (12, 15))}
+
+
+def cuerpo_diana(lz, ox, oy, lado, baja=0, manos_libres=True):
+    """Diana quieta mirando a [lado], con el cuerpo [baja] px más abajo y las
+    piernas dobladas para que los pies sigan en el suelo."""
+    cuerpo = {"abajo": CUERPO_ABAJO, "arriba": CUERPO_ARRIBA, "lado": CUERPO_LADO}[lado]
+    piernas = PIERNAS["lado_quieta" if lado == "lado" else "frente_quieta"].strip("\n").split("\n")
+    piernas = [f for i, f in enumerate(piernas) if i not in PIERNAS_DOBLADAS[baja]]
+    if baja >= 2 and lado != "lado":
+        piernas[0] = "..KPPPPPPPPPPK.."  # rodillas abiertas, en cuclillas
+    x, y = ox + DIANA_X, oy + DIANA_Y
+    dibujar_texto(lz, x, y + baja, cuerpo, PALETA_DIANA)
+    dibujar_texto(lz, x, y + 24 - len(piernas), "\n".join(piernas), PALETA_DIANA)
+    if not manos_libres:
+        for mx, my in MANOS[lado]:
+            lz.p(x + mx, y + baja + my, RUANA)
+
+
+def mano(lz, x, y):
+    lz.p(x, y, PIEL)
+    lz.p(x + 1, y, PALETA_DIANA["s"])
+
+
+def cabo(lz, x0, y0, x1, y1):
+    """El palo de la herramienta, de la mano a la punta."""
+    linea(lz, x0, y0, x1, y1, MADERA)
+    if abs(x1 - x0) >= abs(y1 - y0):
+        linea(lz, x0, y0 - 1, x1, y1 - 1, MADERA_CLA)
+    else:
+        linea(lz, x0 - 1, y0, x1 - 1, y1, MADERA_CLA)
+
+
+def cabeza_herramienta(lz, herramienta, x, y, hacia):
+    """La parte de metal en la punta (x, y). [hacia] es para dónde mira el filo:
+    'abajo', 'arriba', 'adelante' (a la derecha) o 'atras'."""
+    if herramienta == "azadon":
+        # Hoja ancha y plana, de canto al palo
+        if hacia in ("abajo", "arriba"):
+            d = 1 if hacia == "abajo" else -1
+            lz.rect(x - 2, y, x + 2, y + d, METAL)
+            lz.rect(x - 2, y + 2 * d, x + 2, y + 2 * d, METAL_OSC)
+            lz.p(x - 2, y, METAL_CLA)
+        else:
+            d = 1 if hacia == "adelante" else -1
+            for i in range(4):
+                lz.p(x + d, y + i, METAL if i < 3 else METAL_OSC)
+                lz.p(x + 2 * d, y + i, METAL_OSC if i < 3 else METAL_CLA)
+            lz.p(x, y, METAL_CLA)
+    elif herramienta == "hacha":
+        # Cuña de un solo lado con el filo claro
+        if hacia in ("abajo", "arriba"):
+            d = 1 if hacia == "abajo" else -1
+            lz.rect(x, y - d, x + 3, y + d, METAL)
+            lz.rect(x + 3, y - d, x + 3, y + d, METAL_CLA)
+            lz.p(x + 1, y + d, METAL_OSC)
+        else:
+            d = 1 if hacia == "adelante" else -1
+            lz.rect(min(x, x + 3 * d), y - 1, max(x, x + 3 * d), y + 2, METAL)
+            lz.rect(x + 3 * d, y - 2, x + 3 * d, y + 3, METAL_CLA)
+            lz.p(x + d, y + 2, METAL_OSC)
+    else:
+        # Pico: dos puntas curvas a lado y lado del palo
+        if hacia in ("abajo", "arriba"):
+            d = 1 if hacia == "abajo" else -1
+            lz.rect(x - 3, y, x + 3, y, METAL)
+            lz.p(x - 4, y + d, METAL_OSC)
+            lz.p(x + 4, y + d, METAL_OSC)
+            lz.p(x - 1, y, METAL_CLA)
+        else:
+            d = 1 if hacia == "adelante" else -1
+            lz.rect(x, y - 3, x, y + 3, METAL)
+            lz.p(x - d, y - 4, METAL_OSC)
+            lz.p(x - d, y + 4, METAL_OSC)
+            lz.p(x, y - 1, METAL_CLA)
+
+
+def herramienta_suelta(herramienta, mano_xy, punta, hacia):
+    """Palo y metal en su propio lienzo, con contorno, para pegarlo sobre o bajo Diana."""
+    sub = Lienzo(ACCION, ACCION)
+    cabo(sub, *mano_xy, *punta)
+    cabeza_herramienta(sub, herramienta, *punta, hacia)
+    sub.contorno()
+    return sub
+
+
+# Golpe con azadón, hacha o pico. Por cuadro: (lado, baja, mano, punta, filo, ¿delante de Diana?)
+# Cuadro 0 levanta, 1 golpea, 2 apoya (aún en el suelo), 3 vuelve.
+GOLPES = {
+    "abajo": (
+        (0, (15, 15), (15, 1), "abajo", False),
+        (1, (15, 20), (15, 29), "abajo", True),
+        (0, (15, 20), (15, 29), "abajo", True),
+        (0, (12, 19), (6, 10), "atras", True),
+    ),
+    "arriba": (
+        (0, (15, 16), (15, 0), "arriba", True),
+        (1, (15, 14), (15, 3), "abajo", False),
+        (0, (15, 14), (15, 4), "abajo", False),
+        (0, (19, 16), (25, 7), "arriba", False),
+    ),
+    "lado": (
+        (0, (15, 15), (8, 2), "atras", False),
+        (1, (20, 19), (28, 26), "abajo", True),
+        (0, (20, 19), (28, 26), "abajo", True),
+        (0, (19, 17), (26, 9), "adelante", True),
+    ),
+}
+
+
+def golpe(lz, ox, oy, herramienta, lado, cuadro):
+    baja, mano_xy, punta, hacia, delante = GOLPES[lado][cuadro]
+    hta = herramienta_suelta(herramienta, mano_xy, punta, hacia)
+    sub = Lienzo(ACCION, ACCION)
+    if not delante:
+        sub.pegar(hta, 0, 0)
+    cuerpo_diana(sub, 0, 0, lado, baja, manos_libres=False)
+    if delante:
+        sub.pegar(hta, 0, 0)
+        mano(sub, mano_xy[0] - 1 if lado != "lado" else mano_xy[0], mano_xy[1])
+    lz.pegar(sub, ox, oy)
+
+
+def regadera_suelta(x, y, inclinada):
+    """Regadera de 6x4 con la boca a la derecha; inclinada, la boca baja."""
+    sub = Lienzo(ACCION, ACCION)
+    sub.rect(x, y, x + 5, y + 3, REGADERA)
+    sub.rect(x, y, x + 5, y, REGADERA_CLA)
+    sub.rect(x + 1, y - 2, x + 4, y - 2, REGADERA_OSC)  # asa
+    sub.p(x + 1, y - 1, REGADERA_OSC)
+    sub.p(x + 4, y - 1, REGADERA_OSC)
+    pico = ((6, 2), (7, 3), (8, 4)) if inclinada else ((6, 1), (7, 0), (8, -1))
+    for dx, dy in pico:
+        sub.p(x + dx, y + dy, REGADERA)
+    sub.contorno()
+    return sub
+
+
+def gotas(lz, x, y, cuantas, semilla):
+    azar = random.Random(semilla)
+    for i in range(cuantas):
+        gx, gy = x + azar.randint(-1, 1), y + i * 2 + azar.randint(0, 1)
+        lz.p(gx, gy, AGUA_CLA if i % 2 else ESPUMA)
+
+
+# Regar. Por cuadro: (lado, baja, (x, y) de la regadera, inclinada, cuántas gotas)
+RIEGOS = {
+    "abajo": ((0, (12, 18), False, 0), (0, (12, 19), True, 2), (1, (12, 19), True, 4), (0, (12, 19), True, 3)),
+    "arriba": ((0, (20, 13), False, 0), (0, (20, 14), True, 1), (1, (20, 14), True, 2), (0, (20, 14), True, 2)),
+    "lado": ((0, (18, 16), False, 0), (0, (19, 17), True, 2), (1, (19, 17), True, 4), (0, (19, 17), True, 3)),
+}
+
+
+def regar(lz, ox, oy, lado, cuadro):
+    baja, (rx, ry), inclinada, cuantas = RIEGOS[lado][cuadro]
+    sub = Lienzo(ACCION, ACCION)
+    lata = regadera_suelta(rx, ry + baja, inclinada)
+    if lado == "arriba":
+        sub.pegar(lata, 0, 0)  # de espaldas la regadera queda detrás de Diana
+    cuerpo_diana(sub, 0, 0, lado, baja, manos_libres=lado == "arriba")
+    if lado != "arriba":
+        sub.pegar(lata, 0, 0)
+        mano(sub, rx + 1, ry + baja - 1)
+    if cuantas:
+        gotas(sub, rx + 9, ry + baja + 6, cuantas, cuadro + len(lado))
+    lz.pegar(sub, ox, oy)
+
+
+# Agacharse a sembrar o a recoger. Por cuadro: cuánto baja y dónde toca la mano (o None)
+AGACHADAS = {
+    "abajo": ((1, None), (3, (14, 28)), (2, None)),
+    "arriba": ((1, None), (3, None), (2, None)),
+    "lado": ((1, None), (3, (22, 27)), (2, None)),
+}
+
+
+def agacharse(lz, ox, oy, lado, cuadro):
+    baja, toca = AGACHADAS[lado][cuadro]
+    sub = Lienzo(ACCION, ACCION)
+    cuerpo_diana(sub, 0, 0, lado, baja, manos_libres=toca is None)
+    if toca:
+        # El brazo baja por delante de la ruana hasta el suelo
+        bx, by = toca
+        for y in range(by - 3, by):
+            sub.p(bx - 1, y, CONTORNO)
+            manga = y == by - 3
+            sub.p(bx, y, RUANA if manga else PIEL)
+            sub.p(bx + 1, y, PALETA_DIANA["r"] if manga else PALETA_DIANA["s"])
+            sub.p(bx + 2, y, CONTORNO)
+        mano(sub, bx, by)
+        sub.p(bx - 1, by, CONTORNO)
+        sub.p(bx + 2, by, CONTORNO)
+        sub.rect(bx - 1, by + 1, bx + 2, by + 1, CONTORNO)
+    lz.pegar(sub, ox, oy)
+
+
+ACCIONES_DIANA = ("azadon", "hacha", "pico", "regar", "agacharse")
+LADOS_DIANA = ("abajo", "arriba", "lado")
+
+
+def diana_acciones():
+    """Hoja de 32x32: 4 columnas (cuadros) x 15 filas. Las filas van de a tres
+    (abajo, arriba, lado) por acción: azadón, hacha, pico, regar y agacharse.
+    Agacharse tiene 3 cuadros; su cuarta columna queda vacía."""
+    lz = Lienzo(4 * ACCION, len(ACCIONES_DIANA) * 3 * ACCION)
+    for a, accion in enumerate(ACCIONES_DIANA):
+        for l, lado in enumerate(LADOS_DIANA):
+            oy = (a * 3 + l) * ACCION
+            for cuadro in range(3 if accion == "agacharse" else 4):
+                ox = cuadro * ACCION
+                if accion == "regar":
+                    regar(lz, ox, oy, lado, cuadro)
+                elif accion == "agacharse":
+                    agacharse(lz, ox, oy, lado, cuadro)
+                else:
+                    golpe(lz, ox, oy, accion, lado, cuadro)
     return lz
 
 
@@ -1311,6 +1551,7 @@ def main():
 
     atlas_tiles().img.save(tiles / "finca_temporal.png")
     diana().img.save(sprites / "diana.png")
+    diana_acciones().img.save(sprites / "diana_acciones.png")
     casa_abuela().img.save(sprites / "casa_abuela.png")
     for i, tipo in enumerate(("guayacan", "verde", "naranjo")):
         arbol(tipo, 20 + i).img.save(sprites / f"arbol_{tipo}.png")

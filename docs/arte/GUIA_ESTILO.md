@@ -91,7 +91,8 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 
 | Hoja | Tamaño del cuadro | Distribución | La genera | La usa |
 | --- | --- | --- | --- | --- |
-| `diana.png` | 16x24 | 4 columnas (quieta, paso A, quieta, paso B) x 3 filas (abajo, arriba, lado) | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) |
+| `diana.png` | 16x24 | 5 columnas (quieta, paso A, quieta, paso B, respira) x 3 filas (abajo, arriba, lado) | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) y el retrato del diálogo |
+| `diana_acciones.png` | 32x32 | 4 columnas (cuadros) x 15 filas: de a tres (abajo, arriba, lado) para azadón, hacha, pico, regar y agacharse (3 cuadros). Diana va en x 8-23 con los pies en y 27, igual que en `diana.png` centrada | `diana_acciones()` | `diana_frames.tres`: animaciones `<accion>_<lado>` |
 | `personajes/<id>.png` | 16x24 | Igual que Diana | `arte_personajes.py` | `scenes/personajes/` |
 | `gallinas.png` | 16x16 | 3 columnas (quieta, paso, picotea) x 3 filas (colorada, negra, blanca) | `gallinas()` | `scenes/animals/gallina.tscn` (`hframes=3`, `vframes=3`) |
 | `vaca.png` | 32x32 | 3 columnas (quieta, paso, come pasto) x 1 fila | `vaca()` | `scenes/animals/vaca.tscn` (`hframes=3`) |
