@@ -1,16 +1,25 @@
 class_name Gallina
 extends CharacterBody2D
 ## Una gallina del gallinero. Camina un poco, se queda quieta y picotea dentro de
-## su [member zona]. Con E al lado, dice su nombre y cómo está (síntomas, no barras).
+## su [member zona]. De noche se echa a dormir donde esté. Con E al lado, dice su
+## nombre y cómo está (síntomas, no barras).
 ##
 ## No guarda nada: su ficha es un AnimalSim de Partida.animales.gallinero.
 ## La crea y la quita el nodo Gallinas (gallinas.gd) del mapa.
 
-enum Estado { QUIETA, CAMINA, PICOTEA }
+enum Estado { QUIETA, CAMINA, PICOTEA, DUERME }
 
 const VELOCIDAD := 14.0
-## Cuadros por segundo al caminar y al picotear.
-const PASOS_POR_SEGUNDO := 6.0
+## Cuadros por segundo al caminar.
+const PASOS_POR_SEGUNDO := 8.0
+## Columnas de gallinas.png (ver POSES_GALLINA en arte_temporal.py).
+const CUADRO_QUIETA := 0
+const CAMINAR: Array[int] = [1, 0, 3, 0]
+## Un picotazo: baja la cabeza, pica, la sube. Cada cuadro dura 1/PASOS_POR_SEGUNDO.
+const PICOTAZO: Array[int] = [4, 2, 2, 4]
+const CUADRO_DORMIDA := 5
+## A esta hora (minutos del día) se echan a dormir; al amanecer (6:00) se levantan.
+const HORA_DE_DORMIR := 18 * 60 + 30
 ## Píxeles que se le suman a su distancia en Cercania: si hay un huevo o el
 ## comedero al alcance, E los atiende a ellos antes que a la gallina que pasa.
 const CEDER_TURNO := 20.0
@@ -25,6 +34,7 @@ var _tiempo_estado := 0.0
 var _tiempo_cuadro := 0.0
 var _destino := Vector2.ZERO
 var _variante := 0
+var _pausa_picotazo := 0.4
 var _jugador: Jugador = null
 var _azar := RandomNumberGenerator.new()
 
@@ -83,6 +93,9 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_tiempo_estado -= delta
 	_tiempo_cuadro += delta
+	var de_noche := TimeManager.minuto_del_dia >= HORA_DE_DORMIR
+	if de_noche != (_estado == Estado.DUERME):
+		_cambiar_estado(Estado.DUERME if de_noche else Estado.QUIETA)
 	match _estado:
 		Estado.CAMINA:
 			var hacia := _destino - global_position
@@ -92,13 +105,15 @@ func _physics_process(delta: float) -> void:
 				velocity = hacia.normalized() * VELOCIDAD
 				move_and_slide()
 				_sprite.flip_h = hacia.x < 0
-				_sprite.frame = _cuadro(int(_tiempo_cuadro * PASOS_POR_SEGUNDO) % 2)
+				_sprite.frame = _cuadro(CAMINAR[int(_tiempo_cuadro * PASOS_POR_SEGUNDO) % CAMINAR.size()])
 		Estado.PICOTEA:
-			_sprite.frame = _cuadro(2 if int(_tiempo_cuadro * PASOS_POR_SEGUNDO * 0.5) % 2 == 0 else 0)
+			_sprite.frame = _cuadro(_cuadro_picoteando())
 			if _tiempo_estado <= 0.0:
 				_cambiar_estado(Estado.CAMINA)
+		Estado.DUERME:
+			_sprite.frame = _cuadro(CUADRO_DORMIDA)
 		Estado.QUIETA:
-			_sprite.frame = _cuadro(0)
+			_sprite.frame = _cuadro(CUADRO_QUIETA)
 			if _tiempo_estado <= 0.0:
 				_cambiar_estado(Estado.CAMINA if _azar.randf() < 0.7 else Estado.PICOTEA)
 	# Que nunca se salga del corralito, aunque la empujen.
@@ -115,8 +130,24 @@ func _cambiar_estado(estado: Estado) -> void:
 			_destino = _punto_en_zona()
 		Estado.PICOTEA:
 			_tiempo_estado = _azar.randf_range(1.0, 2.5)
+			_pausa_picotazo = _azar.randf_range(0.2, 0.6)
 		Estado.QUIETA:
 			_tiempo_estado = _azar.randf_range(1.0, 3.0)
+			# A veces se voltea a mirar para el otro lado
+			if _azar.randf() < 0.3:
+				_sprite.flip_h = not _sprite.flip_h
+		Estado.DUERME:
+			_tiempo_estado = INF
+
+
+## Picotea a ratos: un picotazo y una pausa (que cambia un poco cada vez).
+func _cuadro_picoteando() -> int:
+	var dura_picotazo := PICOTAZO.size() / PASOS_POR_SEGUNDO
+	var ciclo := dura_picotazo + _pausa_picotazo
+	var en_ciclo := fmod(_tiempo_cuadro, ciclo)
+	if en_ciclo >= dura_picotazo:
+		return CUADRO_QUIETA
+	return PICOTAZO[int(en_ciclo * PASOS_POR_SEGUNDO)]
 
 
 func _punto_en_zona() -> Vector2:

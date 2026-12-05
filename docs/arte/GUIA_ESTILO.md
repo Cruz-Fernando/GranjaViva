@@ -94,8 +94,8 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `diana.png` | 16x24 | 5 columnas (quieta, paso A, quieta, paso B, respira) x 3 filas (abajo, arriba, lado) | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) y el retrato del diálogo |
 | `diana_acciones.png` | 32x32 | 4 columnas (cuadros) x 15 filas: de a tres (abajo, arriba, lado) para azadón, hacha, pico, regar y agacharse (3 cuadros). Diana va en x 8-23 con los pies en y 27, igual que en `diana.png` centrada | `diana_acciones()` | `diana_frames.tres`: animaciones `<accion>_<lado>` |
 | `personajes/<id>.png` | 16x24 | Igual que Diana | `arte_personajes.py` | `scenes/personajes/` |
-| `gallinas.png` | 16x16 | 3 columnas (quieta, paso, picotea) x 3 filas (colorada, negra, blanca) | `gallinas()` | `scenes/animals/gallina.tscn` (`hframes=3`, `vframes=3`) |
-| `vaca.png` | 32x32 | 3 columnas (quieta, paso, come pasto) x 1 fila | `vaca()` | `scenes/animals/vaca.tscn` (`hframes=3`) |
+| `gallinas.png` | 16x16 | 6 columnas (quieta, paso, picotea, paso con patas juntas, picotea a medio bajar, echada dormida) x 3 filas (colorada, negra, blanca) | `gallinas()` (`POSES_GALLINA`) | `scenes/animals/gallina.tscn` (`hframes=6`, `vframes=3`) |
+| `vaca.png` | 32x32 | 10 columnas: quieta, paso, come pasto, paso (otra pata), quieta con la cola al lado, come mascando, echada, echada rumiando, come en el pesebre, come en el pesebre mascando | `vaca()` (`POSES_VACA`) | `scenes/animals/vaca.tscn` (`hframes=10`) |
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
@@ -123,8 +123,11 @@ arte de los mapas se cambia en el generador.
 | Golpe con herramienta (azadón, hacha, pico) | 4 | 16 cuadros/s (0,25 s) | Cuadro 1 levantada, 2 golpe, 3 apoyo, 4 vuelve. La herramienta se ve |
 | Regar | 4 | 16 cuadros/s (0,25 s) | Inclina la regadera; gotas desde el cuadro 2 |
 | Agacharse (sembrar, recoger) | 3 | 12 cuadros/s (0,25 s) | Baja 2 px y la mano toca el suelo |
-| Gallina | 2 al caminar | 6 cuadros/s | Picotea alternando quieta/picotea |
-| Vaca | 2 al caminar | 3 cuadros/s | Pasta con la cabeza abajo |
+| Gallina caminando | 4 (paso, quieta, paso, quieta) | 8 cuadros/s | |
+| Gallina picoteando | 4 (medio, abajo, abajo, medio) y una pausa de 0,2-0,6 s | 8 cuadros/s | Quieta, a veces se voltea a mirar |
+| Gallina dormida | 1 | | Desde las 6:30 p. m. hasta que amanece |
+| Vaca caminando | 4 (paso, quieta, paso, quieta) | 5 cuadros/s | |
+| Vaca quieta, pastando, en el pesebre o echada | 2: normal y "gesto" (cola al lado o bocado) | El gesto dura 0,35 s cada 1,2-3,5 s | Se echa siempre desde las 7 p. m. y a ratos de día; va al pesebre si tiene pasto |
 | Agua, bichos | 2-3 | 6-8 cuadros/s | `Animado` y `Fauna` |
 
 Reglas:

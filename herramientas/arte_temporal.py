@@ -1092,38 +1092,58 @@ CRESTA = (214, 46, 46)
 PICO = (240, 190, 60)
 
 
+# Por cuadro: (patas, cabeza, cuánto baja el cuerpo, ojo abierto)
+# patas = x de cada pata (None: echada, no se ven); cabeza = centro de la cabeza
+POSES_GALLINA = (
+    ((6, 8), (11, 6), 0, True),    # 0 quieta
+    ((5, 9), (11, 6), 0, True),    # 1 paso, patas abiertas
+    ((6, 8), (12, 10), 0, True),   # 2 picotea, pico al suelo
+    ((7, 8), (11, 5), 1, True),    # 3 paso, patas juntas (sube un poco)
+    ((6, 8), (12, 8), 0, True),    # 4 picotea, cabeza a medio bajar
+    (None, (10, 10), 2, False),    # 5 echada dormida, cabeza recogida
+)
+
+
 def dibujar_gallina(lz, ox, oy, colores, cuadro):
-    """Gallina criolla de lado, mirando a la derecha. Cuadros: 0 quieta, 1 paso, 2 picotea."""
+    """Gallina criolla de lado, mirando a la derecha. Cuadros: ver POSES_GALLINA."""
     cuerpo, sombra, luz, cola = colores
+    patas, (hx, hy), baja, ojo = POSES_GALLINA[cuadro]
+    if cuadro == 3:
+        baja = -1
     # patas
-    pasos = ((6, 8), (7, 9), (6, 8))[cuadro] if cuadro != 1 else (5, 9)
-    for x in pasos:
-        lz.rect(ox + x, oy + 13, ox + x, oy + 15, PICO)
-    # cola levantada
+    if patas:
+        for x in patas:
+            lz.rect(ox + x, oy + 13, ox + x, oy + 15, PICO)
+    # cola levantada (echada, más baja)
+    cy = 1 if baja > 0 else 0
     for x0, y0, y1 in ((2, 5, 9), (3, 4, 9), (4, 6, 9)):
-        lz.rect(ox + x0, oy + y0, ox + x0, oy + y1, cola)
-    # cuerpo
-    elipse_simple(lz, ox + 7.5, oy + 10, 4.5, 3.2, sombra, cuerpo)
-    lz.rect(ox + 6, oy + 9, ox + 9, oy + 9, luz)
+        lz.rect(ox + x0, oy + y0 + baja + cy, ox + x0, oy + y1 + baja, cola)
+    # cuerpo (echada se ensancha sobre el suelo)
+    rx = 5 if patas is None else 4.5
+    elipse_simple(lz, ox + 7.5, oy + 10 + baja, rx, 3.2, sombra, cuerpo)
+    lz.rect(ox + 6, oy + 9 + baja, ox + 9, oy + 9 + baja, luz)
     # cabeza
-    hx, hy = (11, 6) if cuadro != 2 else (12, 10)
     elipse_simple(lz, ox + hx, oy + hy, 1.8, 1.8, cuerpo, luz)
-    if cuadro != 2:
-        lz.rect(ox + 10, oy + 7, ox + 11, oy + 9, cuerpo)  # cuello
+    if hy <= 7:
+        lz.rect(ox + 10, oy + hy + 1, ox + 11, oy + 9 + baja, cuerpo)  # cuello
+    elif hy == 8:
+        lz.rect(ox + 10, oy + 8, ox + 11, oy + 9, cuerpo)
     lz.p(ox + hx, oy + hy - 2, CRESTA)
     lz.p(ox + hx + 1, oy + hy - 2, CRESTA)
     lz.p(ox + hx - 1, oy + hy - 2, CRESTA)
     lz.p(ox + hx + 1, oy + hy + 2, CRESTA)
-    lz.p(ox + hx + 1, oy + hy - 1, CONTORNO)  # ojo
+    lz.p(ox + hx + 1, oy + hy - 1, CONTORNO if ojo else sombra)  # ojo (dormida: cerrado)
     lz.p(ox + hx + 2, oy + hy, PICO)
     lz.p(ox + hx + 3, oy + hy, PICO)
 
 
 def gallinas():
-    """Hoja de gallinas de 16x16: columnas quieta, paso y picotea; filas colorada, negra y blanca."""
-    lz = Lienzo(3 * T, len(GALLINAS) * T, 31)
+    """Hoja de gallinas de 16x16: 6 columnas (quieta, paso, picotea, paso con las
+    patas juntas, picotea a medio bajar, echada dormida); filas colorada, negra y
+    blanca. Las columnas 0 a 2 son las de siempre."""
+    lz = Lienzo(len(POSES_GALLINA) * T, len(GALLINAS) * T, 31)
     for fila, colores in enumerate(GALLINAS):
-        for cuadro in range(3):
+        for cuadro in range(len(POSES_GALLINA)):
             sub = Lienzo(T, T)
             dibujar_gallina(sub, 0, 0, colores, cuadro)
             sub.contorno()
@@ -1188,31 +1208,57 @@ PEZUNA = (52, 44, 40)
 UBRE = (226, 168, 160)
 
 
+# Por cuadro: (paso de las patas, cabeza (x, y) o None si come, cola al lado,
+# cuánto baja el cuerpo, ¿echada?)
+POSES_VACA = (
+    ((0, 0), (27, 12), False, 0, False),    # 0 quieta
+    ((1, -1), (27, 12), False, 0, False),   # 1 paso
+    ((0, 0), (28, 22), False, 0, False),    # 2 come pasto (cabeza abajo)
+    ((-1, 1), (27, 12), False, 0, False),   # 3 paso, la otra pata
+    ((0, 0), (27, 12), True, 0, False),     # 4 quieta, mueve la cola
+    ((0, 0), (28, 21), True, 0, False),     # 5 come mascando, cola al lado
+    ((0, 0), (27, 17), False, 5, True),     # 6 echada
+    ((0, 0), (27, 16), True, 5, True),      # 7 echada rumiando, cola al lado
+    ((0, 0), (28, 14), False, 0, False),    # 8 come en el pesebre (cabeza al frente)
+    ((0, 0), (28, 13), True, 0, False),     # 9 come en el pesebre mascando
+)
+
+
 def dibujar_vaca(lz, ox, oy, cuadro):
     """Vaca Blanco Orejinegro de lado mirando a la derecha, en 32x32 con las patas
-    abajo. Cuadros: 0 quieta, 1 paso, 2 come pasto (cabeza abajo)."""
-    # patas: traseras en 8 y 11, delanteras en 20 y 23
-    adelante = (1, -1) if cuadro == 1 else (0, 0)
+    abajo. Cuadros: ver POSES_VACA."""
+    adelante, (hx, hy), cola_lado, baja, echada = POSES_VACA[cuadro]
+    come = hy >= 20
+    # patas: traseras en 8 y 11, delanteras en 20 y 23. Echada, solo asoman dobladas
     for i, x in enumerate((8, 11, 20, 23)):
         dx = adelante[i % 2]
+        if echada:
+            lz.rect(ox + x - 1, oy + 28, ox + x + 2, oy + 29, VACA_OSC if i % 2 else VACA)
+            lz.rect(ox + x + 2, oy + 29, ox + x + 2, oy + 29, PEZUNA)
+            continue
         lz.rect(ox + x + dx, oy + 22, ox + x + dx + 1, oy + 29, VACA_OSC if i % 2 else VACA)
         lz.rect(ox + x + dx, oy + 30, ox + x + dx + 1, oy + 30, PEZUNA)
-    # cola
-    lz.rect(ox + 4, oy + 13, ox + 4, oy + 23, VACA_OSC)
-    lz.rect(ox + 3, oy + 23, ox + 5, oy + 25, VACA_NEGRO)
-    # cuerpo
-    elipse_simple(lz, ox + 15.5, oy + 17.5, 10.5, 6, VACA_OSC, VACA)
-    lz.rect(ox + 9, oy + 13, ox + 22, oy + 13, VACA_CLA)
-    # ubre
-    lz.rect(ox + 12, oy + 23, ox + 16, oy + 24, UBRE)
-    lz.p(ox + 13, oy + 25, UBRE)
-    lz.p(ox + 15, oy + 25, UBRE)
-    # cabeza
-    hx, hy = (27, 12) if cuadro != 2 else (28, 22)
-    if cuadro != 2:
-        lz.rect(ox + 23, oy + 11, ox + 26, oy + 18, VACA)  # cuello
+    # cola: colgando o espantando moscas hacia atrás
+    if cola_lado:
+        linea(lz, ox + 4, oy + 13 + baja, ox + 1, oy + 21 + baja, VACA_OSC)
+        lz.rect(ox + 0, oy + 21 + baja, ox + 2, oy + 23 + baja, VACA_NEGRO)
     else:
-        lz.rect(ox + 23, oy + 14, ox + 27, oy + 21, VACA)
+        largo = 23 if not echada else 26
+        lz.rect(ox + 4, oy + 13 + baja, ox + 4, oy + min(largo, 23 + baja), VACA_OSC)
+        lz.rect(ox + 3, oy + min(largo, 23 + baja), ox + 5, oy + min(largo, 23 + baja) + 2, VACA_NEGRO)
+    # cuerpo
+    elipse_simple(lz, ox + 15.5, oy + 17.5 + baja, 10.5, 6, VACA_OSC, VACA)
+    lz.rect(ox + 9, oy + 13 + baja, ox + 22, oy + 13 + baja, VACA_CLA)
+    # ubre (echada no se ve)
+    if not echada:
+        lz.rect(ox + 12, oy + 23, ox + 16, oy + 24, UBRE)
+        lz.p(ox + 13, oy + 25, UBRE)
+        lz.p(ox + 15, oy + 25, UBRE)
+    # cabeza
+    if not come:
+        lz.rect(ox + 23, oy + hy - 1, ox + 26, oy + hy + 6, VACA)  # cuello
+    else:
+        lz.rect(ox + 23, oy + 14, ox + 27, oy + hy - 1, VACA)
     elipse_simple(lz, ox + hx, oy + hy, 2.6, 3.2, VACA_OSC, VACA)
     lz.rect(ox + hx, oy + hy + 2, ox + hx + 3, oy + hy + 4, VACA_HOCICO)
     lz.p(ox + hx + 3, oy + hy + 3, VACA_NEGRO)
@@ -1225,12 +1271,20 @@ def dibujar_vaca(lz, ox, oy, cuadro):
     if cuadro == 2:
         for x, y in ((29, 27), (31, 26), (30, 27)):
             lz.p(ox + x, oy + y, PASTO_CLA)
+    elif cuadro == 5:
+        for x, y in ((31, 25), (30, 26), (31, 27)):
+            lz.p(ox + x, oy + y, PASTO_CLA)
+    elif cuadro in (8, 9):
+        for dx, dy in ((1, 5), (2, 6), (3, 5), (0, 6)):
+            lz.p(ox + hx + dx, oy + hy + dy, PASTO_CLA if dx != 2 else PASTO_OSC)
 
 
 def vaca():
-    """Hoja de la vaca de 32x32: columnas quieta, paso y come pasto."""
-    lz = Lienzo(3 * 32, 32, 35)
-    for cuadro in range(3):
+    """Hoja de la vaca de 32x32: 10 columnas (quieta, paso, come pasto, paso con la
+    otra pata, quieta moviendo la cola, come mascando, echada, echada rumiando,
+    come en el pesebre y come en el pesebre mascando). Las 3 primeras son las de siempre."""
+    lz = Lienzo(len(POSES_VACA) * 32, 32, 35)
+    for cuadro in range(len(POSES_VACA)):
         sub = Lienzo(32, 32)
         dibujar_vaca(sub, 0, 0, cuadro)
         sub.contorno()
