@@ -60,7 +60,9 @@ func _ready() -> void:
 	if not FileAccess.file_exists(RadioSim.ARCHIVO):
 		_ok(lineas[1] == RadioSim.RESPALDO_PRONOSTICO[ClimaSim.LLUVIA], "sin radio.json, el pronóstico de respaldo anuncia lluvia")
 	_ok(ventana.mostradas() == 1, "transmite de a una línea")
-	await get_tree().create_timer(3.0).timeout
+	# Lo que tarda en escribirse la primera línea, más la pausa y medio segundo de margen
+	var espera: float = lineas[0].length() / ventana.LETRAS_POR_SEGUNDO + ventana.PAUSA_ENTRE_LINEAS + 0.5
+	await get_tree().create_timer(espera, true).timeout
 	_ok(ventana.mostradas() >= 2, "sola pasa a la siguiente línea")
 
 	# E adelanta hasta el final y apaga
