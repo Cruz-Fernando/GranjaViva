@@ -93,3 +93,13 @@ En Segundas lluvias, si hay derrumbe en el camino, no sube a la vereda ese día.
 - Exagera todo: "Ese bulto pesaba como trescientos kilos".
 - Menciona canciones inventadas de la radio de la chiva.
 - Cuando algo es de leer, cambia el tema con un chiste.
+
+## En el juego
+
+Escenas escritas en `data/dialogos/yeison.json`: `yeison_chiva` (presentación, después del prólogo), `yeison_semillas`, `yeison_tio`, `yeison_carta` y `yeison_clases`, con los corazones y la confianza de la tabla de arriba.
+
+- Dato nuevo: el primer encargo de afuera (`yeison_semillas`) son **estacas de botón de oro** de Vega Caliente, forraje proteico para sembrar en la orilla del potrero (se siembra por estaca, no por semilla). **Para validar con Diana.** El efecto `da_objeto: estacas_boton_oro` deja la bandera `tiene_estacas_boton_oro` hasta que exista el objeto.
+- Su tío lo sacó del colegio en quinto porque se enfermó y no había nadie más que le ayudara con la chiva.
+- El +2 de cariño a Marleny cuando empieza las clases no se puede poner desde su archivo: queda para el código (bandera `yeison_va_a_clases`).
+- Banderas que ponen sus escenas: `yeison_conocido`, `yeison_trae_encargos` (abre los encargos de afuera), `yeison_tio_visto`, `yeison_secreto_contado` y `yeison_va_a_clases`.
+- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada` y `lucero_parida`.

@@ -85,3 +85,13 @@ Lo que nunca cuenta es que **tiene miedo de que Yuli se vaya a estudiar a la ciu
 - "Mi amor", "corazón", "mamita" para todos.
 - Baja la voz para el chisme aunque no haya nadie.
 - Siempre ofrece algo de comer en la misma frase que una noticia.
+
+## En el juego
+
+Escenas escritas en `data/dialogos/rosalba.json`: `rosalba_bienvenida` (presentación, después del prólogo), `rosalba_aviso`, `rosalba_horno`, `rosalba_yuli` y `rosalba_yuli_decide`, con los corazones y la confianza de la tabla de arriba.
+
+- Datos nuevos de su historia: la panadería y la receta de la mogolla eran de su mamá; Rosalba la volvió a abrir cuando nació Yuli, con un horno de barro y fiado. Ahorra para la universidad de Yuli en una alcancía detrás del horno desde que la niña tenía cinco años.
+- `rosalba_aviso` todavía no nombra a Altamira: habla de la quebrada que baja y de "dos señores de camioneta" que preguntan por fincas, para que sirva antes del acto 2.
+- `rosalba_horno` deja la bandera `receta_mogollas` (para cuando haya cocina). `rosalba_yuli_decide` abre la misión `hablar_con_yuli`.
+- Banderas que ponen sus escenas: `rosalba_conocida`, `rosalba_aviso_visto`, `receta_mogollas` y `rosalba_secreto_contado`.
+- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada`, `lucero_parida`, `altamira_llego` y `fernando_llego`.

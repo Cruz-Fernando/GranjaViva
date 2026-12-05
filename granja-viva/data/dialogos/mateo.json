@@ -6,19 +6,162 @@
     { "id": "mateo_saludo_noche", "tipo": "saludo", "texto": "A esta hora solo quedamos los del tejo y los borrachos. ¿Usted de cuáles es?", "cond": { "hora": [19, 24] } },
     { "id": "mateo_saludo_distante", "tipo": "saludo", "texto": "Uy, la doctora de la ciudad ensuciándose las botas.", "cond": { "corazones_max": 1} },
     { "id": "mateo_saludo_cercano", "tipo": "saludo", "texto": "Quiubo, Diana. Ya no la puedo molestar con lo de la ciudad: usted ya tiene más barro que yo.", "cond": { "corazones_min": 4} },
-    { "id": "mateo_charla_motos", "tipo": "charla", "texto": "Esa moto de Yeison está fundida. Le digo y no me cree. Ya verá cuando lo deje en la curva." },
-    { "id": "mateo_charla_tejo", "tipo": "charla", "texto": "En el tejo nadie me gana. Bueno, don Efraín una vez. Pero porque es mi padrino." },
-    { "id": "mateo_charla_papa", "tipo": "charla", "texto": "Le ayudo a mi mamá con la papa y las gallinas. No es mucho, pero ahí vamos." },
-    { "id": "mateo_charla_ciudad", "tipo": "charla", "texto": "Yo me quiero ir a la ciudad a ser alguien. Usted hizo al revés. No le entiendo." },
-    { "id": "mateo_charla_chiva", "tipo": "charla", "texto": "Cada vez que pasa la chiva de Yeison, me dan ganas de subirme y no bajarme." },
+    { "id": "mateo_saludo_tejo", "tipo": "saludo", "texto": "¿Vino a ver cómo se juega o a perder? Aquí en la cancha la ciudad no le sirve de nada.", "cond": { "lugar": "cancha_tejo", "hora": [18, 22] } },
+    { "id": "mateo_saludo_parada", "tipo": "saludo", "texto": "Shh, que ya viene la chiva. Uno la oye antes de verla: Yeison pone la música a todo timbal.", "cond": { "lugar": "vereda", "hora": [11, 12] } },
+    { "id": "mateo_saludo_lluvia", "tipo": "saludo", "texto": "Con este aguacero no hay parcela que valga. Me tocó meterme a pelear con un carburador.", "cond": { "clima": "lluvia" } },
+    { "id": "mateo_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenas. Estoy ocupado, ¿sí?", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "mateo_saludo_saliendo", "tipo": "saludo", "texto": "Quiubo, mona. ¿Me estaba buscando o fue casualidad? Diga que me estaba buscando.", "cond": { "romance": "saliendo" } },
+    { "id": "mateo_charla_motos", "tipo": "charla", "texto": "Esa moto de Yeison está fundida. Le digo y no me cree. Ya verá cuando lo deje en la curva.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_tejo", "tipo": "charla", "texto": "En el tejo nadie me gana. Bueno, don Efraín una vez. Pero porque es mi padrino.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_papa", "tipo": "charla", "texto": "Le ayudo a mi mamá con la papa y las gallinas. No es mucho, pero ahí vamos.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_ciudad", "tipo": "charla", "texto": "Yo me quiero ir a la ciudad a ser alguien. Usted hizo al revés. No le entiendo.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_chiva", "tipo": "charla", "texto": "Cada vez que pasa la chiva de Yeison, me dan ganas de subirme y no bajarme.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_padrino", "tipo": "charla", "texto": "Don Efraín habla poquito, pero cuando dice algo uno no tiene cómo contestarle. Así es mi padrino.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_gallinas_mama", "tipo": "charla", "texto": "Mi mamá les habla a las gallinas por el nombre. Dice que así ponen más. Yo creo que ponen igual, pero no le digo.", "cond": { "corazones_min": 0 } },
     { "id": "mateo_charla_cascadas", "tipo": "charla", "texto": "…A veces vengo a mirar las cascadas. No le diga a nadie.", "cond": { "corazones_min": 4} },
+    { "id": "mateo_charla_papa_murio", "tipo": "charla", "texto": "Mi papá arreglaba motos con alambre y paciencia. Se murió cuando yo tenía doce. De él aprendí todo lo del motor.", "cond": { "corazones_min": 3 } },
+    { "id": "mateo_charla_finca", "tipo": "charla", "texto": "Su finca ya no parece la de antes. Eso me tiene pensando… Bueno, no me haga caso.", "cond": { "corazones_min": 5 } },
+    { "id": "mateo_charla_noche", "tipo": "charla", "texto": "De noche se ven las luces del pueblo. Desde Bogotá deben verse más. O no sé, nunca he ido.", "cond": { "hora": [19, 22] } },
+    { "id": "mateo_charla_verano", "tipo": "charla", "texto": "En verano grande la papa pide agua y la quebrada no da. Mi mamá riega con baldes. Yo le digo que eso no es vida.", "cond": { "temporada": "verano_grande" } },
+    { "id": "mateo_charla_lluvias", "tipo": "charla", "texto": "Llegaron las lluvias y con ellas el barro. Ahí sí me llueven motos varadas: tengo trabajo para un mes.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "mateo_charla_veranillo", "tipo": "charla", "texto": "En veranillo es el Festival de cometas. De niño le ganaba a todo el mundo. Todavía tengo la mejor del pueblo.", "cond": { "temporada": "veranillo" } },
+    { "id": "mateo_charla_segundas", "tipo": "charla", "texto": "Con estos aguaceros el camino se derrumba y la chiva no sube. Uno se queda aquí, encerrado como gallina.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "mateo_charla_gallinas", "tipo": "charla", "texto": "¿Ya tiene gallinas? Recoja los huevos todos los días, que si se quedan, una los pica y les coge el vicio a todas.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "mateo_charla_lucero", "tipo": "charla", "texto": "¿Doña Inés le regaló a Lucero? Uy, esa vaca es fina. Ahora sí quedó amarrada a la vereda, la de la ciudad.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "mateo_charla_aurora", "tipo": "charla", "texto": "Supe que nació la ternera y que usted misma atendió el parto. Ahí sí me calló la boca, Diana.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "mateo_charla_fernando", "tipo": "charla", "texto": "¿Ya conoció al de la antena? El niño de ciudad. Con esos tenis no le dura una semana a la vereda.", "cond": { "bandera": "fernando_llego" } },
+    { "id": "mateo_charla_porqueriza", "tipo": "charla", "texto": "Estuve sacando cuentas de los cerdos. Con sus números, la porqueriza se paga en un año. Si me fío de sus números.", "cond": { "bandera": "mision_me_quedo_o_me_voy_abierta" } },
+    { "id": "mateo_charla_pasaje", "tipo": "charla", "texto": "Del pasaje, ni una palabra, ¿listo? Todavía no sé qué hacer con él.", "cond": { "bandera": "mateo_secreto_contado" } },
+    { "id": "mateo_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Bueno, bueno, no se ponga tan amable que me pongo nervioso." },
+    { "id": "mateo_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ja. Usted es rara, Diana. Pero rara de la buena." },
+    { "id": "mateo_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Uy. Eso por aquí no me lo dice nadie. Gracias." },
+    { "id": "mateo_despedida_1", "tipo": "despedida", "texto": "Vaya, pues. Y no se me pierda, que la vereda se pone aburrida." },
+    { "id": "mateo_despedida_2", "tipo": "despedida", "texto": "Listo. Si se le vara algo, ya sabe dónde encontrarme." },
+    { "id": "mateo_cierre", "tipo": "cierre", "texto": "Bueno, la dejo, que esta moto no se arregla sola. Otro día me sigue contando." },
     { "id": "mateo_resentido", "tipo": "resentido", "texto": "Ajá. ¿Qué quiere?", "cond": { "corazones_max": -1} },
+    { "id": "mateo_extrana", "tipo": "extrana", "texto": "¡Ajá, apareció! Una semana sin verla. No es que la extrañara, es que nadie más me contesta las bromas." },
+    { "id": "mateo_celos", "tipo": "celos", "texto": "La vi muy amañada con el de la antena. Normal, ¿no? Yo qué voy a decir.", "cond": { "romance": "saliendo" } },
+    { "id": "mateo_favor_pide_repuesto", "tipo": "favor_pide", "texto": "Diana, ¿me hace un mandado? Tráigame un repuesto de donde Aurelio. A mí ya no me fía.", "cond": { "confianza_max": 29 } },
+    { "id": "mateo_favor_pide_papa", "tipo": "favor_pide", "texto": "Ayúdeme a sacar la papa de mi mamá. Solo no termino antes del aguacero.", "cond": { "confianza_min": 30 } },
+    { "id": "mateo_favor_gracias", "tipo": "favor_gracias", "texto": "Le quedó bien. No le voy a decir que mejor que a mí, pero bien." },
     { "id": "mateo_regalo_ama", "tipo": "regalo_ama", "texto": "¿En serio? ¿Para mí? Uy, Diana… gracias. De verdad." },
+    { "id": "mateo_regalo_ama_2", "tipo": "regalo_ama", "texto": "¡Juepucha! ¿Cómo supo? No se lo cuente a nadie, que me daña la fama de bravo." },
     { "id": "mateo_regalo_gusta", "tipo": "regalo_gusta", "texto": "Bacano. Gracias." },
+    { "id": "mateo_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Ve, qué bien. Esto sí sirve. Gracias, Diana." },
     { "id": "mateo_regalo_neutro", "tipo": "regalo_neutro", "texto": "Ah, bueno. Gracias." },
     { "id": "mateo_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto? ¿Me lo mandó la de la ciudad o la tía?" },
+    { "id": "mateo_regalo_disgusta_2", "tipo": "regalo_disgusta", "texto": "Ehh… no es lo mío. Se lo doy a mi mamá, que a ella todo le gusta." },
     { "id": "mateo_regalo_odia", "tipo": "regalo_odia", "texto": "No, ni de riesgos. Guárdeselo." },
     { "id": "mateo_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Mi mamá y usted, nadie más se acordó. Gracias, Diana." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "mateo_reto",
+      "cond": { "bandera": "prologo_visto", "sin_bandera": "mateo_conocido" },
+      "pasos": [
+        { "habla": "mateo", "texto": "Uy, mírela. La de la ciudad dándole azadón al lote. ¿Eso lo enseñan en la universidad?" },
+        { "habla": "mateo", "texto": "Mateo Duarte, para servirle. El que arregla las motos y el que gana en el tejo. Bueno, eso dicen." },
+        { "habla": "mateo", "texto": "Lo que no entiendo es por qué alguien deja la ciudad por esto. Aquí lo único que sobra es barro." },
+        { "opciones": [
+          { "texto": "Por esto mismo. Aquí hay trabajo de verdad.", "efectos": { "carino": 2, "confianza": 3, "bandera": "mateo_conocido" }, "sigue": "mateo_reto_contesta" },
+          { "texto": "Ajá. Con permiso, que tengo lote.", "efectos": { "confianza": 2, "bandera": "mateo_conocido" }, "sigue": "mateo_reto_ignora" }
+        ] }
+      ]
+    },
+    {
+      "id": "mateo_reto_contesta",
+      "pasos": [
+        { "habla": "mateo", "texto": "¿Trabajo de verdad? Ja. Ya veremos cuánto le dura. Le doy hasta las primeras lluvias." }
+      ]
+    },
+    {
+      "id": "mateo_reto_ignora",
+      "pasos": [
+        { "habla": "mateo", "texto": "Uy, brava. Bueno, eso me gusta más que los discursos. Suerte con el lote." }
+      ]
+    },
+    {
+      "id": "mateo_moto",
+      "cond": { "corazones_min": 3, "confianza_min": 25, "sin_bandera": "mateo_moto_vista" },
+      "pasos": [
+        { "habla": "diana", "texto": "¿Mateo? ¿Usted qué hace con la carretilla de mi abuelo?" },
+        { "habla": "mateo", "texto": "Le chillaba la rueda desde la parada. Ya le cambié el balinero y le cuadré el eje." },
+        { "habla": "mateo", "texto": "Y no me mire así. No es por usted, es que me aburro." },
+        { "habla": "mateo", "texto": "Mi papá decía que una herramienta que chilla es una herramienta que pide ayuda. Él arreglaba todo con alambre." },
+        { "habla": "mateo", "texto": "Se murió cuando yo tenía doce. La parcela quedó de mi mamá y mía. Las motos son lo único que es solo mío." },
+        { "opciones": [
+          { "texto": "Gracias, Mateo. Su papá le enseñó bien.", "efectos": { "carino": 4, "confianza": 3, "bandera": "mateo_moto_vista" } },
+          { "texto": "¿Cuánto le debo?", "efectos": { "carino": 1, "confianza": 2, "bandera": "mateo_moto_vista" }, "sigue": "mateo_moto_cobro" }
+        ] }
+      ]
+    },
+    {
+      "id": "mateo_moto_cobro",
+      "pasos": [
+        { "habla": "mateo", "texto": "¿Deber? Uy, qué ofensa. Págueme con un tamal un día de estos y quedamos a paz y salvo." }
+      ]
+    },
+    {
+      "id": "mateo_cerdos",
+      "cond": { "corazones_min": 4, "confianza_min": 35, "sin_bandera": "mision_me_quedo_o_me_voy_abierta" },
+      "pasos": [
+        { "habla": "mateo", "texto": "Diana, pregunta seria. Usted que estudió animales… ¿un muchacho como yo puede vivir de criar cerdos?" },
+        { "habla": "diana", "texto": "Se puede, si se hace bien. Agua limpia todo el día, sombra, un piso que se pueda lavar y comida balanceada." },
+        { "habla": "mateo", "texto": "¿Y la lavaza? Aquí todo el mundo les echa las sobras de la cocina." },
+        { "habla": "diana", "texto": "Cruda no: puede enfermar a toda la cría. Eso lo hablamos también con la doctora Camila." },
+        { "habla": "mateo", "texto": "Bueno. Si usted me enseña, yo pongo las manos y la plata que tengo guardada. Sacamos cuentas y vemos." },
+        { "habla": "mateo", "texto": "Pero no le diga a nadie. Todavía no sé si me quedo o me voy." },
+        { "opciones": [
+          { "texto": "Trato hecho. Empezamos por el corral.", "efectos": { "carino": 3, "confianza": 5, "abre_mision": "me_quedo_o_me_voy" } },
+          { "texto": "¿Y por qué tanto secreto?", "efectos": { "carino": 2, "abre_mision": "me_quedo_o_me_voy" }, "sigue": "mateo_cerdos_secreto" }
+        ] }
+      ]
+    },
+    {
+      "id": "mateo_cerdos_secreto",
+      "pasos": [
+        { "habla": "mateo", "texto": "Porque si le digo a mi mamá que me quedo y después me voy, le rompo el corazón dos veces. Mejor una." }
+      ]
+    },
+    {
+      "id": "mateo_cita",
+      "cond": { "corazones_min": 6, "confianza_min": 45, "sin_bandera": "mateo_cita_vista" },
+      "pasos": [
+        { "habla": "mateo", "texto": "Diana, ¿usted ha visto las cascadas de noche? Con luna se ven blanquitas, como si alguien las prendiera." },
+        { "habla": "mateo", "texto": "Vengo aquí cuando ya no aguanto la casa. Nunca he traído a nadie. Ni a Yeison, que no se calla." },
+        { "habla": "mateo", "texto": "Mi papá decía que de niño no se podía pasar por la piedra grande del primer chorro. Mírela ahora: seca." },
+        { "habla": "mateo", "texto": "Bueno, ya me puse serio. ¿Quiere subir una noche de estas a verlas conmigo? Como… algo más que amigos." },
+        { "opciones": [
+          { "texto": "Me encantaría, Mateo.", "efectos": { "carino": 6, "romance": "saliendo", "bandera": "mateo_cita_vista" } },
+          { "texto": "Mejor como amigos, ¿listo?", "efectos": { "carino": 1, "bandera": "mateo_cita_vista" }, "sigue": "mateo_cita_amigos" }
+        ] }
+      ]
+    },
+    {
+      "id": "mateo_cita_amigos",
+      "pasos": [
+        { "habla": "mateo", "texto": "Listo. Como amigos. Igual las cascadas no se van a ir a ningún lado… ojalá.", "efectos": { "bandera": "mateo_solo_amigos" } }
+      ]
+    },
+    {
+      "id": "mateo_pasaje",
+      "cond": { "corazones_min": 7, "confianza_min": 60, "sin_bandera": "mateo_secreto_contado" },
+      "pasos": [
+        { "habla": "mateo", "texto": "Le voy a contar algo que no sabe nadie. Ni mi mamá. Ni mi padrino." },
+        { "habla": "mateo", "texto": "Ya compré el pasaje para Bogotá. Para el final del Veranillo del otro año. Lo tengo aquí, en la billetera." },
+        { "habla": "mateo", "texto": "Lo saco y lo miro todas las noches. Unas noches me dan ganas de irme ya. Otras, de romperlo." },
+        { "habla": "mateo", "texto": "Usted se fue y volvió. Dígame la verdad: ¿allá uno es alguien, o es uno más?" },
+        { "opciones": [
+          { "texto": "Allá yo era una más. Aquí soy alguien.", "efectos": { "carino": 5, "confianza": 8, "bandera": "mateo_secreto_contado" }, "sigue": "mateo_pasaje_alguien" },
+          { "texto": "Eso solo lo decide usted, Mateo.", "efectos": { "carino": 3, "confianza": 10, "bandera": "mateo_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "mateo_pasaje_alguien",
+      "pasos": [
+        { "habla": "mateo", "texto": "…Ya. No me lo diga tan bonito, que después me toca quedarme. Y a nadie, ¿listo? Ni a Rosalba." }
+      ]
+    }
+  ]
 }

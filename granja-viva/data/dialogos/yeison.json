@@ -6,19 +6,157 @@
     { "id": "yeison_saludo_noche", "tipo": "saludo", "texto": "Uy, a esta hora ya La Consentida está dormida. Yo no, yo nunca.", "cond": { "hora": [19, 24] } },
     { "id": "yeison_saludo_distante", "tipo": "saludo", "texto": "¡Usted es la nueva! Yo soy Yeison, el de la chiva. Me conocen en tres pueblos.", "cond": { "corazones_max": 1} },
     { "id": "yeison_saludo_cercana", "tipo": "saludo", "texto": "¡Doña Diana, mi pasajera favorita! No le diga a doña Ruperta.", "cond": { "corazones_min": 4} },
-    { "id": "yeison_charla_bulto", "tipo": "charla", "texto": "Hoy subí un bulto de concentrado que pesaba como trescientos kilos. Bueno, cuarenta. Pero se sentía como trescientos." },
-    { "id": "yeison_charla_encargos", "tipo": "charla", "texto": "Si necesita algo del pueblo, me dice y se lo subo. Gallinas, bultos, razones… lo que sea." },
-    { "id": "yeison_charla_tio", "tipo": "charla", "texto": "La Consentida era de mi tío. Él la pintó así de amarillo, rojo y azul. Dice que para que la vieran llegar." },
-    { "id": "yeison_charla_vega", "tipo": "charla", "texto": "Los jueves voy hasta Vega Caliente. Allá hace un calor que uno suda hasta las ideas." },
-    { "id": "yeison_charla_gallinas", "tipo": "charla", "texto": "Una vez se me soltaron seis gallinas en plena curva. Todavía hay una por ahí, viviendo libre." },
+    { "id": "yeison_saludo_vereda", "tipo": "saludo", "texto": "¡Parqueado en la vereda! Si va pal pueblo, salgo a las doce. Doce y cuarto. Bueno, doce y media.", "cond": { "lugar": "vereda", "hora": [9, 12] } },
+    { "id": "yeison_saludo_tejo", "tipo": "saludo", "texto": "¡Aquí en el tejo! Yo no le pego a la mecha ni de chiripa, pero aquí se oye la mejor música del pueblo.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "yeison_saludo_mercado", "tipo": "saludo", "texto": "¡Domingo de mercado! Descargué cuarenta bultos. Bueno, doce. Pero pesaban como cuarenta.", "cond": { "lugar": "mercado" } },
+    { "id": "yeison_saludo_jueves", "tipo": "saludo", "texto": "¡Vengo de Vega Caliente! Allá hace un calor que se derrite hasta el timón. Traje mangos y noticias.", "cond": { "dia_semana": "jueves", "hora": [17, 22] } },
+    { "id": "yeison_saludo_lluvia", "tipo": "saludo", "texto": "¡Qué aguacero! La Consentida subió de lado, como cangrejo. Llegué una hora tarde. Bueno, dos.", "cond": { "clima": "lluvia" } },
+    { "id": "yeison_saludo_molestia", "tipo": "saludo", "texto": "Buenas, doña Diana. Hoy voy de afán, ¿sí?", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "yeison_charla_bulto", "tipo": "charla", "texto": "Hoy subí un bulto de concentrado que pesaba como trescientos kilos. Bueno, cuarenta. Pero se sentía como trescientos.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_encargos", "tipo": "charla", "texto": "Si necesita algo del pueblo, me dice y se lo subo. Gallinas, bultos, razones… lo que sea.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_tio", "tipo": "charla", "texto": "La Consentida era de mi tío. Él la pintó así de amarillo, rojo y azul. Dice que para que la vieran llegar.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_vega", "tipo": "charla", "texto": "Los jueves voy hasta Vega Caliente. Allá hace un calor que uno suda hasta las ideas.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_gallinas", "tipo": "charla", "texto": "Una vez se me soltaron seis gallinas en plena curva. Todavía hay una por ahí, viviendo libre.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_mateo", "tipo": "charla", "texto": "Mateo dice que la moto mía está fundida. Mentira: está pensando. Las motos también piensan, doña Diana.", "cond": { "corazones_min": 0 } },
     { "id": "yeison_charla_leer", "tipo": "charla", "texto": "¿Que si leo el periódico? Jaja, yo leo la carretera, doña Diana. ¿Le cuento un chiste mejor?", "cond": { "corazones_min": 4} },
+    { "id": "yeison_charla_fama", "tipo": "charla", "texto": "En Vega Caliente ya preguntan por los productos de la doctora de Los Chorros. Yo digo que son los mejores. Y es verdad.", "cond": { "corazones_min": 5 } },
+    { "id": "yeison_charla_noche", "tipo": "charla", "texto": "De noche le apago la música a La Consentida para que duerma. Bueno, le dejo una baladita suavecita.", "cond": { "hora": [18, 24] } },
+    { "id": "yeison_charla_verano", "tipo": "charla", "texto": "En verano grande la carretera es puro polvo. Llego al pueblo que parezco un buñuelo revolcado en harina.", "cond": { "temporada": "verano_grande" } },
+    { "id": "yeison_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias: todo el mundo sube semilla y abono. La Consentida va más llena que un bus de Bogotá.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "yeison_charla_veranillo", "tipo": "charla", "texto": "En veranillo llevo a medio pueblo a la Feria ganadera. Si va a llevar un animal, me avisa y le hago campito.", "cond": { "temporada": "veranillo" } },
+    { "id": "yeison_charla_segundas", "tipo": "charla", "texto": "En segundas lluvias se derrumba el camino. Si un día no subo, no es pereza: es la montaña, que se cansa.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "yeison_charla_gallinas_guacal", "tipo": "charla", "texto": "Si va a mandar gallinas en la chiva, en guacal, a la sombra y con agüita. Gallina asoleada llega como trapo.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "yeison_charla_huevos", "tipo": "charla", "texto": "Los huevos pal mercado me los manda en cubeta. Yo manejo suave, doña Diana, pero la carretera no.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "yeison_charla_lucero", "tipo": "charla", "texto": "¿Lucero? ¡Linda vaca! Yo la vi pasar cuando la llevaban donde doña Ruperta. Le pité y ni me miró. Muy fina.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "yeison_charla_leche", "tipo": "charla", "texto": "¿Leche en la chiva? Se la llevo en cantina bien tapada, a la sombra. Pero no me ofrezca, que me cae como una patada.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "yeison_charla_aurora", "tipo": "charla", "texto": "¡Supe lo de la ternera! Ya le compuse canción: \"Aurora, Aurorita, la ternera más bonita\". Un temazo.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "yeison_charla_secreto", "tipo": "charla", "texto": "Gracias por lo del otro día, doña Diana. Ya sabe… lo de las gafas. Usted es una tumba.", "cond": { "bandera": "yeison_secreto_contado" } },
+    { "id": "yeison_charla_clases", "tipo": "charla", "texto": "¡Hoy aprendí la che! La che de chiva. Toda la vida manejando una y no sabía cómo se escribía.", "cond": { "bandera": "yeison_va_a_clases" } },
+    { "id": "yeison_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "¡Uy, doña Diana! Eso merece canción. Ya se la invento por el camino." },
+    { "id": "yeison_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Usted sí es buena gente. En tres pueblos no hay otra igual. Bueno, en dos y medio." },
+    { "id": "yeison_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Jaja, gracias. Con eso tengo para pitar contento todo el camino." },
+    { "id": "yeison_despedida_1", "tipo": "despedida", "texto": "¡Nos vemos, doña Diana! Si oye la bocina, es que la estoy saludando." },
+    { "id": "yeison_despedida_2", "tipo": "despedida", "texto": "Me voy, que La Consentida se pone celosa si la dejo sola mucho rato." },
+    { "id": "yeison_cierre", "tipo": "cierre", "texto": "¡Uy, la hora! Ya debía ir llegando al pueblo. Bueno, como siempre. Otro día seguimos, doña Diana." },
     { "id": "yeison_resentido", "tipo": "resentido", "texto": "Ah, sí. Buenas. Voy de afán.", "cond": { "corazones_max": -1} },
+    { "id": "yeison_extrana", "tipo": "extrana", "texto": "¡Doña Diana! Una semana sin verla. Ya le estaba preguntando a todo el mundo en tres pueblos." },
+    { "id": "yeison_celos", "tipo": "celos", "texto": "¿Y ahora manda los bultos en mula? Ah, bueno… La Consentida no dice nada, pero está sentida." },
+    { "id": "yeison_favor_pide_bulto", "tipo": "favor_pide", "texto": "Doña Diana, ¿me ayuda a subir este bulto? Es poquito. Bueno, no tan poquito.", "cond": { "confianza_max": 29 } },
+    { "id": "yeison_favor_pide_chiva", "tipo": "favor_pide", "texto": "¿Me cuida La Consentida mientras almuerzo? No deje que nadie toque la bocina. Sobre todo Mateo.", "cond": { "confianza_min": 30 } },
+    { "id": "yeison_favor_gracias", "tipo": "favor_gracias", "texto": "¡Así se hace! La próxima subida va por cuenta mía, doña Diana." },
     { "id": "yeison_regalo_ama", "tipo": "regalo_ama", "texto": "¡Nooo, doña Diana! ¡Esto es lo mejor que me han dado en tres pueblos!" },
+    { "id": "yeison_regalo_ama_2", "tipo": "regalo_ama", "texto": "¡Juepucha! ¿Esto es para mí? Hoy La Consentida va con bocina hasta el pueblo." },
     { "id": "yeison_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Uy, buenísimo! Para el camino. Gracias." },
+    { "id": "yeison_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "¡Gracias! Esto me lo como en la curva del eucalipto, que es la mejor vista." },
     { "id": "yeison_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo llevo en la guantera." },
     { "id": "yeison_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Jaja… ehh, ¿esto se come o se monta?" },
     { "id": "yeison_regalo_odia", "tipo": "regalo_odia", "texto": "No, no, doña Diana. Eso ni en la parrilla de la chiva." },
     { "id": "yeison_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? ¡Hoy La Consentida va con bocina todo el camino!" }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "yeison_chiva",
+      "cond": { "bandera": "prologo_visto", "sin_bandera": "yeison_conocido" },
+      "pasos": [
+        { "habla": "yeison", "texto": "¡Doña Diana! ¿Se acuerda de mí? El de la chiva que la subió el primer día, con la maleta y la cara de susto." },
+        { "habla": "yeison", "texto": "No me oyó la canción de bienvenida porque iba dormida. Ahí le va: \"Llegó la doctora, llegó a la vereda…\"" },
+        { "habla": "yeison", "texto": "La compuse yo. Bueno, la letra. La música es de otra canción. Pero la letra es mía, palabra." },
+        { "habla": "yeison", "texto": "Si necesita subir bultos, gallinas o razones, La Consentida sale a las siete. Bueno, siete y media. Ocho." },
+        { "opciones": [
+          { "texto": "¡Qué canción tan buena, Yeison!", "efectos": { "carino": 3, "bandera": "yeison_conocido" } },
+          { "texto": "¿Y a qué hora sale de verdad?", "efectos": { "carino": 2, "confianza": 3, "bandera": "yeison_conocido" }, "sigue": "yeison_chiva_hora" }
+        ] }
+      ]
+    },
+    {
+      "id": "yeison_chiva_hora",
+      "pasos": [
+        { "habla": "yeison", "texto": "¿De verdad, verdad? Cuando se llena. Pero usted me avisa y la espero. A usted sí." }
+      ]
+    },
+    {
+      "id": "yeison_semillas",
+      "cond": { "corazones_min": 4, "confianza_min": 35, "sin_bandera": "yeison_trae_encargos" },
+      "pasos": [
+        { "habla": "yeison", "texto": "¡Doña Diana! Le traje algo de Vega Caliente. Un señor de allá dijo que una doctora de animales lo iba a querer." },
+        { "habla": "yeison", "texto": "Son estacas de botón de oro. Dice que se siembran en la orilla del potrero y que las vacas se lo comen como dulce." },
+        { "habla": "diana", "texto": "¡Yeison, esto es forraje de primera! Tiene harta proteína y aguanta bien el verano." },
+        { "habla": "yeison", "texto": "¿Sí ve? Yo no sé de proteínas, pero sé de gente. Y el señor tenía cara de saber." },
+        { "habla": "yeison", "texto": "Si quiere, le traigo más cositas de afuera. Lo que no se consiga donde Aurelio, me lo encarga a mí.", "efectos": { "bandera": "yeison_trae_encargos" } },
+        { "opciones": [
+          { "texto": "¡Gracias! Le guardo un tamal para la vuelta.", "efectos": { "carino": 4, "confianza": 4, "da_objeto": "estacas_boton_oro" } },
+          { "texto": "¿Cuánto le debo por el encargo?", "efectos": { "carino": 2, "confianza": 5, "da_objeto": "estacas_boton_oro" }, "sigue": "yeison_semillas_pago" }
+        ] }
+      ]
+    },
+    {
+      "id": "yeison_semillas_pago",
+      "pasos": [
+        { "habla": "yeison", "texto": "¿Deberme? Nada, doña Diana. Bueno, un tintico en la panadería. Y una arepa. Y ya, quedamos." }
+      ]
+    },
+    {
+      "id": "yeison_tio",
+      "cond": { "corazones_min": 6, "confianza_min": 50, "sin_bandera": "yeison_tio_visto" },
+      "pasos": [
+        { "habla": "yeison", "texto": "¿Sabe por qué La Consentida es amarilla, roja y azul? Mi tío la pintó así cuando yo tenía ocho años." },
+        { "habla": "yeison", "texto": "Decía que una chiva tiene que verse desde el otro lado del cañón, para que la gente alcance a bajar a la carretera." },
+        { "habla": "yeison", "texto": "Me sacó del colegio en quinto para que le ayudara. No fue por malo: se enfermó y no había nadie más." },
+        { "habla": "yeison", "texto": "Cuando se murió me dejó la chiva. A veces le hablo en las curvas. Él contestaba con la bocina. Ahora contesto yo." },
+        { "opciones": [
+          { "texto": "Su tío estaría orgulloso, Yeison.", "efectos": { "carino": 5, "confianza": 4, "bandera": "yeison_tio_visto" } },
+          { "texto": "¿Y usted quería seguir estudiando?", "efectos": { "carino": 3, "confianza": 6, "bandera": "yeison_tio_visto" }, "sigue": "yeison_tio_estudio" }
+        ] }
+      ]
+    },
+    {
+      "id": "yeison_tio_estudio",
+      "pasos": [
+        { "habla": "yeison", "texto": "¿Yo? Jaja… pues a uno le gusta saber cosas. Pero ya estoy viejo pa' pupitres, doña Diana. ¿Le pongo una canción?" }
+      ]
+    },
+    {
+      "id": "yeison_carta",
+      "cond": { "corazones_min": 7, "confianza_min": 60, "sin_bandera": "yeison_secreto_contado" },
+      "pasos": [
+        { "habla": "yeison", "texto": "Doña Diana, ¿me hace un favor? Me llegó esta carta de Vega Caliente y se me quedaron las gafas en la casa." },
+        { "habla": "diana", "texto": "Usted no usa gafas, Yeison." },
+        { "habla": "yeison", "texto": "…No. No uso." },
+        { "habla": "yeison", "texto": "Yo casi no sé leer, doña Diana. Leo despacito, adivino los letreros por los colores y las listas me las aprendo." },
+        { "habla": "yeison", "texto": "Nadie sabe. Ni Rosalba, que sabe todo. Si se sabe en el pueblo, ya nadie me encarga nada con lista." },
+        { "opciones": [
+          { "texto": "Se la leo. Y nadie se va a enterar por mí.", "efectos": { "carino": 6, "confianza": 10, "bandera": "yeison_secreto_contado" } },
+          { "texto": "Se la leo. Y si quiere, le enseño.", "efectos": { "carino": 5, "confianza": 8, "bandera": "yeison_secreto_contado" }, "sigue": "yeison_carta_ensenar" }
+        ] }
+      ]
+    },
+    {
+      "id": "yeison_carta_ensenar",
+      "pasos": [
+        { "habla": "yeison", "texto": "¿Usted? Jaja… no, doña Diana, usted tiene mucha finca. Pero… gracias. Nadie me lo había ofrecido nunca." }
+      ]
+    },
+    {
+      "id": "yeison_clases",
+      "cond": { "corazones_min": 9, "confianza_min": 80, "bandera": "yeison_secreto_contado", "sin_bandera": "yeison_va_a_clases" },
+      "pasos": [
+        { "habla": "diana", "texto": "Yeison, la profe Marleny da clases de noche en la escuela, para adultos. Nadie tiene que saber a qué va." },
+        { "habla": "yeison", "texto": "¿Clases? ¿Yo, con veintisiete años, sentado en un pupitre? Jaja, no, doña Diana." },
+        { "habla": "diana", "texto": "Van señores mayores que usted. Y en un año usted mismo lee las cartas, sin gafas." },
+        { "habla": "yeison", "texto": "…¿Y si el profe se ríe?" },
+        { "habla": "diana", "texto": "Marleny no se ríe de nadie. Se lo juro por La Consentida." },
+        { "habla": "yeison", "texto": "Por La Consentida, nada menos. …Bueno. Pero si no aprendo, usted me paga los tintos de todo el año." },
+        { "opciones": [
+          { "texto": "Trato hecho. Lo acompaño la primera noche.", "efectos": { "carino": 6, "confianza": 5, "bandera": "yeison_va_a_clases" } },
+          { "texto": "Trato. Y al final me lee el letrero de la chiva.", "efectos": { "carino": 6, "confianza": 5, "bandera": "yeison_va_a_clases" }, "sigue": "yeison_clases_letrero" }
+        ] }
+      ]
+    },
+    {
+      "id": "yeison_clases_letrero",
+      "pasos": [
+        { "habla": "yeison", "texto": "\"La Consentida\". Ese me lo sé de memoria, doña Diana. Pero se lo voy a leer de verdad. Ya verá." }
+      ]
+    }
+  ]
 }

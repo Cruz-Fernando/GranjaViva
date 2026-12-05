@@ -6,19 +6,156 @@
     { "id": "rosalba_saludo_noche", "tipo": "saludo", "texto": "Mamita, ya cerré, pero para usted siempre queda un pancito.", "cond": { "hora": [19, 24] } },
     { "id": "rosalba_saludo_distante", "tipo": "saludo", "texto": "¡Usted es la nieta de doña Inés! Ay, venga le cuento cómo es todo aquí.", "cond": { "corazones_max": 1} },
     { "id": "rosalba_saludo_cercana", "tipo": "saludo", "texto": "Mi amor, usted ya es de la casa. Siéntese donde quiera.", "cond": { "corazones_min": 4} },
-    { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca." },
-    { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería." },
-    { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció." },
-    { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos." },
-    { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva." },
+    { "id": "rosalba_saludo_mercado", "tipo": "saludo", "texto": "¡Corazón, pan de domingo! Lleve para la abuela, que a ella le gusta el blandito.", "cond": { "lugar": "mercado" } },
+    { "id": "rosalba_saludo_tejo", "tipo": "saludo", "texto": "Aquí acompañando a Hernán. Yo no juego, mi amor: yo miro quién le pierde a quién y lo cuento.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "rosalba_saludo_misa", "tipo": "saludo", "texto": "Shh, mi amor, que el padre ya me regañó dos veces por hablar en misa. Después le cuento.", "cond": { "lugar": "iglesia" } },
+    { "id": "rosalba_saludo_lluvia", "tipo": "saludo", "texto": "¡Entre, entre, que se moja! Con este aguacero nadie sale, y yo aquí con tanto pan y tanto chisme.", "cond": { "clima": "lluvia" } },
+    { "id": "rosalba_saludo_molestia", "tipo": "saludo", "texto": "Ah, Diana. Buenas. ¿Pan? Ahí está.", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "rosalba_saludo_celos", "tipo": "saludo", "texto": "¡Y yo enterándome por Aurelio! ¿Cómo así que a mí no me cuenta las cosas primero?", "cond": { "animo": "celos" }, "peso": 4 },
+    { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_colegio", "tipo": "charla", "texto": "Yuli sale del colegio a las tres y se viene derechito a ayudarme. Bueno, derechito por la casa de las amigas.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_cuidar", "tipo": "charla", "texto": "La gente cree que yo chismoseo. No, mamita: yo cuido. Si uno no sabe quién está enfermo, ¿cómo lo ayuda?", "cond": { "corazones_min": 4} },
+    { "id": "rosalba_charla_que_se_dice", "tipo": "charla", "texto": "Le digo algo, corazón: usted le cae bien a casi todo el pueblo. Casi. Otro día le cuento quién.", "cond": { "corazones_min": 6 } },
+    { "id": "rosalba_charla_madrugada", "tipo": "charla", "texto": "A esta hora vienen los que bajan a ordeñar y los que suben a trabajar. Todos me cuentan algo con el tinto.", "cond": { "hora": [5, 8] } },
+    { "id": "rosalba_charla_tarde", "tipo": "charla", "texto": "Por la tarde el pan se vende menos y el chisme más. Siéntese, que hay tinto.", "cond": { "hora": [14, 19] } },
+    { "id": "rosalba_charla_verano", "tipo": "charla", "texto": "Ya viene el Festival del Durazno. Doña Ruperta y su abuela andan afilando la cuchara para el arequipe.", "cond": { "temporada": "verano_grande" } },
+    { "id": "rosalba_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias, mi amor: la gente se encierra y compra más pan. Con aguacero yo vendo el doble.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "rosalba_charla_veranillo", "tipo": "charla", "texto": "En veranillo vienen las cometas y la Feria ganadera. Se vende pan como si lo regalaran.", "cond": { "temporada": "veranillo" } },
+    { "id": "rosalba_charla_segundas", "tipo": "charla", "texto": "Con las segundas lluvias se cae el camino y Yeison no sube. Me toca guardar el pan de la vereda aquí atrás.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "rosalba_charla_gallinas", "tipo": "charla", "texto": "Mamita, ¿ya le ponen las gallinas? Cuando le sobren huevos, tráigamelos. El pan bueno sale de huevo bueno.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "rosalba_charla_huevo_sucio", "tipo": "charla", "texto": "Un consejo: el huevo sucio límpielo en seco, no lo lave. Mi mamá decía que lavado se daña más rápido.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "rosalba_charla_lucero", "tipo": "charla", "texto": "¡Ya supe lo de Lucero! Me lo contó Ruperta, que se lo contó Yeison. Mejor dicho, ya lo sabe todo el mundo.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "rosalba_charla_leche", "tipo": "charla", "texto": "Cuando le sobre leche de Lucero, véndame un poquito para el pan de leche. Le pago bien, mi amor, palabra.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "rosalba_charla_aurora", "tipo": "charla", "texto": "¡Nació la ternera! Medio pueblo ya lo sabe y el otro medio lo sabe esta tarde. Aurora… ¡qué nombre tan lindo!", "cond": { "bandera": "lucero_parida" } },
+    { "id": "rosalba_charla_saldana", "tipo": "charla", "texto": "El ingeniero de los pinos duerme arriba. Pide el tinto sin azúcar, ¿usted cree? Algo raro tiene ese señor.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "rosalba_charla_fernando", "tipo": "charla", "texto": "¿Ya vio al muchacho de la antena? Bien buen mozo, ¿no? Yo no digo nada. Pero bien buen mozo.", "cond": { "bandera": "fernando_llego" } },
+    { "id": "rosalba_charla_secreto", "tipo": "charla", "texto": "Lo de Yuli queda entre las dos, mi amor. Primera vez en la vida que le pido a alguien que no cuente nada.", "cond": { "bandera": "rosalba_secreto_contado" } },
+    { "id": "rosalba_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "¡Ay, mi amor, qué querida! Venga le doy un pandeyuca por eso." },
+    { "id": "rosalba_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Usted sí es de las buenas, corazón. Eso lo voy a contar, ¿ah? Pero bonito." },
+    { "id": "rosalba_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Ay, mamita, me alegró la mañana. Y eso que ya venía alegre." },
+    { "id": "rosalba_despedida_1", "tipo": "despedida", "texto": "Vaya, mi amor, y me saluda a la abuela. Dígale que el pan blandito sale el jueves." },
+    { "id": "rosalba_despedida_2", "tipo": "despedida", "texto": "Chao, corazón. Y si se entera de algo, me cuenta primero a mí, ¿oyó?" },
+    { "id": "rosalba_cierre", "tipo": "cierre", "texto": "¡Ay, el horno! Corazón, me voy que se me queman las mogollas. Después terminamos." },
     { "id": "rosalba_resentido", "tipo": "resentido", "texto": "Ah, buenas. Ahí tiene el pan. Hoy no tengo noticias para usted.", "cond": { "corazones_max": -1} },
+    { "id": "rosalba_extrana", "tipo": "extrana", "texto": "¡Mi amor, apareció! Una semana sin pasar por aquí. Ya estaba por mandarle razón con Yeison." },
+    { "id": "rosalba_celos", "tipo": "celos", "texto": "Muy bonito, Diana. Todo el pueblo sabía y yo de última. ¡Yo, de última!" },
+    { "id": "rosalba_favor_pide_huevos", "tipo": "favor_pide", "texto": "Corazón, ¿me consigue una docena de huevos para mañana? Los míos no llegaron y sin huevo no hay mogolla.", "cond": { "confianza_max": 29 } },
+    { "id": "rosalba_favor_pide_horno", "tipo": "favor_pide", "texto": "Mi amor, cuídeme el horno media hora, que tengo que llevarle pan a la profe Marleny. Nada más no lo abra.", "cond": { "confianza_min": 30 } },
+    { "id": "rosalba_favor_gracias", "tipo": "favor_gracias", "texto": "¡Me salvó, mi amor! Tome, una mogolla calientica. Y no me la rechace." },
     { "id": "rosalba_regalo_ama", "tipo": "regalo_ama", "texto": "¡Ay, corazón! ¿Para mí? Con esto le hago algo rico. Venga mañana a probar." },
+    { "id": "rosalba_regalo_ama_2", "tipo": "regalo_ama", "texto": "¡Mamita, esto es una joya! Ya mismo le cuento a todo el mundo lo bien que escoge." },
     { "id": "rosalba_regalo_gusta", "tipo": "regalo_gusta", "texto": "Mi amor, qué detalle. Gracias." },
     { "id": "rosalba_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, mamita. Lo guardo aquí atrás." },
     { "id": "rosalba_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ay… bueno, la intención es lo que cuenta, ¿cierto?" },
     { "id": "rosalba_regalo_odia", "tipo": "regalo_odia", "texto": "Uy no, mi amor. Eso no me lo traiga más, ¿sí?" },
     { "id": "rosalba_cumpleanos", "tipo": "cumpleanos", "texto": "¡Se acordó de mi cumpleaños! Ya mismo le cuento a todo el pueblo que usted se acordó." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "rosalba_bienvenida",
+      "cond": { "bandera": "prologo_visto", "sin_bandera": "rosalba_conocida" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "¡Usted es la nieta de doña Inés! Venga, mi amor, tome una mogolla, que la casa invita. Rosalba, a la orden." },
+        { "habla": "rosalba", "texto": "Le cuento rapidito: don Aurelio fía pero anota, la doctora Camila no saluda pero cura, y Mateo… ese se quiere ir." },
+        { "habla": "rosalba", "texto": "Don Efraín es bravo pero bueno, la profe Marleny es un ángel y Yeison llega tarde a todo. A todo, corazón." },
+        { "habla": "rosalba", "texto": "Y su abuela y doña Ruperta llevan cincuenta años peleando por un arequipe. Eso no tiene arreglo." },
+        { "habla": "rosalba", "texto": "Si quiere saber algo del pueblo, pregúnteme a mí. Y si le pasa algo bueno en la finca, me cuenta primero, ¿sí?" },
+        { "opciones": [
+          { "texto": "Gracias, Rosalba. Prometido.", "efectos": { "carino": 3, "bandera": "rosalba_conocida" } },
+          { "texto": "¿Y de mí qué se dice?", "efectos": { "carino": 2, "confianza": 2, "bandera": "rosalba_conocida" }, "sigue": "rosalba_bienvenida_de_mi" }
+        ] }
+      ]
+    },
+    {
+      "id": "rosalba_bienvenida_de_mi",
+      "pasos": [
+        { "habla": "rosalba", "texto": "¿De usted? Que es bonita, que viene de la ciudad y que no va a aguantar. Demuéstreles lo contrario, mamita." }
+      ]
+    },
+    {
+      "id": "rosalba_aviso",
+      "cond": { "corazones_min": 4, "confianza_min": 30, "sin_bandera": "rosalba_aviso_visto" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "Mi amor, venga para acá atrás. No, aquí no hay nadie, pero igual." },
+        { "habla": "rosalba", "texto": "Don Efraín estuvo aquí ayer. Dice que la quebrada viene más bajita que el año pasado. Va a reunir a la Junta." },
+        { "habla": "rosalba", "texto": "Y la semana pasada vinieron dos señores de camioneta preguntando cuánto valen las fincas. Muy educados. Muy raros." },
+        { "habla": "rosalba", "texto": "Yo no sé qué es, corazón, pero cuando alguien pregunta precios sin querer comprar pan, algo se viene." },
+        { "habla": "rosalba", "texto": "Desde hoy, lo que yo oiga se lo cuento primero a usted. Y si quiere saber quién anda bravo con usted, me pregunta." },
+        { "opciones": [
+          { "texto": "Gracias por avisarme, Rosalba.", "efectos": { "carino": 4, "confianza": 4, "bandera": "rosalba_aviso_visto" } },
+          { "texto": "¿Usted cree que la gente va a vender?", "efectos": { "carino": 3, "confianza": 5, "bandera": "rosalba_aviso_visto" }, "sigue": "rosalba_aviso_vender" }
+        ] }
+      ]
+    },
+    {
+      "id": "rosalba_aviso_vender",
+      "pasos": [
+        { "habla": "rosalba", "texto": "Unos sí, mi amor. Los que están cansados y los que tienen los hijos lejos. Por eso hay que estar pendientes." }
+      ]
+    },
+    {
+      "id": "rosalba_horno",
+      "cond": { "corazones_min": 6, "confianza_min": 45, "sin_bandera": "receta_mogollas" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "Hoy usted no viene a comer pan, corazón: viene a hacerlo. Lávese las manos y póngase ese delantal." },
+        { "habla": "rosalba", "texto": "La mogolla de verdad lleva harina integral con su salvado, panela raspada, mantequilla y huevo bueno." },
+        { "habla": "rosalba", "texto": "Se amasa hasta que la masa le devuelva el dedo. Se deja crecer tapadita, lejos de la puerta, que el chiflón la mata." },
+        { "habla": "rosalba", "texto": "Esta receta era de mi mamá. La panadería también. Yo la abrí otra vez cuando nació Yuli, con un horno de barro y fiado." },
+        { "habla": "rosalba", "texto": "Ahora usted la sabe. Pero si la hace mejor que yo, no me lo diga, ¿ah?" },
+        { "opciones": [
+          { "texto": "Nunca la voy a hacer mejor que usted.", "efectos": { "carino": 5, "confianza": 3, "bandera": "receta_mogollas" } },
+          { "texto": "¿Y la de Vega Caliente por qué no le gusta?", "efectos": { "carino": 3, "confianza": 3, "bandera": "receta_mogollas" }, "sigue": "rosalba_horno_vega" }
+        ] }
+      ]
+    },
+    {
+      "id": "rosalba_horno_vega",
+      "pasos": [
+        { "habla": "rosalba", "texto": "¡Porque le echan harina blanca y le dicen mogolla! Eso es un pan cualquiera, corazón. Con todo respeto." }
+      ]
+    },
+    {
+      "id": "rosalba_yuli",
+      "cond": { "corazones_min": 8, "confianza_min": 60, "sin_bandera": "rosalba_secreto_contado" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "Diana, hoy no le traigo chisme. Hoy le cuento algo mío, y eso no se lo cuento a nadie." },
+        { "habla": "rosalba", "texto": "Yo ahorro para la universidad de Yuli desde que tenía cinco años. Alcancía detrás del horno. Ni Hernán sabe cuánto hay." },
+        { "habla": "rosalba", "texto": "Y al mismo tiempo rezo para que no se vaya. Todos los que se van a estudiar, mi amor, no vuelven. Todos." },
+        { "habla": "rosalba", "texto": "Ahorro con una mano para que se vaya y con la otra le pido a Dios que se quede. ¿Usted cómo entiende eso?" },
+        { "opciones": [
+          { "texto": "Yo me fui y volví, Rosalba. Se puede.", "efectos": { "carino": 6, "confianza": 8, "bandera": "rosalba_secreto_contado" }, "sigue": "rosalba_yuli_volvio" },
+          { "texto": "Eso se llama querer, Rosalba.", "efectos": { "carino": 5, "confianza": 6, "bandera": "rosalba_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "rosalba_yuli_volvio",
+      "pasos": [
+        { "habla": "rosalba", "texto": "…Usted volvió. Es verdad. Ay, mi amor, no me haga llorar delante del pan, que se pone salado." }
+      ]
+    },
+    {
+      "id": "rosalba_yuli_decide",
+      "cond": { "corazones_min": 10, "confianza_min": 80, "bandera": "rosalba_secreto_contado", "sin_bandera": "mision_hablar_con_yuli_abierta" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "Corazón, Yuli ya tiene que escoger carrera. Y a mí no me hace caso: dice que yo solo quiero que se quede." },
+        { "habla": "rosalba", "texto": "A usted sí la oye. La sigue con los ojos cuando pasa por la plaza. Dice que usted es la de los animales." },
+        { "habla": "rosalba", "texto": "No le pido que la convenza de nada. Solo cuéntele cómo fue irse y cómo fue volver. Lo bueno y lo maluco." },
+        { "opciones": [
+          { "texto": "Claro que sí. Hablo con ella esta semana.", "efectos": { "carino": 6, "confianza": 5, "abre_mision": "hablar_con_yuli" } },
+          { "texto": "¿Y si decide irse y no volver?", "efectos": { "carino": 4, "confianza": 6, "abre_mision": "hablar_con_yuli" }, "sigue": "rosalba_yuli_irse" }
+        ] }
+      ]
+    },
+    {
+      "id": "rosalba_yuli_irse",
+      "pasos": [
+        { "habla": "rosalba", "texto": "Entonces la quiero igual, mi amor. Pero que se vaya sabiendo que aquí hay a qué volver. Eso es lo que le pido." }
+      ]
+    }
+  ]
 }
