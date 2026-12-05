@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mesa.tscn" id="4_pao5u"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/matera.tscn" id="5_vtpq0"]
 [ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="6_nt2bv"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/radio.tscn" id="7_radio"]
 
 [node name="CasaAbuela" type="Node2D" unique_id=652285983]
 y_sort_enabled = true
@@ -27,6 +28,9 @@ position = Vector2(40, 64)
 
 [node name="Mesa" parent="Muebles" unique_id=1845631858 instance=ExtResource("4_pao5u")]
 position = Vector2(168, 104)
+
+[node name="Radio" parent="Muebles" instance=ExtResource("7_radio")]
+position = Vector2(174, 105)
 
 [node name="Matera" parent="Muebles" unique_id=1555861978 instance=ExtResource("5_vtpq0")]
 position = Vector2(200, 48)

@@ -39,6 +39,9 @@ signal animal_llega(especie: StringName, datos: Dictionary)
 ## "nublado" o "lluvia" (ver el autoload Clima).
 signal clima_cambiado(hoy: String, manana: String)
 
+## Diana prende una radio: se abre la ventana con la transmisión del día.
+signal radio_pedida
+
 ## Ya se armó el mapa nuevo (lo emite main). [param ruta] es su escena. Sirve para
 ## lo que depende de dónde está Diana, como la lluvia, que no cae bajo techo.
 signal mapa_cargado(ruta: String)

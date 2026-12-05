@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/matera_decorado.tscn" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/radio_cabina.tscn" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/equipos_antena.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/radio.tscn" id="11"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(16.0, 208.0)
@@ -111,6 +112,10 @@ position = Vector2(262.0, 154.0)
 
 [node name="RadioCabina" parent="Muebles" instance=ExtResource("9")]
 position = Vector2(240.0, 58.0)
+
+[node name="Radio" parent="Muebles" instance=ExtResource("11")]
+position = Vector2(240.0, 59.0)
+mostrar_sprite = false
 
 [node name="Aviso2" parent="Avisos" instance=ExtResource("7")]
 position = Vector2(240.0, 70.0)

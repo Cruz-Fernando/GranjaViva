@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scenes/ui/dialogo.gd" id="4_dialogo"]
 [ext_resource type="Script" path="res://scenes/ui/tienda.gd" id="5_tienda"]
 [ext_resource type="Script" path="res://scenes/ui/mapa_mundo.gd" id="6_mapa"]
+[ext_resource type="Script" path="res://scenes/ui/radio.gd" id="7_radio"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 content_margin_left = 8.0
@@ -162,6 +163,9 @@ script = ExtResource("5_tienda")
 
 [node name="MapaMundo" type="PanelContainer" parent="."]
 script = ExtResource("6_mapa")
+
+[node name="Radio" type="PanelContainer" parent="."]
+script = ExtResource("7_radio")
 
 [node name="Fundido" type="ColorRect" parent="."]
 unique_name_in_owner = true
