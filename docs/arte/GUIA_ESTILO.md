@@ -1,0 +1,160 @@
+# Guía de estilo de GranjaViva
+
+La referencia para dibujar, animar y hacer sonar el juego. Si algo de aquí choca
+con lo que ya está en el juego, se corrige la guía o el arte, pero no se dejan
+distintos. La dirección visual está en [maqueta-v2.png](maqueta-v2.png).
+
+## Lo básico
+
+| Qué | Regla |
+| --- | --- |
+| Pantalla | 640 x 360, escalado entero (`stretch/scale_mode = integer`), filtro *nearest* |
+| Casilla | 16 x 16 px |
+| Personajes | 16 x 24 px (Diana y los 13 vecinos), los pies en el borde de abajo |
+| Contorno | 1 px de `CONTORNO` (#2a1d14) alrededor de todo lo que no es suelo; las plantas usan `CONTORNO_PLANTA` (#1e3a1a) |
+| Luz | Desde arriba a la izquierda: lo claro (`_CLA`) arriba-izquierda, lo oscuro (`_OSC`) abajo-derecha |
+| Sombras | Sombra en el suelo como elipse semitransparente `(30, 50, 20, 90)`, solo en lo grande (árboles, edificios) |
+| Colores | Solo los de la paleta. Uno nuevo se agrega en `arte_temporal.py` con nombre en español y se anota aquí |
+| Estilo | Andes colombianos: guadua, teja de barro, bahareque, ruana, sombrero aguadeño, Blanco Orejinegro, gallina criolla. No se copian sprites, paletas ni poses de otros juegos |
+| Origen | Todo se dibuja con Python + Pillow desde `herramientas/`, con `random.Random(semilla)`: correr un script dos veces da los mismos PNG |
+
+Cada color tiene tres tonos: base, `_OSC` (sombra) y `_CLA` (luz). Un objeto
+pequeño usa uno o dos tonos más el contorno; uno grande, los tres.
+
+### Revisar lo que se dibuja
+
+Escalar el PNG x6 con `Image.NEAREST` a una carpeta de `mktemp -d` y mirarlo
+antes de darlo por bueno. Se revisa: que el contorno cierre, que la luz venga de
+arriba a la izquierda y que en movimiento no "tiemble" (los pies no se corren).
+
+## Paleta
+
+Está en `herramientas/arte_temporal.py`; `arte_mundo.py` la importa y agrega la
+suya. Valores en RGB.
+
+### Base (arte_temporal.py)
+
+| Nombre | Hex | Para qué |
+| --- | --- | --- |
+| `CONTORNO` | #2a1d14 | Contorno de todo |
+| `PASTO` / `_OSC` / `_CLA` / `_BRILLO` | #5f9a3c / #4a7d30 / #7cb84a / #9ccc5a | Suelo de pasto, matas |
+| `TIERRA` / `_OSC` / `_CLA` | #b98a56 / #9a6e42 / #d0a36c | Camino de tierra, polvo al caminar |
+| `ARADA` / `_OSC` / `_CLA` | #6e4a30 / #553722 / #845c3c | Tierra arada, terrones al arar |
+| `MOJADA` / `_OSC` / `_CLA` | #4a3222 / #382519 / #5c402c | Tierra regada |
+| `AGUA` / `_OSC` / `_CLA` | #3f7fb3 / #2f6290 / #6fa8d6 | Agua, gotas de la regadera |
+| `ESPUMA` | #cde6f2 | Espuma, brillo de las gotas |
+| `ORILLA` | #78603c | Borde de agua |
+| `BLANCO` / `BLANCO_SOMBRA` | #efe9da / #d6cdb8 | Paredes encaladas, chispas claras |
+| `TEJA` / `_OSC` / `_CLA` | #b5492f / #8a3322 / #d0653f | Techos de barro, bebedero |
+| `MADERA` / `_OSC` / `_CLA` | #8a5a34 / #6a4226 / #a8743f | Madera, cabos de herramientas, astillas |
+| `VERDE_PUERTA` / `_OSC` | #3f7d5f / #2c5e46 | Zócalos, postigos |
+| `AZUL_PUERTA` / `_OSC` | #3b6ea5 / #2c5482 | Puertas |
+| `VIDRIO` / `VIDRIO_BRILLO` | #364252 / #7896b0 | Ventanas |
+| `GUADUA` / `_OSC` / `_NUDO` / `_CLA` | #c4ba68 / #968c46 / #786e34 / #dcd48c | Guadua, paja |
+| `ROJO` | #cc3e38 | Ruana de Diana, flores |
+| `ROSADO` | #e87896 | Flores |
+| `AMARILLO` | #f0cc46 | Rayas de la ruana, maíz, brillos de cosecha |
+| `LILA` | #b084d6 | Flor de papa |
+| `NARANJA` | #f08c28 | Naranjas, chispas del pico |
+| `PARED_INT` / `_OSC` | #d6be96 / #bea47c | Paredes por dentro |
+| `PAPA` / `_OSC` / `_CLA` | #c4a068 / #a07c4c / #debe88 | Papa |
+| `FRESA` / `_OSC` / `_CLA` | #d6343c / #a6222e / #f06868 | Fresa |
+| `HUEVO` / `_OSC` / `_CLA` | #ecdec4 / #ccb896 / #faf4e6 | Huevos |
+| `CRESTA` / `PICO` | #d62e2e / #f0be3c | Cresta y pico/patas de la gallina |
+| `VACA` / `_OSC` / `_CLA` | #ece8dc / #c6c0b2 / #faf8f2 | Pelo blanco de la Blanco Orejinegro |
+| `VACA_NEGRO` / `VACA_HOCICO` | #282426 / #403a3c | Orejas, borla de la cola, hocico |
+| `CUERNO` / `PEZUNA` / `UBRE` | #ded2b0 / #342c28 / #e2a8a0 | Vaca |
+| `HOJA` / `_OSC` / `_CLA` | #60a040 / #447a2e / #8ec65c | Cultivos, hojas al arrancar maleza |
+| `CONTORNO_PLANTA` | #1e3a1a | Contorno de los cultivos |
+
+Diana usa además su paleta propia (`PALETA_DIANA`): sombrero `(232, 220, 176)` y
+`(200, 186, 140)`, pelo `(70, 42, 28)`, piel `(224, 168, 120)` y `(192, 132, 88)`,
+ruana `(178, 64, 46)` / `(140, 46, 34)` con rayas `AMARILLO`, pantalón
+`(61, 90, 138)` / `(46, 68, 108)` y botas `(110, 70, 40)`. El metal de las
+herramientas es `(170, 176, 184)`, sombra `(140, 146, 156)` y filo `(220, 224, 230)`.
+
+### Del mundo (arte_mundo.py)
+
+`PIEDRA` #969288 (`_OSC` #706c64, `_CLA` #b8b4a8), `LOSA` #c4b8a0 / #a89a80,
+`ARCILLA` #b06840 / #925230, `AZUL_CASA` #5c8cc4 / #4670a2, `AMARILLO_CASA`
+#e8c46e / #cca654, `SALMON` #e89678 / #c8785e, `VERDE_CASA` #84b478 / #68965e,
+`BAHAREQUE` #ceb48c / #b09670, `MORA` #5c1e46 / #96326e, `UCHUVA` #f8ac28,
+`CAPACHO` #d6c48c, `GUAYABA` #c4d660 / `GUAYABA_ROSA` #ee8c8c, `TOMATE_ARBOL`
+#d64628, `DURAZNO` #faa05a / `DURAZNO_ROJO` #e25a46, `NEGRO_SUAVE` #282830.
+Ojo: `arte_mundo.py` tiene su propio `HOJA` (#46803a), más oscuro que el de los
+cultivos; es el de los árboles del mundo.
+
+## Hojas de sprites
+
+Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
+"Columna" es el cuadro de animación y "fila" la variante o dirección.
+
+| Hoja | Tamaño del cuadro | Distribución | La genera | La usa |
+| --- | --- | --- | --- | --- |
+| `diana.png` | 16x24 | 4 columnas (quieta, paso A, quieta, paso B) x 3 filas (abajo, arriba, lado) | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) |
+| `personajes/<id>.png` | 16x24 | Igual que Diana | `arte_personajes.py` | `scenes/personajes/` |
+| `gallinas.png` | 16x16 | 3 columnas (quieta, paso, picotea) x 3 filas (colorada, negra, blanca) | `gallinas()` | `scenes/animals/gallina.tscn` (`hframes=3`, `vframes=3`) |
+| `vaca.png` | 32x32 | 3 columnas (quieta, paso, come pasto) x 1 fila | `vaca()` | `scenes/animals/vaca.tscn` (`hframes=3`) |
+| `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
+| `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
+| `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
+| `iconos.png` | 16x16 | 8 x 3; ver el docstring de `iconos()` | `iconos()` | `data/items/*.tres` |
+| `leche.png` | 16x16 | 3 columnas (corriente, buena, excelente) | `iconos_leche()` | ítems de leche |
+| `huevo.png`, `cerca_rota.png`, `cursor.png` | 16x16 | 1 cuadro | `arte_temporal.py` | objetos del mundo |
+| `cama.png`, `letrero.png`, `cajon_envio.png`, `matera.png`, `porton_*.png` | 16x24 | 1 cuadro, base abajo | `arte_temporal.py` | objetos |
+| `arbol_*.png` | 32x48 | 1 cuadro, tronco abajo al centro | `arbol()` | `arbol.tscn` |
+| `casa_abuela.png` | 112x96 | 1 cuadro | `casa_abuela()` | finca |
+| `mundo/*.png` | varios | Frutales y silvestres: 2 columnas (con fruta, sin fruta). Mariposas y abeja: 2 columnas (alas abiertas, cerradas). `cascadas.png`: 3 columnas | `arte_mundo.py` | `scenes/world/objetos/mundo/` |
+| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()` | `arte_temporal.py` | `finca_temporal.tres` |
+| `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
+
+Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
+la usan (buscarlos con `grep -rn nombre.png granja-viva`). Las escenas de
+`scenes/world/` que salen de `generar_mapas.py` se sobrescriben al regenerar: el
+arte de los mapas se cambia en el generador.
+
+## Animación
+
+| Qué | Cuadros | Velocidad | Notas |
+| --- | --- | --- | --- |
+| Caminar (personas) | 4 | 8 cuadros/s | El cuerpo baja 1 px en los pasos |
+| Quieta (respirar) | 2 | lento: ~1,5 s arriba, ~0,7 s abajo | Solo 1 px, que no parezca que salta |
+| Golpe con herramienta (azadón, hacha, pico) | 4 | 16 cuadros/s (0,25 s) | Cuadro 1 levantada, 2 golpe, 3 apoyo, 4 vuelve. La herramienta se ve |
+| Regar | 4 | 16 cuadros/s (0,25 s) | Inclina la regadera; gotas desde el cuadro 2 |
+| Agacharse (sembrar, recoger) | 3 | 12 cuadros/s (0,25 s) | Baja 2 px y la mano toca el suelo |
+| Gallina | 2 al caminar | 6 cuadros/s | Picotea alternando quieta/picotea |
+| Vaca | 2 al caminar | 3 cuadros/s | Pasta con la cabeza abajo |
+| Agua, bichos | 2-3 | 6-8 cuadros/s | `Animado` y `Fauna` |
+
+Reglas:
+
+- **Lo visual no cambia la lógica.** El efecto de una herramienta, una cosecha o un
+  huevo pasa en el mismo momento que antes de animarlo; la animación lo acompaña.
+- Si una animación frena a Diana, dura menos de 0,3 s. Las pruebas que juegan solas
+  deben seguir pasando.
+- Las animaciones de personas van en `SpriteFrames` (`AnimatedSprite2D`); las de
+  animales y objetos simples con `hframes`/`vframes` en un `Sprite2D`.
+- Los cuadros más grandes que la persona (acciones con herramienta) se centran igual
+  que el cuadro de 16x24, para que los pies no salten al cambiar de animación.
+
+### Jugo (efectos cortos)
+
+- **Partículas:** `CPUParticles2D` (no GPU: la laptop puede ir con la gráfica integrada),
+  `one_shot`, sin textura (cuadritos de 1-2 px), 4-14 partículas, vida de 0,25-0,7 s,
+  colores de la paleta. Se borran solas al terminar.
+- **Tweens:** `create_tween()`, de 0,1 a 0,3 s. Sacudidas de ±0,06 rad (como el árbol al
+  recibir un hachazo) o saltitos de 1-3 px.
+- Sin destellos de pantalla completa ni temblor de cámara fuerte: el juego es tranquilo.
+
+## Sonido
+
+- Efectos `.wav` cortos generados por código con `herramientas/sonidos.py` (solo
+  librería estándar: `wave`, `struct`, `math`, `random`), en `granja-viva/assets/audio/`.
+- Formato: mono, 16 bits, 22 050 Hz. Duración de 0,05 a 0,6 s (el mugido y el dormir
+  pueden llegar a 1,2 s).
+- Volumen moderado: pico en -6 dBFS como máximo. Envolvente con ataque de 3-10 ms y
+  caída suave: nada de chasquidos al empezar ni al terminar.
+- Se tocan con el autoload `Sonido`: `Sonido.tocar(&"azadon")`. Cada vez cambia un poco
+  el tono (unos ±6 %) para que no canse oírlo.
+- Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
+  andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.
