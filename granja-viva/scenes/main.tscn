@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="2_hud"]
 [ext_resource type="PackedScene" uid="uid://d2u5e0f85m8ia" path="res://scenes/player/jugador.tscn" id="1_o5qli"]
 [ext_resource type="Script" path="res://scenes/world/luz_del_dia.gd" id="3_luz"]
+[ext_resource type="PackedScene" path="res://scenes/world/lluvia.tscn" id="4_lluvia"]
 
 [node name="Main" type="Node2D" unique_id=1078944437]
 y_sort_enabled = true
@@ -16,5 +17,7 @@ script = ExtResource("3_luz")
 y_sort_enabled = true
 
 [node name="Jugador" parent="." unique_id=606180298 instance=ExtResource("1_o5qli")]
+
+[node name="Lluvia" parent="." instance=ExtResource("4_lluvia")]
 
 [node name="HUD" parent="." instance=ExtResource("2_hud")]

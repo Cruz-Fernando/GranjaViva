@@ -70,15 +70,25 @@ func es_cumpleanos(id: StringName) -> bool:
 func contexto(id: StringName) -> Dictionary:
 	var r := relaciones.relacion(id)
 	var lugar := lugar_actual(id)
-	return {
+	var ctx := contexto_general()
+	ctx.merge({
 		"corazones": relaciones.corazones(id),
 		"confianza": r.confianza,
 		"animos": r.animos,
 		"romance": r.romance,
-		"temporada": _temporada(),
-		"clima": "sol",  # todavía no hay clima
-		"hora": _hora(),
 		"lugar": horarios.ubicacion(lugar).get("zona", lugar),
+	})
+	return ctx
+
+
+## Lo del momento que no depende de ningún vecino: temporada, clima de hoy y de
+## mañana, hora, día de la semana y banderas de la historia. Lo usa también la radio.
+func contexto_general() -> Dictionary:
+	return {
+		"temporada": _temporada(),
+		"clima": Clima.hoy,
+		"clima_manana": Clima.manana,
+		"hora": _hora(),
 		"dia_semana": _dia(),
 		"banderas": relaciones.banderas,
 	}
@@ -216,7 +226,7 @@ func _dia() -> String:
 
 
 func _temporada() -> String:
-	return ["verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"][TimeManager.fecha.temporada]
+	return Calendario.id_temporada(TimeManager.fecha.temporada)
 
 
 ## Para el guardado.

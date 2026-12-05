@@ -18,7 +18,7 @@ Los nombres van en español, como el resto del proyecto. Si vienes de un encargo
 
 ## Orden de carga
 
-`EventBus` → `TimeManager` → `Partida` → `Gente` → `SaveManager`. Cada uno puede usar a los anteriores en su `_ready()`.
+`EventBus` → `TimeManager` → `Partida` → `Gente` → `Clima` → `SaveManager`. Cada uno puede usar a los anteriores en su `_ready()`. `Clima` va antes de `SaveManager` a propósito: los dos escuchan `dia_empezado` y el guardado de la mañana tiene que llevar el clima nuevo. Un autoload nuevo que no guarde nada puede ir al final.
 
 ## TimeManager: el reloj
 
@@ -39,7 +39,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `dormir()` | termina el día (la cama lo llama) |
 | `hora_texto() -> String` | "9:10 a. m." |
 
-`Calendario` (en `sim/calendario.gd`) tiene las constantes: `DIAS_POR_TEMPORADA`, `MINUTO_DESPERTAR`, `MINUTO_LIMITE`, `nombre_temporada()`.
+`Calendario` (en `sim/calendario.gd`) tiene las constantes: `DIAS_POR_TEMPORADA`, `MINUTO_DESPERTAR`, `MINUTO_LIMITE`, `nombre_temporada()` ("Primeras lluvias") e `id_temporada()` ("primeras_lluvias", el id de los datos).
 
 ## EventBus: avisos entre sistemas
 
@@ -51,6 +51,9 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
 | `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
 | `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
+| `clima_cambiado(hoy: String, manana: String)` | al amanecer y al cargar la partida. Cada uno es `"sol"`, `"nublado"` o `"lluvia"` (ver [Clima](#clima-sol-nublado-o-lluvia)) |
+| `radio_pedida` | Diana prende una radio; se abre la ventana con la emisión del día (ver [Radio](#radio-comunitaria)) |
+| `mapa_cargado(ruta: String)` | `main` ya armó el mapa nuevo (`ruta` es su escena). Para lo que depende de dónde está Diana, como la lluvia |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 
@@ -142,7 +145,7 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | `instalacion(id) -> InstalacionSim` | `&"gallinero"` o `&"corral"` (lo usan el comedero y el bebedero de cada sitio) |
 | `raza(id) -> RazaData`, `raza_de_especie(especie)` | las razas se cargan solas de `data/breeds/` |
 | `ultimo: AnimalSim` | el último que llegó (la tienda dice su nombre) |
-| `guardar() -> Dictionary`, `cargar(datos)` | listos y probados, solo tipos de JSON (incluye el corral). **Todavía no están en el SaveManager** |
+| `guardar() -> Dictionary`, `cargar(datos)` | solo tipos de JSON (incluye el corral). El SaveManager los guarda dentro de `"partida"` → `"animales"` |
 
 | Comedero y bebedero (`InstalacionSim`, común a los dos) | Para qué |
 | --- | --- |
@@ -185,9 +188,54 @@ En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja
 - `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
 - `Partida.finca` (clase `FincaSim`): lo talado, quitado, construido y desbloqueado en la finca.
 
+## Clima: sol, nublado o lluvia
+
+El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.gd`) dice el clima de hoy y el de mañana. Cada amanecer el pronóstico de ayer se cumple (`hoy = manana`) y se sortea uno nuevo para mañana con las probabilidades de la temporada de mañana. Así la radio nunca falla el pronóstico. La partida nueva empieza con sol.
+
+| Miembro | Para qué |
+| --- | --- |
+| `hoy: String`, `manana: String` | `"sol"`, `"nublado"` o `"lluvia"` (constantes `ClimaSim.SOL`, `NUBLADO`, `LLUVIA`) |
+| `llueve() -> bool`, `llueve_manana() -> bool` | atajos |
+| `poner(hoy, manana = "")` | pone un clima a mano (pruebas, escenas de la historia). Avisa `clima_cambiado` |
+| `guardar()`, `cargar(datos)` | los usa el SaveManager |
+| `ClimaSim.palabra(clima)` | "soleado", "nublado", "lluvioso" para armar frases |
+| señal `EventBus.clima_cambiado(hoy, manana)` | al amanecer y al cargar |
+
+**Probabilidades:** `data/clima/clima.tres` (clase `ClimaData`, `data/clima_data.gd`). Por temporada (`verano_grande`, `primeras_lluvias`, `veranillo`, `segundas_lluvias`), un peso para cada clima; cuentan en proporción. Hoy: verano grande 70/20/10 (sol/nublado/lluvia), primeras lluvias 25/30/45, veranillo 55/30/15, segundas lluvias 20/25/55. **Todos para validar con Diana** (están en `notas`, en el Inspector). Falta El Niño y La Niña.
+
+**La lluvia riega sola.** Al terminar el día Partida llama `cultivos.nuevo_dia(Clima.llueve_manana())`: si el día que amanece es de lluvia, lo sembrado crece esa noche aunque no se haya regado y la tierra amanece mojada.
+
+**Los diálogos** reciben `"clima"` (el de hoy) y `"clima_manana"` en el contexto (`Gente.contexto(id)` y `Gente.contexto_general()`), y `Dialogos.cumple()` entiende la condición `"clima_manana"`. Ojo: `revisar_dialogos.py` acepta también `"tormenta"`, pero ese clima todavía no existe en el juego, así que esas líneas no salen.
+
+**Lo que se ve:** `scenes/world/lluvia.tscn` (va en `main.tscn`, antes del HUD) pone gotas (`CPUParticles2D`) y una luz más gris con lluvia, y un poco más apagada con nublado. Solo al aire libre: no llueve en `casa_abuela.tscn`, `cueva.tscn` ni en `scenes/world/interiores/` (`Lluvia.es_al_aire_libre(ruta)`). Es temporal y está aislada para que el artista la cambie sin tocar nada más; se entera del clima por `clima_cambiado` y del mapa por `mapa_cargado`. Una escena nueva en `scenes/world/` que no sea un mapa (como esta) hay que agregarla a las listas `NO_SON_*` de `tests/test_conexiones.gd`, `tests/test_mapa_mundo.gd` y `prueba_puertas.gd`.
+
+## Radio comunitaria
+
+Hay una radio en la mesa de la casa de la finca (`casa_abuela.tscn`, `Muebles/Radio`) y otra en la cabina de la casa comunal (`interiores/casa_comunal.tscn`, `Muebles/Radio`, con `mostrar_sprite = false` porque la cabina ya se ve). La escena es `scenes/world/objetos/radio.tscn` (sprite temporal `assets/sprites/temporal/radio.png`, 16x16): con E emite `EventBus.radio_pedida` y la ventana `HUD/Radio` (`scenes/ui/radio.gd`) transmite línea por línea, letra por letra y con una pausa entre líneas. E adelanta; al final E o Esc la apagan. Mientras suena el juego está en pausa. La emisión es la misma todo el día (el azar se siembra con la fecha).
+
+La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronóstico de mañana, 2 o 3 precios, una noticia de la vereda y el cierre.
+
+**Contrato de `data/radio/radio.json`** (lo escribe el chat de personajes):
+
+```json
+{"lineas": [{"id": "...", "tipo": "saludo|pronostico|precios|noticia|cierre", "texto": "...", "cond": {...}, "peso": 1}]}
+```
+
+- Se elige como en los diálogos: se descartan las que no cumplen `cond`, gana la más específica y entre empatadas decide `peso`. Las condiciones son las de `Dialogos.cumple()` más `"clima_manana": "sol|nublado|lluvia"` (para el pronóstico). El contexto es `Gente.contexto_general()`: `temporada`, `clima`, `clima_manana`, `hora`, `dia_semana`, `banderas` (no hay `corazones` ni `lugar`).
+- Marcas en los textos: `{producto}` y `{precio}` (en las de precios), `{dia}` (número del día) y `{temporada}` ("Primeras lluvias").
+- Precios: `RadioSim.elegir_precios(items, azar)` toma de 2 a 3 productos (`ItemData.Tipo.PRODUCTO`) con su `precio_venta`, lo que paga el mercado; el precio llega como "15 Dz". Cada precio usa una línea de tipo `precios` sin repetir la frase si hay varias. No se usa `precio_compra` porque la frase no sabe si es para comprar o para vender.
+- Si el archivo no existe, está mal escrito o le falta un tipo, ese tipo dice una frase de respaldo (`RadioSim.RESPALDO`, y para el pronóstico `RESPALDO_PRONOSTICO` según el clima de mañana). Nunca falla.
+- Las pruebas cargan el JSON desde texto: `RadioSim.new().cargar_texto(texto)`.
+
 ## SaveManager: guardado
 
-Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas.
+Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas: `SaveManager.migrar(guardado)` lo lleva paso a paso a la versión de hoy antes de cargarlo.
+
+| Versión | Qué cambió | Cómo se migra |
+| --- | --- | --- |
+| 1 | la primera | |
+| 2 | los animales, en `"partida"` → `"animales"` | queda sin gallinas; si la bandera `lucero_regalada` está puesta, Lucero vuelve al corral como la regala la abuela (`SaveManager.LUCERO_REGALADA`), porque esa escena no se repite |
+| 3 | el clima, en `"clima"` (`hoy` y `manana`) | ese día hace sol y el de mañana se sortea |
 
 | Miembro | Para qué |
 | --- | --- |
@@ -196,12 +244,13 @@ Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir e
 | señales `partida_guardada`, `partida_cargada` | por si una escena tiene que redibujarse después de cargar |
 | `activo: bool` | si es `false` no guarda al dormir |
 | `ruta: String` | las pruebas usan otro archivo para no pisar el del jugador |
+| `VERSION`, `migrar(guardado) -> Dictionary` | versión de hoy (3) y la conversión de partidas viejas (estática, no cambia lo que recibe) |
 
 Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
-**Si tu sistema tiene estado que debe sobrevivir** (por ejemplo, animales): dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()`. Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
+**Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efecto da_animal y bandera corral_arreglado
 
@@ -225,4 +274,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon` y `prueba_guardado`).
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia` y `prueba_radio`).

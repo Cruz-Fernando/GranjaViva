@@ -10,7 +10,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 
 **Fase 0 · Preparación: cumplida.** Diana camina por la finca, entra a la casa de la abuela y duerme para pasar al día siguiente. Los gráficos son temporales.
 
-**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz, pasto de corte, papa y fresa; vende en el cajón de envío; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede recorrer el mundo entero del mapa de la historia: la vereda, el pueblo, el río, el nacimiento de la quebrada, el páramo, el bosque de niebla y la Cueva de los Guácharos, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. La partida se guarda sola cada mañana. Falta: la tienda, el plátano, los animales, la radio y la libreta de campo.
+**Fase 1 · MVP: en curso.** Diana ara en cualquier parte de la finca, riega y cosecha fríjol, maíz, pasto de corte, papa y fresa; vende en el cajón de envío; tala árboles, rompe piedras y arranca maleza para ganar terreno; fabrica y construye cercas, portones y caminos de piedra; y puede comprar dos terrenos vecinos. Se puede recorrer el mundo entero del mapa de la historia: la vereda, el pueblo, el río, el nacimiento de la quebrada, el páramo, el bosque de niebla y la Cueva de los Guácharos, y los 13 vecinos están en su sitio según la hora: se les habla, se les regala y la abuela, la doctora Camila y Don Aurelio tienen sus escenas. Don Aurelio compra cosechas y vende semillas y gallinas. Las gallinas ponen huevos y, después de arreglar la cerca del corral, la abuela regala a Lucero, la vaca que se ordeña. Cada día amanece con sol, nublado o lluvia según la temporada, y la lluvia riega los cultivos; la radio de la casa y la de la casa comunal dan el pronóstico de mañana, los precios y las noticias de la vereda. La partida se guarda sola cada mañana, con los animales y el clima. Falta: el plátano y la libreta de campo.
 
 ## Cómo abrirlo
 
@@ -24,7 +24,7 @@ Inspirado en el género de Stardew Valley, con mundo, personajes e historia prop
 ```
 docs/            documento de diseño, arte de concepto e ideas pendientes
 granja-viva/     proyecto de Godot
-  autoload/      servicios globales (TimeManager, WeatherManager, EventBus, SaveManager)
+  autoload/      servicios globales (EventBus, TimeManager, Partida, Gente, Clima, SaveManager)
   sim/           simulación pura: AnimalSim, Genetics, CropSim, Market
   data/          razas, cultivos y objetos como Resources (.tres)
   scenes/        mundo, jugador, animales e interfaz

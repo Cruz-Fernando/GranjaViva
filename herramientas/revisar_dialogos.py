@@ -68,7 +68,7 @@ def revisar_cond(cond, donde: str, errores: list) -> None:
         elif clave == "dia_semana":
             if valor not in DIAS:
                 errores.append(f"{donde}: día desconocido '{valor}' (minúscula y sin tilde)")
-        elif clave == "clima":
+        elif clave in ("clima", "clima_manana"):
             if valor not in CLIMAS:
                 errores.append(f"{donde}: clima desconocido '{valor}'")
         elif clave == "hora":

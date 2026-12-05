@@ -23,7 +23,7 @@ func _ready() -> void:
 	var mapas := []
 	for d in ["res://scenes/world/", "res://scenes/world/interiores/"]:
 		for f in ResourceLoader.list_directory(d):
-			if f.ends_with(".tscn") and not f in ["puerta.tscn", "campo.tscn"]:
+			if f.ends_with(".tscn") and not f in ["puerta.tscn", "campo.tscn", "lluvia.tscn"]:
 				mapas.append(d + f)
 	var conexiones := 0
 	for ruta in mapas:

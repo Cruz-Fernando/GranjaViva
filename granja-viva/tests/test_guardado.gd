@@ -91,3 +91,106 @@ func test_recolectables() -> void:
 	otro.cargar(_por_json(registro.guardar()))
 	assert_false(otro.esta_lista("res://x.tscn:Mora", 13, 3))
 	assert_true(otro.esta_lista("res://x.tscn:Mora", 15, 3))
+
+
+# --- Animales en el guardado (versión 2) ---
+
+const GUARDADO := preload("res://autoload/save_manager.gd")
+
+
+func _partida_nueva() -> Node:
+	var partida: Node = autofree(load("res://autoload/partida.gd").new())
+	partida.animales.azar.seed = 7
+	return partida
+
+
+func test_partida_guarda_y_carga_los_animales() -> void:
+	var partida := _partida_nueva()
+	partida.animales.recibir(&"gallina", {"nombre": "Pinta"})
+	partida.animales.recibir(&"gallina", {"nombre": "Copetona"})
+	partida.animales.recibir(&"vaca", GUARDADO.LUCERO_REGALADA)
+	partida.animales.gallinero.huevos = 2
+	partida.animales.gallinero.agua = 3.0
+	partida.animales.corral.leche = 5
+	partida.animales.corral.calidad = &"buena"
+	partida.animales.corral.vaca().salud = 0.75
+
+	var otra := _partida_nueva()
+	otra.cargar(_por_json(partida.guardar()))
+	var gallinas: Array = otra.animales.gallinero.gallinas
+	assert_eq(gallinas.size(), 2)
+	assert_eq(gallinas[0].nombre, "Pinta")
+	assert_eq(otra.animales.gallinero.huevos, 2)
+	assert_almost_eq(otra.animales.gallinero.agua, 3.0, 0.001)
+	var lucero: AnimalSim = otra.animales.corral.vaca()
+	assert_not_null(lucero)
+	assert_eq(lucero.nombre, "Lucero")
+	assert_eq(lucero.dias_prenez, 7)
+	assert_almost_eq(lucero.salud, 0.75, 0.001)
+	assert_eq(otra.animales.corral.leche, 5)
+	assert_eq(otra.animales.corral.calidad, &"buena")
+	var nueva: AnimalSim = otra.animales.recibir(&"gallina")
+	for animal in gallinas.slice(0, 2) + [lucero]:
+		assert_ne(nueva.id, animal.id, "después de cargar no repite ids")
+
+
+func test_cargar_partida_sin_animales_vacia_la_finca() -> void:
+	var partida := _partida_nueva()
+	partida.animales.recibir(&"gallina")
+	partida.cargar({})
+	assert_true(partida.animales.gallinero.esta_vacio())
+	assert_null(partida.animales.corral.vaca())
+
+
+func _guardado_v1(banderas := {}) -> Dictionary:
+	return {
+		"version": 1,
+		"tiempo": {"fecha": {"dia": 3, "temporada": 0, "año": 1}, "minuto": 360},
+		"partida": {"dinero": 800, "inventario": []},
+		"gente": {"relaciones": {"banderas": banderas, "gente": {}}},
+	}
+
+
+func test_migrar_v1_sin_lucero_queda_sin_animales() -> void:
+	var viejo := _guardado_v1()
+	var nuevo: Dictionary = GUARDADO.migrar(viejo)
+	assert_eq(int(nuevo["version"]), GUARDADO.VERSION)
+	assert_eq(nuevo["partida"]["animales"], {})
+	assert_eq(int(nuevo["partida"]["dinero"]), 800, "lo demás queda igual")
+	assert_false(viejo["partida"].has("animales"), "no cambia el diccionario que recibe")
+
+	var partida := _partida_nueva()
+	partida.animales.recibir(&"gallina")
+	partida.cargar(_por_json(nuevo["partida"]))
+	assert_true(partida.animales.gallinero.esta_vacio())
+	assert_null(partida.animales.corral.vaca())
+
+
+func test_migrar_v1_con_lucero_regalada_la_devuelve_al_corral() -> void:
+	var banderas := {CercaCorral.BANDERA_ARREGLADO: true, CercaCorral.BANDERA_LUCERO: true}
+	var nuevo: Dictionary = GUARDADO.migrar(_por_json(_guardado_v1(banderas)))
+	var partida := _partida_nueva()
+	partida.cargar(_por_json(nuevo["partida"]))
+	var lucero: AnimalSim = partida.animales.corral.vaca()
+	assert_not_null(lucero, "la escena de la abuela no se repite: Lucero tiene que volver")
+	assert_eq(lucero.nombre, "Lucero")
+	assert_eq(lucero.raza, &"blanco_orejinegro")
+	assert_true(lucero.esta_prenada())
+	assert_eq(lucero.edad_dias, partida.animales.raza(&"blanco_orejinegro").edad_produccion_dias)
+	assert_true(partida.animales.gallinero.esta_vacio())
+
+
+func test_migrar_v1_sin_partida_no_falla() -> void:
+	var nuevo: Dictionary = GUARDADO.migrar({"version": 1, "tiempo": {}})
+	assert_eq(nuevo["partida"]["animales"], {})
+
+
+func test_migrar_la_version_de_hoy_no_cambia_los_animales() -> void:
+	var partida := _partida_nueva()
+	partida.animales.recibir(&"gallina", {"nombre": "Pinta"})
+	var hoy := {
+		"version": GUARDADO.VERSION, "partida": _por_json(partida.guardar()),
+		"gente": {"relaciones": {"banderas": {CercaCorral.BANDERA_LUCERO: true}}},
+	}
+	var nuevo: Dictionary = GUARDADO.migrar(hoy)
+	assert_eq(nuevo["partida"]["animales"], hoy["partida"]["animales"])

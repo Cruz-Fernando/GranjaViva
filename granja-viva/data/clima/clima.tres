@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ClimaData" format=3]
+
+[ext_resource type="Script" path="res://data/clima_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+notas = "Todo es valor de juego, para validar con Diana:
+- Verano grande (seco y soleado): sol 70, nublado 20, lluvia 10.
+- Primeras lluvias (lluvias frecuentes): sol 25, nublado 30, lluvia 45.
+- Veranillo (seco corto): sol 55, nublado 30, lluvia 15.
+- Segundas lluvias (lluvias intensas): sol 20, nublado 25, lluvia 55.
+- Los pesos cuentan en proporción; no tienen que sumar 100.
+- Falta: El Niño y La Niña (un año más seco o más lluvioso)."
+probabilidades = {
+"primeras_lluvias": {
+"lluvia": 45,
+"nublado": 30,
+"sol": 25
+},
+"segundas_lluvias": {
+"lluvia": 55,
+"nublado": 25,
+"sol": 20
+},
+"veranillo": {
+"lluvia": 15,
+"nublado": 30,
+"sol": 55
+},
+"verano_grande": {
+"lluvia": 10,
+"nublado": 20,
+"sol": 70
+}
+}

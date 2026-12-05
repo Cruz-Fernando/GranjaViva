@@ -35,6 +35,17 @@ signal mision_cumplida(id: StringName)
 ## o &"vaca"; [param datos] trae lo que se sepa de él (nombre, raza, dias_prenez...).
 signal animal_llega(especie: StringName, datos: Dictionary)
 
+## Cambió el clima: al amanecer o al cargar la partida. Cada uno es "sol",
+## "nublado" o "lluvia" (ver el autoload Clima).
+signal clima_cambiado(hoy: String, manana: String)
+
+## Diana prende una radio: se abre la ventana con la transmisión del día.
+signal radio_pedida
+
+## Ya se armó el mapa nuevo (lo emite main). [param ruta] es su escena. Sirve para
+## lo que depende de dónde está Diana, como la lluvia, que no cae bajo techo.
+signal mapa_cargado(ruta: String)
+
 ## Diana lee un letrero con el mapa. [param desde] es la escena del mapa donde está
 ## el letrero, para marcar "Usted está aquí".
 signal mapa_pedido(desde: String)

@@ -2,7 +2,7 @@ extends Node
 ## Estado de la partida que no pertenece a ningún mapa: la energía de Diana,
 ## su dinero, su mochila (con la barra de abajo), la tierra, los cambios de la finca,
 ## el cajón de envío y los animales.
-## Sobrevive a los cambios de mapa y más adelante es lo que guardará el SaveManager.
+## Sobrevive a los cambios de mapa; el SaveManager la guarda cada mañana.
 
 signal ranura_cambiada(indice: int)
 signal dinero_cambiado(dinero: int)
@@ -235,6 +235,7 @@ func guardar() -> Dictionary:
 		"cultivos": cultivos.guardar(),
 		"finca": finca.guardar(),
 		"cajon": cajon.guardar(),
+		"animales": animales.guardar(),
 	}
 
 
@@ -247,6 +248,7 @@ func cargar(datos: Dictionary) -> void:
 	cultivos.cargar(datos.get("cultivos", []), cultivo)
 	finca.cargar(datos.get("finca", {}))
 	cajon.cargar(datos.get("cajon", {}))
+	animales.cargar(datos.get("animales", {}))
 	_venta_de_anoche = 0
 	elegir_ranura(int(datos.get("ranura", 0)))
 
@@ -296,8 +298,9 @@ func _archivos_tres(carpeta: String) -> Array:
 
 
 func _al_terminar_dia(_fecha: Fecha) -> void:
-	# Todavía no hay clima: nunca llueve. El WeatherManager cambiará esto.
-	cultivos.nuevo_dia(false)
+	# El clima de mañana ya se sabe (Clima cambia al amanecer, después de esto):
+	# si llueve, la lluvia de la madrugada riega y los cultivos amanecen mojados.
+	cultivos.nuevo_dia(Clima.llueve_manana())
 	animales.nuevo_dia()
 	_venta_de_anoche = vender_cajon()["total"]
 

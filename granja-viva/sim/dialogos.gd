@@ -8,7 +8,8 @@ extends RefCounted
 ##   4. no se repiten las 3 últimas que dijo ese personaje
 ##
 ## El contexto es un diccionario con lo que se sabe del momento: corazones,
-## confianza, animos, romance, temporada, clima, hora, lugar, dia_semana y banderas.
+## confianza, animos, romance, temporada, clima, clima_manana (el pronóstico, para
+## la radio), hora, lugar, dia_semana y banderas.
 
 const NO_REPETIR := 3
 
@@ -54,7 +55,7 @@ static func cumple(cond: Dictionary, ctx: Dictionary) -> bool:
 				if not ctx.get("banderas", {}).has(valor): return false
 			"sin_bandera":
 				if ctx.get("banderas", {}).has(valor): return false
-			"romance", "temporada", "clima", "lugar", "dia_semana":
+			"romance", "temporada", "clima", "clima_manana", "lugar", "dia_semana":
 				if ctx.get(clave, "") != valor: return false
 			_:
 				return false  # condición que todavía no se entiende: mejor no decirla

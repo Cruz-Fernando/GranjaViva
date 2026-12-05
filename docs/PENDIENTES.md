@@ -9,9 +9,9 @@ Formato: `- [fase sugerida] idea · fecha`
 Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 1. ~~**Tienda de Don Aurelio.**~~ Hecha: se vende lo cosechado y se compran semillas, con precio según el cariño. Queda para después lo que dice su ficha: regatear una vez al día, el fiado, los celos de negocio y el "precio de bienvenida" de la primera compra.
-2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche. **Gallinas hechas** (30/11/2026): se compran donde Aurelio, viven en el gallinero, comen del comedero (maíz o concentrado), beben del bebedero (regadera) y ponen huevos según Potencial × Nutrición × Salud × Bienestar; enferman y se curan, no mueren. Todos sus números están en `data/breeds/gallina_criolla.tres` y `data/instalaciones/gallinero.tres`, **para validar con Diana**. Falta: sumar `Partida.animales` al SaveManager (`guardar()`/`cargar()` ya están probados), Lucero (`blanco_orejinegro.tres`, el corral y la misión de la cerca; la abuela la regala preñada con `EventBus.animal_llega`).
-3. ~~**Guardado (SaveManager).**~~ Hecho: se guarda cada mañana en `user://save.json` (ver [API_SISTEMAS.md](API_SISTEMAS.md)). Cuando lleguen los animales, hay que sumarlos al guardado.
-4. **Clima y radio comunitaria.** WeatherManager con lluvia que riega sola (`CultivosSim.nuevo_dia` ya recibe `llovio`) y la radio de la casa comunal con el pronóstico y los precios.
+2. **Animales: gallinas y la vaca Lucero.** El corazón del juego (`docs/diseno.md`, "Sistema de zootecnia"): nutrición, salud y bienestar diarios en `sim/`, producción de huevos y leche. **Gallinas hechas** (30/11/2026): se compran donde Aurelio, viven en el gallinero, comen del comedero (maíz o concentrado), beben del bebedero (regadera) y ponen huevos según Potencial × Nutrición × Salud × Bienestar; enferman y se curan, no mueren. Todos sus números están en `data/breeds/gallina_criolla.tres` y `data/instalaciones/gallinero.tres`, **para validar con Diana**. **Lucero hecha**: el corral, el pesebre, el ordeño, la preñez y la misión de la cerca; la abuela la regala preñada con `EventBus.animal_llega`. **Animales en el guardado hechos** (05/12/2026): formato versión 2; las partidas viejas quedan sin gallinas y, si la abuela ya había regalado a Lucero, ella vuelve al corral. Falta lo de "Ideas" (parto de Lucero, limpieza del gallinero...).
+3. ~~**Guardado (SaveManager).**~~ Hecho: se guarda cada mañana en `user://save.json` (ver [API_SISTEMAS.md](API_SISTEMAS.md)), con los animales y el clima (formato versión 3, con migración de las partidas viejas).
+4. ~~**Clima y radio comunitaria.**~~ Hecho (05/12/2026): el autoload `Clima` elige cada amanecer sol, nublado o lluvia con las probabilidades de la temporada (`data/clima/clima.tres`, para validar con Diana); si llueve, los cultivos amanecen regados; la lluvia se ve al aire libre (temporal, `scenes/world/lluvia.tscn`). La radio está en la mesa de la casa y en la cabina de la casa comunal: saludo, pronóstico de mañana, precios, noticia y cierre, con los textos de `data/radio/radio.json` (ver [API_SISTEMAS.md](API_SISTEMAS.md)). Queda en "Ideas" lo que falta: El Niño y La Niña, las alertas de la radio y el clima en el HUD.
 5. **Plátano y libreta de campo.** El cuarto cultivo del MVP y la libreta con las fichas de los animales.
 6. **Vecinos:** ver los corazones (libreta de relaciones), encargos (`favor_pide`) y los diálogos de los otros 10 vecinos.
 7. **Tablero de la Junta** con los proyectos que abren zonas (puente colgante → bosque, reserva → páramo).
@@ -31,15 +31,15 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [ ] Plátano (perenne, 32x48, cosecha cada 7 días)
 - [ ] Regadera con capacidad que se llena en la quebrada
 - [ ] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost
-- [ ] Clima: lluvia que riega sola (CultivosSim.nuevo_dia ya recibe `llovio`)
+- [x] Clima: lluvia que riega sola, con la radio comunitaria (pronóstico y precios)
 - [ ] Temporadas por cultivo (por ahora todo crece en cualquier temporada)
 - [ ] Animación de Diana usando herramientas y sonidos
-- [x] Guardado (SaveManager): cada mañana en `user://save.json`
+- [x] Guardado (SaveManager): cada mañana en `user://save.json`, con los animales y el clima
 
 ## Para los otros chats (mapas y personajes)
 
 - La finca sale al **borde este** por `SalidaVereda`, que lleva a `res://scenes/world/vereda.tscn` al punto `Llegadas/DesdeFinca`. Para volver, la vereda necesita una puerta hacia `res://scenes/world/finca.tscn` con punto de llegada `DesdeVereda`. Mientras la vereda no exista, el camino avisa que todavía no lleva a ninguna parte.
-- **Señales y funciones de los sistemas** (reloj, dinero, mochila, cultivos, cajón de envío, guardado): ver [API_SISTEMAS.md](API_SISTEMAS.md).
+- **Señales y funciones de los sistemas** (reloj, dinero, mochila, cultivos, cajón de envío, animales, clima, radio, guardado): ver [API_SISTEMAS.md](API_SISTEMAS.md).
 - **Objetos, cultivos y recetas nuevos:** basta con crear el `.tres` en `data/items/`, `data/crops/` o `data/recetas/`; Partida los carga solos.
 - **Precios de venta:** cada `ItemData` tiene `precio_venta`.
 
@@ -53,7 +53,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 ## Ideas
 
-- [Fase 1] Guardar los animales: agregar `Partida.animales.guardar()`/`cargar()` en `SaveManager.datos()` y `aplicar()` (lo hace el chat de sistemas) · 30/11/2026
+- [x] ~~[Fase 1] Guardar los animales~~: hecho, formato versión 2 · 05/12/2026
 - [Fase 1] Para la vaca: nutrientes del pasto de corte y del fríjol en sus `.tres`, y fibra requerida en la raza · 30/11/2026
 - [Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo · 30/11/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
@@ -67,3 +67,11 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026
 - [Fase 2] Calidad de los huevos (corriente, buena, excelente) como la leche: `RazaData.calidad()` ya existe · 30/11/2026
 - [Fase 1] Ordeñar podría gastar energía y usar un balde como herramienta; hoy es gratis con E · 30/11/2026
+- [Fase 1] El clima de hoy en el HUD (un ícono junto a la fecha); hoy solo se ve la lluvia y se oye el pronóstico en la radio · 05/12/2026
+- [Fase 1] Arte de la lluvia y del sprite de la radio (temporales): `scenes/world/lluvia.tscn` y `assets/sprites/temporal/radio.png`, para el artista · 05/12/2026
+- [Fase 2] El Niño y La Niña: un año más seco o más lluvioso que la radio anuncia con una temporada de anticipación (`docs/diseno.md`). Se puede hacer cambiando los pesos de `ClimaData` por año · 05/12/2026
+- [Fase 2] Alertas en la radio: brote de parásitos en lluvias, derrumbes, aviso de El Niño; y el pronóstico de 3 días cuando Fernando ponga la antena (`docs/historia.md`) · 05/12/2026
+- [Fase 2] Efectos de la lluvia: trabajar bajo lluvia fuerte cansa más, barro, hongos y cojeras; los bebederos al aire libre se llenan solos · 05/12/2026
+- [Para decidir] Tormenta: `revisar_dialogos.py` acepta el clima "tormenta", pero el juego solo tiene sol, nublado y lluvia. ¿Se agrega como cuarto clima o se quita del revisor? · 05/12/2026
+- [Para decidir] Los precios de la radio son los `precio_venta` fijos de `data/items/`. El diseño habla de precios por oferta (Market): que cambien por temporada o por lo que se vendió · 05/12/2026
+- [Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`; si se vuelve a correr `generar_mapas.py` hay que agregarla allá (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`) · 05/12/2026
