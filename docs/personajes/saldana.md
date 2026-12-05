@@ -90,3 +90,14 @@ Solo aparece los días de visita: tres días en Veranillo y Segundas lluvias del
 - "Señorita Diana" hasta los 4 corazones; "Diana" después.
 - Cuando está incómodo, mira la tableta.
 - Al cambiar, empieza a usar palabras del pueblo y se ríe de sí mismo: "Ya digo 'ahoritica', qué peligro".
+
+## En el juego
+
+Escenas escritas en `data/dialogos/saldana.json`: `saldana_llegada` (presentación, con la bandera `altamira_llego`), `saldana_cifras`, `saldana_finca`, `saldana_vereda_natal` y `saldana_perdido`, con los corazones y la confianza de la tabla de arriba.
+
+- Dato nuevo: su mamá le decía "sumercé" y le enseñó que "el monte no se pregunta, se camina". Lleva casi cuarenta años sin caminar un monte.
+- La respuesta dura de `saldana_llegada` le baja 3 de cariño a él, pero el +2 a Efraín y a Julián no se puede poner desde su archivo (los efectos de una escena solo tocan al que habla). Queda para el código o para sus archivos.
+- `saldana_perdido` abre la misión `ingeniero_perdido`: sube solo al nacimiento a medir el caudal.
+- Sus charlas de pinos ("los números no mienten", "progreso") solo salen hasta los 3 corazones; después habla de dudas, de su hija que quiere ser veterinaria y de la libreta de Diana.
+- Banderas que ponen sus escenas: `saldana_conocido`, `saldana_cifras_vista`, `saldana_finca_vista` y `saldana_secreto_contado`.
+- Banderas de otros que lee: `altamira_llego` (la pone el acto 2), `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada` y `lucero_parida`.
