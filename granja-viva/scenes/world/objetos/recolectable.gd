@@ -69,6 +69,7 @@ func _cosechar() -> void:
 		return
 	registro.cosechar(_clave(), TimeManager.fecha.dia_total())
 	_dar_a_diana(cuantos)
+	Efectos.recoger(self, global_position + Vector2(0, -8))
 	_actualizar()
 
 

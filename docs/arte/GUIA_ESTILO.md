@@ -147,6 +147,21 @@ Reglas:
   recibir un hachazo) o saltitos de 1-3 px.
 - Sin destellos de pantalla completa ni temblor de cámara fuerte: el juego es tranquilo.
 
+Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", posicion)`,
+`Efectos.en_celda(mapa, celda, &"tipo")`, `Efectos.recoger(nodo, posicion)`). Hay:
+
+| Efecto | Cuándo | Colores |
+| --- | --- | --- |
+| `tierra` | Arar y desarar con el pico | `ARADA`, `TIERRA_OSC` |
+| `terrones` | Sembrar (y la mata da un saltito) | `ARADA` |
+| `gotas` | Regar (la mata se sacude) | `AGUA_CLA`, `ESPUMA`, `AGUA` |
+| `astillas` | Hachazo a un árbol, quitar una cerca o un portón | `MADERA_CLA`, `MADERA`, madera cortada |
+| `piedra` (`polvo` + `chispas`) | Cada golpe de pico a una piedra | `PIEDRA`, `AMARILLO`, `NARANJA` |
+| `polvo` | Quitar un camino de piedra | `PIEDRA` |
+| `hojas` | Arrancar maleza, quitar un arbusto (`arbusto` = astillas + hojas), tumbar un árbol | `HOJA`, maleza |
+| `brillo` | Cosechar, recoger un huevo o una fruta silvestre, ordeñar (con `Efectos.recoger`, que además agacha a Diana) | `AMARILLO`, blanco cálido |
+| `pasos` | Al caminar, cuando un pie toca el suelo | `TIERRA_CLA`, `TIERRA` |
+
 ## Sonido
 
 - Efectos `.wav` cortos generados por código con `herramientas/sonidos.py` (solo

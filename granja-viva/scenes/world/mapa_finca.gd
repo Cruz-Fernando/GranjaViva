@@ -80,6 +80,8 @@ func _al_pedir_accion(celda: Vector2i, accion: StringName) -> void:
 	if accion == &"interactuar":
 		if objetos.get_cell_atlas_coords(celda) == MALEZA:
 			_quitar_tile(celda, {&"fibra": 1})
+			Efectos.en_celda(self, celda, &"hojas")
+			Efectos.agachar(self)
 		return
 	var item := Partida.item_en_mano()
 	if item == null:
@@ -99,6 +101,7 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 	if golpeable:
 		if golpeable.acepta_golpe(item) and gastar_energia(item):
 			golpeable.golpear()
+			Efectos.en_celda(self, celda, &"astillas")
 		return true
 
 	var es := func(h: ItemData.Herramienta) -> bool: return item.herramienta == h
@@ -106,19 +109,23 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 	if tile == MALEZA:
 		if not es.call(ItemData.Herramienta.REGADERA):
 			_quitar_tile(celda, {&"fibra": 1})
+			Efectos.en_celda(self, celda, &"hojas")
 		return true
 	if tile == ARBUSTO:
 		if es.call(ItemData.Herramienta.HACHA) and gastar_energia(item):
 			_quitar_tile(celda, {&"lena": 1, &"fibra": 1})
+			Efectos.en_celda(self, celda, &"arbusto")
 		return true
 	if tile == ROCA:
 		if es.call(ItemData.Herramienta.PICO) and gastar_energia(item):
+			Efectos.en_celda(self, celda, &"piedra")
 			if Partida.finca.golpear(FincaSim.clave_celda(celda), GOLPES_PARA_ROCA):
 				_quitar_tile(celda, {&"piedra": 2})
 		return true
 	if _es_cerca(tile):
 		if es.call(ItemData.Herramienta.HACHA) and gastar_energia(item):
 			_quitar_tile(celda, {&"cerca": 1})
+			Efectos.en_celda(self, celda, &"astillas")
 		return true
 	if tile != Vector2i(-1, -1):
 		return true  # pared, agua u otro objeto fijo
@@ -127,11 +134,13 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 		if es.call(ItemData.Herramienta.PICO) and gastar_energia(item):
 			pisos.erase_cell(celda)
 			Partida.finca.retirar(celda)
+			Efectos.en_celda(self, celda, &"polvo")
 			_recompensa({&"camino_piedra": 1})
 		return true
 	if es.call(ItemData.Herramienta.PICO) and Partida.cultivos.esta_arada(celda):
 		if Partida.cultivos.parcela(celda).cultivo == null and gastar_energia(item):
 			Partida.cultivos.desarar(celda)
+			Efectos.en_celda(self, celda, &"tierra")
 		return true
 	return false
 

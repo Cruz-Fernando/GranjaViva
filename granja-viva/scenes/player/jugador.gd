@@ -43,6 +43,7 @@ func _ready() -> void:
 	add_to_group("jugador")
 	_mover_zona()
 	_sprite.animation_finished.connect(_al_terminar_animacion)
+	_sprite.frame_changed.connect(_al_cambiar_cuadro)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -152,6 +153,12 @@ func _jugar_accion(accion: StringName) -> void:
 	# Desde el primer cuadro aunque se repita la misma acción
 	_sprite.play(String(accion) + "_" + _lado())
 	_sprite.frame = 0
+
+
+## Al caminar, en los cuadros en que un pie toca el suelo (1 y 3), un polvito.
+func _al_cambiar_cuadro() -> void:
+	if _sprite.animation.begins_with("caminar_") and _sprite.frame % 2 == 1:
+		Efectos.en(self, &"pasos", global_position + Vector2(0, -1))
 
 
 func _al_terminar_animacion() -> void:

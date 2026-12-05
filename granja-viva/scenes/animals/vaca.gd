@@ -87,6 +87,7 @@ func ordenar() -> bool:
 		return false
 	var litros := corral.ordenar()
 	Partida.dar(objeto, litros)
+	Efectos.recoger(self, global_position + Vector2(0, -8))
 	EventBus.mensaje.emit("+%d %s. %s" % [litros, Partida.item(objeto).nombre, descripcion()])
 	return true
 
