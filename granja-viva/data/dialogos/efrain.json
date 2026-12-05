@@ -4,21 +4,178 @@
     { "id": "efrain_saludo_manana", "tipo": "saludo", "texto": "Buenos días, señorita. A esta hora ya uno debería llevar medio día trabajado.", "cond": { "hora": [5, 12] } },
     { "id": "efrain_saludo_tarde", "tipo": "saludo", "texto": "Buenas tardes. Como presidente de la Junta le pregunto: ¿cómo va esa finca?", "cond": { "hora": [12, 19] } },
     { "id": "efrain_saludo_noche", "tipo": "saludo", "texto": "Ya es tarde para andar por la vereda. Pero diga, pues.", "cond": { "hora": [19, 24] } },
-    { "id": "efrain_saludo_distante", "tipo": "saludo", "texto": "Señorita. Hablar no cuesta nada. Veremos cuánto le dura.", "cond": { "corazones_max": 1} },
-    { "id": "efrain_saludo_mija", "tipo": "saludo", "texto": "Quiubo, mija. Tarzana ya la reconoce, y esa perra no se equivoca.", "cond": { "corazones_min": 4} },
+    { "id": "efrain_saludo_distante", "tipo": "saludo", "texto": "Señorita. Hablar no cuesta nada. Veremos cuánto le dura.", "cond": { "corazones_max": 1 } },
+    { "id": "efrain_saludo_mija", "tipo": "saludo", "texto": "Quiubo, mija. Tarzana ya la reconoce, y esa perra no se equivoca.", "cond": { "corazones_min": 4 } },
+    { "id": "efrain_saludo_loma", "tipo": "saludo", "texto": "Buenos días. Aquí arriba el ganado se cuenta antes del tinto. Veintiocho, veintinueve… no me desconcentre.", "cond": { "lugar": "loma_efrain" } },
+    { "id": "efrain_saludo_tablero", "tipo": "saludo", "texto": "¿Viene a mirar el tablero o a ponerle algo? Mirar no cuenta, señorita.", "cond": { "lugar": "tablero_junta" } },
+    { "id": "efrain_saludo_tejo", "tipo": "saludo", "texto": "Viernes de tejo. Aquí no soy presidente de nada, así que no me traiga quejas.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "efrain_saludo_lluvia", "tipo": "saludo", "texto": "Entre, que ese aguacero cala hasta el hueso. La Junta se reúne igual, llueva o no llueva.", "cond": { "clima": "lluvia" } },
+    { "id": "efrain_saludo_domingo", "tipo": "saludo", "texto": "Domingo. Bajo al pueblo a misa y a pelear precios. En ese orden.", "cond": { "dia_semana": "domingo" } },
+    { "id": "efrain_saludo_molestia", "tipo": "saludo", "texto": "Señorita. Lo que se promete se cumple. Hablamos otro día.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "efrain_saludo_gratitud", "tipo": "saludo", "texto": "Cumplió. Eso en esta vereda vale más que un título. Siga, siga.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
     { "id": "efrain_charla_pala", "tipo": "charla", "texto": "Eso no se arregla hablando, se arregla con pala." },
     { "id": "efrain_charla_tablero", "tipo": "charla", "texto": "El Tablero de la Junta no es de adorno. Lo que se pone ahí es lo que la vereda necesita." },
     { "id": "efrain_charla_ganado", "tipo": "charla", "texto": "El ganado de la loma no necesita mucho: agua limpia, sal mineralizada y que nadie lo afane." },
+    { "id": "efrain_charla_veinte_anos", "tipo": "charla", "texto": "Veinte años de presidente. No porque sea bueno: porque nadie más se le mide." },
+    { "id": "efrain_charla_tarzana", "tipo": "charla", "texto": "Tarzana ya está vieja, pero todavía me avisa cuando un ternero se sale. Mejor que cualquier vecino." },
+    { "id": "efrain_charla_convite", "tipo": "charla", "texto": "Un convite es simple: cada uno trae su herramienta y sus ganas. Al final, sancocho. Así se hizo la escuela." },
     { "id": "efrain_charla_lluvias", "tipo": "charla", "texto": "Con estas lluvias se cae la cerca de alguien cada semana. Mantenga la suya parada.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3} },
-    { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4} },
-    { "id": "efrain_resentido", "tipo": "resentido", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1} },
+    { "id": "efrain_charla_verano", "tipo": "charla", "texto": "En verano grande el ganado camina más buscando agua. Rote el potrero y no lo deje pelado, que no se recupera.", "cond": { "temporada": "verano_grande" } },
+    { "id": "efrain_charla_veranillo", "tipo": "charla", "texto": "Con el veranillo se secan los charcos del potrero. Revise que a sus animales no les falte el agua.", "cond": { "temporada": "veranillo" } },
+    { "id": "efrain_charla_ensilaje", "tipo": "charla", "texto": "Ahora que hay pasto de sobra es cuando se pica y se ensila. El que no guarda ahora, llora en verano grande.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "efrain_charla_tarde", "tipo": "charla", "texto": "A esta hora reviso el tablero. Si nadie aportó, mañana toco puertas. Así es esto.", "cond": { "hora": [17, 19] } },
+    { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3 } },
+    { "id": "efrain_charla_corral", "tipo": "charla", "texto": "Ese corral viejo lo paró su abuelo Ramón con mi papá. Cerca bien templada dura más que uno.", "cond": { "bandera": "mision_cerca_corral_abierta" } },
+    { "id": "efrain_charla_lucero", "tipo": "charla", "texto": "Así que Inés le dio a Lucero. La Blanco Orejinegro es de aquí: aguanta loma, sol y garrapata. Buena vaca.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "efrain_charla_gallinas", "tipo": "charla", "texto": "Gallinas criollas, ¿cierto? Esas se defienden solas de día. De noche enciérrelas, que el zorro no perdona.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "efrain_charla_altamira", "tipo": "charla", "texto": "Los de Altamira llegaron a mi puerta con carpeta y todo. Les ofrecí tinto. Nada más les ofrecí.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4 } },
+    { "id": "efrain_charla_mateo", "tipo": "charla", "texto": "Mateo es mi ahijado. Anda con la cabeza en la ciudad. Yo ya perdí a uno así; a ese no lo pierdo.", "cond": { "corazones_min": 4 } },
+    { "id": "efrain_charla_acta", "tipo": "charla", "texto": "Usted escribe derecho. El acta de la última reunión la hice yo y ni yo la entiendo.", "cond": { "corazones_min": 6 } },
+    { "id": "efrain_charla_cansado", "tipo": "charla", "texto": "A veces me pregunto para qué sigo. Después veo a la gente llegar al convite con la pala al hombro y se me pasa.", "cond": { "corazones_min": 8 } },
+    { "id": "efrain_resentido", "tipo": "resentido", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1 } },
+
     { "id": "efrain_regalo_ama", "tipo": "regalo_ama", "texto": "Ejem. Esto sí es un regalo de verdad. Gracias, mija." },
     { "id": "efrain_regalo_gusta", "tipo": "regalo_gusta", "texto": "Esto sirve. Gracias." },
+    { "id": "efrain_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "{regalo}. Esto sí rinde en una casa. Gracias, se lo recibo." },
     { "id": "efrain_regalo_neutro", "tipo": "regalo_neutro", "texto": "Bueno. Gracias." },
     { "id": "efrain_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y yo qué hago con eso?" },
     { "id": "efrain_regalo_odia", "tipo": "regalo_odia", "texto": "¿Esto? ¿A mí? Usted sabe lo que esas cosas le hacen al agua. Lléveselo." },
-    { "id": "efrain_cumpleanos", "tipo": "cumpleanos", "texto": "¿Quién le dijo? Ejem… bueno. Gracias. Hace años nadie se acordaba." }
+    { "id": "efrain_cumpleanos", "tipo": "cumpleanos", "texto": "¿Quién le dijo? Ejem… bueno. Gracias. Hace años nadie se acordaba." },
+    { "id": "efrain_cumpleanos_amparo", "tipo": "cumpleanos", "texto": "Amparo me llamó, y ahora usted. Dos personas en un día. Ejem… el ganado está bien, ¿sabe?", "cond": { "corazones_min": 6 } },
+
+    { "id": "efrain_favor_pide_razon", "tipo": "favor_pide", "texto": "Llévele esta razón a Ruperta: reunión el sábado a las ocho. A las ocho, no a las ocho y media.", "cond": { "confianza_max": 29 } },
+    { "id": "efrain_favor_pide_sal", "tipo": "favor_pide", "texto": "Se me acabó la sal mineralizada. ¿Me trae un bulto de donde Aurelio? Se la pago, no se preocupe.", "cond": { "confianza_max": 29 } },
+    { "id": "efrain_favor_pide_cerca", "tipo": "favor_pide", "texto": "La cerca de la casa comunal se cayó por el lado del barranco. ¿Me ayuda mañana? Traiga guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "efrain_favor_pide_ganado", "tipo": "favor_pide", "texto": "Mañana voy a contar el ganado de la loma. Dos ojos ven más que uno. ¿Me acompaña temprano?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "efrain_favor_pide_bucaramanga", "tipo": "favor_pide", "texto": "Tengo que ir a Bucaramanga a ver a Amparo. ¿Me cuida el ganado tres días? Tarzana le ayuda.", "cond": { "confianza_min": 60 } },
+    { "id": "efrain_favor_gracias", "tipo": "favor_gracias", "texto": "Cumplió. No le voy a decir más, pero lo anoté." },
+    { "id": "efrain_favor_vencido", "tipo": "favor_vencido", "texto": "Le dije a la gente que usted iba a cumplir. Quedé mal yo, señorita." },
+
+    { "id": "efrain_extrana", "tipo": "extrana", "texto": "¿Dónde se había metido? Ejem… no es que la estuviera esperando. Tarzana sí." },
+    { "id": "efrain_celos_saldana", "tipo": "celos", "texto": "¿Y ahora usted es de los de Altamira? Tres días seguidos hablando con ese ingeniero." },
+    { "id": "efrain_reaccion_amable", "tipo": "reaccion_amable", "texto": "Bueno, bueno. Tampoco me endulce, que yo no soy panela." },
+    { "id": "efrain_reaccion_amable_mija", "tipo": "reaccion_amable", "texto": "Ejem. Gracias, mija. ¿Y sus vacas qué, cómo van?", "cond": { "corazones_min": 6 } },
+    { "id": "efrain_despedida", "tipo": "despedida", "texto": "Vaya, pues. Y no se le olvide lo del tablero." },
+    { "id": "efrain_despedida_dia", "tipo": "despedida", "texto": "Que le rinda el día. A mí ya se me fue la mitad." },
+    { "id": "efrain_cierre", "tipo": "cierre", "texto": "Bueno, señorita: hablar no cuesta nada, pero tampoco paga. Me voy a trabajar." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "efrain_junta",
+      "cond": { "sin_bandera": "efrain_junta_vista" },
+      "pasos": [
+        { "habla": "efrain", "texto": "Usted es la nieta de doña Inés. Efraín Rincón, presidente de la Junta de Acción Comunal. Hace veinte años." },
+        { "habla": "efrain", "texto": "Este es el Tablero de la Junta. Escuela, puente, acueducto… Lo que la vereda necesita y no tiene.", "efectos": { "bandera": "tablero_junta_abierto" } },
+        { "habla": "efrain", "texto": "Cada aporte se anota aquí. Huevos, tablas, plata o manos. Lo que cada uno pueda, pero que cumpla." },
+        { "habla": "efrain", "texto": "Muchos jóvenes vienen, se toman la foto con las cascadas y se van. A ver cuánto le dura a usted." },
+        { "opciones": [
+          { "texto": "Voy a aportar al tablero. Ya verá.", "efectos": { "carino": 2, "confianza": 3, "bandera": "efrain_junta_vista" } },
+          { "texto": "No vine de paseo, Don Efraín.", "efectos": { "carino": 1, "confianza": 5, "bandera": "efrain_junta_vista" }, "sigue": "efrain_junta_paseo" },
+          { "texto": "¿Y usted por qué sigue de presidente?", "efectos": { "carino": 3, "bandera": "efrain_junta_vista" }, "sigue": "efrain_junta_porque" }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_junta_paseo",
+      "pasos": [
+        { "habla": "efrain", "texto": "Eso dicen todos. Hablar no cuesta nada, señorita. Lo que se pone en el tablero, eso sí cuenta." }
+      ]
+    },
+    {
+      "id": "efrain_junta_porque",
+      "pasos": [
+        { "habla": "efrain", "texto": "Porque nadie más se le mide. Y porque alguien tiene que acordarse de para qué sirve una Junta." }
+      ]
+    },
+    {
+      "id": "efrain_conteo",
+      "cond": { "corazones_min": 2, "confianza_min": 20, "sin_bandera": "efrain_conteo_visto" },
+      "pasos": [
+        { "habla": "efrain", "texto": "Venga, señorita, ayúdeme a contar. Tienen que ser treinta y dos cabezas. Cuente las del lado del monte." },
+        { "habla": "diana", "texto": "Treinta y una, Don Efraín. Y hay una novilla que cojea de la pata de atrás." },
+        { "habla": "efrain", "texto": "¿Treinta y una? … Ah, la mocha está detrás del guamo. Treinta y dos. Y sí, la novilla cojea. Buen ojo." },
+        { "habla": "efrain", "texto": "Cuando empecé de presidente, en esta loma pastaba el ganado de nueve familias. Hoy quedamos cuatro." },
+        { "habla": "efrain", "texto": "Los demás vendieron o se fueron. Las cercas se caen solas cuando nadie las mira." },
+        { "opciones": [
+          { "texto": "Hay que revisarle el casco a esa novilla.", "efectos": { "carino": 3, "confianza": 5, "bandera": "efrain_conteo_visto" }, "sigue": "efrain_conteo_casco" },
+          { "texto": "¿Y usted por qué no se fue?", "efectos": { "carino": 2, "bandera": "efrain_conteo_visto" }, "sigue": "efrain_conteo_quedarse" }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_conteo_casco",
+      "pasos": [
+        { "habla": "efrain", "texto": "Eso iba a decir yo. Mañana la bajamos al corral y la miramos. Si es una piedra, se saca. Si no, se llama a la doctora." }
+      ]
+    },
+    {
+      "id": "efrain_conteo_quedarse",
+      "pasos": [
+        { "habla": "efrain", "texto": "Porque si el presidente se va, ¿quién apaga la luz? Ejem. Mire, ya se va el sol. Vamos bajando." }
+      ]
+    },
+    {
+      "id": "efrain_wilmer",
+      "cond": { "corazones_min": 5, "confianza_min": 45, "sin_bandera": "efrain_wilmer_visto" },
+      "pasos": [
+        { "habla": "efrain", "texto": "Esa foto de la pared es Wilmer, mi hijo. Ahí tenía doce años. El ternero se lo regalé yo." },
+        { "habla": "efrain", "texto": "A los dieciocho se fue a Bucaramanga. Llama en diciembre. A veces." },
+        { "habla": "efrain", "texto": "Por eso desconfío de los que llegan de afuera. Uno se encariña y después se van, igual que él." },
+        { "habla": "efrain", "texto": "Pero usted no es como los otros. Ejem. Tampoco se lo vaya a creer mucho." },
+        { "opciones": [
+          { "texto": "¿Ha pensado en llamarlo usted?", "efectos": { "carino": 4, "confianza": 5, "bandera": "efrain_wilmer_visto" }, "sigue": "efrain_wilmer_llamar" },
+          { "texto": "Yo no me voy a ir, Don Efraín.", "efectos": { "carino": 5, "confianza": 3, "bandera": "efrain_wilmer_visto" } }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_wilmer_llamar",
+      "pasos": [
+        { "habla": "efrain", "texto": "¿Yo? … El que se fue fue él. Bueno. De pronto en Navidad. Ejem. ¿Y sus vacas qué, cómo van?" }
+      ]
+    },
+    {
+      "id": "efrain_llave",
+      "cond": { "corazones_min": 6, "confianza_min": 60, "sin_bandera": "diana_secretaria_junta" },
+      "pasos": [
+        { "habla": "efrain", "texto": "Tenga. Es la copia de la llave de la casa comunal. Solo hay tres: la mía, la de Amparo y esta." },
+        { "habla": "efrain", "texto": "La Junta necesita secretaria. Alguien que escriba las actas derecho y que llegue a las reuniones." },
+        { "habla": "efrain", "texto": "Usted ha cumplido cada cosa que dijo. En veinte años no le he dado esa llave a nadie que no fuera de aquí." },
+        { "opciones": [
+          { "texto": "Acepto, Don Efraín. Con mucho orgullo.", "efectos": { "carino": 5, "confianza": 5, "bandera": "diana_secretaria_junta", "da_objeto": "llave_casa_comunal" } },
+          { "texto": "Me da miedo no hacerlo bien.", "efectos": { "carino": 4, "bandera": "diana_secretaria_junta", "da_objeto": "llave_casa_comunal" }, "sigue": "efrain_llave_miedo" }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_llave_miedo",
+      "pasos": [
+        { "habla": "efrain", "texto": "Miedo tenía yo hace veinte años. Se le quita en la tercera reunión, cuando alguien grita por un tubo." }
+      ]
+    },
+    {
+      "id": "efrain_padrino",
+      "cond": { "corazones_min": 8, "confianza_min": 60, "sin_bandera": "efrain_padrino_visto" },
+      "pasos": [
+        { "habla": "efrain", "texto": "Mija, le voy a pedir algo que no le pido a nadie. Es sobre Mateo." },
+        { "habla": "efrain", "texto": "Es mi ahijado. Lo cargué en el bautizo y el muy berraco me vomitó la camisa buena." },
+        { "habla": "efrain", "texto": "Desde que se murió el papá, yo le he hecho de papá. Y ahora anda diciendo que se va para la ciudad." },
+        { "habla": "efrain", "texto": "A mí no me oye: dice que soy un viejo terco. Y tiene razón. A usted sí la oye." },
+        { "habla": "efrain", "texto": "Usted vino de allá y escogió esto. No le pido que lo amarre. Solo que le hable." },
+        { "opciones": [
+          { "texto": "Le voy a hablar. Pero la decisión es de él.", "efectos": { "carino": 6, "confianza": 5, "bandera": "efrain_padrino_visto" } },
+          { "texto": "¿Y a Wilmer quién le habló?", "efectos": { "carino": 3, "bandera": "efrain_padrino_visto" }, "sigue": "efrain_padrino_wilmer" }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_padrino_wilmer",
+      "pasos": [
+        { "habla": "efrain", "texto": "Nadie. Ni yo. Por eso se lo pido a usted, mija. Para no cometer el mismo error dos veces." }
+      ]
+    }
+  ]
 }
