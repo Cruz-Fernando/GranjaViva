@@ -14,11 +14,13 @@ guardado, economía y clima.
 1. Lee `docs/PENDIENTES.md` ("Próximos pasos") para ubicar la funcionalidad y sus
    dependencias, y la sección "Arquitectura técnica" de `docs/diseno.md`.
 2. Revisa los autoloads que ya existen en `autoload/` (`EventBus`, `TimeManager`,
-   `Partida`, `Gente`) y su API pública antes de crear uno nuevo. Un autoload nuevo se
+   `Partida`, `Gente`, `SaveManager`) y su API pública en `docs/API_SISTEMAS.md` antes
+   de crear uno nuevo. Un autoload nuevo se
    registra en `project.godot` bajo `[autoload]`.
 
 ## Reglas
-- **Guardado:** un JSON por partida con campo de versión de formato, guardado al dormir.
+- **Guardado:** `SaveManager` escribe `user://save.json` cada mañana, con campo de versión
+  de formato. Todo sistema nuevo con estado (animales, clima...) se suma ahí.
   Nunca rompas partidas viejas: si cambias el formato, sube la versión y migra.
 - **Interfaz** en `scenes/ui/`: se comunica con el juego por señales de `EventBus` y
   por la API de los autoloads (por ejemplo `Partida.dinero`, `Partida.gastar_dinero(n)`,
