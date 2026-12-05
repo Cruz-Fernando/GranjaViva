@@ -102,6 +102,8 @@ gallinero y la manguera hasta los bebederos.
 
 ## Preguntas para el usuario
 
+**Respondidas el 05/12/2026** (ver "Preguntas abiertas" en `docs/PENDIENTES.md`): cajón al 80 %, pesca con energía, límite y precio más bajo, todos los precios propuestos, la regadera no se llena en el bebedero y Ruperta enseña la cuajada en la Fase 1.
+
 1. **Cajón frente a tienda:** recomiendo que el cajón pague el 80 % (lo recoge la chiva
    de Yeison) y Aurelio entre 90 y 110 %. Ver [economía](economia.md#3-el-cajón-de-envío-frente-a-la-tienda).
 2. **Pesca:** hoy da unos 420 Dz por hora de juego sin gastar energía. ¿Se le pone
