@@ -6,19 +6,165 @@
     { "id": "ruperta_saludo_noche", "tipo": "saludo", "texto": "¡Virgen santa, a esta hora! Entre, que afuera hace frío.", "cond": { "hora": [19, 24] } },
     { "id": "ruperta_saludo_distante", "tipo": "saludo", "texto": "Ah, la nieta de esa. Buenas.", "cond": { "corazones_max": 1} },
     { "id": "ruperta_saludo_cercana", "tipo": "saludo", "texto": "Mi niña. Le guardé un pedacito de queso, pero no le diga a esa.", "cond": { "corazones_min": 4} },
-    { "id": "ruperta_charla_queso", "tipo": "charla", "texto": "El queso campesino no tiene misterio: leche limpia, cuajo bueno y paciencia. Lo que nadie tiene ahoritica es paciencia." },
-    { "id": "ruperta_charla_ines", "tipo": "charla", "texto": "Su abuela dizque hace el mejor arequipe de Los Chorros. Dizque. Dígale que yo dije eso." },
-    { "id": "ruperta_charla_ordeno", "tipo": "charla", "texto": "Antes de ordeñar se lava la ubre y las manos. Si no, la leche se daña y la vaca se enferma." },
-    { "id": "ruperta_charla_criollas", "tipo": "charla", "texto": "Mis tres criollas dan poquita leche, pero buena. Y no se me enferman ni con el páramo encima." },
-    { "id": "ruperta_charla_gatos", "tipo": "charla", "texto": "No le haga caso a los gatos. Se las dan de bravos, pero se comen todo lo que uno les pone." },
+    { "id": "ruperta_saludo_casa_ines", "tipo": "saludo", "texto": "Aquí, aguantándome el arequipe de su abuela. Le falta punto, pero no le diga que yo dije.", "cond": { "lugar": "casa_ines" } },
+    { "id": "ruperta_saludo_misa", "tipo": "saludo", "texto": "Niña, en misa no se conversa. Después de la bendición me saluda bien saludada.", "cond": { "lugar": "iglesia" } },
+    { "id": "ruperta_saludo_plaza", "tipo": "saludo", "texto": "Esperando la chiva de Yeison, que llega tarde hasta el domingo. Ese muchacho no tiene reloj.", "cond": { "lugar": "plaza" } },
+    { "id": "ruperta_saludo_lluvia", "tipo": "saludo", "texto": "Con este aguacero las vacas no quieren salir del establo, y yo tampoco. Entre y se seca.", "cond": { "clima": "lluvia" } },
+    { "id": "ruperta_saludo_molestia", "tipo": "saludo", "texto": "Buenas. Hoy no estoy para enseñarle nada, niña.", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "ruperta_saludo_celos", "tipo": "saludo", "texto": "Ah, ¿se acordó de la vieja? Como ya tiene a esa, y a la panadera, y a los libros…", "cond": { "animo": "celos" }, "peso": 4 },
+    { "id": "ruperta_charla_queso", "tipo": "charla", "texto": "El queso campesino no tiene misterio: leche limpia, cuajo bueno y paciencia. Lo que nadie tiene ahoritica es paciencia.", "cond": { "corazones_min": 0 } },
+    { "id": "ruperta_charla_ines", "tipo": "charla", "texto": "Su abuela dizque hace el mejor arequipe de Los Chorros. Dizque. Dígale que yo dije eso.", "cond": { "corazones_min": 0 } },
+    { "id": "ruperta_charla_ordeno", "tipo": "charla", "texto": "Antes de ordeñar se lavan las manos y la ubre, y se seca bien. Si no, la leche se daña y la vaca se enferma.", "cond": { "corazones_min": 0 } },
+    { "id": "ruperta_charla_criollas", "tipo": "charla", "texto": "Mis tres criollas dan poquita leche, pero buena. Y no se me enferman ni con el páramo encima.", "cond": { "corazones_min": 0 } },
+    { "id": "ruperta_charla_gatos", "tipo": "charla", "texto": "No le haga caso a los gatos. Se las dan de bravos, pero se comen todo lo que uno les pone.", "cond": { "corazones_min": 0 } },
+    { "id": "ruperta_charla_matas", "tipo": "charla", "texto": "Estas matas las riego todos los días antes de ordeñar. Tráigame flores del monte y le enseño a pegarlas.", "cond": { "corazones_min": 0 } },
     { "id": "ruperta_charla_ramon", "tipo": "charla", "texto": "Ramón volteaba los quesos así, con una mano… Bueno, ya. ¿Usted qué hace ahí parada?", "cond": { "corazones_min": 5} },
+    { "id": "ruperta_charla_verano", "tipo": "charla", "texto": "En verano grande el pasto se seca y la leche baja. Guarde pasto de corte desde ya, niña, que después no hay.", "cond": { "temporada": "verano_grande" } },
+    { "id": "ruperta_charla_lluvias", "tipo": "charla", "texto": "Con las lluvias el corral se vuelve un barrizal. Barro en la ubre es mastitis segura. Téngame ese corral limpio.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "ruperta_charla_veranillo", "tipo": "charla", "texto": "En veranillo cumplo años. No espero nada, niña. Pero tampoco me ofendo si alguien se acuerda.", "cond": { "temporada": "veranillo" } },
+    { "id": "ruperta_charla_segundas", "tipo": "charla", "texto": "Con estas lluvias se me hinchan las rodillas. Las vacas no saben de rodillas: igual hay que ordeñar a las cinco.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "ruperta_charla_lucero_hora", "tipo": "charla", "texto": "Lucero es mansa pero delicada de ubre. Ordéñela a la misma hora todos los días, que la vaca es de costumbres.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "ruperta_charla_lucero_raza", "tipo": "charla", "texto": "La Orejinegro no es de mucha leche, niña, pero la que da es buena. Mejor poquita y limpia que mucha y sucia.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "ruperta_charla_lucero_secar", "tipo": "charla", "texto": "Cuando a Lucero le falten unos dos meses para parir, me la seca. Esa ubre tiene que descansar para el calostro.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
+    { "id": "ruperta_charla_calostro", "tipo": "charla", "texto": "Los primeros días esa leche es calostro y es de la ternera. Nada de venderla ni de hacer queso con ella.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ruperta_charla_aurora", "tipo": "charla", "texto": "Déjele un cuarto de la ubre a Aurora cuando ordeñe. Ternera bien criada es vaca buena mañana.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ruperta_charla_gallinas_ceniza", "tipo": "charla", "texto": "¿Ya tiene gallinas? Écheles ceniza y tierra seca en un rincón para que se bañen. Así se espantan el piojillo.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "ruperta_charla_gallinas_cascara", "tipo": "charla", "texto": "La cáscara de huevo no la bote: tuéstela, muélala y désela a las gallinas. Así ponen huevo de cáscara dura.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "ruperta_charla_mision_queso", "tipo": "charla", "texto": "¿Y mi leche de tres días? No me venga con dos. Tres, niña. Tres seguidos.", "cond": { "bandera": "mision_queso_ruperta_abierta" } },
+    { "id": "ruperta_charla_arequipe", "tipo": "charla", "texto": "¿Ya practicó el arequipe? Revuelva sin parar, que si se pega en la paila, todo sabe a quemado.", "cond": { "bandera": "receta_arequipe_ruperta" } },
+    { "id": "ruperta_charla_secreto", "tipo": "charla", "texto": "Lo que le conté de Ramón queda entre usted, yo y la Virgen. Y la Virgen no habla, niña.", "cond": { "bandera": "ruperta_secreto_contado" } },
+    { "id": "ruperta_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Ay, niña, no me endulce tanto que me sube el azúcar. …Gracias." },
+    { "id": "ruperta_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ve, al menos usted salió educada. Eso no lo sacó de esa, lo sacó de Ramón." },
+    { "id": "ruperta_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Hmm. Bueno. Por eso le guardo el queso, ¿sabe?" },
+    { "id": "ruperta_despedida_1", "tipo": "despedida", "texto": "Vaya, niña, y no se me demore con el ordeño. La vaca no espera." },
+    { "id": "ruperta_despedida_2", "tipo": "despedida", "texto": "Váyase con Dios. Y salúdeme a esa… bueno, no la salude. Bueno, sí." },
+    { "id": "ruperta_cierre", "tipo": "cierre", "texto": "Ya, niña, mucha conversa. Los quesos no se voltean solos. Otro día seguimos." },
     { "id": "ruperta_resentido", "tipo": "resentido", "texto": "No, niña. Hoy no estoy para visitas.", "cond": { "corazones_max": -1} },
+    { "id": "ruperta_extrana", "tipo": "extrana", "texto": "¡Ajá! Ya pensaba que se había olvidado de la vieja. Una semana, niña. Una semana." },
+    { "id": "ruperta_celos", "tipo": "celos", "texto": "¿Y ahora le enseña la panadera? Ah, bueno. Yo qué voy a saber, si solo llevo sesenta años en esto." },
+    { "id": "ruperta_favor_pide_quesos", "tipo": "favor_pide", "texto": "Niña, ayúdeme a voltear los quesos, que con estas manos ya no puedo como antes.", "cond": { "confianza_max": 59 } },
+    { "id": "ruperta_favor_pide_queso_ines", "tipo": "favor_pide", "texto": "Llévele este queso a esa. Y no le diga que es mío: dígale que lo compró. ¿Me oyó?", "cond": { "confianza_max": 59 } },
+    { "id": "ruperta_favor_pide_ordeno", "tipo": "favor_pide", "texto": "Mañana no me puedo levantar, niña. ¿Me ordeña las criollas a las cinco? Usted ya sabe cómo.", "cond": { "confianza_min": 60 } },
+    { "id": "ruperta_favor_gracias", "tipo": "favor_gracias", "texto": "Bien hecho. Así se hace, niña. No le digo más porque se me crece." },
     { "id": "ruperta_regalo_ama", "tipo": "regalo_ama", "texto": "¡Virgen santa! Esto sí lo sabe escoger. Ni esa me trae cosas así." },
+    { "id": "ruperta_regalo_ama_2", "tipo": "regalo_ama", "texto": "Niña… esto vale más que cualquier visita. Gracias. Y no me mire así, que no estoy llorando." },
     { "id": "ruperta_regalo_gusta", "tipo": "regalo_gusta", "texto": "Ve, qué bien. Gracias, niña." },
     { "id": "ruperta_regalo_neutro", "tipo": "regalo_neutro", "texto": "Póngalo ahí en la mesa. Gracias." },
     { "id": "ruperta_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto pa' qué? Bueno, se lo doy a los gatos." },
     { "id": "ruperta_regalo_odia", "tipo": "regalo_odia", "texto": "¡No me traiga esas cosas a la casa! Lléveselo ahoritica." },
     { "id": "ruperta_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Ni esa se acordó este año. Venga, niña, que hay arequipe… del mío." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "ruperta_visita",
+      "cond": { "bandera": "prologo_visto", "sin_bandera": "ruperta_conocida" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "Usted es la nieta de Inés. Tiene los mismos ojos de entrometida." },
+        { "habla": "ruperta", "texto": "Ruperta Gélvez. Tres vacas criollas y el mejor queso de Los Chorros. Lo del arequipe es discutible. Dígale a esa." },
+        { "habla": "diana", "texto": "Mi abuela me habla mucho de usted, doña Ruperta." },
+        { "habla": "ruperta", "texto": "¿Bien o mal? No me diga, que me lo imagino. Cincuenta años peleando y todavía no me gana en nada." },
+        { "opciones": [
+          { "texto": "Dice que usted es su mejor amiga.", "efectos": { "carino": 3, "bandera": "ruperta_conocida" }, "sigue": "ruperta_visita_amiga" },
+          { "texto": "¿Me enseña a hacer queso?", "efectos": { "carino": 2, "confianza": 3, "bandera": "ruperta_conocida" }, "sigue": "ruperta_visita_alumna" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_visita_amiga",
+      "pasos": [
+        { "habla": "ruperta", "texto": "¿Eso dijo esa? …Bueno. Ella también es la mía. Pero si se lo cuenta, lo niego ahoritica." }
+      ]
+    },
+    {
+      "id": "ruperta_visita_alumna",
+      "pasos": [
+        { "habla": "ruperta", "texto": "Ve, la entrometida quiere aprender. Primero tráigame leche buena, niña. Con leche mala no hay maestra que valga." }
+      ]
+    },
+    {
+      "id": "ruperta_lucero",
+      "cond": { "corazones_min": 3, "bandera": "lucero_regalada", "sin_bandera": "ruperta_lucero_vista" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "Niña, ¿cómo me tiene a Lucero? Esa vaca pasó un buen tiempo en mi potrero. La conozco más que su abuela." },
+        { "habla": "ruperta", "texto": "Le voy a decir cómo se ordeña, porque esa leche me la va a querer vender a mí, y yo no recibo porquerías." },
+        { "habla": "ruperta", "texto": "Manos limpias, y los pezones lavados y bien secos, cada uno con su trapo. Ubre mojada es leche sucia." },
+        { "habla": "ruperta", "texto": "Los primeros chorros de cada pezón van a un tarrito oscuro. Si salen grumos o aguados, esa ubre tiene mastitis." },
+        { "habla": "ruperta", "texto": "Al terminar, sellador en cada pezón, que el huequito queda abierto un rato y por ahí se mete el mal." },
+        { "habla": "ruperta", "texto": "La leche se cuela, se tapa y se enfría ligerito. La que se queda al sol en el balde ya no sirve ni pa' los gatos." },
+        { "opciones": [
+          { "texto": "Gracias, doña Ruperta. Así lo voy a hacer.", "efectos": { "carino": 4, "confianza": 3, "bandera": "ruperta_lucero_vista" } },
+          { "texto": "Eso mismo me enseñaron en la universidad.", "efectos": { "carino": 1, "confianza": 5, "bandera": "ruperta_lucero_vista" }, "sigue": "ruperta_lucero_universidad" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_lucero_universidad",
+      "pasos": [
+        { "habla": "ruperta", "texto": "¿Ah, sí? Pues la universidad lo aprendió de nosotras. Dígales a sus profesores que Ruperta les manda saludes." }
+      ]
+    },
+    {
+      "id": "ruperta_queso",
+      "cond": { "corazones_min": 4, "confianza_min": 45, "sin_bandera": "mision_queso_ruperta_abierta" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "Niña, venga para acá. Le voy a enseñar el queso campesino, pero con una condición." },
+        { "habla": "ruperta", "texto": "Usted me trae leche de calidad excelente tres días seguidos. No dos, no la de ayer recalentada. Tres." },
+        { "habla": "ruperta", "texto": "Leche limpia, de vaca sana y bien comida. Si la vaca come pasto bueno, la leche sale con cuerpo y el queso rinde." },
+        { "habla": "ruperta", "texto": "Y leche de vaca que esté con remedio no me la traiga. Esa no se vende hasta que pase el tiempo que diga la doctora." },
+        { "opciones": [
+          { "texto": "Trato hecho, doña Ruperta.", "efectos": { "carino": 3, "confianza": 3, "abre_mision": "queso_ruperta" } },
+          { "texto": "¿Y si mi leche no le sirve?", "efectos": { "carino": 2, "abre_mision": "queso_ruperta" }, "sigue": "ruperta_queso_miedo" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_queso_miedo",
+      "pasos": [
+        { "habla": "ruperta", "texto": "Entonces la mejoramos entre las dos. Para eso estoy viva todavía, niña. No me haga gastar saliva." }
+      ]
+    },
+    {
+      "id": "ruperta_arequipe",
+      "cond": { "corazones_min": 6, "confianza_min": 55, "sin_bandera": "receta_arequipe_ruperta" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "Hoy le enseño el arequipe. Pero antes, júreme por su abuelo que no le dice a esa ni una palabra." },
+        { "habla": "diana", "texto": "Se lo juro, doña Ruperta." },
+        { "habla": "ruperta", "texto": "Leche entera, azúcar y una pizca de bicarbonato para que no se corte. Eso lo sabe todo el mundo." },
+        { "habla": "ruperta", "texto": "El secreto es otro: paila de cobre, una astilla de canela y revolver despacio, siempre para el mismo lado." },
+        { "habla": "ruperta", "texto": "Está en su punto cuando la cuchara abre camino y se le ve el fondo a la paila. Ni un minuto más." },
+        { "habla": "ruperta", "texto": "Su abuela lo bate con afán. Por eso el de ella sale con grumitos. Eso no se lo diga… bueno, sí dígaselo." },
+        { "opciones": [
+          { "texto": "Ni una palabra. Lo prometo.", "efectos": { "carino": 5, "confianza": 5, "bandera": "receta_arequipe_ruperta" } },
+          { "texto": "¿Y por qué tanto pique con mi abuela?", "efectos": { "carino": 3, "bandera": "receta_arequipe_ruperta" }, "sigue": "ruperta_arequipe_pique" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_arequipe_pique",
+      "pasos": [
+        { "habla": "ruperta", "texto": "Cosas viejas, niña. De cuando éramos muchachas. Revuelva y no pregunte, que se le pega." }
+      ]
+    },
+    {
+      "id": "ruperta_ramon",
+      "cond": { "corazones_min": 8, "confianza_min": 65, "sin_bandera": "ruperta_secreto_contado" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "Siéntese, niña. Hoy no vamos a voltear quesos." },
+        { "habla": "ruperta", "texto": "Antes de que su abuelo Ramón se casara con esa… con Inés, fue novio mío. Yo tenía diecisiete años." },
+        { "habla": "ruperta", "texto": "Me traía flores del monte y volteaba los quesos con una mano. Un día bajó a la fiesta y bailó con Inés. Hasta ahí." },
+        { "habla": "ruperta", "texto": "Por eso empezó lo del arequipe. Ella se ganó a Ramón y yo me propuse ganarle en algo. Cincuenta años y seguimos." },
+        { "habla": "ruperta", "texto": "Inés no sabe que yo sé que ella sabe. ¿Me entiende? Mejor ni me entienda. Y no le cuente a nadie." },
+        { "opciones": [
+          { "texto": "Eso se queda conmigo, doña Ruperta.", "efectos": { "carino": 6, "confianza": 8, "bandera": "ruperta_secreto_contado" } },
+          { "texto": "¿Todavía lo quiere?", "efectos": { "carino": 4, "confianza": 6, "bandera": "ruperta_secreto_contado" }, "sigue": "ruperta_ramon_quiere" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_ramon_quiere",
+      "pasos": [
+        { "habla": "ruperta", "texto": "¡Virgen santa, qué pregunta! …Los quiero a los dos, niña. A él por lo que fue y a esa por lo que es. Ya, váyase." }
+      ]
+    }
+  ]
 }
