@@ -1,18 +1,35 @@
 class_name Vaca
 extends CharacterBody2D
-## La vaca del corral (Lucero). Camina despacio, se queda quieta y pasta dentro de
-## su [member zona]. Con E al lado: si tiene leche, Diana la ordeña (una vez al
+## La vaca del corral (Lucero). Camina despacio, se queda quieta, pasta dentro de
+## su [member zona], va a comer al pesebre cuando tiene pasto y se echa a
+## descansar (siempre de noche). Mueve la cola para espantar las moscas. Con E al lado: si tiene leche, Diana la ordeña (una vez al
 ## día) y la leche va a la mochila; si no, dice cómo está (síntomas, no barras)
 ## y cuánto le falta para el parto.
 ##
 ## No guarda nada: su ficha es un AnimalSim de Partida.animales.corral.
 ## La crea y la quita el corral (corral_animales.gd).
 
-enum Estado { QUIETA, CAMINA, PASTA }
+enum Estado { QUIETA, CAMINA, PASTA, AL_PESEBRE, COME_PESEBRE, ECHADA }
 
 const VELOCIDAD := 8.0
 ## Cuadros por segundo al caminar.
-const PASOS_POR_SEGUNDO := 3.0
+const PASOS_POR_SEGUNDO := 5.0
+## Columnas de vaca.png (ver POSES_VACA en arte_temporal.py). Cada par es
+## (normal, con la cola al lado o mascando): se alterna para que se vea viva.
+const CAMINAR: Array[int] = [1, 0, 3, 0]
+const QUIETA := [0, 4]
+const PASTA := [2, 5]
+const ECHADA := [6, 7]
+const PESEBRE := [8, 9]
+## Cuánto dura el cuadro "vivo" (cola o bocado) y cada cuánto vuelve, en segundos.
+const DURA_GESTO := 0.35
+const ENTRE_GESTOS := Vector2(1.2, 3.5)
+## A esta hora se echa hasta el amanecer.
+const HORA_DE_ECHARSE := 19 * 60
+## Dónde se para a comer, respecto al pesebre: a su derecha, con la cabeza adentro.
+const FRENTE_PESEBRE := Vector2(26, 12)
+## Cada cuánto muge sola, en segundos (entre uno y otro valor).
+const MUGIDO_CADA := Vector2(30.0, 80.0)
 
 ## Id de su ficha (AnimalSim.id).
 var id: String = ""
@@ -24,6 +41,9 @@ var _tiempo_estado := 0.0
 var _tiempo_cuadro := 0.0
 var _destino := Vector2.ZERO
 var _jugador: Jugador = null
+var _gesto := 0.0
+## Segundos para el próximo mugido suelto (solo de día).
+var _mugido := 0.0
 var _azar := RandomNumberGenerator.new()
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -38,6 +58,7 @@ func _ready() -> void:
 	_alcance.body_entered.connect(_al_entrar_cuerpo)
 	_alcance.body_exited.connect(_al_salir_cuerpo)
 	_cambiar_estado(Estado.QUIETA)
+	_mugido = _azar.randf_range(10.0, MUGIDO_CADA.y)
 	actualizar()
 
 
@@ -87,6 +108,7 @@ func ordenar() -> bool:
 		return false
 	var litros := corral.ordenar()
 	Partida.dar(objeto, litros)
+	Efectos.recoger(self, global_position + Vector2(0, -8))
 	EventBus.mensaje.emit("+%d %s. %s" % [litros, Partida.item(objeto).nombre, descripcion()])
 	return true
 
@@ -97,6 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not Cercania.es_el_mas_cercano(self, _jugador):
 		return
 	get_viewport().set_input_as_handled()
+	Sonido.tocar_en(&"mugido", global_position)
 	if not ordenar() and not Partida.animales.corral.hay_leche():
 		EventBus.mensaje.emit(descripcion())
 
@@ -104,27 +127,83 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_tiempo_estado -= delta
 	_tiempo_cuadro += delta
+	_gesto -= delta
+	if _gesto < -DURA_GESTO:
+		_gesto = _azar.randf_range(ENTRE_GESTOS.x, ENTRE_GESTOS.y)
+	var de_noche := TimeManager.minuto_del_dia >= HORA_DE_ECHARSE
+	_mugido -= delta
+	if _mugido <= 0.0:
+		if not de_noche:
+			Sonido.tocar_en(&"mugido", global_position)
+		_mugido = _azar.randf_range(MUGIDO_CADA.x, MUGIDO_CADA.y)
+	if de_noche and _estado != Estado.ECHADA:
+		_cambiar_estado(Estado.ECHADA)
 	match _estado:
-		Estado.CAMINA:
+		Estado.CAMINA, Estado.AL_PESEBRE:
 			var hacia := _destino - global_position
 			if hacia.length() < 1.5 or _tiempo_estado <= 0.0:
-				_cambiar_estado(Estado.PASTA if _azar.randf() < 0.6 else Estado.QUIETA)
+				if _estado == Estado.AL_PESEBRE:
+					# Si algo la atajó en el camino, no come en el aire
+					_cambiar_estado(Estado.COME_PESEBRE if hacia.length() < 4.0 else Estado.QUIETA)
+				else:
+					_cambiar_estado(Estado.PASTA if _azar.randf() < 0.6 else Estado.QUIETA)
 			else:
 				velocity = hacia.normalized() * VELOCIDAD
 				move_and_slide()
 				_sprite.flip_h = hacia.x < 0
-				_sprite.frame = int(_tiempo_cuadro * PASOS_POR_SEGUNDO) % 2
+				_sprite.frame = CAMINAR[int(_tiempo_cuadro * PASOS_POR_SEGUNDO) % CAMINAR.size()]
 		Estado.PASTA:
-			_sprite.frame = 2
+			_sprite.frame = _con_gesto(PASTA)
 			if _tiempo_estado <= 0.0:
 				_cambiar_estado(Estado.QUIETA if _azar.randf() < 0.5 else Estado.CAMINA)
+		Estado.COME_PESEBRE:
+			_sprite.flip_h = true  # el pesebre le queda a la izquierda
+			_sprite.frame = _con_gesto(PESEBRE)
+			if _tiempo_estado <= 0.0 or not _hay_pasto_en_pesebre():
+				_cambiar_estado(Estado.QUIETA)
+		Estado.ECHADA:
+			_sprite.frame = _con_gesto(ECHADA)
+			if _tiempo_estado <= 0.0 and not de_noche:
+				_cambiar_estado(Estado.QUIETA)
 		Estado.QUIETA:
-			_sprite.frame = 0
+			_sprite.frame = _con_gesto(QUIETA)
 			if _tiempo_estado <= 0.0:
-				_cambiar_estado(Estado.CAMINA if _azar.randf() < 0.6 else Estado.PASTA)
-	# Que nunca se salga del corral, aunque la empujen.
-	if zona.has_area():
-		global_position = global_position.clamp(zona.position, zona.end)
+				_cambiar_estado(_siguiente_despues_de_quieta())
+	# Que nunca se salga del corral, aunque la empujen (el frente del pesebre
+	# queda un poco fuera de la zona: solo llega hasta ahí para comer).
+	var limite := zona
+	if _estado in [Estado.AL_PESEBRE, Estado.COME_PESEBRE]:
+		limite = zona.expand(_punto_pesebre())
+	if limite.has_area():
+		global_position = global_position.clamp(limite.position, limite.end)
+
+
+## Un cuadro del par, el segundo solo mientras dura el gesto (cola o bocado).
+func _con_gesto(par: Array) -> int:
+	return par[1] if _gesto < 0.0 else par[0]
+
+
+func _siguiente_despues_de_quieta() -> Estado:
+	if _hay_pasto_en_pesebre() and _azar.randf() < 0.4:
+		return Estado.AL_PESEBRE
+	var azar := _azar.randf()
+	if azar < 0.15:
+		return Estado.ECHADA
+	return Estado.CAMINA if azar < 0.65 else Estado.PASTA
+
+
+## Solo mira si el pesebre tiene algo (lo guarda Partida): no lo cambia.
+func _hay_pasto_en_pesebre() -> bool:
+	return _pesebre() != null and Partida.animales.corral.alimento > 0.0
+
+
+func _pesebre() -> Node2D:
+	return get_parent().get_node_or_null("Pesebre") as Node2D if get_parent() else null
+
+
+func _punto_pesebre() -> Vector2:
+	var pesebre := _pesebre()
+	return pesebre.global_position + FRENTE_PESEBRE if pesebre else global_position
 
 
 func _cambiar_estado(estado: Estado) -> void:
@@ -138,6 +217,13 @@ func _cambiar_estado(estado: Estado) -> void:
 			_tiempo_estado = _azar.randf_range(3.0, 6.0)
 		Estado.QUIETA:
 			_tiempo_estado = _azar.randf_range(2.0, 5.0)
+		Estado.AL_PESEBRE:
+			_destino = _punto_pesebre()
+			_tiempo_estado = global_position.distance_to(_destino) / VELOCIDAD + 3.0
+		Estado.COME_PESEBRE:
+			_tiempo_estado = _azar.randf_range(4.0, 8.0)
+		Estado.ECHADA:
+			_tiempo_estado = _azar.randf_range(6.0, 12.0)
 
 
 func _punto_en_zona() -> Vector2:

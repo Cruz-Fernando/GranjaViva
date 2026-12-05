@@ -42,12 +42,14 @@ func abrir(tendero: StringName) -> void:
 	_retrato.texture = recorte if recorte.atlas else null
 	_dice.text = Gente.decir(tendero, "tienda")
 	show()
+	Sonido.tocar(&"mochila_abrir")
 	get_tree().paused = true
 	_actualizar()
 
 
 func cerrar() -> void:
 	hide()
+	Sonido.tocar(&"mochila_cerrar")
 	get_tree().paused = false
 
 

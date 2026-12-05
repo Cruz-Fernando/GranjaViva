@@ -15,7 +15,7 @@ script = ExtResource("1_vaca")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_hoja")
-hframes = 3
+hframes = 10
 offset = Vector2(0, -15)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

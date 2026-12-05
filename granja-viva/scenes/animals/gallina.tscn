@@ -15,7 +15,7 @@ script = ExtResource("1_gallina")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_hoja")
-hframes = 3
+hframes = 6
 vframes = 3
 offset = Vector2(0, -8)
 

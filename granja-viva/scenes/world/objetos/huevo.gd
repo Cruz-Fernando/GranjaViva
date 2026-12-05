@@ -44,6 +44,7 @@ func recoger() -> bool:
 		return false
 	Partida.dar(&"huevo")
 	EventBus.mensaje.emit("+1 %s" % Partida.item(&"huevo").nombre)
+	Efectos.recoger(self, global_position + Vector2(0, -6))
 	queue_free()
 	return true
 

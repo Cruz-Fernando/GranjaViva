@@ -44,6 +44,7 @@ func intentar_cosechar(celda: Vector2i) -> bool:
 		return true
 	var cultivo := Partida.cultivos.cosechar(celda)
 	Partida.dar(cultivo.producto, cultivo.cantidad_cosecha)
+	Efectos.recoger(self, to_global(Vector2(celda * TAMANO_TILE) + Vector2(8, 6)))
 	EventBus.mensaje.emit("+%d %s" % [cultivo.cantidad_cosecha, Partida.item(cultivo.producto).nombre])
 	return true
 
@@ -57,16 +58,35 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 			match item.herramienta:
 				ItemData.Herramienta.AZADON:
 					if _mapa.casilla_libre(celda) and _mapa.gastar_energia(item):
-						return tierra.arar(celda)
+						return _con_jugo(tierra.arar(celda), celda, &"tierra")
 				ItemData.Herramienta.REGADERA:
 					if parcela and not parcela.mojada and _mapa.gastar_energia(item):
-						return tierra.regar(celda)
+						return _con_jugo(tierra.regar(celda), celda, &"gotas")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:
 				if Partida.inventario.quitar(item.id):
-					return tierra.sembrar(celda, item.cultivo)
+					return _con_jugo(tierra.sembrar(celda, item.cultivo), celda, &"terrones")
 				EventBus.mensaje.emit("Ya no quedan %s." % item.nombre.to_lower())
 	return false
+
+
+## Si se hizo algo, suelta las partículas en la casilla (solo adorno).
+func _con_jugo(hecho: bool, celda: Vector2i, efecto: StringName) -> bool:
+	if hecho:
+		Efectos.en_celda(self, celda, efecto)
+		_saltito(celda)
+	return hecho
+
+
+## La mata recién sembrada o regada se encoge y se estira un instante.
+func _saltito(celda: Vector2i) -> void:
+	var sprite: Sprite2D = _plantas.get(celda)
+	if sprite == null:
+		return
+	sprite.scale = Vector2(1.15, 0.75)
+	var tween := sprite.create_tween()
+	tween.tween_property(sprite, "scale", Vector2(0.92, 1.1), 0.08)
+	tween.tween_property(sprite, "scale", Vector2.ONE, 0.1)
 
 
 func _dibujar_celda(celda: Vector2i) -> void:

@@ -23,6 +23,7 @@ Partida="*res://autoload/partida.gd"
 Gente="*res://autoload/gente.gd"
 Clima="*res://autoload/clima.gd"
 SaveManager="*res://autoload/save_manager.gd"
+Sonido="*res://autoload/sonido.gd"
 
 [display]
 

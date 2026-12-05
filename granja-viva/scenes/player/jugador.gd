@@ -14,11 +14,26 @@ const GRUPO_INTERACTUABLE := &"interactuable"
 const ALCANCE_ZONA := 12.0
 ## Los pies quedan un poco por encima del origen (igual que la colisión).
 const PIES := Vector2(0, -4)
+## Lo que dura el golpe con una herramienta (4 cuadros a 16 por segundo). Mientras
+## tanto Diana no camina; agacharse no la frena: si camina, se levanta.
+const PAUSA_GOLPE := 0.25
+## Animación de trabajo según la herramienta en la mano.
+const ACCION_HERRAMIENTA := {
+	ItemData.Herramienta.AZADON: &"azadon",
+	ItemData.Herramienta.HACHA: &"hacha",
+	ItemData.Herramienta.PICO: &"pico",
+	ItemData.Herramienta.REGADERA: &"regar",
+}
 
 @export var velocidad: float = 80.0  # píxeles por segundo
 
 ## Hacia dónde mira Diana. Se guarda para que al quedarse quieta siga mirando ahí.
 var mirando := Vector2.DOWN
+
+## La animación de trabajo que se está viendo ("" si camina o está quieta).
+var _accion: StringName = &""
+## Segundos que le faltan al golpe para soltar a Diana.
+var _frenada := 0.0
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _zona: Area2D = $ZonaInteraccion
@@ -27,14 +42,21 @@ var mirando := Vector2.DOWN
 func _ready() -> void:
 	add_to_group("jugador")
 	_mover_zona()
+	_sprite.animation_finished.connect(_al_terminar_animacion)
+	_sprite.frame_changed.connect(_al_cambiar_cuadro)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("usar_herramienta"):
 		get_viewport().set_input_as_handled()
 		var celda := celda_objetivo()
+		var item := Partida.item_en_mano()
+		_accion = &""
 		herramienta_usada.emit(celda)
 		EventBus.accion_en_celda.emit(celda, &"usar")
+		# Si al usarla se cosechó algo, ya se está agachando: eso se ve primero.
+		if _accion == &"":
+			_animar_herramienta(item)
 	elif event.is_action_pressed("interactuar"):
 		var objetivo := objetivo_de_frente()
 		if objetivo:
@@ -70,30 +92,83 @@ func objetivo_de_frente() -> Node2D:
 	return mejor
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var direccion := Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
+	if _frenada > 0.0:
+		_frenada -= delta
+		direccion = Vector2.ZERO
 	velocity = direccion * velocidad
 	move_and_slide()
 	_animar(direccion)
 
 
+## Se agacha un momento, como al sembrar o al recoger algo del suelo. Lo llaman
+## quienes dan algo a la mano (cosecha, huevo...) con call_group("jugador", ...).
+func agacharse() -> void:
+	_jugar_accion(&"agacharse")
+
+
 ## Elige la animación según hacia dónde camina. Solo hay dibujos de abajo,
-## arriba y lado; para la izquierda se voltea el de lado.
+## arriba y lado; para la izquierda se voltea el de lado. Si está trabajando,
+## deja terminar la animación salvo que eche a caminar.
 func _animar(direccion: Vector2) -> void:
 	if direccion != Vector2.ZERO:
 		mirando = direccion
 		_mover_zona()
+	if _accion != &"":
+		if direccion == Vector2.ZERO:
+			return
+		_accion = &""
 
-	var lado := "abajo"
-	if absf(mirando.x) > absf(mirando.y):
-		lado = "lado"
-	elif mirando.y < 0:
-		lado = "arriba"
-
-	_sprite.flip_h = lado == "lado" and mirando.x < 0
-	var animacion := ("caminar_" if direccion != Vector2.ZERO else "quieta_") + lado
+	_sprite.flip_h = _lado() == "lado" and mirando.x < 0
+	var animacion := ("caminar_" if direccion != Vector2.ZERO else "quieta_") + _lado()
 	if _sprite.animation != animacion:
 		_sprite.play(animacion)
+
+
+## "abajo", "arriba" o "lado", según hacia dónde mira.
+func _lado() -> String:
+	if absf(mirando.x) > absf(mirando.y):
+		return "lado"
+	return "arriba" if mirando.y < 0 else "abajo"
+
+
+## La animación de usar lo que tiene en la mano: golpe, regar o agacharse a
+## sembrar o a construir. Con un producto o la mano vacía no hace nada.
+func _animar_herramienta(item: ItemData) -> void:
+	if item == null:
+		return
+	match item.tipo:
+		ItemData.Tipo.HERRAMIENTA:
+			if ACCION_HERRAMIENTA.has(item.herramienta):
+				_jugar_accion(ACCION_HERRAMIENTA[item.herramienta])
+				Sonido.tocar(ACCION_HERRAMIENTA[item.herramienta])
+		ItemData.Tipo.SEMILLA, ItemData.Tipo.COLOCABLE:
+			_jugar_accion(&"agacharse")
+			Sonido.tocar(&"sembrar")
+
+
+func _jugar_accion(accion: StringName) -> void:
+	_accion = accion
+	_frenada = 0.0 if accion == &"agacharse" else PAUSA_GOLPE
+	_sprite.flip_h = _lado() == "lado" and mirando.x < 0
+	# Desde el primer cuadro aunque se repita la misma acción
+	_sprite.play(String(accion) + "_" + _lado())
+	_sprite.frame = 0
+
+
+## Al caminar, en los cuadros en que un pie toca el suelo (1 y 3), un polvito y el paso.
+func _al_cambiar_cuadro() -> void:
+	if _sprite.animation.begins_with("caminar_") and _sprite.frame % 2 == 1:
+		Efectos.en(self, &"pasos", global_position + Vector2(0, -1))
+		Sonido.tocar(&"pasos")
+
+
+func _al_terminar_animacion() -> void:
+	if _accion != &"":
+		_accion = &""
+		_frenada = 0.0
+		_animar(Vector2.ZERO)
 
 
 ## La zona de interacción va siempre delante de los pies, hacia donde mira.

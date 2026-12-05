@@ -1,7 +1,7 @@
 extends SceneTree
 ## Arma en Godot los recursos del arte temporal:
 ##   - el TileSet de la finca, con colisiones y terrains (autotile) para el agua y el camino
-##   - las animaciones de Diana (SpriteFrames)
+##   - las animaciones de Diana (SpriteFrames): caminar, quieta (respira) y trabajar
 ##
 ## Uso, después de generar las imágenes con arte_temporal.py:
 ##   cd granja-viva
@@ -10,6 +10,12 @@ extends SceneTree
 
 const TILESET := "res://assets/tiles/temporal/finca_temporal.tres"
 const DIANA := "res://assets/sprites/temporal/diana_frames.tres"
+const LADOS_DIANA: Array[String] = ["abajo", "arriba", "lado"]
+## Filas de diana_acciones.png, de a tres (abajo, arriba, lado). Ver arte_temporal.py.
+const ACCIONES_DIANA: Array[String] = ["azadon", "hacha", "pico", "regar", "agacharse"]
+## Cuadros por segundo y cuántos cuadros tiene cada acción (si no está, 16 y 4).
+const VELOCIDAD_ACCION := {"agacharse": 12.0}
+const CUADROS_ACCION := {"agacharse": 3}
 
 ## Coordenadas en el atlas (ver atlas_tiles() en arte_temporal.py)
 const SOLIDOS: Array[Vector2i] = [
@@ -104,17 +110,42 @@ func _crear_animaciones_diana() -> void:
 	var cuadros := SpriteFrames.new()
 	cuadros.remove_animation("default")
 	for fila in 3:
-		var lado: String = ["abajo", "arriba", "lado"][fila]
+		var lado: String = LADOS_DIANA[fila]
 		var quieta := "quieta_" + lado
 		var caminar := "caminar_" + lado
 		cuadros.add_animation(quieta)
 		cuadros.add_animation(caminar)
 		cuadros.set_animation_speed(caminar, 8.0)
+		# Respira: 1,5 s arriba y 0,75 s con el cuerpo 1 px abajo
+		cuadros.set_animation_speed(quieta, 2.0)
 		for col in 4:
-			var recorte := AtlasTexture.new()
-			recorte.atlas = hoja
-			recorte.region = Rect2(col * 16, fila * 24, 16, 24)
+			var recorte := _recorte(hoja, Rect2(col * 16, fila * 24, 16, 24))
 			cuadros.add_frame(caminar, recorte)
 			if col == 0:
-				cuadros.add_frame(quieta, recorte)
+				cuadros.add_frame(quieta, recorte, 3.0)
+		cuadros.add_frame(quieta, _recorte(hoja, Rect2(4 * 16, fila * 24, 16, 24)), 1.5)
+	_crear_acciones_diana(cuadros)
 	ResourceSaver.save(cuadros, DIANA)
+
+
+## Diana trabajando (diana_acciones.png, cuadros de 32x32): golpe con azadón,
+## hacha y pico, regar y agacharse, cada una en las tres direcciones. No se
+## repiten: al terminar, jugador.gd vuelve a quieta o a caminar.
+func _crear_acciones_diana(cuadros: SpriteFrames) -> void:
+	var hoja: Texture2D = load("res://assets/sprites/temporal/diana_acciones.png")
+	for a in ACCIONES_DIANA.size():
+		var accion: String = ACCIONES_DIANA[a]
+		for l in 3:
+			var nombre := accion + "_" + LADOS_DIANA[l]
+			cuadros.add_animation(nombre)
+			cuadros.set_animation_loop(nombre, false)
+			cuadros.set_animation_speed(nombre, VELOCIDAD_ACCION.get(accion, 16.0))
+			for col in CUADROS_ACCION.get(accion, 4):
+				cuadros.add_frame(nombre, _recorte(hoja, Rect2(col * 32, (a * 3 + l) * 32, 32, 32)))
+
+
+func _recorte(hoja: Texture2D, region: Rect2) -> AtlasTexture:
+	var recorte := AtlasTexture.new()
+	recorte.atlas = hoja
+	recorte.region = region
+	return recorte

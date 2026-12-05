@@ -47,6 +47,9 @@ func golpear() -> void:
 		Partida.finca.quitar(clave())
 		Partida.dar(&"lena", LENA_POR_ARBOL)
 		EventBus.mensaje.emit("+%d Leña" % LENA_POR_ARBOL)
+		# Al caer, la copa suelta hojas
+		Efectos.en(self, &"hojas", global_position + Vector2(-6, -24))
+		Efectos.en(self, &"hojas", global_position + Vector2(6, -30))
 		queue_free()
 		return
 	# Se sacude con cada golpe
