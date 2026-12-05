@@ -54,9 +54,12 @@ Su hijo Wilmer se fue a la ciudad a los dieciocho y casi no llama. Desde entonce
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 1 | — | `efrain_junta` | Acto 1: Diana se presenta a la Junta. Le muestra el Tablero "a ver cuánto le dura" |
+| 2 | 20 | `efrain_conteo` | Cuentan juntos el ganado de la loma. Diana ve una novilla que cojea; él cuenta que en la loma quedan cuatro familias de nueve |
 | 3 | 25 | `efrain_nacimiento` | Acto 2: suben juntos al nacimiento de la quebrada y encuentran el monte talado |
 | 5 | 45 | `efrain_wilmer` | Cuenta de su hijo. Por primera vez dice "usted no es como los otros" |
+| 6 | 60 | `efrain_llave` | Le da la copia de la llave de la casa comunal (`da_objeto: llave_casa_comunal`) y le pide ser secretaria de la Junta. Pone la bandera `diana_secretaria_junta` |
 | 7 | 60 | `efrain_oferta` | El secreto |
+| 8 | 60 | `efrain_padrino` | Le pide que hable con Mateo, su ahijado, para que no se vaya "como Wilmer" |
 | 9 | 80 | `efrain_palabra` | Le pide que hable en la reunión con Altamira |
 
 ## Secreto

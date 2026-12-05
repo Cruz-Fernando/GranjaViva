@@ -60,6 +60,7 @@ Habla poco y lo que dice lo piensa. Tiene un humor seco que muy pocos le conocen
 | 6 | 50 | `julian_cita` | Romance: la invita al pozo grande a ver las luciérnagas. Si Diana dice que sí, pasan a Saliendo |
 | 7 | 60 | `julian_niebla` | El secreto |
 | 8 | 70 | `julian_declaracion` | Romance: en la Feria de la trucha le regala la primera trucha que saca. Pasan a Novios |
+| 8 | 50 | `julian_carta` | Le lee la carta de su papá Ovidio desde Vega Caliente. Diana le propone escribirle o ir a verlo |
 | 10 | 80 | `julian_propuesta` | Con la *ruana tejida* y siendo novios |
 
 ## Secreto

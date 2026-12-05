@@ -4,21 +4,166 @@
     { "id": "lucia_saludo_manana", "tipo": "saludo", "texto": "Buenos días, Diana. Las abejas ya salieron… hoy madrugaron más que yo.", "cond": { "hora": [5, 12] } },
     { "id": "lucia_saludo_tarde", "tipo": "saludo", "texto": "Hola. Estoy revisando las colmenas. Hable pasito, ¿sí?", "cond": { "hora": [12, 19] } },
     { "id": "lucia_saludo_noche", "tipo": "saludo", "texto": "A esta hora las abejas duermen. Yo casi.", "cond": { "hora": [19, 24] } },
-    { "id": "lucia_saludo_distante", "tipo": "saludo", "texto": "Hola. Usted es Diana, ¿cierto? Bienvenida a la vereda.", "cond": { "corazones_max": 1} },
-    { "id": "lucia_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. Le guardé un poquito de miel del panal nuevo.", "cond": { "corazones_min": 4} },
+    { "id": "lucia_saludo_distante", "tipo": "saludo", "texto": "Hola. Usted es Diana, ¿cierto? Bienvenida a la vereda.", "cond": { "corazones_max": 1 } },
+    { "id": "lucia_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. Le guardé un poquito de miel del panal nuevo.", "cond": { "corazones_min": 4 } },
+    { "id": "lucia_saludo_colmenas", "tipo": "saludo", "texto": "Shh… estoy abriendo una colmena. Quédese ahí, quietica. Ya casi.", "cond": { "lugar": "colmenas" } },
+    { "id": "lucia_saludo_cascadas", "tipo": "saludo", "texto": "Vengo a ver caer el agua cuando cae la tarde. Cada vez cae menos.", "cond": { "lugar": "cascadas" } },
+    { "id": "lucia_saludo_mercado", "tipo": "saludo", "texto": "Hola, Diana. Miel de la cosecha nueva. Pruébela, sin compromiso.", "cond": { "lugar": "mercado" } },
+    { "id": "lucia_saludo_lluvia", "tipo": "saludo", "texto": "Con lluvia las abejas no salen. Yo tampoco. Entre, que se moja.", "cond": { "clima": "lluvia" } },
+    { "id": "lucia_saludo_triste", "tipo": "saludo", "texto": "Hola, Diana… perdone. Hoy las abejas están mal, y yo con ellas.", "cond": { "animo": "triste" }, "peso": 2 },
+    { "id": "lucia_saludo_molestia", "tipo": "saludo", "texto": "Hola. Estoy ocupada.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "lucia_saludo_gratitud", "tipo": "saludo", "texto": "¡Diana! Las abejas y yo le debemos una. Pase, pase.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
     { "id": "lucia_charla_bravas", "tipo": "charla", "texto": "Hoy están bravas, no las moleste. Cuando va a llover se ponen así." },
     { "id": "lucia_charla_cantar", "tipo": "charla", "texto": "Yo les canto cuando abro las colmenas. Mi abuelo Toño decía que así se calman. Y es verdad." },
     { "id": "lucia_charla_flores", "tipo": "charla", "texto": "Si siembra flores en la cerca, las abejas le ayudan con el fríjol y el maíz. Todos ganan." },
     { "id": "lucia_charla_venenos", "tipo": "charla", "texto": "Un solo fumigo mal echado y se me muere medio apiario. Por favor, pregunte antes." },
     { "id": "lucia_charla_pajaros", "tipo": "charla", "texto": "Ese que canta allá es un toche. Siempre llega cuando florece el guamo." },
-    { "id": "lucia_charla_tono", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4} },
-    { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1} },
+    { "id": "lucia_charla_obrera", "tipo": "charla", "texto": "Una abeja obrera vive unas pocas semanas cuando hay flores. Trabaja hasta el último día." },
+    { "id": "lucia_charla_humo", "tipo": "charla", "texto": "El humo no las duerme. Les tapa el olor de alarma y se ponen a comer miel. Así se distraen y no pican." },
+    { "id": "lucia_charla_julian", "tipo": "charla", "texto": "Julián habla poco, pero cuando habla dice cosas bonitas. Lo que pasa es que nadie se queda a oírlo." },
+    { "id": "lucia_charla_verano", "tipo": "charla", "texto": "En verano grande hay pocas flores. A las colmenas no les saco toda la miel, para que aguanten.", "cond": { "temporada": "verano_grande" } },
+    { "id": "lucia_charla_lluvias", "tipo": "charla", "texto": "Con las lluvias todo florece y las abejas no dan abasto. Es la mejor época. Cuando no llueve, claro.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "lucia_charla_cosecha", "tipo": "charla", "texto": "En veranillo cosecho miel. Si quiere aprender, venga con manga larga y sin perfume.", "cond": { "temporada": "veranillo" } },
+    { "id": "lucia_charla_reservas", "tipo": "charla", "texto": "Cuando llueve muchos días seguidos, las abejas comen de lo que guardaron. Hay que mirar que no les falte.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "lucia_charla_chorro", "tipo": "charla", "texto": "De niña, el chorro de arriba sonaba tan duro que no se oía hablar. Ahora casi no suena.", "cond": { "hora": [17, 19] } },
+    { "id": "lucia_charla_mateo", "tipo": "charla", "texto": "Mateo dice que se va para la ciudad. Lo dice desde los quince. Pero esta vez creo que es en serio.", "cond": { "corazones_min": 2 } },
+    { "id": "lucia_charla_gallinas", "tipo": "charla", "texto": "Las gallinas le limpian la huerta de bichos. Y la gallinaza, bien compostada, es buen abono para las flores.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "lucia_charla_lucero", "tipo": "charla", "texto": "Si deja un rincón del potrero con trébol, Lucero come mejor y las abejas lo visitan. Poquito, eso sí.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "lucia_charla_aurora", "tipo": "charla", "texto": "¿Le puso Aurora a la ternera? Qué bonito. Como la primera luz, cuando salen las abejas.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "lucia_charla_altamira", "tipo": "charla", "texto": "¡Pino! Debajo del pino no florece nada, Diana. ¡Nada! …Perdón. Es que me da mucha rabia.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "lucia_charla_chorritas", "tipo": "charla", "texto": "Ahora todo el mundo habla de las Chorritas. Mi abuelo Toño estaría feliz. Él sí creía.", "cond": { "bandera": "chorritas_vistas" } },
+    { "id": "lucia_charla_tono", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4 } },
+    { "id": "lucia_charla_cancion", "tipo": "charla", "texto": "La canción que les canto no tiene letra. Es un mmm largo, como el zumbido. Mi abuelo la inventó.", "cond": { "corazones_min": 6 } },
+    { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1 } },
+
     { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },
+    { "id": "lucia_regalo_ama_colmenas", "tipo": "regalo_ama", "texto": "Esto va hoy mismo al lado de las colmenas. Las abejas le van a dar las gracias. Yo también." },
     { "id": "lucia_regalo_gusta", "tipo": "regalo_gusta", "texto": "Qué lindo. Gracias." },
     { "id": "lucia_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, Diana." },
     { "id": "lucia_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Mmm… gracias. Lo voy a poner por allá." },
+    { "id": "lucia_regalo_disgusta_panela", "tipo": "regalo_disgusta", "texto": "¿{regalo}, a la que tiene miel? Bueno… gracias, Diana." },
     { "id": "lucia_regalo_odia", "tipo": "regalo_odia", "texto": "No. Eso le hace daño a las abejas. No me lo traiga, por favor." },
-    { "id": "lucia_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Las abejas no saben de cumpleaños… pero yo sí. Gracias." }
+    { "id": "lucia_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Las abejas no saben de cumpleaños… pero yo sí. Gracias." },
+
+    { "id": "lucia_favor_pide_flores", "tipo": "favor_pide", "texto": "¿Me trae flores silvestres? Las que encuentre. Quiero ver cuáles visitan más las abejas.", "cond": { "confianza_max": 29 } },
+    { "id": "lucia_favor_pide_abejas", "tipo": "favor_pide", "texto": "Si ve abejas en su finca, cuénteme en qué flores. Es importante, de verdad.", "cond": { "confianza_max": 29 } },
+    { "id": "lucia_favor_pide_miel", "tipo": "favor_pide", "texto": "Mañana cosecho miel. ¿Me ayuda? Le presto velo y guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "lucia_favor_pide_sembrar", "tipo": "favor_pide", "texto": "¿Me ayuda a sembrar flores alrededor del apiario? Le regalo un frasco de miel.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "lucia_favor_pide_cuidar", "tipo": "favor_pide", "texto": "Tengo que ir al municipio dos días. ¿Me cuida las colmenas? Solo mirarlas, no abrirlas.", "cond": { "confianza_min": 60 } },
+    { "id": "lucia_favor_gracias", "tipo": "favor_gracias", "texto": "Gracias, Diana. Las abejas también le dan las gracias. A su manera." },
+    { "id": "lucia_favor_vencido", "tipo": "favor_vencido", "texto": "No vino… Está bien. Las flores se marchitaron, pero ya sembraré otras." },
+
+    { "id": "lucia_extrana", "tipo": "extrana", "texto": "Diana… hacía días. Le guardé un panal. Pensé que ya no iba a venir por él." },
+    { "id": "lucia_coqueteo", "tipo": "coqueteo", "texto": "Usted huele a flor de durazno. …No, perdón, es la miel. O no sé. Mejor no digo nada." },
+    { "id": "lucia_coqueteo_abeja", "tipo": "coqueteo", "texto": "Si yo fuera abeja, me iba para su finca. Allá hay flores. Y está usted." },
+    { "id": "lucia_celos", "tipo": "celos", "texto": "Estoy bien. Las abejas necesitan que me quede aquí hoy. Y mañana. No sé." },
+    { "id": "lucia_reaccion_amable", "tipo": "reaccion_amable", "texto": "Gracias… usted es de las pocas que me deja hablar despacio." },
+    { "id": "lucia_reaccion_amable_pena", "tipo": "reaccion_amable", "texto": "Ay, qué pena. Me puso colorada.", "cond": { "corazones_min": 4 } },
+    { "id": "lucia_despedida", "tipo": "despedida", "texto": "Vaya despacio. Y si ve una abeja, no la espante. Ella va a lo suyo." },
+    { "id": "lucia_despedida_vecina", "tipo": "despedida", "texto": "Chao, vecina." },
+    { "id": "lucia_cierre", "tipo": "cierre", "texto": "Ya me voy, que las abejas se preocupan si tardo. Bueno, la que se preocupa soy yo." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "lucia_apiario",
+      "cond": { "sin_bandera": "lucia_conocida" },
+      "pasos": [
+        { "habla": "lucia", "texto": "Shh… No se mueva. Usted vino sin velo, y hoy las abejas están bravas." },
+        { "habla": "lucia", "texto": "Tenga. Póngase el mío." },
+        { "habla": "diana", "texto": "¿Y usted? Se va a quedar sin nada." },
+        { "habla": "lucia", "texto": "A mí ya me conocen. Soy Lucía. Usted es la nieta de doña Inés, ¿cierto? Camine despacio hacia atrás." },
+        { "opciones": [
+          { "texto": "Sí. Gracias por el velo, Lucía.", "efectos": { "carino": 3, "bandera": "lucia_conocida" } },
+          { "texto": "¿Cómo hace para que no la piquen?", "efectos": { "carino": 2, "bandera": "lucia_conocida" }, "sigue": "lucia_apiario_canto" }
+        ] }
+      ]
+    },
+    {
+      "id": "lucia_apiario_canto",
+      "pasos": [
+        { "habla": "lucia", "texto": "Me muevo despacio, sin perfume… y les canto. …No le cuente a nadie lo del canto. Ya bastante me molestan." }
+      ]
+    },
+    {
+      "id": "lucia_abejas_se_fueron",
+      "cond": { "corazones_min": 3, "confianza_min": 30, "sin_bandera": "mision_abejas_se_fueron_abierta" },
+      "pasos": [
+        { "habla": "lucia", "texto": "Diana… la colmena del rincón está vacía. Y la de al lado, con la mitad.", "efectos": { "animo": { "triste": 2 } } },
+        { "habla": "diana", "texto": "¿Hay abejas muertas en la piquera, o se fueron todas?" },
+        { "habla": "lucia", "texto": "Muertas en la piquera, y otras temblando en el pasto. Eso no es enfermedad, Diana. Eso es veneno." },
+        { "habla": "lucia", "texto": "El vecino de abajo fumigó la papa con algo fuerte, a pleno día y con todo florecido." },
+        { "habla": "lucia", "texto": "Hay que sembrar flores lejos de esos lotes y hablar con él. Yo sola… yo no sé hablarle a la gente." },
+        { "opciones": [
+          { "texto": "Le ayudo. Sembramos y hablamos juntas.", "efectos": { "carino": 4, "confianza": 5, "abre_mision": "abejas_se_fueron" } },
+          { "texto": "Yo hablo con el vecino. Usted cuide las que quedan.", "efectos": { "carino": 3, "confianza": 8, "abre_mision": "abejas_se_fueron" } }
+        ] }
+      ]
+    },
+    {
+      "id": "lucia_canto",
+      "cond": { "corazones_min": 5, "confianza_min": 40, "sin_bandera": "lucia_canto_visto" },
+      "pasos": [
+        { "habla": "lucia", "texto": "Mmmm… mmm… mmmmm…" },
+        { "habla": "lucia", "texto": "¡Ay! Diana. ¿Hace cuánto está ahí? Qué pena… usted no oyó nada, ¿cierto?" },
+        { "habla": "diana", "texto": "Oí todo. Y las abejas se quedaron quietas, como si la estuvieran escuchando." },
+        { "habla": "lucia", "texto": "Es la canción de mi abuelo Toño. No tiene letra. Él decía que las abejas no entienden palabras, solo el tono." },
+        { "habla": "lucia", "texto": "¿Quiere aprenderla? Así, si una abeja perdida llega a su finca, usted la puede calmar." },
+        { "opciones": [
+          { "texto": "Enséñemela. Despacio.", "efectos": { "carino": 5, "bandera": "lucia_canto_visto" } },
+          { "texto": "Usted canta muy bonito, Lucía.", "efectos": { "carino": 6, "bandera": "lucia_canto_visto" }, "sigue": "lucia_canto_bonito" }
+        ] }
+      ]
+    },
+    {
+      "id": "lucia_canto_bonito",
+      "pasos": [
+        { "habla": "lucia", "texto": "…Nadie me había dicho eso. Bueno. Ahora sí se la enseño, para que deje de mirarme así." }
+      ]
+    },
+    {
+      "id": "lucia_cita",
+      "cond": { "corazones_min": 6, "confianza_min": 45, "sin_bandera": "lucia_cita_vista" },
+      "pasos": [
+        { "habla": "lucia", "texto": "Diana… mañana florecen los duraznos de la loma. Al amanecer, con el rocío, es lo más bonito que hay." },
+        { "habla": "lucia", "texto": "Yo siempre voy sola. Pero… ¿quiere ir conmigo? Llevo café y pan de Rosalba." },
+        { "opciones": [
+          { "texto": "Sí, Lucía. Con usted, al amanecer.", "efectos": { "carino": 5, "romance": "saliendo", "bandera": "lucia_cita_vista" }, "sigue": "lucia_cita_si" },
+          { "texto": "Vamos, como amigas. Me encanta la idea.", "efectos": { "carino": 3, "bandera": "lucia_solo_amigas" }, "sigue": "lucia_cita_amigas" }
+        ] }
+      ]
+    },
+    {
+      "id": "lucia_cita_si",
+      "pasos": [
+        { "habla": "lucia", "texto": "…Bueno. Sí. Entonces mañana. Temprano. Yo… mejor me voy antes de decir algo bobo." }
+      ]
+    },
+    {
+      "id": "lucia_cita_amigas",
+      "pasos": [
+        { "habla": "lucia", "texto": "Como amigas, claro. Las flores son igual de bonitas. Mañana la espero.", "efectos": { "bandera": "lucia_cita_vista" } }
+      ]
+    },
+    {
+      "id": "lucia_abuelo_tono",
+      "cond": { "corazones_min": 8, "confianza_min": 50, "sin_bandera": "lucia_tono_visto" },
+      "pasos": [
+        { "habla": "lucia", "texto": "Hoy hace cinco años se murió mi abuelo Toño. Aquí mismo, al lado de esta colmena, buscando la reina." },
+        { "habla": "lucia", "texto": "Él decía que a las abejas hay que contarles las cosas importantes. Que si no, se van." },
+        { "habla": "lucia", "texto": "Esa noche vine y les conté. Ninguna colmena se fue. Por eso nunca me he querido ir de aquí." },
+        { "habla": "lucia", "texto": "A usted le cuento porque… porque usted también cuida lo que le dejaron. La finca. A su abuela." },
+        { "opciones": [
+          { "texto": "Gracias por contarme. Él estaría orgulloso de usted.", "efectos": { "carino": 6, "bandera": "lucia_tono_visto" } },
+          { "texto": "¿Y a las abejas les ha contado de mí?", "efectos": { "carino": 5, "confianza": 5, "bandera": "lucia_tono_visto" }, "sigue": "lucia_abuelo_tono_abejas" }
+        ] }
+      ]
+    },
+    {
+      "id": "lucia_abuelo_tono_abejas",
+      "pasos": [
+        { "habla": "lucia", "texto": "…Sí. La semana en que llegó. Les dije: vino una muchacha que sabe de animales. Y que me cae bien." }
+      ]
+    }
+  ]
 }

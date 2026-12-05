@@ -4,21 +4,180 @@
     { "id": "marleny_saludo_manana", "tipo": "saludo", "texto": "¡Buenos días, Diana! A esta hora ya tengo a los niños con la tabla del siete.", "cond": { "hora": [5, 12] } },
     { "id": "marleny_saludo_tarde", "tipo": "saludo", "texto": "¡Buenas tardes! A ver, Diana, una preguntica: ¿qué aprendió hoy?", "cond": { "hora": [12, 19] } },
     { "id": "marleny_saludo_noche", "tipo": "saludo", "texto": "Estoy corrigiendo cuadernos. Treinta cuadernos. Pero dígame, dígame.", "cond": { "hora": [19, 24] } },
-    { "id": "marleny_saludo_distante", "tipo": "saludo", "texto": "Buenas. Usted es la que llegó a la finca de doña Inés, ¿verdad? Muy bien.", "cond": { "corazones_max": 1} },
-    { "id": "marleny_saludo_cercana", "tipo": "saludo", "texto": "¡Diana! Justo estaba anotando algo que le quería mostrar. En el cuaderno verde.", "cond": { "corazones_min": 4} },
+    { "id": "marleny_saludo_distante", "tipo": "saludo", "texto": "Buenas. Usted es la que llegó a la finca de doña Inés, ¿verdad? Muy bien.", "cond": { "corazones_max": 1 } },
+    { "id": "marleny_saludo_cercana", "tipo": "saludo", "texto": "¡Diana! Justo estaba anotando algo que le quería mostrar. En el cuaderno verde.", "cond": { "corazones_min": 4 } },
+    { "id": "marleny_saludo_panaderia", "tipo": "saludo", "texto": "¡Diana! Almuerzo rápido, que a la una y media tengo sociales. ¿Usted ya comió? Siéntese.", "cond": { "lugar": "panaderia_mogolla" } },
+    { "id": "marleny_saludo_casa_comunal", "tipo": "saludo", "texto": "¡Ay, Diana! ¿Usted qué hace aquí un sábado tan temprano? Yo… vine a revisar unos cuadernos. Eso.", "cond": { "lugar": "casa_comunal" } },
+    { "id": "marleny_saludo_mercado", "tipo": "saludo", "texto": "Domingo de mercado. Vengo por guayabas y a ver quién vende huevos criollos de verdad.", "cond": { "lugar": "mercado" } },
+    { "id": "marleny_saludo_lluvia", "tipo": "saludo", "texto": "¡Qué aguacero! Los niños llegaron empapados. Les puse a secar las medias en la ventana.", "cond": { "clima": "lluvia" } },
+    { "id": "marleny_saludo_molestia", "tipo": "saludo", "texto": "Buenas, Diana. Hoy estoy de afán.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "marleny_saludo_gratitud", "tipo": "saludo", "texto": "¡Diana! ¡Excelente lo de ayer! Los niños no hablan de otra cosa.", "cond": { "animo": "gratitud" }, "peso": 2 },
+
     { "id": "marleny_charla_aves", "tipo": "charla", "texto": "¿Ha visto el colibrí del páramo? Tiene la garganta como de esmeralda. Anótelo si lo ve." },
     { "id": "marleny_charla_corrige", "tipo": "charla", "texto": "Se dice \"haya\", no \"haiga\". Perdón, es la costumbre. ¿Qué me decía?" },
     { "id": "marleny_charla_historia", "tipo": "charla", "texto": "Este pueblo tiene más historia de la que la gente cree. Tengo tres cuadernos solo de eso." },
     { "id": "marleny_charla_plantas", "tipo": "charla", "texto": "El frailejón crece un centímetro al año. Un centímetro. Por eso no se pisa, ¿cierto?" },
     { "id": "marleny_charla_huerta", "tipo": "charla", "texto": "Los niños aprenden más con una huerta que con el tablero. Eso lo tengo comprobado." },
-    { "id": "marleny_charla_escuela", "tipo": "charla", "texto": "La escuela de Los Chorros… quedaban cuatro niños. Cuatro. Y la cerraron igual.", "cond": { "corazones_min": 4} },
-    { "id": "marleny_resentido", "tipo": "resentido", "texto": "Buenas, Diana. Tengo mucho que hacer.", "cond": { "corazones_max": -1} },
+    { "id": "marleny_charla_barranquero", "tipo": "charla", "texto": "El barranquero mueve la cola de lado a lado, como un péndulo. Si lo ve, anótelo en el álbum." },
+    { "id": "marleny_charla_rumia", "tipo": "charla", "texto": "Una preguntica: ¿por qué la vaca rumia? Para volver a masticar el pasto y sacarle más provecho. ¡Muy bien!" },
+    { "id": "marleny_charla_cuadernos", "tipo": "charla", "texto": "Un cuaderno por color: rojo para historia, verde para plantas, azul para el agua. Y amarillo para chismes. ¡Mentira!" },
+    { "id": "marleny_charla_golondrina", "tipo": "charla", "texto": "Los niños no se pierden a Doña Golondrina en la radio, los sábados. Dicen que cuenta bonito. ¿Usted qué opina?", "cond": { "dia_semana": "sabado" } },
+    { "id": "marleny_charla_agua_lluvia", "tipo": "charla", "texto": "En verano grande les enseño a los niños a recoger agua lluvia. Bueno, cuando llueve. Que es poco.", "cond": { "temporada": "verano_grande" } },
+    { "id": "marleny_charla_san_isidro", "tipo": "charla", "texto": "En San Isidro los niños desfilan con sus animales. El año pasado alguien llevó un sapo. Con cinta y todo.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "marleny_charla_cometas", "tipo": "charla", "texto": "¡Ya viene el festival de cometas! Los niños las hacen en artes. Bueno, yo las hago y ellos opinan.", "cond": { "temporada": "veranillo" } },
+    { "id": "marleny_charla_caminos", "tipo": "charla", "texto": "Con estas lluvias los caminos se ponen feos. Tres niños de la vereda no han podido venir esta semana.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "marleny_charla_gallinas", "tipo": "charla", "texto": "¿Me regala un huevo? Lo ponemos en vinagre y se le deshace la cáscara. ¡Es ciencia, Diana!", "cond": { "bandera": "primera_gallina" } },
+    { "id": "marleny_charla_lucero", "tipo": "charla", "texto": "¿Es verdad que tiene una Blanco Orejinegro? ¡Raza criolla colombiana! Los niños tienen que verla. Lo anoto.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "marleny_charla_aurora", "tipo": "charla", "texto": "¡Un parto! ¿Me lo cuenta despacio? Quiero hacer una clase de ciencias. Sin detalles feos, ¿sí?", "cond": { "bandera": "lucero_parida" } },
+    { "id": "marleny_charla_escuela", "tipo": "charla", "texto": "La escuela de Los Chorros… quedaban cuatro niños. Cuatro. Y la cerraron igual.", "cond": { "corazones_min": 4 } },
+    { "id": "marleny_charla_yeison", "tipo": "charla", "texto": "Yeison siempre me pide que le lea los avisos porque se le quedaron las gafas. Nunca lo he visto con gafas.", "cond": { "corazones_min": 4 } },
+    { "id": "marleny_charla_llave", "tipo": "charla", "texto": "Todavía tengo la llave de la escuela de Los Chorros. No sé por qué la guardo. Bueno, sí sé.", "cond": { "corazones_min": 6 } },
+    { "id": "marleny_resentido", "tipo": "resentido", "texto": "Buenas, Diana. Tengo mucho que hacer.", "cond": { "corazones_max": -1 } },
+
     { "id": "marleny_regalo_ama", "tipo": "regalo_ama", "texto": "¡Excelente! ¿Cómo sabía? Esto va directo al cuaderno de cosas bonitas." },
+    { "id": "marleny_regalo_ama_clase", "tipo": "regalo_ama", "texto": "¡Ay, Diana! Mañana lo llevo a clase para que lo vean los niños. ¡Qué maravilla!" },
     { "id": "marleny_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Muy bien! Gracias, Diana." },
     { "id": "marleny_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Muy amable." },
     { "id": "marleny_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ehh… gracias. Lo pongo en el escritorio." },
+    { "id": "marleny_regalo_disgusta_dientes", "tipo": "regalo_disgusta", "texto": "¡Eso les daña los dientes a los niños! Ay… gracias, Diana, pero esto se queda en mi casa." },
     { "id": "marleny_regalo_odia", "tipo": "regalo_odia", "texto": "No, Diana. Esto no. Usted sabe por qué." },
-    { "id": "marleny_cumpleanos", "tipo": "cumpleanos", "texto": "¡Mi cumpleaños! Los niños me hicieron una tarjeta y usted se acordó. ¡Qué día tan excelente!" }
+    { "id": "marleny_cumpleanos", "tipo": "cumpleanos", "texto": "¡Mi cumpleaños! Los niños me hicieron una tarjeta y usted se acordó. ¡Qué día tan excelente!" },
+
+    { "id": "marleny_favor_pide_frutas", "tipo": "favor_pide", "texto": "¿Me trae frutas para la merienda de los niños? Las que tenga, de temporada.", "cond": { "confianza_max": 29 } },
+    { "id": "marleny_favor_pide_huevo", "tipo": "favor_pide", "texto": "¿Me presta un huevo para un experimento? Se lo devuelvo… bueno, no se lo devuelvo.", "cond": { "confianza_max": 29 } },
+    { "id": "marleny_favor_pide_charla", "tipo": "favor_pide", "texto": "¿Viene el jueves a hablarles a los niños de cómo cuida sus animales? Media horita, nada más.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "marleny_favor_pide_vaca", "tipo": "favor_pide", "texto": "¿Puedo llevar a los niños a ver una vaca de verdad? Muchos nunca han visto una de cerca.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "marleny_favor_pide_escuela", "tipo": "favor_pide", "texto": "Tengo que ir al municipio. ¿Me cuida la escuela un día? Los niños se portan bien. Casi siempre.", "cond": { "confianza_min": 60 } },
+    { "id": "marleny_favor_gracias", "tipo": "favor_gracias", "texto": "¡Excelente! Le pondría un cinco. A los grandes no se les pone nota, pero usted se lo ganó." },
+    { "id": "marleny_favor_vencido", "tipo": "favor_vencido", "texto": "Los niños la estuvieron esperando toda la mañana. Les dije que se le había presentado algo." },
+
+    { "id": "marleny_extrana", "tipo": "extrana", "texto": "¡Diana! Ya la iba a poner en la lista de ausentes. ¿Dónde estaba metida?" },
+    { "id": "marleny_celos", "tipo": "celos", "texto": "Supe que llevó a los niños a la finca. Sin mí. Bueno. Ojalá alguien les haya explicado algo." },
+    { "id": "marleny_reaccion_amable", "tipo": "reaccion_amable", "texto": "¡Muy bien dicho! Así se habla, Diana." },
+    { "id": "marleny_reaccion_amable_dia", "tipo": "reaccion_amable", "texto": "Ay, gracias. Hoy fue un día largo, y eso me lo arregló.", "cond": { "corazones_min": 4 } },
+    { "id": "marleny_despedida", "tipo": "despedida", "texto": "Vaya, pues. Y estudie, que el lunes le hago una preguntica." },
+    { "id": "marleny_despedida_ines", "tipo": "despedida", "texto": "Hasta luego, Diana. Salúdeme a doña Inés." },
+    { "id": "marleny_cierre", "tipo": "cierre", "texto": "Bueno, la dejo, que tengo treinta cuadernos esperándome. Treinta." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "marleny_presentacion",
+      "cond": { "sin_bandera": "marleny_conocida" },
+      "pasos": [
+        { "habla": "marleny", "texto": "A ver, una preguntica: ¿cuántos compartimientos tiene el estómago de una vaca?" },
+        { "habla": "diana", "texto": "¿Perdón? Buenas tardes primero, ¿no?" },
+        { "habla": "marleny", "texto": "¡Ay, sí! Buenas tardes. Marleny Carrillo, la profe de la escuela. Pero conteste, que me tiene en suspenso." },
+        { "opciones": [
+          { "texto": "Cuatro: rumen, retículo, omaso y abomaso.", "efectos": { "carino": 3, "confianza": 3, "bandera": "marleny_conocida" }, "sigue": "marleny_presentacion_bien" },
+          { "texto": "Uno solo, pero grandote.", "efectos": { "carino": 1, "bandera": "marleny_conocida" }, "sigue": "marleny_presentacion_mal" },
+          { "texto": "Siete, creo.", "efectos": { "carino": 1, "bandera": "marleny_conocida" }, "sigue": "marleny_presentacion_mal" }
+        ] }
+      ]
+    },
+    {
+      "id": "marleny_presentacion_bien",
+      "pasos": [
+        { "habla": "marleny", "texto": "¡Excelente! Usted sí estudió. Los niños dicen 'cuatro estómagos', pero es uno solo con cuatro partes." },
+        { "habla": "marleny", "texto": "Ya sé a quién voy a llamar cuando me pregunten algo de animales. Bienvenida, Diana." }
+      ]
+    },
+    {
+      "id": "marleny_presentacion_mal",
+      "pasos": [
+        { "habla": "marleny", "texto": "Casi. Es uno solo con cuatro partes: rumen, retículo, omaso y abomaso. No se preocupe, nadie nace sabiendo." },
+        { "habla": "marleny", "texto": "Bienvenida, Diana. La próxima le pregunto de gallinas, para que se prepare." }
+      ]
+    },
+    {
+      "id": "marleny_pregunta_lucero",
+      "cond": { "corazones_min": 2, "bandera": "lucero_regalada", "sin_bandera": "marleny_pregunta_lucero_vista" },
+      "pasos": [
+        { "habla": "marleny", "texto": "¡Diana! Ya me contaron de Lucero. Una preguntica, entonces: ¿cuánto dura la preñez de una vaca?" },
+        { "opciones": [
+          { "texto": "Unos nueve meses, como la de una mujer.", "efectos": { "carino": 3, "confianza": 3, "bandera": "marleny_pregunta_lucero_vista" }, "sigue": "marleny_pregunta_lucero_bien" },
+          { "texto": "Unos cinco meses.", "efectos": { "bandera": "marleny_pregunta_lucero_vista" }, "sigue": "marleny_pregunta_lucero_mal" },
+          { "texto": "Un año entero.", "efectos": { "bandera": "marleny_pregunta_lucero_vista" }, "sigue": "marleny_pregunta_lucero_mal" }
+        ] }
+      ]
+    },
+    {
+      "id": "marleny_pregunta_lucero_bien",
+      "pasos": [
+        { "habla": "marleny", "texto": "¡Excelente! Unos doscientos ochenta días. Mis niños no me lo van a creer: ¡casi igual que su mamá!" }
+      ]
+    },
+    {
+      "id": "marleny_pregunta_lucero_mal",
+      "pasos": [
+        { "habla": "marleny", "texto": "No, son unos nueve meses, casi como en la gente. Unos doscientos ochenta días. ¡Cuente bien las semanas!" }
+      ]
+    },
+    {
+      "id": "marleny_charla",
+      "cond": { "corazones_min": 3, "confianza_min": 30, "sin_bandera": "marleny_charla_vista" },
+      "pasos": [
+        { "habla": "marleny", "texto": "Niños, ella es Diana, de la finca La Esperanza. Les va a contar cómo cuida sus animales. ¡Silencio, Brayan!" },
+        { "habla": "diana", "texto": "Buenos días. Lo primero cada mañana es agua limpia. Un animal con sed no come, y si no come, no produce." },
+        { "habla": "marleny", "texto": "¡Muy bien! ¿Quién tiene una pregunta? … A ver, Daniela, diga." },
+        { "habla": "marleny", "texto": "Dice Daniela que si las gallinas necesitan gallo para poner huevos. Responda usted, que es la experta." },
+        { "opciones": [
+          { "texto": "No. Ponen igual. El gallo solo hace falta para que salgan pollitos.", "efectos": { "carino": 4, "confianza": 4, "bandera": "marleny_charla_vista" }, "sigue": "marleny_charla_bien" },
+          { "texto": "Sí, sin gallo no hay huevos.", "efectos": { "carino": 1, "bandera": "marleny_charla_vista" }, "sigue": "marleny_charla_mal" }
+        ] }
+      ]
+    },
+    {
+      "id": "marleny_charla_bien",
+      "pasos": [
+        { "habla": "marleny", "texto": "¡Excelente! ¿Ven, niños? Por eso los huevos de la tienda no tienen pollito. ¡Un aplauso para la profesora Diana!" }
+      ]
+    },
+    {
+      "id": "marleny_charla_mal",
+      "pasos": [
+        { "habla": "marleny", "texto": "Eh… casi. La gallina pone igual sin gallo; el gallo es para que haya pollitos. ¡Pero aplaudan, que vino!" }
+      ]
+    },
+    {
+      "id": "marleny_feria",
+      "cond": { "corazones_min": 5, "confianza_min": 45, "sin_bandera": "mision_feria_escolar_abierta" },
+      "pasos": [
+        { "habla": "marleny", "texto": "Diana, tengo una idea y necesito que me diga que sí antes de oírla. … Bueno, no. Oiga primero." },
+        { "habla": "marleny", "texto": "Una feria escolar: que alguien lleve un animal sano a la escuela y les explique a los niños cómo lo cuida." },
+        { "habla": "marleny", "texto": "Los niños de aquí ven animales todos los días, pero nadie les explica por qué uno está sano y otro no." },
+        { "habla": "diana", "texto": "Puedo llevar uno de la finca, con sus registros: qué come, cuánto pesa y qué vacunas tiene." },
+        { "opciones": [
+          { "texto": "Cuente conmigo. Hagamos la feria.", "efectos": { "carino": 4, "confianza": 5, "abre_mision": "feria_escolar" } },
+          { "texto": "¿Y si los niños también llevan los suyos?", "efectos": { "carino": 5, "confianza": 3, "abre_mision": "feria_escolar" }, "sigue": "marleny_feria_ninos" }
+        ] }
+      ]
+    },
+    {
+      "id": "marleny_feria_ninos",
+      "pasos": [
+        { "habla": "marleny", "texto": "¡Excelente idea! Cada uno con su gallina, su perro, su conejo… Ay, Dios mío. Va a ser un desorden precioso." }
+      ]
+    },
+    {
+      "id": "marleny_radio",
+      "cond": { "corazones_min": 7, "confianza_min": 60, "sin_bandera": "marleny_secreto_contado" },
+      "pasos": [
+        { "habla": "marleny", "texto": "Diana, venga. Lo que le voy a contar no lo sabe nadie en Chitaga. Y prefiero que siga así." },
+        { "habla": "marleny", "texto": "¿Ha oído los cuentos de Doña Golondrina, los sábados en la radio? … Soy yo." },
+        { "habla": "marleny", "texto": "Empecé cuando cerraron la escuela de Los Chorros. Esos cuatro niños se quedaron sin clase. Así por lo menos me oían." },
+        { "habla": "marleny", "texto": "Me da pena que se sepa. Una profesora contando cuentos con voz de pajarito… ¿qué van a decir?" },
+        { "opciones": [
+          { "texto": "Que es lo más bonito que se hace en este pueblo.", "efectos": { "carino": 5, "confianza": 8, "bandera": "marleny_secreto_contado" }, "sigue": "marleny_radio_cuento" },
+          { "texto": "Su secreto está a salvo conmigo.", "efectos": { "carino": 3, "confianza": 10, "bandera": "marleny_secreto_contado" } }
+        ] }
+      ]
+    },
+    {
+      "id": "marleny_radio_cuento",
+      "pasos": [
+        { "habla": "marleny", "texto": "¿Usted cree? … Entonces ayúdeme con uno. Uno de las Chorritas, como los que cuenta doña Inés." },
+        { "habla": "marleny", "texto": "Usted me trae los cuentos de su abuela y yo les pongo la voz. ¿Trato hecho?", "efectos": { "bandera": "cuento_chorritas_pedido" } }
+      ]
+    }
+  ]
 }

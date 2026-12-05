@@ -4,21 +4,159 @@
     { "id": "fernando_saludo_manana", "tipo": "saludo", "texto": "Buenos días, Diana. Ya me levanté. Bueno, ya inicié el sistema… digo, ya desayuné.", "cond": { "hora": [5, 12] } },
     { "id": "fernando_saludo_tarde", "tipo": "saludo", "texto": "¡Diana! Justo estaba aquí con la antena. Ella no coopera, pero yo tampoco.", "cond": { "hora": [12, 19] } },
     { "id": "fernando_saludo_noche", "tipo": "saludo", "texto": "¿Vio el cielo? En Bucaramanga no se ven estrellas. Aquí se ven todas.", "cond": { "hora": [19, 24] } },
-    { "id": "fernando_saludo_distante", "tipo": "saludo", "texto": "Hola. Soy Fernando, el de la antena. Me dicen \"el ingeniero\", pero dígame Fernando.", "cond": { "corazones_max": 1} },
-    { "id": "fernando_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. ¿Ya me perdonaron sus gallinas?", "cond": { "corazones_min": 4} },
+    { "id": "fernando_saludo_distante", "tipo": "saludo", "texto": "Hola. Soy Fernando, el de la antena. Me dicen \"el ingeniero\", pero dígame Fernando.", "cond": { "corazones_max": 1 } },
+    { "id": "fernando_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. ¿Ya me perdonaron sus gallinas?", "cond": { "corazones_min": 4 } },
+    { "id": "fernando_saludo_panaderia", "tipo": "saludo", "texto": "¡Diana! Siéntese. Voy en la tercera almojábana de Rosalba. No le cuente a nadie. Bueno, ella ya lo sabe.", "cond": { "lugar": "panaderia_mogolla" } },
+    { "id": "fernando_saludo_cerro", "tipo": "saludo", "texto": "Bienvenida al cerro. Hay viento, hay frío y hay una antena que no quiere. Pero la vista es gratis.", "cond": { "lugar": "cerro_antena" } },
+    { "id": "fernando_saludo_ceiba", "tipo": "saludo", "texto": "Estoy buscando señal bajo la ceiba. Si me paro en un pie, sale una rayita.", "cond": { "lugar": "plaza" } },
+    { "id": "fernando_saludo_lluvia", "tipo": "saludo", "texto": "Con este aguacero no subo al cerro ni loco. Hoy toca pelar cables en la casa comunal.", "cond": { "clima": "lluvia" } },
+    { "id": "fernando_saludo_molestia", "tipo": "saludo", "texto": "Hola, Diana. Estoy… bien. Ocupado. Muy ocupado.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "fernando_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi salvadora! Gracias a usted, Don Efraín todavía me saluda.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "fernando_saludo_saliendo", "tipo": "saludo", "texto": "Hola… Diana. Perdón, es que me pongo bobo cuando la veo llegar.", "cond": { "romance": "saliendo" } },
+
     { "id": "fernando_charla_gallinas", "tipo": "charla", "texto": "Ayer una gallina me miró fijo. Yo me fui despacito. No sé quién le tenía más miedo a quién." },
     { "id": "fernando_charla_internet", "tipo": "charla", "texto": "La idea es que la vereda tenga internet comunitario. Para la escuela, para vender, para llamar a la familia." },
     { "id": "fernando_charla_reiniciar", "tipo": "charla", "texto": "A veces uno tiene que reiniciarse… digo, descansar. Eso aprendí aquí." },
     { "id": "fernando_charla_contrato", "tipo": "charla", "texto": "Me contrataron por seis meses. Pero no sé, este lugar no cabe en un contrato." },
     { "id": "fernando_charla_si_a_todo", "tipo": "charla", "texto": "Le dije que sí a don Efraín, a la profe y a Yeison. Para el mismo día. Otra vez." },
-    { "id": "fernando_charla_cielo", "tipo": "charla", "texto": "Trabajé seis años haciendo aplicaciones que no usó nadie. Aquí por lo menos el cielo se mira.", "cond": { "corazones_min": 4} },
-    { "id": "fernando_resentido", "tipo": "resentido", "texto": "Ah. Hola, Diana. Estoy… ocupado con la antena.", "cond": { "corazones_max": -1} },
+    { "id": "fernando_charla_pantallas", "tipo": "charla", "texto": "En Bucaramanga tenía tres pantallas en el escritorio. Aquí tengo una ventana con montañas. Gané, ¿cierto?" },
+    { "id": "fernando_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio me cobra el arriendo y me regala consejos. Los consejos me salen más caros." },
+    { "id": "fernando_charla_lluvias", "tipo": "charla", "texto": "Con estas lluvias se moja el cable y se cae la señal. Le estoy poniendo bolsas. Ingeniería de punta.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "fernando_charla_verano", "tipo": "charla", "texto": "En verano grande el panel solar rinde el doble. Yo, en cambio, rindo la mitad con este calor.", "cond": { "temporada": "verano_grande" } },
+    { "id": "fernando_charla_cometas", "tipo": "charla", "texto": "Dicen que en el festival de cometas se ven las Chorritas en el viento. Voy a llevar el celular, por si acaso.", "cond": { "temporada": "veranillo" } },
+    { "id": "fernando_charla_rayos", "tipo": "charla", "texto": "Me contaron que en segundas lluvias caen rayos en el cerro. Muy bonito todo, hasta que le cae a la antena.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "fernando_charla_noche", "tipo": "charla", "texto": "De noche apago todo y miro para arriba. Allá lo único que brillaba de noche era el celular.", "cond": { "hora": [19, 24] } },
+    { "id": "fernando_charla_tus_gallinas", "tipo": "charla", "texto": "Ya supe que tiene gallinas. No es que me den miedo, ¿ah? Es respeto. Mucho respeto.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "fernando_charla_lucero", "tipo": "charla", "texto": "¿Una vaca entera? ¿Para usted sola? Eso es como cuarenta gallinas juntas. Qué valentía, vecina.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "fernando_charla_aurora", "tipo": "charla", "texto": "¿Usted misma atendió el parto? Yo me mareo cuando me ponen una vacuna. Usted es una berraca.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "fernando_charla_libreta", "tipo": "charla", "texto": "Ya pasé sus notas a una tabla. Con datos así nadie le discute en una reunión. Ni Don Efraín.", "cond": { "bandera": "libreta_digital_abierta" } },
+    { "id": "fernando_charla_cielo", "tipo": "charla", "texto": "Trabajé seis años haciendo aplicaciones que no usó nadie. Aquí por lo menos el cielo se mira.", "cond": { "corazones_min": 4 } },
+    { "id": "fernando_charla_julian", "tipo": "charla", "texto": "Julián me mira como si la antena fuera a secar el río. Algún día le explico cómo funciona. O no.", "cond": { "corazones_min": 4 } },
+    { "id": "fernando_charla_mama", "tipo": "charla", "texto": "Mi mamá pregunta cada domingo cuándo vuelvo. Le dije que aquí hay internet. Que lo puse yo mismo.", "cond": { "corazones_min": 6 } },
+    { "id": "fernando_resentido", "tipo": "resentido", "texto": "Ah. Hola, Diana. Estoy… ocupado con la antena.", "cond": { "corazones_max": -1 } },
+
     { "id": "fernando_regalo_ama", "tipo": "regalo_ama", "texto": "¿Para mí? Esto es… wow. No tengo palabras. Bueno, sí tengo: gracias." },
+    { "id": "fernando_regalo_ama_2", "tipo": "regalo_ama", "texto": "Esto no lo venden en Bucaramanga. Ni con aplicación a domicilio. Gracias, Diana, de verdad." },
     { "id": "fernando_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Qué bien! Gracias, Diana." },
     { "id": "fernando_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo dejo aquí, al lado del router." },
     { "id": "fernando_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ehh… gracias. ¿Esto muerde? Pregunto por las gallinas." },
     { "id": "fernando_regalo_odia", "tipo": "regalo_odia", "texto": "Uy, no. Esto no, Diana. Pero gracias por pensar en mí." },
-    { "id": "fernando_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó de mi cumpleaños? Ni el calendario del celular se acordó. Gracias." }
+    { "id": "fernando_regalo_odia_vaca", "tipo": "regalo_odia", "texto": "¿{regalo}? ¿Me vio cara de vaca, Diana?" },
+    { "id": "fernando_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó de mi cumpleaños? Ni el calendario del celular se acordó. Gracias." },
+
+    { "id": "fernando_favor_pide_linterna", "tipo": "favor_pide", "texto": "¿Me presta una linterna? La mía se quedó sin pila y en el cerro de noche no se ve ni el cable.", "cond": { "confianza_max": 29 } },
+    { "id": "fernando_favor_pide_tinto", "tipo": "favor_pide", "texto": "¿Me trae un tinto de donde Rosalba? Si bajo yo, me pone a conversar dos horas.", "cond": { "confianza_max": 29 } },
+    { "id": "fernando_favor_pide_dos", "tipo": "favor_pide", "texto": "Le prometí a la profe arreglarle el computador y a Yeison el radio de la chiva. Hoy. ¿Me ayuda con uno?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "fernando_favor_pide_cajas", "tipo": "favor_pide", "texto": "Tengo que subir dos cajas al cerro. Pesan como un ternero. Uno grande. ¿Me da una mano?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "fernando_favor_pide_tormenta", "tipo": "favor_pide", "texto": "Va a caer tormenta. ¿Me cuida los equipos de la casa comunal esta noche? Usted no se duerme.", "cond": { "confianza_min": 60 } },
+    { "id": "fernando_favor_gracias", "tipo": "favor_gracias", "texto": "¡Gracias! Me salvó el día. Y la reputación. Sobre todo la reputación." },
+    { "id": "fernando_favor_vencido", "tipo": "favor_vencido", "texto": "No pasa nada… bueno, sí pasa. Le quedé mal a Don Efraín por los dos. Ya lo sabe media vereda." },
+
+    { "id": "fernando_extrana", "tipo": "extrana", "texto": "¡Diana! Pensé que se había ido a la ciudad sin avisar. Ya tenía preparado el discurso y todo." },
+    { "id": "fernando_coqueteo", "tipo": "coqueteo", "texto": "¿Yo? ¿Nervioso? No, es que aquí arriba hay poco oxígeno. Por eso hablo así… raro." },
+    { "id": "fernando_coqueteo_senal", "tipo": "coqueteo", "texto": "Cuando usted llega, hasta la señal sube. … Eso sonó mucho mejor en mi cabeza." },
+    { "id": "fernando_celos", "tipo": "celos", "texto": "Ah. Vi que estuvo donde Julián. Bien. Muy bien. Yo aquí, con mi antena." },
+    { "id": "fernando_celos_festival", "tipo": "celos", "texto": "No, nada. Usted sabrá con quién va a los festivales." },
+    { "id": "fernando_reaccion_amable", "tipo": "reaccion_amable", "texto": "Usted siempre me sube el ánimo. Es como un reinicio… digo, como un tinto." },
+    { "id": "fernando_reaccion_amable_router", "tipo": "reaccion_amable", "texto": "Gracias, vecina. Con usted da gusto conversar sin explicar qué es un router.", "cond": { "corazones_min": 4 } },
+    { "id": "fernando_despedida", "tipo": "despedida", "texto": "Nos vemos. Si se le cae el internet, ya sabe a quién echarle la culpa." },
+    { "id": "fernando_despedida_antena", "tipo": "despedida", "texto": "Chao, Diana. Voy a ver si la antena me hace caso hoy." },
+    { "id": "fernando_cierre", "tipo": "cierre", "texto": "Me tengo que ir: le dije que sí a tres personas para esta tarde. Otra vez." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "fernando_llegada",
+      "cond": { "sin_bandera": "fernando_conocido" },
+      "pasos": [
+        { "habla": "fernando", "texto": "¡Perdón, perdón! ¿Usted sabe dónde queda la casa comunal? Llevo una hora con estas cajas y este cable.", "efectos": { "bandera": "fernando_llego" } },
+        { "habla": "diana", "texto": "Queda en la vereda Los Chorros, subiendo. ¿Y esa gallina que viene detrás de usted?" },
+        { "habla": "fernando", "texto": "¿Cuál gall…? ¡Ay! ¿Por qué me sigue? ¿Las gallinas muerden? Dígame la verdad." },
+        { "habla": "fernando", "texto": "Fernando, ingeniero de sistemas. Vengo a poner internet comunitario. Me dicen el ingeniero, pero dígame Fernando." },
+        { "opciones": [
+          { "texto": "Las gallinas no muerden. Picotean, que es distinto.", "efectos": { "carino": 3, "bandera": "fernando_conocido" }, "sigue": "fernando_llegada_picotean" },
+          { "texto": "Diana. Venga, le muestro el camino.", "efectos": { "carino": 4, "confianza": 3, "bandera": "fernando_conocido" } }
+        ] }
+      ]
+    },
+    {
+      "id": "fernando_llegada_picotean",
+      "pasos": [
+        { "habla": "fernando", "texto": "¿Distinto en qué sentido? … No, no me conteste. Mejor caminemos rápido. Gracias, Diana." }
+      ]
+    },
+    {
+      "id": "fernando_gallina",
+      "cond": { "corazones_min": 2, "confianza_min": 20, "sin_bandera": "fernando_gallina_vista" },
+      "pasos": [
+        { "habla": "fernando", "texto": "Diana, necesito ayuda profesional. La gallina de Rosalba se metió a la casa comunal y está encima del router." },
+        { "habla": "diana", "texto": "Se carga con calma: una mano por debajo, sujetándole las patas, y el brazo contra las alas para que no aletee." },
+        { "habla": "fernando", "texto": "Con calma. Ajá. Ella está calmada. El que no está calmado soy yo." },
+        { "habla": "fernando", "texto": "… ¡La tengo! Está tibiecita. Y me está mirando. Diana, me está mirando." },
+        { "opciones": [
+          { "texto": "Así se hace. Ya es todo un granjero.", "efectos": { "carino": 4, "confianza": 3, "bandera": "fernando_gallina_vista" } },
+          { "texto": "Háblele pasito, que ella siente su miedo.", "efectos": { "carino": 3, "confianza": 5, "bandera": "fernando_gallina_vista" }, "sigue": "fernando_gallina_pasito" }
+        ] }
+      ]
+    },
+    {
+      "id": "fernando_gallina_pasito",
+      "pasos": [
+        { "habla": "fernando", "texto": "Hola, señora gallina. Soy Fernando. Vengo en son de paz… ¿Vio? Ya se calmó. ¿O me calmé yo?" }
+      ]
+    },
+    {
+      "id": "fernando_libreta",
+      "cond": { "corazones_min": 4, "confianza_min": 35, "sin_bandera": "libreta_digital_abierta" },
+      "pasos": [
+        { "habla": "fernando", "texto": "¿Me presta su libreta un momento? Quiero mostrarle algo que me tiene emocionado desde anoche." },
+        { "habla": "fernando", "texto": "Mire: sus notas, pasadas a una tabla. Cada animal, cada cosecha, cada temporada. Y esto es una gráfica." },
+        { "habla": "diana", "texto": "¿Esa raya que sube es la finca? Se ve clarito desde cuándo empecé a anotar todo." },
+        { "habla": "fernando", "texto": "Exacto. Cuando alguien diga que el campo no da, usted le muestra los números. Y los números no regatean." },
+        { "habla": "fernando", "texto": "Me gusta trabajar con usted, Diana. Bueno, me gusta… estar con usted. Trabajando. También." },
+        { "opciones": [
+          { "texto": "A mí también me gusta estar con usted.", "efectos": { "carino": 5, "romance": "interes", "bandera": "libreta_digital_abierta" } },
+          { "texto": "Gracias, Fernando. Es un gran amigo.", "efectos": { "carino": 3, "confianza": 5, "bandera": "libreta_digital_abierta" } }
+        ] }
+      ]
+    },
+    {
+      "id": "fernando_ordeno",
+      "cond": { "corazones_min": 5, "confianza_min": 40, "bandera": "lucero_regalada", "sin_bandera": "fernando_ordeno_visto" },
+      "pasos": [
+        { "habla": "fernando", "texto": "Bueno. Ya me hice amigo de las gallinas. Ahora quiero aprender a ordeñar. Antes de que me arrepienta." },
+        { "habla": "diana", "texto": "Primero se lava y se seca la ubre. Los primeros chorritos de cada pezón van a un vaso, para mirar la leche." },
+        { "habla": "diana", "texto": "Después cierra arriba con el pulgar y el índice y aprieta hacia abajo con los otros dedos. No se jala." },
+        { "habla": "fernando", "texto": "Arriba cierro, abajo aprieto. Fácil. Lucero, mucho gusto, soy Fernando. No se mueva, por favor…" },
+        { "habla": "fernando", "texto": "¡Salió leche! ¡Diana, salió le…! … Estoy bien. El banquito no. El banquito está muy mal." },
+        { "opciones": [
+          { "texto": "Lucero ni se movió. Usted sí.", "efectos": { "carino": 4, "bandera": "fernando_ordeno_visto" } },
+          { "texto": "¿Se golpeó? Venga, siéntese otra vez.", "efectos": { "carino": 5, "confianza": 3, "bandera": "fernando_ordeno_visto" } }
+        ] }
+      ]
+    },
+    {
+      "id": "fernando_cita",
+      "cond": { "corazones_min": 6, "confianza_min": 45, "sin_bandera": "fernando_cita_vista" },
+      "pasos": [
+        { "habla": "fernando", "texto": "Diana, desde el cerro se ve toda la vereda prendida de noche. Parece un pesebre gigante." },
+        { "habla": "fernando", "texto": "¿Quiere subir esta noche a verlo? Llevo tinto y una cobija. Y linterna: ya le compré pila." },
+        { "opciones": [
+          { "texto": "Claro que sí. Me encantaría.", "efectos": { "carino": 5, "romance": "saliendo", "bandera": "fernando_cita_vista" }, "sigue": "fernando_cita_si" },
+          { "texto": "Vamos, pero como amigos, ¿listo?", "efectos": { "carino": 3, "bandera": "fernando_solo_amigos" }, "sigue": "fernando_cita_amigos" }
+        ] }
+      ]
+    },
+    {
+      "id": "fernando_cita_si",
+      "pasos": [
+        { "habla": "fernando", "texto": "¿Sí? ¡Sí! O sea, qué bien. Muy bien. Voy a… voy a calentar el tinto. Desde ya." }
+      ]
+    },
+    {
+      "id": "fernando_cita_amigos",
+      "pasos": [
+        { "habla": "fernando", "texto": "Como amigos, perfecto. La vista es igual de bonita. Y el tinto lo hago igual de cargado.", "efectos": { "bandera": "fernando_cita_vista" } }
+      ]
+    }
+  ]
 }

@@ -60,6 +60,7 @@ Es tranquila, cálida y muy terca con todo lo que tenga que ver con la naturalez
 | 6 | 45 | `lucia_cita` | Romance: la invita a ver las flores del durazno al amanecer. Si Diana dice que sí, pasan a Saliendo |
 | 7 | 60 | `lucia_chorritas` | El secreto |
 | 8 | 60 | `lucia_declaracion` | Romance: en la Siembra comunitaria siembran un árbol juntas |
+| 8 | 50 | `lucia_abuelo_tono` | En el aniversario de la muerte de Toño, le cuenta que a las abejas hay que contarles las cosas importantes |
 | 10 | 80 | `lucia_propuesta` | Con la *ruana tejida* y siendo novias |
 
 ## Secreto

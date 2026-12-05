@@ -54,6 +54,7 @@ Es organizada, entusiasta y un poco mandona: habla con todo el mundo como si est
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 1 | — | `marleny_presentacion` | Le hace a Diana la primera pregunta sin siquiera saludar |
+| 2 | — | `marleny_pregunta_lucero` | Con la bandera `lucero_regalada`: le pregunta cuánto dura la preñez de una vaca |
 | 3 | 30 | `marleny_charla` | Diana da su primera charla en la escuela |
 | 5 | 45 | `marleny_feria` | Abre la misión "La feria escolar" |
 | 7 | 60 | `marleny_radio` | El secreto |
