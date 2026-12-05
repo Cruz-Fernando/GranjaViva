@@ -15,6 +15,8 @@ Yeison Arenas maneja la chiva "La Consentida", pintada de amarillo, rojo y azul,
 
 Es simpático, hablador, siempre llega tarde y siempre tiene una canción puesta. Conoce a todo el mundo en tres pueblos. Dejó el colegio en quinto para ayudar al tío, y eso lo acompleja más de lo que deja ver.
 
+Su tío, Don Chepe Arenas, manejó La Consentida treinta años. Ahora es la voz de **Radio Los Chorros**, la radio comunitaria que sale desde la cabina de la `casa_comunal`: cada mañana da el pronóstico, los precios y las noticias que Yeison le trae en la chiva (`data/radio/radio.json`). Los sábados le presta la cabina a Doña Golondrina y nunca ha dicho quién es.
+
 ## Cómo es con Diana: el mensajero
 
 - **Lleva los productos de Diana** al mercado. Cobra menos por el flete cuanto más cariño le tiene: desde 20 Dz el bulto (resentido) hasta gratis (cercano).
