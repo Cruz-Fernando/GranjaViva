@@ -28,6 +28,8 @@ const ENTRE_GESTOS := Vector2(1.2, 3.5)
 const HORA_DE_ECHARSE := 19 * 60
 ## Dónde se para a comer, respecto al pesebre: a su derecha, con la cabeza adentro.
 const FRENTE_PESEBRE := Vector2(26, 12)
+## Cada cuánto muge sola, en segundos (entre uno y otro valor).
+const MUGIDO_CADA := Vector2(30.0, 80.0)
 
 ## Id de su ficha (AnimalSim.id).
 var id: String = ""
@@ -40,6 +42,8 @@ var _tiempo_cuadro := 0.0
 var _destino := Vector2.ZERO
 var _jugador: Jugador = null
 var _gesto := 0.0
+## Segundos para el próximo mugido suelto (solo de día).
+var _mugido := 0.0
 var _azar := RandomNumberGenerator.new()
 
 @onready var _sprite: Sprite2D = $Sprite2D
@@ -54,6 +58,7 @@ func _ready() -> void:
 	_alcance.body_entered.connect(_al_entrar_cuerpo)
 	_alcance.body_exited.connect(_al_salir_cuerpo)
 	_cambiar_estado(Estado.QUIETA)
+	_mugido = _azar.randf_range(10.0, MUGIDO_CADA.y)
 	actualizar()
 
 
@@ -114,6 +119,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not Cercania.es_el_mas_cercano(self, _jugador):
 		return
 	get_viewport().set_input_as_handled()
+	Sonido.tocar_en(&"mugido", global_position)
 	if not ordenar() and not Partida.animales.corral.hay_leche():
 		EventBus.mensaje.emit(descripcion())
 
@@ -125,6 +131,11 @@ func _physics_process(delta: float) -> void:
 	if _gesto < -DURA_GESTO:
 		_gesto = _azar.randf_range(ENTRE_GESTOS.x, ENTRE_GESTOS.y)
 	var de_noche := TimeManager.minuto_del_dia >= HORA_DE_ECHARSE
+	_mugido -= delta
+	if _mugido <= 0.0:
+		if not de_noche:
+			Sonido.tocar_en(&"mugido", global_position)
+		_mugido = _azar.randf_range(MUGIDO_CADA.x, MUGIDO_CADA.y)
 	if de_noche and _estado != Estado.ECHADA:
 		_cambiar_estado(Estado.ECHADA)
 	match _estado:

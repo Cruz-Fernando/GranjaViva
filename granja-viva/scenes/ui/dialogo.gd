@@ -9,6 +9,8 @@ extends PanelContainer
 ## Mientras está abierta el juego queda en pausa.
 
 const LETRAS_POR_SEGUNDO := 55.0
+## Cada cuántas letras suena el blip mientras se escribe.
+const LETRAS_POR_BLIP := 4
 const MADERA := Color(0.42, 0.27, 0.15)
 const CREMA := Color(0.937, 0.886, 0.765)
 const TINTA := Color(0.24, 0.15, 0.08)
@@ -20,6 +22,7 @@ var _personaje: StringName
 var _pasos: Array = []
 var _eligiendo := false
 var _tween: Tween
+var _ultima_letra := -1
 ## Opciones que se muestran apenas termine de escribirse la frase.
 var _pendientes: Array = []
 ## Cuántas veces Diana ha seguido la charla en esta conversación.
@@ -125,12 +128,23 @@ func _mostrar(quien: StringName, texto: String) -> void:
 	_retrato.texture = recorte if recorte.atlas else null
 	_texto.text = texto
 	_texto.visible_ratio = 0.0
+	_ultima_letra = -1
 	_seguir.hide()
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
 	_tween.tween_property(_texto, "visible_ratio", 1.0, texto.length() / LETRAS_POR_SEGUNDO)
+	_tween.parallel().tween_method(_sonar_letra.bind(texto), 0, texto.length(), texto.length() / LETRAS_POR_SEGUNDO)
 	_tween.tween_callback(_al_terminar_de_escribir)
+
+
+## Un blip cada tantas letras mientras se escribe (no en los espacios).
+func _sonar_letra(letra: int, texto: String) -> void:
+	if letra == _ultima_letra:
+		return
+	_ultima_letra = letra
+	if letra % LETRAS_POR_BLIP == 0 and letra < texto.length() and texto[letra] != " ":
+		Sonido.tocar(&"dialogo")
 
 
 ## Cuando la frase ya se ve completa: muestra las opciones que esperaban o "E: seguir".

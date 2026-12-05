@@ -173,7 +173,26 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
   pueden llegar a 1,2 s).
 - Volumen moderado: pico en -6 dBFS como máximo. Envolvente con ataque de 3-10 ms y
   caída suave: nada de chasquidos al empezar ni al terminar.
-- Se tocan con el autoload `Sonido`: `Sonido.tocar(&"azadon")`. Cada vez cambia un poco
-  el tono (unos ±6 %) para que no canse oírlo.
+- Se tocan con el autoload `Sonido` (`autoload/sonido.gd`): `Sonido.tocar(&"azadon")`,
+  o `Sonido.tocar_en(&"cacareo", posicion)` para lo que sale de un punto del mundo (se
+  oye más pasito lejos de Diana y nada a más de 260 px). Cada vez cambia un poco el tono
+  (±6 %) para que no canse oírlo, y el mismo sonido no se repite antes de 0,04 s.
+- Sin ventana (`--headless`, las pruebas) `Sonido` hace todo menos sonar.
+- Un sonido nuevo: una función en `sonidos.py`, su nombre en `SONIDOS`, correr el script
+  y `godot --headless --path . --import`, y anotarlo en esta tabla.
+
+| Sonido | Cuándo suena | Dónde se llama |
+| --- | --- | --- |
+| `pasos` | Cada vez que un pie toca el suelo (muy bajito) | `jugador.gd` |
+| `azadon`, `hacha`, `pico`, `regar` | Al usar la herramienta | `jugador.gd` |
+| `sembrar` | Al usar una semilla o algo para construir | `jugador.gd` |
+| `cosechar` | Cosechar, recoger un huevo o una fruta silvestre, ordeñar | `Efectos.recoger()` |
+| `cacareo` | Al hablarle a una gallina y, de día, cada 15-45 s | `gallina.gd` |
+| `mugido` | Al hablarle a Lucero o al ordeñarla y, de día, cada 30-80 s | `vaca.gd` |
+| `monedas` | Cada vez que cambia la plata (comprar, vender, el cajón) | `Sonido` (señal `Partida.dinero_cambiado`) |
+| `mochila_abrir`, `mochila_cerrar` | Abrir y cerrar la mochila, el cajón o la tienda | `mochila.gd`, `tienda.gd` |
+| `dialogo` | Cada 4 letras mientras se escribe un diálogo | `dialogo.gd` |
+| `puerta` | Al cambiar de mapa | `Sonido` (señal `EventBus.cambio_de_mapa_pedido`) |
+| `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

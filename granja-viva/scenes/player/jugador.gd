@@ -142,8 +142,10 @@ func _animar_herramienta(item: ItemData) -> void:
 		ItemData.Tipo.HERRAMIENTA:
 			if ACCION_HERRAMIENTA.has(item.herramienta):
 				_jugar_accion(ACCION_HERRAMIENTA[item.herramienta])
+				Sonido.tocar(ACCION_HERRAMIENTA[item.herramienta])
 		ItemData.Tipo.SEMILLA, ItemData.Tipo.COLOCABLE:
 			_jugar_accion(&"agacharse")
+			Sonido.tocar(&"sembrar")
 
 
 func _jugar_accion(accion: StringName) -> void:
@@ -155,10 +157,11 @@ func _jugar_accion(accion: StringName) -> void:
 	_sprite.frame = 0
 
 
-## Al caminar, en los cuadros en que un pie toca el suelo (1 y 3), un polvito.
+## Al caminar, en los cuadros en que un pie toca el suelo (1 y 3), un polvito y el paso.
 func _al_cambiar_cuadro() -> void:
 	if _sprite.animation.begins_with("caminar_") and _sprite.frame % 2 == 1:
 		Efectos.en(self, &"pasos", global_position + Vector2(0, -1))
+		Sonido.tocar(&"pasos")
 
 
 func _al_terminar_animacion() -> void:

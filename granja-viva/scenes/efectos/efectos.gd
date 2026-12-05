@@ -11,7 +11,7 @@ extends RefCounted
 ##
 ## Uso: Efectos.en(self, &"astillas", posicion_global)
 ##      Efectos.en_celda(mapa, celda, &"tierra")
-##      Efectos.recoger(self, posicion_global)   # brillo + Diana se agacha
+##      Efectos.recoger(self, posicion_global)   # brillo + Diana se agacha + sonido
 ##      Efectos.agachar(self)                    # solo Diana se agacha
 
 const TAMANO_TILE := 16
@@ -72,10 +72,11 @@ static func en_celda(mapa: Node2D, celda: Vector2i, tipo: StringName) -> void:
 	en(mapa, tipo, mapa.to_global(Vector2(celda * TAMANO_TILE) + Vector2(8, 12)))
 
 
-## Diana recoge algo: un brillo pequeño donde estaba y ella se agacha.
+## Diana recoge algo: un brillo pequeño donde estaba, ella se agacha y suena.
 static func recoger(nodo: Node, donde: Vector2) -> void:
 	en(nodo, &"brillo", donde)
 	agachar(nodo)
+	Sonido.tocar(&"cosechar")
 
 
 ## Diana se agacha (si está en el mapa). Ver Jugador.agacharse().

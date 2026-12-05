@@ -51,6 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func alternar() -> void:
 	visible = not visible
+	Sonido.tocar(&"mochila_abrir" if visible else &"mochila_cerrar")
 	get_tree().paused = visible
 	_agarrado = -1
 	_avisar("")

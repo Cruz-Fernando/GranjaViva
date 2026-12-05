@@ -20,6 +20,8 @@ const PICOTAZO: Array[int] = [4, 2, 2, 4]
 const CUADRO_DORMIDA := 5
 ## A esta hora (minutos del día) se echan a dormir; al amanecer (6:00) se levantan.
 const HORA_DE_DORMIR := 18 * 60 + 30
+## Cada cuánto cacarea sola, en segundos (entre uno y otro valor).
+const CACAREO_CADA := Vector2(15.0, 45.0)
 ## Píxeles que se le suman a su distancia en Cercania: si hay un huevo o el
 ## comedero al alcance, E los atiende a ellos antes que a la gallina que pasa.
 const CEDER_TURNO := 20.0
@@ -35,6 +37,8 @@ var _tiempo_cuadro := 0.0
 var _destino := Vector2.ZERO
 var _variante := 0
 var _pausa_picotazo := 0.4
+## Segundos para el próximo cacareo suelto (solo de día).
+var _cacareo := 0.0
 var _jugador: Jugador = null
 var _azar := RandomNumberGenerator.new()
 
@@ -53,6 +57,7 @@ func _ready() -> void:
 	_alcance.body_entered.connect(_al_entrar_cuerpo)
 	_alcance.body_exited.connect(_al_salir_cuerpo)
 	_cambiar_estado(Estado.QUIETA)
+	_cacareo = _azar.randf_range(5.0, CACAREO_CADA.y)
 	actualizar()
 
 
@@ -88,6 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	EventBus.mensaje.emit(descripcion())
+	Sonido.tocar_en(&"cacareo", global_position)
 
 
 func _physics_process(delta: float) -> void:
@@ -96,6 +102,11 @@ func _physics_process(delta: float) -> void:
 	var de_noche := TimeManager.minuto_del_dia >= HORA_DE_DORMIR
 	if de_noche != (_estado == Estado.DUERME):
 		_cambiar_estado(Estado.DUERME if de_noche else Estado.QUIETA)
+	_cacareo -= delta
+	if _cacareo <= 0.0:
+		_cacareo = _azar.randf_range(CACAREO_CADA.x, CACAREO_CADA.y)
+		if not de_noche:
+			Sonido.tocar_en(&"cacareo", global_position)
 	match _estado:
 		Estado.CAMINA:
 			var hacia := _destino - global_position
