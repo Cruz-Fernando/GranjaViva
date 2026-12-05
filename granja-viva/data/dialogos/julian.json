@@ -4,21 +4,175 @@
     { "id": "julian_saludo_manana", "tipo": "saludo", "texto": "¿Comió?", "cond": { "hora": [5, 12] } },
     { "id": "julian_saludo_tarde", "tipo": "saludo", "texto": "Buenas. El río está bajito hoy.", "cond": { "hora": [12, 19] } },
     { "id": "julian_saludo_noche", "tipo": "saludo", "texto": "Tarde para andar sola. Cuidado con el barranco.", "cond": { "hora": [19, 24] } },
-    { "id": "julian_saludo_distante", "tipo": "saludo", "texto": "Sí.", "cond": { "corazones_max": 1} },
-    { "id": "julian_saludo_cercano", "tipo": "saludo", "texto": "Diana. Venga, siéntese. Está picando la trucha.", "cond": { "corazones_min": 4} },
+    { "id": "julian_saludo_distante", "tipo": "saludo", "texto": "Sí.", "cond": { "corazones_max": 1 } },
+    { "id": "julian_saludo_cercano", "tipo": "saludo", "texto": "Diana. Venga, siéntese. Está picando la trucha.", "cond": { "corazones_min": 4 } },
+    { "id": "julian_saludo_madrugada", "tipo": "saludo", "texto": "Madrugó. Bien. La trucha también madruga.", "cond": { "hora": [4, 7] } },
+    { "id": "julian_saludo_lluvia", "tipo": "saludo", "texto": "Con lluvia el río baja turbio. Hoy no se pesca. Siéntese, hay tinto.", "cond": { "clima": "lluvia" } },
+    { "id": "julian_saludo_domingo", "tipo": "saludo", "texto": "Domingo. Las señoras lavan en las piedras. Yo cuido que nadie eche jabón arriba.", "cond": { "lugar": "rio", "dia_semana": "domingo" } },
+    { "id": "julian_saludo_mercado", "tipo": "saludo", "texto": "Trucha fresca. De esta mañana. ¿Lleva?", "cond": { "lugar": "mercado" } },
+    { "id": "julian_saludo_molestia", "tipo": "saludo", "texto": "Estoy ocupado.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "julian_saludo_gratitud", "tipo": "saludo", "texto": "Diana. ¿Comió? Le guardé una trucha.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "julian_saludo_saliendo", "tipo": "saludo", "texto": "Diana. Venga. Hoy el río está bonito. Usted también.", "cond": { "romance": "saliendo" } },
+
     { "id": "julian_charla_trucha", "tipo": "charla", "texto": "La trucha quiere agua fría y limpia. Si el agua cambia, se va. Igual que uno." },
     { "id": "julian_charla_paramo", "tipo": "charla", "texto": "En el páramo no se camina por donde uno quiere. Se camina por donde el páramo deja." },
     { "id": "julian_charla_pinos", "tipo": "charla", "texto": "Los pinos secan el agua. Eso no lo dicen en la tableta." },
     { "id": "julian_charla_cuidado", "tipo": "charla", "texto": "Cuidado." },
     { "id": "julian_charla_antena", "tipo": "charla", "texto": "La antena del ingeniero va a traer gente. La gente no siempre cuida el río." },
-    { "id": "julian_charla_ovidio", "tipo": "charla", "texto": "Mi papá me enseñó a leer el río. Uno se sienta, no dice nada, y el río va contando.", "cond": { "corazones_min": 4} },
-    { "id": "julian_resentido", "tipo": "resentido", "texto": "No.", "cond": { "corazones_max": -1} },
+    { "id": "julian_charla_lucia", "tipo": "charla", "texto": "Lucía y yo crecimos en este río. Ella les hablaba a las abejas. Yo, a nadie." },
+    { "id": "julian_charla_basura", "tipo": "charla", "texto": "Ayer saqué tres botellas del pozo grande. El río no las echó. Alguien sí." },
+    { "id": "julian_charla_verano", "tipo": "charla", "texto": "En verano el río baja flaco y tibio. La trucha se esconde en lo hondo, donde está fresco.", "cond": { "temporada": "verano_grande" } },
+    { "id": "julian_charla_crecida", "tipo": "charla", "texto": "Con las primeras lluvias el río crece de un día para otro. No se pare en las piedras lisas.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "julian_charla_turistas", "tipo": "charla", "texto": "Los sábados de veranillo subo gente al páramo. Hablan mucho. El páramo no les contesta.", "cond": { "temporada": "veranillo" } },
+    { "id": "julian_charla_feria", "tipo": "charla", "texto": "Ya viene la Feria de la trucha. Gana el que saca la más grande. Yo suelto las chiquitas.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "julian_charla_moscos", "tipo": "charla", "texto": "A esta hora la trucha sube a comer moscos. Mire los círculos en el agua.", "cond": { "hora": [15, 18] } },
+    { "id": "julian_charla_ahumar", "tipo": "charla", "texto": "Estoy ahumando trucha. Con leña de guayabo. El pino amarga.", "cond": { "hora": [9, 12] } },
+    { "id": "julian_charla_lucero", "tipo": "charla", "texto": "Supe que tiene vaca. No la deje pisar la orilla de la quebrada. Ensucia el agua y tumba el barranco.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "julian_charla_gallinas", "tipo": "charla", "texto": "¿Ya tiene gallinas? Entonces ya no tiene excusa para no desayunar. Huevo y arepa.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "julian_charla_altamira", "tipo": "charla", "texto": "Llegaron los de los pinos. Donde siembran pino, en diez años no hay quebrada.", "cond": { "bandera": "altamira_llego" } },
+    { "id": "julian_charla_ovidio", "tipo": "charla", "texto": "Mi papá me enseñó a leer el río. Uno se sienta, no dice nada, y el río va contando.", "cond": { "corazones_min": 4 } },
+    { "id": "julian_charla_otra_agua", "tipo": "charla", "texto": "El río no se repite. Uno vuelve al mismo pozo y ya es otra agua. Por eso no me aburro.", "cond": { "corazones_min": 6 } },
+    { "id": "julian_charla_vega", "tipo": "charla", "texto": "Mi papá dice que en Vega Caliente el río es café y lento. Que extraña este. Yo lo extraño a él.", "cond": { "corazones_min": 8 } },
+    { "id": "julian_resentido", "tipo": "resentido", "texto": "No.", "cond": { "corazones_max": -1 } },
+
     { "id": "julian_regalo_ama", "tipo": "regalo_ama", "texto": "…Gracias. Esto lo voy a guardar." },
     { "id": "julian_regalo_gusta", "tipo": "regalo_gusta", "texto": "Bueno. Gracias." },
+    { "id": "julian_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Esto sí es comida. Gracias, Diana.", "cond": { "corazones_min": 4 } },
     { "id": "julian_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias." },
     { "id": "julian_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Mmm." },
+    { "id": "julian_regalo_disgusta_dulce", "tipo": "regalo_disgusta", "texto": "Muy dulce. Yo no como dulce. Gracias igual." },
     { "id": "julian_regalo_odia", "tipo": "regalo_odia", "texto": "No. Eso no." },
-    { "id": "julian_cumpleanos", "tipo": "cumpleanos", "texto": "¿Cómo supo? …Gracias. ¿Comió? Venga, que hay trucha." }
+    { "id": "julian_regalo_odia_lata", "tipo": "regalo_odia", "texto": "¿Me está devolviendo lo que saqué del río?" },
+    { "id": "julian_cumpleanos", "tipo": "cumpleanos", "texto": "¿Cómo supo? …Gracias. ¿Comió? Venga, que hay trucha." },
+
+    { "id": "julian_favor_pide_nada", "tipo": "favor_pide", "texto": "No necesito nada. Gracias.", "cond": { "confianza_max": 29 } },
+    { "id": "julian_favor_pide_basura", "tipo": "favor_pide", "texto": "Hay basura en el tramo de abajo. ¿Me ayuda a sacarla mañana temprano?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "julian_favor_pide_sal", "tipo": "favor_pide", "texto": "Se me acabó la sal para ahumar. ¿Me trae de donde Aurelio?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "julian_favor_pide_medir", "tipo": "favor_pide", "texto": "Mañana mido el agua en los cinco puntos. Venga conmigo. Lleve botas.", "cond": { "confianza_min": 60 } },
+    { "id": "julian_favor_pide_casa", "tipo": "favor_pide", "texto": "Me voy dos días al páramo con unos turistas. ¿Me mira la casa?", "cond": { "confianza_min": 60 } },
+    { "id": "julian_favor_gracias", "tipo": "favor_gracias", "texto": "Bueno." },
+    { "id": "julian_favor_gracias_cercano", "tipo": "favor_gracias", "texto": "Gracias, Diana. De verdad.", "cond": { "corazones_min": 4 } },
+    { "id": "julian_favor_vencido", "tipo": "favor_vencido", "texto": "No vino. Lo hice solo. Como siempre." },
+
+    { "id": "julian_extrana", "tipo": "extrana", "texto": "Una semana sin verla. El río preguntó por usted. …Yo también." },
+    { "id": "julian_coqueteo", "tipo": "coqueteo", "texto": "…Usted se ríe y el río suena distinto. No sé por qué dije eso." },
+    { "id": "julian_coqueteo_pozo", "tipo": "coqueteo", "texto": "Mañana le enseño un pozo que no conoce nadie. Solo a usted." },
+    { "id": "julian_celos", "tipo": "celos", "texto": "Hoy no fui al pozo. No tenía ganas." },
+    { "id": "julian_celos_ingeniero", "tipo": "celos", "texto": "Vi que bajó a la plaza con el ingeniero. Bueno." },
+    { "id": "julian_reaccion_amable", "tipo": "reaccion_amable", "texto": "Mm. Gracias." },
+    { "id": "julian_reaccion_amable_cercano", "tipo": "reaccion_amable", "texto": "Usted dice las cosas sin hacer ruido. Eso me gusta.", "cond": { "corazones_min": 6 } },
+    { "id": "julian_despedida", "tipo": "despedida", "texto": "Cuidado con el barranco." },
+    { "id": "julian_despedida_coma", "tipo": "despedida", "texto": "Bueno. Vaya. Y coma algo." },
+    { "id": "julian_cierre", "tipo": "cierre", "texto": "Ya hablamos mucho. El río se pone celoso." }
   ],
-  "escenas": []
+  "escenas": [
+    {
+      "id": "julian_rio",
+      "cond": { "sin_bandera": "julian_conocido" },
+      "pasos": [
+        { "habla": "diana", "texto": "Buenos días. Soy Diana, la nieta de doña Inés. La de la finca La Esperanza." },
+        { "habla": "julian", "texto": "Julián." },
+        { "habla": "diana", "texto": "Bueno… no lo molesto más. Que le vaya bien con la pesca." },
+        { "habla": "julian", "texto": "Cuidado con esa piedra. La lisa. Resbala." },
+        { "opciones": [
+          { "texto": "Gracias. ¿Usted siempre pesca aquí?", "efectos": { "carino": 2, "bandera": "julian_conocido" }, "sigue": "julian_rio_siempre" },
+          { "texto": "Gracias, Julián.", "efectos": { "carino": 3, "bandera": "julian_conocido" } }
+        ] }
+      ]
+    },
+    {
+      "id": "julian_rio_siempre",
+      "pasos": [
+        { "habla": "julian", "texto": "Desde los seis años. …¿Comió? Hay trucha ahumada. Coma y se va." }
+      ]
+    },
+    {
+      "id": "julian_truchas",
+      "cond": { "corazones_min": 2, "confianza_min": 25, "sin_bandera": "mision_truchas_rio_abierta" },
+      "pasos": [
+        { "habla": "julian", "texto": "Venga. Mire el pozo grande." },
+        { "habla": "julian", "texto": "Hace diez años sacaba veinte truchas en una mañana. Hoy saco cuatro. Y flacas." },
+        { "habla": "diana", "texto": "El agua está más turbia y más tibia. Y hay plástico enredado en las raíces de la orilla." },
+        { "habla": "julian", "texto": "Usted sí mira. La trucha necesita agua fría, limpia y con oxígeno. Si el agua cambia, la trucha se va." },
+        { "habla": "julian", "texto": "Voy a limpiar el río y medir el agua en cinco puntos. Solo no alcanzo. ¿Me ayuda?" },
+        { "opciones": [
+          { "texto": "Cuente conmigo. ¿Cuándo empezamos?", "efectos": { "carino": 3, "confianza": 5, "abre_mision": "truchas_rio" } },
+          { "texto": "Le ayudo, pero enséñeme a medir el agua.", "efectos": { "carino": 4, "abre_mision": "truchas_rio" }, "sigue": "julian_truchas_medir" }
+        ] }
+      ]
+    },
+    {
+      "id": "julian_truchas_medir",
+      "pasos": [
+        { "habla": "julian", "texto": "Con un palo marcado y un reloj. Se mide lo hondo y lo que tarda una hoja de una piedra a otra." },
+        { "habla": "julian", "texto": "Así medía mi papá. Sin tableta." }
+      ]
+    },
+    {
+      "id": "julian_pesca",
+      "cond": { "corazones_min": 4, "confianza_min": 40, "sin_bandera": "julian_pesca_vista" },
+      "pasos": [
+        { "habla": "julian", "texto": "Siéntese. Aquí. No hable, que la trucha oye." },
+        { "habla": "diana", "texto": "…" },
+        { "habla": "julian", "texto": "Ahí. ¿Vio? Picó. Despacio… ya." },
+        { "habla": "julian", "texto": "Se pasó la tarde. Usted no dijo nada en tres horas." },
+        { "habla": "julian", "texto": "Usted sí sabe estar callada. Eso no lo sabe casi nadie." },
+        { "opciones": [
+          { "texto": "Con el río sonando, no hace falta hablar.", "efectos": { "carino": 5, "bandera": "julian_pesca_vista" } },
+          { "texto": "Me costó, pero valió la pena.", "efectos": { "carino": 4, "confianza": 3, "bandera": "julian_pesca_vista" }, "sigue": "julian_pesca_costo" }
+        ] }
+      ]
+    },
+    {
+      "id": "julian_pesca_costo",
+      "pasos": [
+        { "habla": "julian", "texto": "Se notó. Movió el pie cuarenta veces. Pero no habló. Eso cuenta." }
+      ]
+    },
+    {
+      "id": "julian_cita",
+      "cond": { "corazones_min": 6, "confianza_min": 50, "sin_bandera": "julian_cita_vista" },
+      "pasos": [
+        { "habla": "julian", "texto": "Diana. En el pozo grande, cuando oscurece, salen las luciérnagas. Cientos." },
+        { "habla": "julian", "texto": "Nunca he llevado a nadie. ¿Quiere venir esta noche?" },
+        { "opciones": [
+          { "texto": "Sí, Julián. Quiero ir con usted.", "efectos": { "carino": 5, "romance": "saliendo", "bandera": "julian_cita_vista" }, "sigue": "julian_cita_si" },
+          { "texto": "Me encantaría, como amigos.", "efectos": { "carino": 3, "bandera": "julian_solo_amigos" }, "sigue": "julian_cita_amigos" }
+        ] }
+      ]
+    },
+    {
+      "id": "julian_cita_si",
+      "pasos": [
+        { "habla": "julian", "texto": "Bueno." },
+        { "habla": "julian", "texto": "Lleve saco. Y coma antes." }
+      ]
+    },
+    {
+      "id": "julian_cita_amigos",
+      "pasos": [
+        { "habla": "julian", "texto": "Bueno. Como amigos. Las luciérnagas no preguntan.", "efectos": { "bandera": "julian_cita_vista" } }
+      ]
+    },
+    {
+      "id": "julian_carta",
+      "cond": { "corazones_min": 8, "confianza_min": 50, "sin_bandera": "julian_carta_vista" },
+      "pasos": [
+        { "habla": "julian", "texto": "Me llegó carta de mi papá, de Vega Caliente. La leí cuatro veces. Se la quiero leer a alguien." },
+        { "habla": "julian", "texto": "'Mijo: aquí el río es café y lento, y no tiene truchas. Me acuerdo del pozo grande todas las mañanas.'" },
+        { "habla": "julian", "texto": "'Los huesos ya no me duelen. Lo que duele es no verlo. Cuide el río, que el río lo cuida a usted.'" },
+        { "habla": "julian", "texto": "Él me enseñó a leer el agua. Nunca le di las gracias. Aquí eso no se dice. Se pesca juntos y ya." },
+        { "opciones": [
+          { "texto": "Escríbale. Yo le ayudo a mandarla con Yeison.", "efectos": { "carino": 6, "confianza": 5, "bandera": "julian_carta_vista" }, "sigue": "julian_carta_respuesta" },
+          { "texto": "Vaya a verlo. Yo le cuido el río esos días.", "efectos": { "carino": 5, "confianza": 8, "bandera": "julian_carta_vista" } }
+        ] }
+      ]
+    },
+    {
+      "id": "julian_carta_respuesta",
+      "pasos": [
+        { "habla": "julian", "texto": "¿Y qué le pongo? …'Papá, el río está bien. Conocí a alguien que sabe estar callada.' Con eso entiende." }
+      ]
+    }
+  ]
 }
