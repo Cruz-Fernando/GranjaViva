@@ -13,8 +13,12 @@ signal partida_guardada
 signal partida_cargada
 
 const RUTA := "user://save.json"
-## Sube cuando cambie la forma del archivo, para poder convertir partidas viejas.
-const VERSION := 1
+## Sube cuando cambie la forma del archivo, para poder convertir partidas viejas
+## (ver migrar()). 1: sin animales. 2: con los animales en "partida".
+const VERSION := 2
+## Lucero como la regala la abuela en la escena "ines_regala_lucero" (data/dialogos/ines.json).
+## Sirve para devolvérsela a una partida de la versión 1, que no guardaba animales.
+const LUCERO_REGALADA := {"raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}
 ## Con `godot --path . -- --nueva-partida` se empieza de cero (borra el guardado).
 const ARGUMENTO_NUEVA := "--nueva-partida"
 
@@ -82,7 +86,7 @@ func cargar() -> bool:
 	if int(leido["version"]) > VERSION:
 		push_error("El guardado es de una versión más nueva del juego (%d)." % int(leido["version"]))
 		return false
-	aplicar(leido)
+	aplicar(migrar(leido))
 	return true
 
 
@@ -93,6 +97,34 @@ func aplicar(guardado: Dictionary) -> void:
 	Gente.cargar(guardado.get("gente", {}))
 	Recolectable.registro.cargar(guardado.get("recolectables", {}))
 	partida_cargada.emit()
+
+
+## Convierte un guardado de una versión vieja al formato de hoy, paso a paso.
+## No toca el diccionario que recibe.
+static func migrar(guardado: Dictionary) -> Dictionary:
+	var nuevo := guardado.duplicate(true)
+	var version := int(nuevo.get("version", 1))
+	if version < 2:
+		_migrar_a_2(nuevo)
+	nuevo["version"] = VERSION
+	return nuevo
+
+
+## La versión 1 no guardaba animales: la partida queda sin gallinas. Pero si la
+## abuela ya había regalado a Lucero (la bandera queda guardada con los vecinos),
+## la escena no se repite, así que Lucero vuelve al corral como llegó.
+static func _migrar_a_2(guardado: Dictionary) -> void:
+	var partida: Dictionary = guardado.get("partida", {})
+	guardado["partida"] = partida
+	if partida.has("animales"):
+		return
+	var banderas: Dictionary = guardado.get("gente", {}).get("relaciones", {}).get("banderas", {})
+	if not banderas.has(CercaCorral.BANDERA_LUCERO):
+		partida["animales"] = {}
+		return
+	var animales := AnimalesSim.new()
+	animales.recibir(&"vaca", LUCERO_REGALADA)
+	partida["animales"] = animales.guardar()
 
 
 func borrar() -> void:

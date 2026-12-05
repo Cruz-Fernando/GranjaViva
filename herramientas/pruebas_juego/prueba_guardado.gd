@@ -40,6 +40,9 @@ func _ready() -> void:
 	Gente.relaciones.banderas["prueba_guardado"] = true
 	var carino_ines := Gente.relaciones.relacion(&"ines").carino
 	Recolectable.registro.cosechar("res://mapa.tscn:Mora", TimeManager.fecha.dia_total())
+	Partida.dar(&"gallina", 2)
+	EventBus.animal_llega.emit(&"vaca", SaveManager.LUCERO_REGALADA)
+	Gente.relaciones.banderas[CercaCorral.BANDERA_LUCERO] = true
 
 	TimeManager.dormir()
 	await _esperar(2)
@@ -74,6 +77,9 @@ func _ready() -> void:
 	_ok(Partida.cajon.esta_vacio(), "el cajón quedó vacío (se vendió)")
 	_ok(Gente.relaciones.relacion(&"ines").carino == carino_ines and Gente.relaciones.banderas.get("prueba_guardado", false), "el cariño de Inés y las banderas")
 	_ok(not Recolectable.registro.esta_lista("res://mapa.tscn:Mora", TimeManager.fecha.dia_total(), 3), "la mora sigue cosechada")
+	_ok(Partida.animales.gallinero.gallinas.size() == 2, "las 2 gallinas siguen en el gallinero")
+	var lucero := Partida.animales.corral.vaca()
+	_ok(lucero != null and lucero.nombre == "Lucero" and lucero.dias_prenez == 8, "Lucero en el corral, preñada de 8 días")
 
 	# --- La finca se arma con lo cargado
 	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/finca.tscn", "Inicio")
