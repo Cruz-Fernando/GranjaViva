@@ -33,6 +33,12 @@
     { "id": "fernando_charla_cielo", "tipo": "charla", "texto": "Trabajé seis años haciendo aplicaciones que no usó nadie. Aquí por lo menos el cielo se mira.", "cond": { "corazones_min": 4 } },
     { "id": "fernando_charla_julian", "tipo": "charla", "texto": "Julián me mira como si la antena fuera a secar el río. Algún día le explico cómo funciona. O no.", "cond": { "corazones_min": 4 } },
     { "id": "fernando_charla_mama", "tipo": "charla", "texto": "Mi mamá pregunta cada domingo cuándo vuelvo. Le dije que aquí hay internet. Que lo puse yo mismo.", "cond": { "corazones_min": 6 } },
+    { "id": "fernando_charla_abeja", "tipo": "charla", "texto": "Subiendo al cerro se me metió una abeja en la camisa. Hice un baile que no sale en ningún tutorial.", "cond": { "temporada": "verano_grande" } },
+    { "id": "fernando_charla_zorro", "tipo": "charla", "texto": "Anoche vi dos ojitos brillando junto a un gallinero. Pensé que era un sensor. Era un zorro. Corrimos los dos.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "fernando_charla_culebra", "tipo": "charla", "texto": "Me dijeron que en el rastrojo hay culebras. Ahora camino por la mitad del camino, como en el centro de Bucaramanga.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "fernando_charla_gps", "tipo": "charla", "texto": "¿Sabía que hay collares con GPS para vacas? Ya me arrepentí de decirlo. Lucero no necesita wifi.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "fernando_charla_mazamorra", "tipo": "charla", "texto": "Doña Inés me dio mazamorra. Dije \"qué rico\" y me sirvió otra. Y otra. Aquí el cariño se mide en platos.", "cond": { "corazones_min": 2 } },
+    { "id": "fernando_charla_ahumador", "tipo": "charla", "texto": "¿El ahumador es como un ventilador al revés? No, no me explique. Prefiero pensar que es magia.", "cond": { "bandera": "receta_ahumador" } },
     { "id": "fernando_resentido", "tipo": "resentido", "texto": "Ah. Hola, Diana. Estoy… ocupado con la antena.", "cond": { "corazones_max": -1 } },
 
     { "id": "fernando_regalo_ama", "tipo": "regalo_ama", "texto": "¿Para mí? Esto es… wow. No tengo palabras. Bueno, sí tengo: gracias." },

@@ -127,3 +127,7 @@ Antes de que llegue (Primeras lluvias día 10, año 1) no aparece. Si son novios
 - Se ríe de sí mismo antes que de los demás.
 - Cuando está nervioso habla de más; cuando está celoso habla de menos.
 - Le dice "Diana" y, cuando hay confianza, "vecina". En pareja, "mi vida", pero solo cuando nadie lo oye.
+
+## En el juego
+
+- Charlas nuevas (07/12/2026): la abeja en la camisa (verano grande), el zorro que confundió con un sensor (`primera_gallina`), las culebras del rastrojo (primeras lluvias), el GPS para vacas (`lucero_regalada`), la mazamorra de Inés (2 corazones) y el ahumador (`receta_ahumador`).

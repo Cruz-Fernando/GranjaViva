@@ -91,3 +91,7 @@ Casi nunca. Se pone celosa (celos 1) solo si Diana lleva a los niños a la finca
 - Corrige palabras sin darse cuenta.
 - Mucho entusiasmo: "¡Excelente!", "¡Muy bien!".
 - Cuando algo le preocupa de verdad, habla bajito y sin tono de profe.
+
+## En el juego
+
+- Charlas nuevas (07/12/2026), en tono de clase: las abejas polinizan el durazno (verano grande), el enjambre en el salón (veranillo), el zorro perruno (`primera_gallina`) y las culebras que traen los niños (segundas lluvias).
