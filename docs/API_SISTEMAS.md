@@ -55,6 +55,10 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `radio_pedida` | Diana prende una radio; se abre la ventana con la emisión del día (ver [Radio](#radio-comunitaria)) |
 | `cria_nacida(especie, madre: String, cria: String)` | al amanecer, si anoche nació una cría en la finca (el parto de Lucero: Aurora). Gente pone la bandera `primer_parto` |
 | `mapa_cargado(ruta: String)` | `main` ya armó el mapa nuevo (`ruta` es su escena). Para lo que depende de dónde está Diana, como la lluvia |
+| `vida_cambio(actual: int, maximo: int)` | cambiaron los corazones de Diana (golpe, cura o día nuevo). Lo emite Partida; el HUD dibuja los corazones (ver [Vida](#vida-los-corazones-de-diana)) |
+| `diana_golpeada(origen: Vector2, fuente: StringName)` | un bicho le quitó un corazón (no se emite en la invulnerabilidad ni con el golpe que la desmaya). `origen` es dónde estaba quien la golpeó (el retroceso va al revés) y `fuente` qué fue (`&"abeja"`, `&"rata"`...) |
+| `diana_desmayada` | se quedó sin corazones. Enseguida pasa a la mañana siguiente en la cama de la abuela. Los bichos se van |
+| `arbol_golpeado(arbol: Node2D, talado: bool)` | Diana le dio un hachazo a un `Arbol`; `talado` si con ese cayó. Lo escuchan los panales |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 
@@ -277,6 +281,45 @@ Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos ll
 - `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
 - `Partida.finca` (clase `FincaSim`): lo talado, quitado, construido y desbloqueado en la finca.
 
+## Vida: los corazones de Diana
+
+Diana tiene **5 corazones** (`Partida.vida`, clase `VidaSim` en `sim/vida_sim.gd`). Cada golpe de un bicho quita 1 y deja 0,8 s de invulnerabilidad (Diana parpadea). Se curan solos: el primero a los **15 s** sin golpes y después **uno cada 1,3 s**; un golpe reinicia la cuenta. Al dormir amanece con todos. Los números están en `data/vida/vida.tres` (clase `VidaData`). Ficha: [diseno/vida_y_enemigos.md](diseno/vida_y_enemigos.md).
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.golpear_a_diana(origen, danio = 1, fuente = &"") -> bool` | **la forma de hacerle daño.** `false` si no le hizo nada (invulnerable o desmayada). Emite `EventBus.diana_golpeada` |
+| `Partida.vida.actual`, `maximo`, `desmayo`, `es_invulnerable()`, `esta_llena()`, `curandose()`, `falta_para_curar()` | leer |
+| `vida.recibir_golpe(danio)`, `avanzar(delta)`, `llenar()` | los usa Partida (`_process` llama `avanzar`; no corre con el juego en pausa) |
+| señales `vida.cambio`, `golpeada`, `desmayada` | Partida las pasa a `EventBus.vida_cambio` y `diana_desmayada` |
+| `Partida.cobro_por_desmayo() -> int`, `Partida.texto_desmayo(cobro)` | lo que cobra la Dra. Camila y el aviso |
+
+**El desmayo.** Con 0 corazones Diana se queda en el suelo `segundos_desmayo` (1,2 s), Partida pide el mapa `casa_abuela.tscn` en `Llegadas/Cama` y llama `TimeManager.dormir()`. Al amanecer: media energía (`fraccion_energia_desmayo`), paga `cobro_desmayo` (50 Dz) o lo que tenga, sin quedar en negativo; no pierde nada; pone la bandera `diana_se_desmayo` (`Partida.BANDERA_DESMAYO`) y deja a Inés con el ánimo `preocupada` (`animo_ines_desmayo`); el HUD lo explica después del fundido.
+
+**En pantalla.** `HUD/Corazones` (`scenes/ui/corazones.gd`, clase `CorazonesHud`; lo agrega `hud.gd`) dibuja los 5 corazones arriba a la izquierda. Si existe `res://assets/sprites/ui/corazones.png` (cuadros de 16x16 en fila: lleno, vacío, curándose, golpe) usa esa hoja; si no, unos temporales en código. Al recibir un golpe, el jugador (`jugador.gd`) retrocede `retroceso` px, parpadea y suena `golpe_diana`; desmayada no se mueve ni usa nada (`Jugador.desmayada`). Las animaciones `herida` y `desmayo` de `diana_frames` se usan solo si existen (`herida_<lado>` o `herida`); sin `desmayo` se acuesta de lado.
+
+## Enemigos: bichos y plagas
+
+Ninguno muere. Los insectos (abejas, avispas) no se dejan pegar: se esquivan, se van si Diana se aleja o llega a la orilla del agua, y el humo los calma. A las plagas (ratas, zorro) y a la culebra se les pega con una herramienta y huyen; vuelven otro día. Cada picadura o mordisco quita 1 corazón. Ficha con los números: [diseno/vida_y_enemigos.md](diseno/vida_y_enemigos.md).
+
+**Apagados en las pruebas.** Solo aparecen con `Partida.enemigos_activos`, que `main.gd` prende (`Partida.activar_enemigos()`) cuando es la escena principal, después de cargar el guardado. Las pruebas que juegan solas instancian main dentro de otra escena y no se topan con nada; las que prueban bichos llaman `Partida.activar_enemigos()` antes de instanciar main.
+
+| Pieza | Qué es |
+| --- | --- |
+| `EnemigoData` (`data/enemigo_data.gd`, uno por bicho en `data/enemigos/`) | velocidades, `radio_alerta`, `radio_abandono`, `segundos_persecucion`, `al_perderla` (`HUIR` o `CALMARSE`), `se_va_con_agua`, `danio`, `radio_mordisco`, `muerde_al_tocarla`, `herramientas_que_ahuyentan` (`ItemData.Herramienta`), `golpes_para_ahuyentar`, `se_espanta_con_humo`, `sprite` (del artista) y `sprite_temporal`, `cuadros`, `cuantos` (un enjambre son varias abejas), `sonido` y `sonido_mordisco` |
+| `EnemigoSim` (`sim/enemigo_sim.gd`) | las decisiones: estados `QUIETO`, `PERSIGUE`, `HUYE`, `SE_FUE`. `actualizar(delta, distancia, en_agua, de_frente, desmayada)`, `perseguir()`, `huir()`, `puede_morder(distancia)`, `morder()`, `recibir_golpe(herramienta) -> bool`, `humo() -> bool` |
+| `Enemigo` (`scenes/enemigos/enemigo.tscn`, `CharacterBody2D`) | `Enemigo.crear(datos, posicion)`; lo mueve según el estado, le pega a Diana con `Partida.golpear_a_diana`, `golpear(item) -> bool`, `humo()`, `refugio` (a dónde huye), señal `se_fue(ahuyentado)`. Grupo `enemigos`. Los que vuelan no chocan; los demás chocan con el mapa pero no con Diana |
+| `EnemigosEnMapa` (`scenes/enemigos/enemigos_en_mapa.gd`) | `main` agrega uno a cada mapa (nodo `Enemigos`, como `Gente`). Cuelga los panales, pone las culebras del día y las ratas y el zorro de la noche, y atiende `accion_en_celda(&"usar")`: con una herramienta le pega al bicho a menos de 14 px de la casilla de enfrente; con el ahumador echa humo. `agregar(datos, posicion)`, `enemigos()`, `panales()`, `EnemigosEnMapa.hay_agua_cerca(nodo, posicion)` (la casilla de los pies o una vecina tiene el custom data `agua` en alguna capa del mapa), `EnemigosEnMapa.ahora()` |
+| `Panal` (`scenes/enemigos/panal.gd`) | panal o avispero colgado de un árbol. `alborotar()`, `humo(hasta)`, `esta_calmado()`, `punto()` |
+| `EnemigosData` (`data/enemigos/enemigos.tres`) | dónde y cuándo: `panales_iniciales`, `avisperos_iniciales`, `arboles_monte` (ruta del mapa -> nodos `Arboles/...`), cercanía que alborota, ahumador, miel, `zonas_culebra` (ruta -> lista de `Rect2`), la noche del gallinero (`minuto_noche`, probabilidades, cuánto comen las ratas, cuánto asusta el zorro) |
+| `Partida.enemigos` (`EnemigosSim`, `sim/enemigos_sim.gd`) | lo que se recuerda: `panales` (clave `"ruta|nodo"` -> tipo y `calmado_hasta` en minutos totales), `espantados_hoy` (culebras), `ratas_esta_noche`, `zorro_esta_noche`, `ratas_ahuyentadas`, `zorro_ahuyentado`. `en_mapa(ruta)`, `calmar()`, `esta_calmado()`, `quitar()`, `nuevo_dia()`, `sortear_noche()`, `pasar_noche()`, `guardar()`/`cargar()` |
+| `Partida.datos_enemigos` | el `EnemigosData` cargado |
+
+**Panales y avisperos.** El enjambre sale si Diana golpea o tala el árbol (`EventBus.arbol_golpeado`) o se queda cerca `segundos_cerca_*`. Con el humo del ahumador (`ahumador`, herramienta sin `Herramienta` propia: se reconoce por `EnemigosData.id_ahumador`; receta `data/recetas/ahumador.tres` con la bandera `receta_ahumador`) el panal queda calmado `minutos_calmado` y talar el árbol da `miel_por_panal` de `miel`. Cada amanecer puede llegar un enjambre nuevo a un árbol de `arboles_monte`. Solo la finca recuerda lo talado (`Partida.arbol_talado(clave)`); los árboles de los demás mapas no se talan.
+
+**Eventos de la noche.** A `minuto_noche` (6:00 p. m.) Partida sortea ratas (más fácil si el comedero del gallinero tiene comida) y zorro (más fácil si no está la bandera `gallinero_cerrado`, que todavía nada pone). Si Diana está en la finca, aparecen junto al comedero y la puerta del gallinero; al ahuyentarlos no vuelven esa noche. En `dia_terminado`, antes de que coman las gallinas, `pasar_noche()` hace que las ratas sin ahuyentar se coman `comida_que_comen_ratas` del comedero y que el zorro baje `bienestar_que_quita_zorro` a cada gallina (no mueren). Al amanecer un aviso lo cuenta y los bichos se van.
+
+**Sonidos que se piden** (si no existen no pasa nada): `golpe_diana`, `desmayo`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `humo`.
+
 ## Clima: sol, nublado o lluvia
 
 El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.gd`) dice el clima de hoy y el de mañana. Cada amanecer el pronóstico de ayer se cumple (`hoy = manana`) y se sortea uno nuevo para mañana con las probabilidades de la temporada de mañana. Así la radio nunca falla el pronóstico. La partida nueva empieza con sol.
@@ -360,7 +403,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
@@ -389,4 +432,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca` y `prueba_radio`).
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`).
