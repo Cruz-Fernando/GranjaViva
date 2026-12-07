@@ -176,8 +176,12 @@ func poner_cerca(celda: Vector2i) -> void:
 
 
 func _construir(celda: Vector2i, item: ItemData) -> void:
-	if not casilla_libre(celda):
-		return
+	# Lo que ocupa varias casillas (la compostera) las necesita todas libres, hacia la derecha.
+	for x in item.ancho:
+		if not casilla_libre(celda + Vector2i(x, 0)):
+			if x > 0:
+				EventBus.mensaje.emit("No cabe: necesita %d casillas libres de ancho." % item.ancho)
+			return
 	if not Partida.inventario.quitar(item.id):
 		EventBus.mensaje.emit("No quedan: se fabrican en la mochila (I).")
 		return
@@ -196,7 +200,7 @@ func _poner(celda: Vector2i, item: ItemData) -> void:
 			pisos.set_cell(celda, 0, CAMINO_PIEDRA)
 		ItemData.Colocacion.ESCENA:
 			var nodo: Node2D = item.escena.instantiate()
-			nodo.position = Vector2(celda * TAMANO_TILE) + Vector2(8, 16)
+			nodo.position = Vector2(celda * TAMANO_TILE) + Vector2(8 * item.ancho, 16)
 			nodo.set("celda", celda)
 			construido.add_child(nodo)
 

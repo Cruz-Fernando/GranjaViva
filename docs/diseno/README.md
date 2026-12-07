@@ -21,7 +21,7 @@ validar con Diana"**.
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código** (falta el dibujo de la tierra rica y cansada) | artista |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código** (falta la barra de agua en la ranura y el arte) | artista, funcionalidades |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | **en código** (en la finca, con sprite temporal) | artista |
-| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
+| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código** (arte temporal; la receta todavía no espera a que la abuela la enseñe) | artista |
 | [Nidal](mejoras/nidal.md) | 1 | definida | gameplay, artista |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida | gameplay, artista |
@@ -57,6 +57,8 @@ En orden. Cada bloque cierra algo que se puede jugar.
    y lápiz.
 
 ### Gameplay
+
+Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 
 1. **Regadera con capacidad:** `ItemData.capacidad_agua`, el agua de la regadera en
    `Partida`, llenar en las casillas con custom data `agua` y en la pila,

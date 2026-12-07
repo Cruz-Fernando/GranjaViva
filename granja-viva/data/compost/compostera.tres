@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CompostaData" format=3]
+
+[ext_resource type="Script" path="res://data/composta_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+capacidad = 10
+puntos_para_madurar = 14
+dias_que_dura_volteo = 3
+cargas_por_compost = 2
+notas = "Valores de juego de docs/diseno/instalaciones/compostera.md, para validar con Diana: 14 noches sin voltear, 7 volteando cada 3 días, 1 compost por cada 2 cargas (5 como mucho). La boñiga vale 2 cargas y la fibra y el pasto 1 (en su ficha, cargas_compost)."

@@ -19,3 +19,6 @@ extends Resource
 @export_range(1.0, 200.0, 0.5) var capacidad_comedero: float = 5.0
 ## Unidades de agua que caben en el bebedero (la regadera lo llena). Para validar con Diana.
 @export_range(1.0, 500.0, 0.5) var capacidad_bebedero: float = 4.0
+## Boñigas que pueden quedar en el suelo sin recoger (sale una por noche que el
+## animal comió). 0: no deja boñiga. Para validar con Diana.
+@export_range(0, 20) var max_bonigas: int = 0

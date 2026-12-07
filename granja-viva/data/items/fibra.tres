@@ -16,4 +16,5 @@ icono = SubResource("AtlasTexture_icono")
 precio_venta = 1
 herramienta = 0
 energia_por_uso = 0
+cargas_compost = 1
 colocacion = 0

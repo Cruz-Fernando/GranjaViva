@@ -15,6 +15,9 @@ const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 const CARPETA_CULTIVOS := "res://data/crops/"
 const SUELO := "res://data/suelo/suelo.tres"
+const COMPOSTERA := "res://data/compost/compostera.tres"
+## Bandera que se pone al construir la primera compostera (la leen los diálogos).
+const BANDERA_COMPOSTERA_HECHA := "compostera_hecha"
 ## Bandera (en Gente.relaciones.banderas) que se pone la primera vez que una casilla
 ## queda cansada: la leen los diálogos de la abuela para enseñar la rotación.
 const BANDERA_TIERRA_CANSADA := "tierra_cansada"
@@ -37,6 +40,8 @@ var cajon := CajonEnvio.new()
 var animales := AnimalesSim.new()
 ## El agua de cada regadera, en cargas (ver docs/diseno/objetos/regadera.md).
 var regaderas := RegaderasSim.new()
+## Las composteras que construyó Diana, por casilla (ver docs/diseno/instalaciones/compostera.md).
+var composteras := ComposterasSim.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -63,6 +68,8 @@ func _ready() -> void:
 	inventario.pila_de = _pila_de
 	cultivos.suelo = load(SUELO)
 	cultivos.tierra_cansada.connect(_al_cansarse_la_tierra)
+	composteras.datos = load(COMPOSTERA)
+	composteras.construida.connect(_al_construir_compostera)
 	for id in HERRAMIENTAS_INICIALES:
 		inventario.agregar(id)
 	for id in REGALO_DE_LA_ABUELA:
@@ -270,6 +277,7 @@ func guardar() -> Dictionary:
 		"cajon": cajon.guardar(),
 		"animales": animales.guardar(),
 		"regaderas": regaderas.guardar(),
+		"composteras": composteras.guardar(),
 	}
 
 
@@ -284,6 +292,7 @@ func cargar(datos: Dictionary) -> void:
 	cajon.cargar(datos.get("cajon", {}))
 	animales.cargar(datos.get("animales", {}))
 	regaderas.cargar(datos.get("regaderas", {}))
+	composteras.cargar(datos.get("composteras", []))
 	_venta_de_anoche = 0
 	elegir_ranura(int(datos.get("ranura", 0)))
 
@@ -319,6 +328,10 @@ func _al_cansarse_la_tierra(_celda: Vector2i) -> void:
 	Gente.relaciones.banderas[BANDERA_TIERRA_CANSADA] = true
 
 
+func _al_construir_compostera(_celda: Vector2i) -> void:
+	Gente.relaciones.banderas[BANDERA_COMPOSTERA_HECHA] = true
+
+
 ## Las herramientas van de a una por espacio; lo demás se apila.
 func _pila_de(id: StringName) -> int:
 	var ficha := item(id)
@@ -336,11 +349,12 @@ func _archivos_tres(carpeta: String) -> Array:
 	return archivos
 
 
-func _al_terminar_dia(_fecha: Fecha) -> void:
+func _al_terminar_dia(fecha: Fecha) -> void:
 	# El clima de mañana ya se sabe (Clima cambia al amanecer, después de esto):
 	# si llueve, la lluvia de la madrugada riega y los cultivos amanecen mojados.
 	cultivos.nuevo_dia(Clima.llueve_manana())
 	animales.nuevo_dia()
+	composteras.nuevo_dia(fecha.dia_total() if fecha else 0)
 	_venta_de_anoche = vender_cajon()["total"]
 
 

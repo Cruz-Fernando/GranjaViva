@@ -78,4 +78,8 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 2] Efectos de la lluvia: trabajar bajo lluvia fuerte cansa más, barro, hongos y cojeras; los bebederos al aire libre se llenan solos · 05/12/2026
 - [Para decidir] Tormenta: `revisar_dialogos.py` acepta el clima "tormenta", pero el juego solo tiene sol, nublado y lluvia. ¿Se agrega como cuarto clima o se quita del revisor? · 05/12/2026
 - [Para decidir] Los precios de la radio son los `precio_venta` fijos de `data/items/`. El diseño habla de precios por oferta (Market): que cambien por temporada o por lo que se vendió · 05/12/2026
+- [Fase 1] La receta de la compostera está en la mochila desde el día 1; la ficha dice que aparece cuando la abuela la enseña (bandera `tierra_cansada` o 3 boñigas). Se puede hacer cuando exista `RecetaData.requiere_bandera` (gameplay B) · 06/12/2026
+- [Fase 1] El colino de plátano está en la tienda desde el día 1; la ficha dice que Aurelio lo vende después del regalo de la abuela (bandera `colinos_regalados`) · 06/12/2026
+- [Fase 1] Barra de agua de la regadera en la ranura (funcionalidades): escuchar `Partida.regaderas.cambio(id, cargas, capacidad)` · 06/12/2026
+- [Fase 1] Tierra rica y cansada en el `Campo`: hoy la fertilidad no se ve, solo se dice con E. Faltan los tiles del artista y elegirlos según `Partida.cultivos.banda(celda)` · 06/12/2026
 - [Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`; si se vuelve a correr `generar_mapas.py` hay que agregarla allá (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`) · 05/12/2026

@@ -30,6 +30,9 @@ var leche_perdida: int = 0
 var noches_sin_ordenar: int = 0
 ## Si anoche le dio mastitis por no ordeñarla (para avisar).
 var mastitis_anoche: bool = false
+## Boñigas en el suelo del corral por recoger (para la compostera). Sale una por
+## noche que la vaca comió, hasta InstalacionData.max_bonigas.
+var bonigas: int = 0
 
 
 func _init(datos_instalacion: InstalacionData = null, buscar_raza := Callable()) -> void:
@@ -83,7 +86,18 @@ func nuevo_dia() -> void:
 			mastitis_anoche = true
 		leche += animal.producir(ficha, azar)
 		calidad = ficha.calidad(animal.indice_calidad())
+		if animal.comio_hoy:
+			bonigas = mini(instalacion.max_bonigas, bonigas + 1)
 	cambio.emit()
+
+
+## Diana recoge una boñiga (quien llama la pone en la mochila). False si no hay.
+func recoger_boniga() -> bool:
+	if bonigas <= 0:
+		return false
+	bonigas -= 1
+	cambio.emit()
+	return true
 
 
 ## Para el guardado: solo tipos de JSON.
@@ -93,6 +107,7 @@ func guardar() -> Dictionary:
 	datos["calidad"] = String(calidad)
 	datos["noches_sin_ordenar"] = noches_sin_ordenar
 	datos["ordenada_hoy"] = ordenada_hoy
+	datos["bonigas"] = bonigas
 	return datos
 
 
@@ -102,6 +117,7 @@ func cargar(datos: Dictionary) -> void:
 	calidad = StringName(datos.get("calidad", "corriente"))
 	noches_sin_ordenar = int(datos.get("noches_sin_ordenar", 0))
 	ordenada_hoy = bool(datos.get("ordenada_hoy", false))
+	bonigas = int(datos.get("bonigas", 0))
 	leche_perdida = 0
 	mastitis_anoche = false
 	cambio.emit()

@@ -30,9 +30,15 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 ## Solo abonos (el compost): cuánto sube la fertilidad de una casilla arada al
 ## echarle uno. 0: no es abono.
 @export var abono: int = 0
+## Cuántas cargas vale una unidad en la compostera (fibra y pasto 1, boñiga 2).
+## 0: no se composta. Para validar con Diana.
+@export var cargas_compost: int = 0
 ## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).
 @export var colocacion: Colocacion = Colocacion.NINGUNA
 @export var escena: PackedScene
+## Solo colocables de escena: cuántas casillas ocupa de ancho, hacia la derecha
+## de donde se pone (la compostera ocupa 2).
+@export_range(1, 4) var ancho: int = 1
 ## Solo animales: la raza del animal que llega al comprarlo.
 @export var raza: RazaData
 

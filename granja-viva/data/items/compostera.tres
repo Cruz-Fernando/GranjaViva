@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/iconos_nuevos.png" id="2_iconos"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/compostera.tscn" id="3_escena"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icono"]
+atlas = ExtResource("2_iconos")
+region = Rect2(64, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_script")
+id = &"compostera"
+nombre = "Compostera"
+tipo = 3
+icono = SubResource("AtlasTexture_icono")
+precio_venta = 0
+herramienta = 0
+energia_por_uso = 0
+colocacion = 3
+escena = ExtResource("3_escena")
+ancho = 2
