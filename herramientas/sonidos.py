@@ -298,12 +298,41 @@ def machete():
     return mezclar((silbido, 0.35), (con_retraso(corte, 0.11), 0.8), (con_retraso(golpe, 0.11), 0.7))
 
 
+def burbuja(segundos, hz0, hz1):
+    """Una burbujita: seno que sube rápido de tono y se apaga."""
+    return envolvente(tono(segundos, hz0, hz1), 0.002, 3)
+
+
+def llenar_regadera():
+    """Se llena la regadera: chorro que entra y gorgoteo que sube de tono a
+    medida que se llena (la lata "suena" más agudo con menos aire)."""
+    azar = random.Random(112)
+    largo = 0.4
+    chorro = barrido_bajo(paso_alto(ruido(largo, azar), 500), 900, 2600)
+    chorro = envolvente(chorro, 0.03, 1.5, sostener=0.6)
+    partes = [(chorro, 0.5)]
+    t = 0.02
+    while t < largo - 0.06:
+        sube = t / largo
+        hz = 380 + 700 * sube + azar.uniform(-40, 40)
+        partes.append((con_retraso(burbuja(0.04, hz, hz * 1.6), t), 0.5))
+        t += azar.uniform(0.025, 0.045)
+    return mezclar(*partes)
+
+
+def regadera_vacia():
+    """Ya no hay agua: una sola gota que cae."""
+    gota = burbuja(0.09, 700, 1500)
+    eco = con_retraso(envolvente(tono(0.06, 1100, 1500), 0.002, 4), 0.06)
+    return mezclar((gota, 0.8), (eco, 0.2), (silencio(0.15), 0.0))
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
     "monedas": monedas, "mochila_abrir": mochila_abrir, "mochila_cerrar": mochila_cerrar,
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
-    "machete": machete,
+    "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
 }
 
 

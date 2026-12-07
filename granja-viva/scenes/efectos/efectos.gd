@@ -2,7 +2,8 @@ class_name Efectos
 extends RefCounted
 ## Partículas cortas para que el trabajo se sienta ("jugo"): tierra al arar,
 ## astillas al talar, polvo y chispas al picar, gotas al regar, hojas al
-## arrancar maleza, un brillo al recoger algo y polvito al caminar.
+## arrancar maleza, un brillo al recoger algo, polvito al caminar y burbujas al
+## llenar la regadera.
 ##
 ## Son solo adorno: se llaman después de que la acción ya pasó y no cambian nada.
 ## Cada efecto es un CPUParticles2D de un solo disparo, sin textura (cuadritos de
@@ -38,6 +39,7 @@ const RECETAS := {
 	&"chispas": {"cantidad": 5, "vida": 0.25, "colores": CHISPAS, "vel": Vector2(50, 90), "abre": 75.0, "gravedad": 150.0, "tamano": 1.0, "ancho": 2.0},
 	&"hojas": {"cantidad": 8, "vida": 0.6, "colores": HOJAS, "vel": Vector2(25, 50), "abre": 80.0, "gravedad": 90.0, "freno": 20.0, "tamano": 2.0, "ancho": 5.0},
 	&"brillo": {"cantidad": 6, "vida": 0.6, "colores": BRILLO, "vel": Vector2(10, 22), "abre": 35.0, "gravedad": -10.0, "tamano": 1.0, "ancho": 5.0},
+	&"llenar": {"cantidad": 4, "vida": 0.28, "colores": AGUA, "vel": Vector2(10, 24), "abre": 30.0, "gravedad": -20.0, "tamano": 1.0, "ancho": 4.0},
 	&"pasos": {"cantidad": 3, "vida": 0.3, "colores": POLVO, "vel": Vector2(6, 14), "abre": 70.0, "gravedad": 0.0, "freno": 20.0, "tamano": 2.0, "ancho": 3.0},
 }
 ## Efectos que son la suma de otros.

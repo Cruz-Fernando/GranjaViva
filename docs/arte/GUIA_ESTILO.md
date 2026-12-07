@@ -167,6 +167,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `hojas` | Arrancar maleza, quitar un arbusto (`arbusto` = astillas + hojas), tumbar un árbol | `HOJA`, maleza |
 | `brillo` | Cosechar, recoger un huevo o una fruta silvestre, ordeñar (con `Efectos.recoger`, que además agacha a Diana) | `AMARILLO`, blanco cálido |
 | `pasos` | Al caminar, cuando un pie toca el suelo | `TIERRA_CLA`, `TIERRA` |
+| `llenar` | Llenar la regadera: burbujas que suben | `AGUA_CLA`, `ESPUMA`, `AGUA` |
 
 ## Sonido
 
@@ -198,5 +199,6 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `puerta` | Al cambiar de mapa | `Sonido` (señal `EventBus.cambio_de_mapa_pedido`) |
 | `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
 | `machete` | Cosechar el plátano y cada golpe al tumbarlo | por conectar (ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md)) |
+| `llenar_regadera`, `regadera_vacia` | Llenar la regadera; querer regar sin agua | por conectar |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

@@ -20,6 +20,12 @@ columnas de izquierda a derecha.
 | --- | --- | --- | --- |
 | Plátano (dos dedos verdes cruzados) | 0, 3 | `Rect2(0, 48, 16, 16)` | `data/items/platano.tres` |
 | Colino de plátano (con raíz y terrón) | 1, 3 | `Rect2(16, 48, 16, 16)` | `data/items/colino_platano.tres` |
+| Regadera de lata vacía | 2, 3 | `Rect2(32, 48, 16, 16)` | La regadera sin agua (cambiar el ícono cuando `agua == 0`) |
+| Regadera de zinc (llena) | 3, 3 | `Rect2(48, 48, 16, 16)` | `data/items/regadera_zinc.tres` |
+| Regadera de zinc vacía | 4, 3 | `Rect2(64, 48, 16, 16)` | La de zinc sin agua |
+
+La regadera de lata de siempre (`Rect2(16, 0, 16, 16)`) ahora tiene una gota de agua
+en la boca: es la "llena".
 
 ## Plátano ([ficha](../diseno/cultivos/platano.md))
 
@@ -30,3 +36,14 @@ columnas de izquierda a derecha.
 | `machete.wav` | 0,25 s | | Al cosechar el racimo y en cada golpe al tumbar la mata |
 
 Color nuevo de la paleta: `BELLOTA` (122, 42, 72), con brillo `TEJA_OSC`.
+
+## Regadera ([ficha](../diseno/objetos/regadera.md))
+
+| Archivo | Tamaño | Cuadros | Para |
+| --- | --- | --- | --- |
+| `barra_agua_fondo.png` | 12x2 | 1 | Fondo de la barra de agua, debajo del ícono en la barra de abajo (`TextureProgressBar.texture_under`) |
+| `barra_agua.png` | 12x2 | 1 | Relleno (`texture_progress`) |
+| `barra_agua_poca.png` | 12x2 | 1 | Relleno claro para el parpadeo con menos de 3 cargas: alternarlo con `barra_agua.png` cada 0,25 s |
+| `llenar_regadera.wav` | 0,4 s | | Al llenar la regadera en el agua o en la pila |
+| `regadera_vacia.wav` | 0,15 s | | Al intentar regar sin agua |
+| Efecto `llenar` | 0,28 s | 4 burbujas que suben | `Efectos.en_celda(mapa, celda, &"llenar")` en la casilla de agua, junto con la animación de regar mirando al agua |

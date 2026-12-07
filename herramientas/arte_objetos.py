@@ -28,7 +28,7 @@ from arte_temporal import (
     VIDRIO, VIDRIO_BRILLO, GUADUA, GUADUA_OSC, GUADUA_CLA, GUADUA_NUDO,
     ROJO, AMARILLO, NARANJA, PARED_INT, PARED_INT_OSC, BELLOTA,
     HUEVO, HUEVO_OSC, HUEVO_CLA,
-    elipse_simple, linea, iconos,
+    elipse_simple, linea, iconos, icono_regadera,
 )
 
 SPRITES = SALIDA / "sprites" / "temporal"
@@ -226,12 +226,70 @@ def icono_colino(lz, ox, oy):
     lz.p(ox + 11, oy + 1, PASTO_BRILLO)
 
 
+# ---------------------------------------------------------------- regadera
+def icono_regadera_vacia(lz, ox, oy):
+    """La regadera de lata sin agua: sin la gota en la boca y un poco más opaca."""
+    icono_regadera(lz, ox, oy, llena=False)
+    lz.rect(ox + 3, oy + 6, ox + 10, oy + 7, (70, 130, 176))
+    lz.rect(ox + 5, oy + 5, ox + 8, oy + 5, VIDRIO)
+
+
+def icono_regadera_zinc(lz, ox, oy, llena=True):
+    """Regadera de zinc: más grande que la de lata, gris claro con remaches."""
+    # cuerpo, un poco más ancho abajo
+    lz.rect(ox + 2, oy + 6, ox + 10, oy + 14, BLANCO_SOMBRA)
+    lz.rect(ox + 1, oy + 9, ox + 1, oy + 14, BLANCO_SOMBRA)
+    lz.rect(ox + 2, oy + 6, ox + 9, oy + 6, BLANCO)
+    lz.rect(ox + 3, oy + 7, ox + 3, oy + 13, VIDRIO_BRILLO)
+    lz.rect(ox + 9, oy + 7, ox + 10, oy + 14, PARED_INT_OSC)
+    lz.rect(ox + 1, oy + 14, ox + 10, oy + 14, PARED_INT_OSC)
+    for x in (5, 8):
+        lz.p(ox + x, oy + 7, CONTORNO)  # remaches de la tapa
+    for y in (9, 12):
+        lz.p(ox + 6, oy + y, CONTORNO)  # remaches de la costura
+    # boca y asa en arco
+    lz.rect(ox + 4, oy + 5, ox + 7, oy + 5, AGUA_OSC if llena else VIDRIO)
+    lz.rect(ox + 3, oy + 2, ox + 8, oy + 2, PARED_INT_OSC)
+    lz.rect(ox + 2, oy + 3, ox + 2, oy + 5, PARED_INT_OSC)
+    lz.rect(ox + 9, oy + 3, ox + 9, oy + 5, PARED_INT_OSC)
+    # pico largo y la flor de la regadera
+    linea(lz, ox + 11, oy + 12, ox + 13, oy + 6, BLANCO_SOMBRA)
+    linea(lz, ox + 11, oy + 13, ox + 14, oy + 7, PARED_INT_OSC)
+    lz.rect(ox + 13, oy + 3, ox + 15, oy + 5, VIDRIO_BRILLO)
+    lz.p(ox + 13, oy + 3, BLANCO)
+    if llena:
+        lz.p(ox + 15, oy + 6, AGUA_CLA)
+        lz.p(ox + 15, oy + 7, ESPUMA)
+
+
+def icono_regadera_zinc_vacia(lz, ox, oy):
+    icono_regadera_zinc(lz, ox, oy, llena=False)
+
+
+def barras_agua():
+    """La barrita de agua de 12x2 que va debajo del ícono de la regadera: el
+    fondo, el relleno y el relleno para cuando queda poca agua (parpadea)."""
+    hechas = {}
+    for nombre, color in (("barra_agua_fondo", AGUA_OSC), ("barra_agua", AGUA), ("barra_agua_poca", AGUA_CLA)):
+        lz = Lienzo(12, 2)
+        lz.rect(0, 0, 11, 1, color)
+        if nombre == "barra_agua":
+            lz.rect(0, 0, 11, 0, AGUA_CLA)
+        elif nombre == "barra_agua_poca":
+            lz.rect(0, 0, 11, 0, ESPUMA)
+        hechas[nombre] = lz
+    return hechas
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
 ICONOS_NUEVOS = [
     (0, 3, icono_platano),
     (1, 3, icono_colino),
+    (2, 3, icono_regadera_vacia),
+    (3, 3, icono_regadera_zinc),
+    (4, 3, icono_regadera_zinc_vacia),
 ]
 FILAS_ICONOS = 5
 
@@ -253,6 +311,8 @@ def main():
     SPRITES.mkdir(parents=True, exist_ok=True)
     platano().img.save(SPRITES / "platano.png")
     platano(viento=1).img.save(SPRITES / "platano_vaiven.png")
+    for nombre, lz in barras_agua().items():
+        lz.img.save(SPRITES / f"{nombre}.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 

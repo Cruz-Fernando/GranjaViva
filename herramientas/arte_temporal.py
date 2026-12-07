@@ -924,7 +924,8 @@ def icono_azadon(lz, ox, oy):
     lz.rect(ox + 10, oy + 1, ox + 14, oy + 1, (220, 224, 230))
 
 
-def icono_regadera(lz, ox, oy):
+def icono_regadera(lz, ox, oy, llena=True):
+    """Regadera de lata. Llena, le brilla una gota de agua en la boca."""
     lz.rect(ox + 3, oy + 6, ox + 10, oy + 13, (70, 130, 176))
     lz.rect(ox + 3, oy + 6, ox + 10, oy + 7, (110, 168, 210))
     lz.rect(ox + 4, oy + 3, ox + 9, oy + 4, (52, 100, 140))
@@ -933,6 +934,9 @@ def icono_regadera(lz, ox, oy):
     for i in range(4):
         lz.p(ox + 11 + i, oy + 9 - i, (70, 130, 176))
     lz.rect(ox + 14, oy + 4, ox + 15, oy + 5, (52, 100, 140))
+    if llena:
+        lz.p(ox + 15, oy + 6, AGUA_CLA)
+        lz.p(ox + 15, oy + 7, ESPUMA)
 
 
 def icono_bolsa(lz, ox, oy, semilla):
