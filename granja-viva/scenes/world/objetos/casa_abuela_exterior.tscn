@@ -2,11 +2,17 @@
 
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/casa_abuela.png" id="1_textura"]
 [ext_resource type="PackedScene" path="res://scenes/world/puerta.tscn" id="2_puerta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/edificio.png" id="r3_edificio"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_casa"]
 size = Vector2(104, 40)
 
 [node name="CasaAbuelaExterior" type="StaticBody2D"]
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(5, 1)
+texture = ExtResource("r3_edificio")
+scale = Vector2(3.7, 1.0)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_textura")

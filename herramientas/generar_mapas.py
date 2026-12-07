@@ -19,6 +19,7 @@ import math
 import random
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 from PIL import Image
@@ -155,6 +156,33 @@ def tam_png(nombre):
         return im.size
 
 
+SOMBRAS = "res://assets/sprites/temporal/sombras/"
+# Los que ya traen la sombra dibujada en su PNG o no la necesitan.
+SIN_SOMBRA = {"gallinero"}
+
+
+def tiene_sombra_dibujada(ruta_png):
+    """Los árboles de arte_mundo.py traen su sombra semitransparente en el PNG."""
+    with Image.open(ruta_png) as im:
+        im = im.convert("RGBA")
+        ancho, alto = im.size
+        return any(40 < im.getpixel((x, y))[3] < 160 for y in range(alto - 6, alto) for x in range(ancho))
+
+
+def poner_sombra(e, nombre, ruta_png, ancho, edificio=False):
+    """Sombra suave en el suelo (sombras/*.png de arte_vida.py), antes del sprite
+    para que quede debajo. Los edificios la llevan corrida a la derecha (la luz
+    viene de arriba a la izquierda)."""
+    if nombre in SIN_SOMBRA or tiene_sombra_dibujada(ruta_png):
+        return
+    if edificio:
+        e.nodo("Sombra", "Sprite2D", texture=e.recurso("Texture2D", SOMBRAS + "edificio.png"),
+               position=(4.0, 1.0), scale=(round((ancho + 6) / 32, 2), 1.0))
+    else:
+        e.nodo("Sombra", "Sprite2D", texture=e.recurso("Texture2D", SOMBRAS + "objeto.png"),
+               position=(1.0, -1.0), scale=(round(max(ancho * 0.9, 10) / 16, 2), 1.0))
+
+
 def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1, script=None, fps=None, extra=None):
     """Objeto con sprite y colisión en la base. base=(ancho, alto) o None para no chocar.
     fps anima la tira de cuadros; extra(e) agrega nodos propios del objeto."""
@@ -175,6 +203,8 @@ def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1, scrip
         sprite["hframes"] = cuadros
     if fps:
         sprite["cuadros_por_segundo"] = float(fps)
+    if base:
+        poner_sombra(e, nombre, ruta_png, ancho)
     e.nodo("Sprite2D", "Sprite2D", **sprite)
     if base:
         y = -base[1] / 2 if base_y is None else base_y
@@ -216,8 +246,9 @@ def escena_edificio(nombre, puerta_x, interior=None, aviso=None, base=None):
     ancho, alto = tam_png(nombre)
     clase = "".join(p.capitalize() for p in nombre.split("_"))
     e = Escena(clase, "StaticBody2D")
-    e.nodo("Sprite2D", "Sprite2D", texture=e.recurso("Texture2D", textura), centered=False,
-           offset=(-ancho / 2, -float(alto)))
+    tex = e.recurso("Texture2D", textura)
+    poner_sombra(e, nombre, RAIZ / textura.replace("res://", ""), ancho, edificio=True)
+    e.nodo("Sprite2D", "Sprite2D", texture=tex, centered=False, offset=(-ancho / 2, -float(alto)))
     base = base or (ancho - 10, 30)
     e.nodo("CollisionShape2D", "CollisionShape2D", position=(0.0, -base[1] / 2), shape=e.rect(*base))
     if nombre in CHIMENEAS:
@@ -555,6 +586,17 @@ class Mapa:
         for x, y in self.empedrado:
             m = self._mascara(self.empedrado | self.camino | self.losas, x, y)
             self.calles[(x, y)] = (m % 8, m // 8)
+        self.variar_pasto()
+
+    def variar_pasto(self, proporcion=0.13):
+        """Cambia algunas casillas de pasto liso por las de la fila 9 del atlas
+        (margaritas, trébol, piedritas, sol, hojarasca, pasto alto, flores) para
+        romper la repetición. Usa su propio azar: no mueve nada más del mapa."""
+        azar = random.Random(zlib.crc32(self.nombre.encode()))
+        variantes = (0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7)
+        for celda in sorted(self.suelo):
+            if self.suelo[celda] in ((0, 0), (1, 0), (2, 0)) and azar.random() < proporcion:
+                self.suelo[celda] = (azar.choice(variantes), 9)
 
     def escena(self):
         e = Escena(self.clase, "Node2D", y_sort_enabled=True)

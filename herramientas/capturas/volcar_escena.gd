@@ -42,18 +42,23 @@ func _al_cuadro() -> void:
 		tm.set("corriendo", false)
 		tm.set("minuto_del_dia", _minuto)
 		tm.emit_signal("hora_cambiada", _minuto)
+	if _cuadros > 600:
+		push_error("No se pudo volcar la escena")
+		quit(1)
+		return
 	if _cuadros < 30:
 		return
 	var items: Array = []
 	_recorrer(_main, [], 0, items)
 	var jugador: Node2D = _main.get_node("Jugador")
-	var luz: CanvasModulate = _main.get_node("LuzDelDia")
+	# El color de la hora sin esperar el tween de LuzDelDia
+	var luz_color: Color = (load("res://scenes/world/luz_del_dia.gd") as Script).call("color_para", _minuto)
 	var camara: Camera2D = jugador.get_node("Camera2D")
 	var datos := {
 		"items": items,
 		"centro": [jugador.global_position.x, jugador.global_position.y - 8],
 		"limites": [camara.limit_left, camara.limit_top, camara.limit_right, camara.limit_bottom],
-		"luz": [luz.color.r, luz.color.g, luz.color.b],
+		"luz": [luz_color.r, luz_color.g, luz_color.b],
 	}
 	var f := FileAccess.open(_salida, FileAccess.WRITE)
 	f.store_string(JSON.stringify(datos))

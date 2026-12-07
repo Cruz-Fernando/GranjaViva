@@ -1,17 +1,20 @@
 class_name LuzDelDia
 extends CanvasModulate
-## Tiñe el mundo según la hora: amanecer cálido, mediodía claro, atardecer
-## naranja y noche azul. La interfaz no se tiñe porque va en otra capa.
+## Tiñe el mundo según la hora: amanecer rosado, mediodía claro, hora dorada,
+## atardecer naranja, arrebol morado y noche azul. La interfaz no se tiñe porque
+## va en otra capa.
 
 ## Hora (en minutos del día) y color en ese momento. Entre dos horas se mezcla.
 const COLORES := [
-	[6 * 60, Color(1.0, 0.84, 0.72)],
+	[6 * 60, Color(1.0, 0.8, 0.72)],
 	[8 * 60, Color(1.0, 1.0, 1.0)],
-	[16 * 60, Color(1.0, 1.0, 1.0)],
-	[18 * 60, Color(1.0, 0.8, 0.62)],
-	[19 * 60 + 30, Color(0.62, 0.6, 0.84)],
-	[21 * 60, Color(0.42, 0.44, 0.72)],
-	[26 * 60, Color(0.36, 0.38, 0.66)],
+	[15 * 60 + 30, Color(1.0, 1.0, 1.0)],
+	[17 * 60, Color(1.0, 0.93, 0.78)],
+	[18 * 60, Color(1.0, 0.76, 0.56)],
+	[19 * 60, Color(0.86, 0.62, 0.72)],
+	[20 * 60, Color(0.56, 0.54, 0.82)],
+	[21 * 60, Color(0.42, 0.44, 0.74)],
+	[26 * 60, Color(0.36, 0.4, 0.68)],
 ]
 
 

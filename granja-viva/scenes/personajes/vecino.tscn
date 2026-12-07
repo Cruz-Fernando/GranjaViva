@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/personajes/vecino.gd" id="1_vecino"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/persona.png" id="r3_persona"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pies"]
 size = Vector2(12, 8)
@@ -10,6 +11,10 @@ size = Vector2(36, 64)
 
 [node name="Vecino" type="StaticBody2D"]
 script = ExtResource("1_vecino")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("r3_persona")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 region_enabled = true

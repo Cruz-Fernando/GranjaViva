@@ -27,7 +27,7 @@ from arte_temporal import (
     VERDE_PUERTA, VERDE_PUERTA_OSC, AZUL_PUERTA, AZUL_PUERTA_OSC,
     VIDRIO, VIDRIO_BRILLO, GUADUA, GUADUA_OSC,
     ROJO, ROSADO, AMARILLO, LILA, NARANJA,
-    pasto, agua, piso_madera, SOMBRA_SUELO,
+    pasto, agua, piso_madera, SOMBRA_SUELO, copa_frondosa,
 )
 
 # ---------------------------------------------------------------- paleta nueva
@@ -104,18 +104,10 @@ def circulo_lleno(lz, cx, cy, r, base, osc, cla, luz_x=0.6):
 
 
 def copa(lz, circulos, base, osc, cla, centro):
-    cx0, cy0 = centro
-    for y in range(lz.alto):
-        for x in range(lz.ancho):
-            if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos):
-                luz = (x - cx0) * 0.6 + (y - cy0)
-                if luz < -8 + lz.azar.random() * 4:
-                    c = cla
-                elif luz > 6 + lz.azar.random() * 4:
-                    c = osc
-                else:
-                    c = base
-                lz.p(x, y, c)
+    """Copa tupida (ver copa_frondosa en arte_temporal.py) con la sombra honda
+    verde azulada sacada de la sombra de la rampa."""
+    honda = tuple(round(v * 0.62) for v in osc[:2]) + (round(osc[2] * 0.62 + 18),)
+    copa_frondosa(lz, circulos, base, osc, cla, centro, honda)
 
 
 def sombra(lz, cx, cy, rx, ry):
@@ -592,8 +584,8 @@ def arbol_frutal(semilla, colores, fruta, cantidad, forma="redonda"):
     con = Lienzo(32, 48, semilla)
     con.pegar(sin, 0, 0)
     frutas(con, cantidad, (4, 4, 27, 28), fruta)
-    sin.contorno()
-    con.contorno()
+    sin.contorno_tenido()
+    con.contorno_tenido()
     return tira([con, sin])
 
 
@@ -628,7 +620,7 @@ def ceiba():
         lz.rect(x, 98, x + 2, 109, (120, 112, 96))
     circulos = ((48, 30, 26), (20, 42, 16), (76, 42, 16), (34, 22, 16), (62, 22, 16), (48, 50, 18))
     copa(lz, circulos, (78, 138, 64), (54, 104, 48), (112, 170, 84), (48, 30))
-    lz.contorno()
+    lz.contorno_tenido()
     return lz
 
 
@@ -1349,7 +1341,7 @@ def arbol_niebla(semilla):
             lz.rect(x, y0, x, y0 + lz.azar.randint(3, 7), (120, 150, 90))
     for x, y in ((21, 38), (13, 44), (22, 48)):
         lz.p(x, y, (214, 110, 200)); lz.p(x + 1, y, (240, 160, 230)); lz.p(x, y + 1, (190, 80, 170))
-    lz.contorno()
+    lz.contorno_tenido()
     return lz
 
 

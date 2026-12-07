@@ -25,7 +25,7 @@ SALIDA = Path(__file__).resolve().parent.parent / "granja-viva" / "assets"
 # ---------------------------------------------------------------- paleta
 CONTORNO = (42, 29, 20)
 # Verdes andinos: la luz tira al amarillo (sol de páramo) y la sombra al azul.
-PASTO = (100, 160, 58)
+PASTO = (98, 156, 60)
 PASTO_OSC = (62, 124, 62)
 PASTO_CLA = (138, 186, 64)
 PASTO_BRILLO = (184, 212, 92)
@@ -143,20 +143,117 @@ class Lienzo:
                 if v not in lleno and 0 <= v[0] < self.ancho and 0 <= v[1] < self.alto and self.px[v][3] == 0:
                     self.p(v[0], v[1], color)
 
+    def contorno_tenido(self, color=CONTORNO, mezcla=0.45):
+        """Como contorno(), pero cada píxel del borde toma algo del color de adentro
+        (oscurecido): el follaje queda con borde verde oscuro y no café."""
+        lleno = {(x, y) for y in range(self.alto) for x in range(self.ancho) if self.px[x, y][3] > 200}
+        borde = {}
+        for x, y in lleno:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (x + dx, y + dy)
+                if v not in lleno and 0 <= v[0] < self.ancho and 0 <= v[1] < self.alto and self.px[v][3] == 0:
+                    borde.setdefault(v, []).append(self.px[x, y][:3])
+        for (x, y), adentro in borde.items():
+            media = [sum(c[i] for c in adentro) / len(adentro) for i in range(3)]
+            c = tuple(round(color[i] * (1 - mezcla) + media[i] * 0.4 * mezcla) for i in range(3))
+            self.px[x, y] = c + (255,)
+
     def pegar(self, otro, x, y):
         self.img.alpha_composite(otro.img, (x, y))
 
 
 # ---------------------------------------------------------------- tiles
 def pasto(lz, ox, oy, variante):
-    lz.ruido(ox, oy, ox + 15, oy + 15, PASTO, (PASTO_OSC, PASTO_CLA), 0.12)
-    # Matitas en forma de "v"
-    for _ in range(3 + variante):
+    """Pasto de 16x16. Las tres variantes tienen el mismo brillo medio (cambian de
+    sitio las matas, no cuántas hay) para que el suelo no se vea a cuadros."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, PASTO, (PASTO_OSC, PASTO_CLA, PASTO), 0.1)
+    # Matitas oscuras en forma de "v" (sombra fresca) y briznas con luz
+    for _ in range(2):
         x, y = ox + lz.azar.randint(1, 14), oy + lz.azar.randint(2, 14)
-        c = lz.azar.choice((PASTO_OSC, PASTO_CLA, PASTO_BRILLO))
+        c = lz.azar.choice((PASTO_OSC, PASTO_OSC, PASTO_SOMBRA))
         lz.p(x, y, c)
         lz.p(x - 1, y - 1, c)
         lz.p(x + 1, y - 1, c)
+        lz.p(x, y - 1, PASTO_CLA)
+    for _ in range(2 + variante % 2):
+        x, y = ox + lz.azar.randint(0, 15), oy + lz.azar.randint(1, 15)
+        lz.p(x, y, PASTO_BRILLO)
+        lz.p(x, y - 1, PASTO_CLA)
+
+
+def pasto_variado(lz, ox, oy, cual):
+    """Casillas de pasto para romper la repetición (fila 9 del atlas). Se pueden
+    arar como el pasto normal. [cual]: 0 margaritas, 1 botoncillos, 2 trébol,
+    3 piedritas, 4 parche de sol, 5 hojarasca, 6 pasto alto (se mece), 7 flores
+    de monte lila y rosadas."""
+    pasto(lz, ox, oy, cual)
+    az = lz.azar
+
+    def sitio(margen=2):
+        return ox + az.randint(margen, 15 - margen), oy + az.randint(margen, 15 - margen)
+
+    if cual == 0:
+        for _ in range(3):
+            x, y = sitio()
+            lz.p(x - 1, y, BLANCO)
+            lz.p(x + 1, y, BLANCO_SOMBRA)
+            lz.p(x, y - 1, BLANCO)
+            lz.p(x, y, AMARILLO)
+            lz.p(x, y + 1, PASTO_SOMBRA)
+    elif cual == 1:
+        for _ in range(4):
+            x, y = sitio()
+            lz.p(x, y, AMARILLO)
+            lz.p(x + 1, y, NARANJA)
+            lz.p(x, y + 1, PASTO_OSC)
+    elif cual == 2:
+        for _ in range(3):
+            x, y = sitio(3)
+            for dx, dy in ((0, 0), (-1, -1), (1, -1), (0, -2)):
+                lz.p(x + dx, y + dy, PASTO_SOMBRA)
+            lz.p(x - 1, y - 2, PASTO_OSC)
+            lz.p(x + 1, y - 2, PASTO_OSC)
+            lz.p(x, y - 1, PASTO_CLA)
+    elif cual == 3:
+        for i in range(3):
+            x, y = sitio(3)
+            ancho = 2 if i else 3
+            lz.rect(x, y, x + ancho - 1, y, (178, 172, 160))
+            lz.rect(x, y + 1, x + ancho - 1, y + 1, (130, 124, 116))
+            lz.p(x, y, (206, 200, 188))
+            lz.p(x + ancho, y + 1, PASTO_SOMBRA)
+    elif cual == 4:
+        # Parche de sol: briznas claras sueltas, más juntas al centro
+        for _ in range(14):
+            x = ox + round(7.5 + az.gauss(0, 3.2))
+            y = oy + round(8 + az.gauss(0, 3.0))
+            if ox <= x <= ox + 15 and oy + 1 <= y <= oy + 15:
+                lz.p(x, y, PASTO_CLA)
+                lz.p(x, y - 1, PASTO_BRILLO if az.random() < 0.4 else PASTO_CLA)
+    elif cual == 5:
+        for _ in range(4):
+            x, y = sitio()
+            c = az.choice((TIERRA_CLA, (214, 150, 70), MADERA_CLA))
+            lz.p(x, y, c)
+            lz.p(x + 1, y, c)
+            lz.p(x + 1, y + 1, MADERA)
+    elif cual == 6:
+        # Dos matas de pasto alto: briznas de distinto alto, abiertas hacia los lados
+        for mx, my in ((4, 12), (11, 15)):
+            for inclina in (-2, -1, 0, 1, 2):
+                alto = az.randint(5, 8) - abs(inclina)
+                for j in range(alto + 1):
+                    x = ox + mx + round(inclina * (j / alto) ** 1.5 * 2)
+                    c = PASTO_SOMBRA if j < 2 else (PASTO_OSC if j < alto * 0.6 else PASTO_CLA)
+                    lz.p(x, oy + my - j, c)
+    elif cual == 7:
+        for _ in range(4):
+            x, y = sitio()
+            c = az.choice((LILA, ROSADO))
+            lz.p(x, y, c)
+            lz.p(x + 1, y - 1, c)
+            lz.p(x - 1, y - 1, c)
+            lz.p(x, y + 1, PASTO_SOMBRA)
 
 
 def flores(lz, ox, oy):
@@ -405,7 +502,7 @@ def cerca_union(lz, ox, oy, mascara):
 
 
 def atlas_tiles():
-    lz = Lienzo(8 * T, 9 * T, 7)
+    lz = Lienzo(8 * T, 10 * T, 7)
     pasto(lz, 0, 0, 0)
     pasto(lz, 16, 0, 1)
     pasto(lz, 32, 0, 2)
@@ -442,6 +539,9 @@ def atlas_tiles():
     arada_rica(lz, 80, 96, True)
     arada_cansada(lz, 96, 96, False)
     arada_cansada(lz, 112, 96, True)
+    # Fila 9 (ronda 3): pasto variado para romper la repetición
+    for i in range(8):
+        pasto_variado(lz, i * 16, 144, i)
     return lz
 
 
@@ -899,6 +999,45 @@ def casa_abuela():
     return lz
 
 
+def copa_frondosa(lz, circulos, base, osc, cla, centro, honda=None, tam_mata=3.2):
+    """Copa de árbol hecha de matas de hojas: cada mata tiene su luz arriba a la
+    izquierda y la copa entera también, así se ve tupida y no como una bola lisa.
+    [honda] es la sombra más profunda (verde azulado) entre mata y mata."""
+    cx0, cy0 = centro
+    dentro = [(x, y) for y in range(lz.alto) for x in range(lz.ancho)
+              if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos)]
+    if not dentro:
+        return
+    radio = max(r for _, _, r in circulos)
+    tam_mata = max(tam_mata, radio / 4.5)
+    # Centros de las matas: una rejilla movida al azar sobre la copa
+    matas = []
+    paso = tam_mata * 1.6
+    xs = [x for x, _ in dentro]
+    ys = [y for _, y in dentro]
+    y = min(ys)
+    while y <= max(ys):
+        x = min(xs) + (paso / 2 if int(y / paso) % 2 else 0)
+        while x <= max(xs):
+            matas.append((x + lz.azar.uniform(-1, 1), y + lz.azar.uniform(-1, 1)))
+            x += paso
+        y += paso
+    for x, y in dentro:
+        mx, my = min(matas, key=lambda m: (m[0] - x) ** 2 + (m[1] - y) ** 2)
+        local = ((x - mx) * 0.8 + (y - my)) / tam_mata  # -1 arriba-izq de la mata, +1 abajo-der
+        general = ((x - cx0) * 0.6 + (y - cy0)) / radio
+        luz = general * 0.9 + local * 0.55 + lz.azar.uniform(-0.12, 0.12)
+        if luz < -0.75:
+            c = cla
+        elif luz < 0.15:
+            c = base
+        elif luz < 0.85 or honda is None:
+            c = osc
+        else:
+            c = honda
+        lz.p(x, y, c)
+
+
 def arbol(tipo, semilla):
     """Árbol de 32x48 con la base del tronco abajo al centro."""
     lz = Lienzo(32, 48, semilla)
@@ -917,19 +1056,10 @@ def arbol(tipo, semilla):
     lz.rect(13, 28, 18, 46, MADERA_OSC)
     lz.rect(14, 28, 15, 46, MADERA)
     lz.rect(12, 45, 19, 46, MADERA_OSC)
-    # Copa: varios círculos con luz arriba a la izquierda
+    # Copa: matas de hojas con luz arriba a la izquierda
     circulos = ((16, 14, 12), (8, 21, 7.5), (24, 21, 7.5), (16, 24, 8))
-    for y in range(0, 34):
-        for x in range(32):
-            if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos):
-                luz = (x - 16) * 0.6 + (y - 16)
-                if luz < -8 + lz.azar.random() * 4:
-                    c = cla
-                elif luz > 6 + lz.azar.random() * 4:
-                    c = osc
-                else:
-                    c = base
-                lz.p(x, y, c)
+    honda = {"guayacan": (176, 108, 40), "verde": (26, 70, 64), "naranjo": (24, 66, 60)}[tipo]
+    copa_frondosa(lz, circulos, base, osc, cla, (16, 16), honda)
     if tipo == "guayacan":
         for _ in range(14):
             x, y = lz.azar.randint(4, 27), lz.azar.randint(4, 28)
@@ -941,7 +1071,7 @@ def arbol(tipo, semilla):
             if lz.get(x, y)[3] and lz.get(x + 1, y + 1)[3]:
                 lz.rect(x, y, x + 1, y + 1, NARANJA)
                 lz.p(x, y, (255, 190, 90))
-    lz.contorno()
+    lz.contorno_tenido()
     return lz
 
 
@@ -1713,6 +1843,9 @@ def main():
     # Lo nuevo de las fichas de diseño, y las filas de íconos que agrega a iconos.png
     import arte_objetos
     arte_objetos.main()
+    # Lo de la ronda 3 (sombras, ambiente, enemigos, HUD) y sus íconos en iconos.png
+    import arte_vida
+    arte_vida.main()
 
 
 if __name__ == "__main__":

@@ -28,6 +28,9 @@ const SOLIDOS: Array[Vector2i] = [
 const FILA_AGUA := 2
 const FILA_CAMINO := 4
 const FILA_CERCA := 7
+## Fila 9: pasto variado (margaritas, trébol, piedritas, pasto alto...). Se ara como el pasto.
+const FILA_PASTO_VARIADO := 9
+const FILAS_ATLAS := 10
 const TERRAIN_CAMINO := 0
 const TERRAIN_AGUA := 1
 const TERRAIN_CERCA := 2
@@ -87,7 +90,7 @@ func _crear_tileset() -> void:
 	ts.add_source(fuente, 0)
 
 	var cuadro := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
-	for y in 9:
+	for y in FILAS_ATLAS:
 		for x in 8:
 			var coords := Vector2i(x, y)
 			fuente.create_tile(coords)
@@ -98,7 +101,7 @@ func _crear_tileset() -> void:
 			if coords in SOLIDOS or es_agua or es_cerca:
 				datos.add_collision_polygon(0)
 				datos.set_collision_polygon_points(0, 0, cuadro)
-			datos.set_custom_data(DATO_ARABLE, coords in ARABLES or es_camino)
+			datos.set_custom_data(DATO_ARABLE, coords in ARABLES or es_camino or y == FILA_PASTO_VARIADO)
 			datos.set_custom_data(DATO_AGUA, es_agua)
 			if es_agua or es_camino or es_cerca:
 				var terrain := TERRAIN_AGUA if es_agua else (TERRAIN_CAMINO if es_camino else TERRAIN_CERCA)

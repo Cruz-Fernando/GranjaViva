@@ -13,7 +13,8 @@ distintos. La dirección visual está en [maqueta-v2.png](maqueta-v2.png).
 | Personajes | 16 x 24 px (Diana y los 13 vecinos), los pies en el borde de abajo |
 | Contorno | 1 px de `CONTORNO` (#2a1d14) alrededor de todo lo que no es suelo; las plantas usan `CONTORNO_PLANTA` (#1e3a1a) |
 | Luz | Desde arriba a la izquierda: lo claro (`_CLA`) arriba-izquierda, lo oscuro (`_OSC`) abajo-derecha |
-| Sombras | Sombra en el suelo como elipse semitransparente `SOMBRA_SUELO` `(20, 42, 46, 100)`, fresca y azulada |
+| Sombras | Sombra en el suelo como elipse semitransparente `SOMBRA_SUELO` `(20, 42, 46, 100)`, fresca y azulada. Los árboles la traen dibujada; personas, animales, objetos y edificios llevan un nodo `Sombra` (`Sprite2D` con `sombras/*.png`) como primer hijo, para que quede debajo |
+| Follaje | Las copas se pintan con `copa_frondosa()`: matas de hojas con su propia luz y una sombra honda verde azulada entre mata y mata; el borde con `contorno_tenido()` (contorno oscuro con algo del verde de adentro) |
 | Colores | Solo los de la paleta. Uno nuevo se agrega en `arte_temporal.py` con nombre en español y se anota aquí |
 | Estilo | Andes colombianos: guadua, teja de barro, bahareque, ruana, sombrero aguadeño, Blanco Orejinegro, gallina criolla. No se copian sprites, paletas ni poses de otros juegos |
 | Origen | Todo se dibuja con Python + Pillow desde `herramientas/`, con `random.Random(semilla)`: correr un script dos veces da los mismos PNG |
@@ -130,13 +131,20 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `lluvia_gota.png`, `lluvia_gota_lejos.png`, `lluvia_salpicadura.png` | 2x7, 1x4, 5x3 | 1 cuadro, con transparencia | `arte_objetos.py` | `scenes/world/lluvia.tscn` (tres capas de `CPUParticles2D`) |
 | `radio.png` | 16x16 | 1 cuadro | `arte_objetos.py` | `radio.tscn` |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
-| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada) | `arte_temporal.py` | `finca_temporal.tres` |
+| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 10; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada). Fila 9 (ronda 3): pasto variado, se ara como el pasto: margaritas, botoncillos, trébol, piedritas, parche de sol, hojarasca, pasto alto y flores de monte | `arte_temporal.py` | `finca_temporal.tres`; la fila 9 la riegan `Mapa.variar_pasto()` de `generar_mapas.py` y `vida_escenas.py` (finca), al 13 % del pasto liso |
+| `sombras/<cual>.png` | `persona` 12x5, `gallina` 10x4, `vaca` 26x6, `objeto` 16x5, `edificio` 32x8 | 1 cuadro, semitransparente | `arte_vida.py` | Nodo `Sombra` de jugador, vecino, gallina, vaca, cajón, compostera y casa de la abuela (`vida_escenas.py`) y de los objetos y edificios del mundo (`generar_mapas.py`, estirada a lo ancho) |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
 la usan (buscarlos con `grep -rn nombre.png granja-viva`). Las escenas de
 `scenes/world/` que salen de `generar_mapas.py` se sobrescriben al regenerar: el
 arte de los mapas se cambia en el generador.
+
+## Luz del día
+
+`scenes/world/luz_del_dia.gd` tiñe el mundo con un `CanvasModulate`. Desde la ronda 3:
+amanecer rosado (6:00), blanco de 8:00 a 15:30, hora dorada (17:00), atardecer naranja
+(18:00), arrebol morado (19:00), anochecer azul (20:00) y noche (21:00 en adelante).
 
 ## Animación
 
