@@ -25,9 +25,11 @@ validar con Diana"**.
 | [Nidal](mejoras/nidal.md) | 1 | en código (falta el sprite y el ícono) | artista |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | en código (falta el sprite y el ícono) | artista |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | en código (faltan sprites, ícono y la manguera) | artista, mapas |
-| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida | gameplay, guionistas |
+| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | en código | artista (íconos) |
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | definida | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
+
+**Nota (06/12/2026):** ya están en `data/` los `.tres` de las mejoras y de la cuajada; los íconos apuntan a la fila 4 de `iconos.png` del artista.
 
 **No hay `.tres` nuevos.** Todo lo de estas fichas necesita código nuevo antes de
 funcionar, o aparecería solo en la tienda (lo que tiene `precio_compra`). Los `.tres`
@@ -70,8 +72,8 @@ En orden. Cada bloque cierra algo que se puede jugar.
 5. ~~**Mejoras de animales:** `MejoraData`, `InstalacionSim.mejoras`, y los efectos de
    nidal, flotador y tolva.~~ Hecho el 06/12/2026 (íconos temporales: huevo, comedero
    y bebedero).
-6. **Cuajada:** `RecetaData.requiere_bandera` e `ItemData.requiere_bandera`, las tres
-   recetas y el cuajo en la tienda.
+6. ~~**Cuajada:** `RecetaData.requiere_bandera` e `ItemData.requiere_bandera`, las tres
+   recetas y el cuajo en la tienda.~~ Hecho el 06/12/2026.
 
 ### Funcionalidades
 

@@ -170,6 +170,8 @@ Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huev
 
 **Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`).
 
+**Cuajada** (`docs/diseno/objetos/cuajada.md`): se aprende con la escena `ruperta_cuajada`, que pone la bandera `receta_cuajada`. Desde ahí la mochila muestra tres recetas (`data/recetas/cuajada_leche_*.tres`: 3 leche buena, 4 corriente o 3 excelente, cada una con 1 cuajo → 1 cuajada) y Aurelio vende el cuajo (`cuajo`, compra 5, venta 1). La cuajada (`cuajada`) se vende a 95.
+
 | `animales.gallinero` | Para qué |
 | --- | --- |
 | `gallinas` | las mismas de `animales` |

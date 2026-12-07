@@ -256,3 +256,47 @@ func test_al_terminar_el_dia_pasan_la_noche_los_animales() -> void:
 	var edad: int = gallina.edad_dias
 	partida._al_terminar_dia(null)
 	assert_eq(gallina.edad_dias, edad + 1)
+
+
+# --- Cuajada: se aprende con Ruperta (bandera receta_cuajada).
+
+func _recetas_de_cuajada() -> Array:
+	return partida.recetas.filter(func(r: RecetaData) -> bool: return r.resultado == &"cuajada")
+
+
+func test_hay_tres_recetas_de_cuajada_segun_la_leche() -> void:
+	var por_leche := {}
+	for receta: RecetaData in _recetas_de_cuajada():
+		assert_eq(receta.ingredientes.get(&"cuajo", 0), 1, "toda cuajada lleva 1 cuajo")
+		for id in receta.ingredientes:
+			if id != &"cuajo":
+				por_leche[id] = receta.ingredientes[id]
+	assert_eq(por_leche, {&"leche_buena": 3, &"leche_corriente": 4, &"leche_excelente": 3})
+
+
+func test_la_cuajada_solo_se_ve_despues_de_ruperta() -> void:
+	for receta: RecetaData in _recetas_de_cuajada():
+		assert_eq(receta.requiere_bandera, "receta_cuajada")
+		assert_false(receta.disponible({}))
+		assert_true(receta.disponible({"receta_cuajada": true}))
+
+
+func test_el_cuajo_se_vende_solo_despues_de_ruperta() -> void:
+	var cuajo: ItemData = partida.item(&"cuajo")
+	assert_eq(cuajo.precio_compra, 5)
+	assert_eq(cuajo.precio_venta, 1)
+	assert_false(cuajo.disponible({}))
+	assert_true(cuajo.disponible({"receta_cuajada": true}))
+	assert_eq(partida.item(&"cuajada").precio_venta, 95)
+
+
+func test_hacer_cuajada_con_leche_buena() -> void:
+	var receta: RecetaData = null
+	for r: RecetaData in _recetas_de_cuajada():
+		if r.ingredientes.has(&"leche_buena"):
+			receta = r
+	partida.inventario.agregar(&"leche_buena", 3)
+	partida.inventario.agregar(&"cuajo", 1)
+	assert_true(partida.fabricar(receta))
+	assert_eq(partida.inventario.cantidad(&"cuajada"), 1)
+	assert_eq(partida.inventario.cantidad(&"leche_buena"), 0)
