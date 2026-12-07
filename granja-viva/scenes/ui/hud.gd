@@ -1,5 +1,5 @@
 extends CanvasLayer
-## Interfaz fija en pantalla: reloj, energía, barra de objetos, mensajes y el fundido al dormir.
+## Interfaz fija en pantalla: reloj, energía, corazones (CorazonesHud), barra de objetos, mensajes y el fundido al dormir.
 
 const DURACION_FUNDIDO := 1.2
 const DURACION_MENSAJE := 2.5
@@ -25,6 +25,11 @@ func _ready() -> void:
 	_actualizar_reloj()
 	_al_cambiar_energia(Partida.energia.actual, Partida.energia.maximo)
 	_mensaje.modulate.a = 0.0
+	# Los corazones de Diana, arriba a la izquierda (debajo de las ventanas).
+	var corazones := CorazonesHud.new()
+	corazones.name = "Corazones"
+	add_child(corazones)
+	move_child(corazones, 0)
 
 
 func mostrar_mensaje(texto: String) -> void:
