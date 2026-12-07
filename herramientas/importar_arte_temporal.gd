@@ -83,7 +83,7 @@ func _crear_tileset() -> void:
 
 	var cuadro := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
 	for y in 9:
-		for x in (4 if y == 6 else 8):
+		for x in 8:
 			var coords := Vector2i(x, y)
 			fuente.create_tile(coords)
 			var datos := fuente.get_tile_data(coords, 0)

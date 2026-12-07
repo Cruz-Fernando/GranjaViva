@@ -110,7 +110,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `platano.png`, `platano_vaiven.png` | 32x48 | 5 columnas (colino, joven, grande, con bellota, con racimo); el vaivén corre las hojas 1 px | `arte_objetos.py` | el cultivo `platano` |
 | `pila.png`, `pila_gota.png` | 32x32 | 2 columnas (brillo del agua) y 3 columnas (gota) | `arte_objetos.py` | la pila de la finca |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
-| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()` | `arte_temporal.py` | `finca_temporal.tres` |
+| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada) | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
@@ -169,6 +169,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `brillo` | Cosechar, recoger un huevo o una fruta silvestre, ordeñar (con `Efectos.recoger`, que además agacha a Diana) | `AMARILLO`, blanco cálido |
 | `pasos` | Al caminar, cuando un pie toca el suelo | `TIERRA_CLA`, `TIERRA` |
 | `llenar` | Llenar la regadera: burbujas que suben | `AGUA_CLA`, `ESPUMA`, `AGUA` |
+| `compost` | Echar compost en la tierra: granitos que caen | `ARADA_OSC`, `MOJADA_OSC`, `MOJADA_CLA` |
 
 ## Sonido
 
@@ -201,5 +202,6 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
 | `machete` | Cosechar el plátano y cada golpe al tumbarlo | por conectar (ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md)) |
 | `llenar_regadera`, `regadera_vacia` | Llenar la regadera; querer regar sin agua | por conectar |
+| `echar_compost` | Echar compost en una casilla | por conectar |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

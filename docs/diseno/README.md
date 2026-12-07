@@ -18,7 +18,7 @@ validar con Diana"**.
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
 | [Plátano](cultivos/platano.md) | 1 | definida, dibujada | artista, gameplay |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida, dibujada | gameplay |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida, dibujada | gameplay, artista |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | definida, dibujada | artista, mapas |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
@@ -47,7 +47,8 @@ En orden. Cada bloque cierra algo que se puede jugar.
    **Dibujada.**
 3. **Pila** de 32x32 con brillo de agua (2 cuadros) y gota (3 cuadros). **Dibujada.**
 4. **Tierra arada rica y cansada**, seca y mojada, con las máscaras de unión; partículas
-   y sonido de echar compost.
+   y sonido de echar compost. **Dibujada** (sin máscaras: la tierra arada de hoy no
+   las tiene).
 5. **Compostera** de 32x32 en 3 estados; íconos de compost, boñiga y compostera;
    boñiga de 16x16 para el corral; sonidos de voltear y recoger.
 6. **Mejoras:** nidal de 32x16 (2 cuadros), comedero con tolva (3 cuadros), bebederos con

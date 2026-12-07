@@ -55,3 +55,24 @@ Color nuevo de la paleta: `BELLOTA` (122, 42, 72), con brillo `TEJA_OSC`.
 | `pila.png` | 64x32 | 2 de 32x32: el brillo del agua corrido | La pila de la finca (cerca de la casilla 24, 12). Base abajo: ocupa 2x2 casillas. Alternar los cuadros cada 0,8 s (`hframes = 2`). La manguera sale por el borde izquierdo a 25-26 px de arriba, para empatar el `Line2D` hasta los bebederos |
 | `pila_gota.png` | 96x32 | 3 de 32x32: la gota en la llave, cayendo y la ondita en el agua | Encima de la pila, con el mismo origen (`hframes = 3`). Cada 2 s pasa los 3 cuadros (unos 0,12 s cada uno) y se esconde |
 | `llenar_regadera.wav` | 0,4 s | | El mismo de la regadera, al llenarla en la pila |
+
+## Suelo vivo ([ficha](../diseno/cultivos/suelo_vivo.md))
+
+Cuatro tiles nuevos en el atlas de la finca, `res://assets/tiles/temporal/finca_temporal.png`
+(fila 6, columnas 4 a 7; ya están en `finca_temporal.tres`, fuente 0). Se pintan en la
+capa `Labranza` de `campo.gd` en lugar de `ARADA := Vector2i(5, 0)` y
+`MOJADA := Vector2i(6, 0)`, según la banda de fertilidad. Como la tierra arada de hoy,
+son tiles sueltos que casan con cualquier vecino (no tienen máscaras de unión).
+
+| Tile | Coordenadas en el atlas | Para |
+| --- | --- | --- |
+| Rica, seca | `Vector2i(4, 6)` | Fertilidad alta, sin regar (raicillas verdes y un brillo) |
+| Rica, mojada | `Vector2i(5, 6)` | Fertilidad alta, regada |
+| Cansada, seca | `Vector2i(6, 6)` | Fertilidad baja o agotada, sin regar (clara, con grietas) |
+| Cansada, mojada | `Vector2i(7, 6)` | Fertilidad baja o agotada, regada |
+| Normal, seca y mojada | `Vector2i(5, 0)` y `Vector2i(6, 0)` | Las de siempre, para la fertilidad media |
+
+| Archivo o efecto | Tamaño | Para |
+| --- | --- | --- |
+| `echar_compost.wav` | 0,2 s | Al echar compost en una casilla |
+| Efecto `compost` | 0,28 s, 5 granitos oscuros que caen | `Efectos.en_celda(mapa, celda, &"compost")` al echar compost |

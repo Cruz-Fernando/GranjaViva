@@ -327,12 +327,21 @@ def regadera_vacia():
     return mezclar((gota, 0.8), (eco, 0.2), (silencio(0.15), 0.0))
 
 
+def echar_compost():
+    """Un puñado de compost cae en la tierra: "pff" suave de tierra suelta."""
+    azar = random.Random(113)
+    pff = envolvente(barrido_bajo(ruido(0.2, azar), 2200, 500), 0.01, 2)
+    granitos = con_retraso(envolvente(paso_bajo(ruido(0.1, azar), 3000), 0.004, 3), 0.05)
+    return mezclar((pff, 0.9), (granitos, 0.25))
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
     "monedas": monedas, "mochila_abrir": mochila_abrir, "mochila_cerrar": mochila_cerrar,
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
     "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
+    "echar_compost": echar_compost,
 }
 
 
