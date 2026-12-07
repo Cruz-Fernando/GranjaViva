@@ -47,3 +47,11 @@ Color nuevo de la paleta: `BELLOTA` (122, 42, 72), con brillo `TEJA_OSC`.
 | `llenar_regadera.wav` | 0,4 s | | Al llenar la regadera en el agua o en la pila |
 | `regadera_vacia.wav` | 0,15 s | | Al intentar regar sin agua |
 | Efecto `llenar` | 0,28 s | 4 burbujas que suben | `Efectos.en_celda(mapa, celda, &"llenar")` en la casilla de agua, junto con la animación de regar mirando al agua |
+
+## Pila ([ficha](../diseno/instalaciones/pila.md))
+
+| Archivo | Tamaño | Cuadros | Para |
+| --- | --- | --- | --- |
+| `pila.png` | 64x32 | 2 de 32x32: el brillo del agua corrido | La pila de la finca (cerca de la casilla 24, 12). Base abajo: ocupa 2x2 casillas. Alternar los cuadros cada 0,8 s (`hframes = 2`). La manguera sale por el borde izquierdo a 25-26 px de arriba, para empatar el `Line2D` hasta los bebederos |
+| `pila_gota.png` | 96x32 | 3 de 32x32: la gota en la llave, cayendo y la ondita en el agua | Encima de la pila, con el mismo origen (`hframes = 3`). Cada 2 s pasa los 3 cuadros (unos 0,12 s cada uno) y se esconde |
+| `llenar_regadera.wav` | 0,4 s | | El mismo de la regadera, al llenarla en la pila |

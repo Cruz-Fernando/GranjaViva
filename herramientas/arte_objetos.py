@@ -281,6 +281,71 @@ def barras_agua():
     return hechas
 
 
+# ---------------------------------------------------------------- pila
+LLAVE_PILA = (19, 7)  # donde sale la gota (debajo de la boca de la llave)
+
+
+def pila_cuadro(brillo):
+    """La pila de cemento de la abuela vista desde arriba y de frente, 32x32."""
+    lz = Lienzo(32, 32, 70)
+    # cara de arriba: el borde y el agua
+    lz.rect(2, 9, 29, 21, PARED_INT_OSC)
+    lz.rect(2, 9, 29, 9, BLANCO_SOMBRA)
+    lz.rect(2, 9, 2, 21, BLANCO_SOMBRA)
+    lz.rect(5, 12, 26, 19, AGUA)
+    lz.rect(5, 12, 26, 12, AGUA_OSC)  # la sombra de la pared de atrás
+    lz.rect(5, 12, 5, 19, AGUA_OSC)
+    rayas = ((8, 15, 4), (17, 17, 3), (21, 14, 2)) if brillo == 0 else ((10, 16, 3), (15, 14, 4), (22, 18, 2))
+    for x, y, largo in rayas:
+        lz.rect(x, y, x + largo - 1, y, AGUA_CLA)
+    lz.p(9 if brillo == 0 else 23, 14 if brillo == 0 else 16, ESPUMA)
+    # cara del frente, con luz a la izquierda y lama abajo
+    lz.rect(2, 22, 29, 30, BLANCO_SOMBRA)
+    lz.rect(2, 22, 29, 22, PARED_INT_OSC)
+    lz.rect(3, 23, 4, 29, BLANCO)
+    lz.rect(3, 23, 23, 23, BLANCO)
+    lz.rect(24, 23, 29, 30, PARED_INT_OSC)
+    for x, y in ((4, 30), (5, 29), (5, 30), (8, 30), (13, 29), (14, 30), (19, 30), (20, 29), (26, 29), (27, 30), (28, 28)):
+        lz.p(x, y, PASTO_OSC)
+    lz.p(15, 25, PARED_INT_OSC)  # una grieta fina
+    lz.p(16, 26, PARED_INT_OSC)
+    # el tubo sube por detrás y la llave sale sobre el agua
+    lz.rect(23, 1, 24, 9, VIDRIO)
+    lz.rect(23, 1, 23, 9, VIDRIO_BRILLO)
+    lz.rect(19, 3, 24, 4, VIDRIO)
+    lz.rect(19, 3, 23, 3, VIDRIO_BRILLO)
+    lz.rect(18, 3, 19, 6, VIDRIO)
+    lz.rect(20, 1, 21, 1, NARANJA)  # la manija de la llave
+    lz.p(20, 2, VIDRIO)
+    # la manguera negra que sale hacia el oeste
+    lz.rect(0, 25, 1, 26, CONTORNO)
+    lz.p(1, 24, CONTORNO)
+    lz.contorno()
+    return lz
+
+
+def pila():
+    """64x32: 2 cuadros de 32x32 con el brillo del agua corrido (0,8 s cada uno)."""
+    lz = Lienzo(64, 32)
+    for c in range(2):
+        lz.pegar(pila_cuadro(c), c * 32, 0)
+    return lz
+
+
+def pila_gota():
+    """96x32: 3 cuadros de 32x32 para poner encima de la pila (mismo origen): la
+    gota se forma en la llave, cae y hace una ondita en el agua. Cada 2 s."""
+    lz = Lienzo(96, 32)
+    x, y = LLAVE_PILA
+    lz.p(x, y, AGUA_CLA)
+    lz.p(32 + x, y + 3, ESPUMA)
+    lz.p(32 + x, y + 4, AGUA_CLA)
+    for dx in (-2, -1, 1, 2):
+        lz.p(64 + x + dx, y + 8, ESPUMA if abs(dx) == 2 else AGUA_CLA)
+    lz.p(64 + x, y + 7, ESPUMA)
+    return lz
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -313,6 +378,8 @@ def main():
     platano(viento=1).img.save(SPRITES / "platano_vaiven.png")
     for nombre, lz in barras_agua().items():
         lz.img.save(SPRITES / f"{nombre}.png")
+    pila().img.save(SPRITES / "pila.png")
+    pila_gota().img.save(SPRITES / "pila_gota.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 

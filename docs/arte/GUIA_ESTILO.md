@@ -108,6 +108,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `casa_abuela.png` | 112x96 | 1 cuadro | `casa_abuela()` | finca |
 | `mundo/*.png` | varios | Frutales y silvestres: 2 columnas (con fruta, sin fruta). Mariposas y abeja: 2 columnas (alas abiertas, cerradas). `cascadas.png`: 3 columnas | `arte_mundo.py` | `scenes/world/objetos/mundo/` |
 | `platano.png`, `platano_vaiven.png` | 32x48 | 5 columnas (colino, joven, grande, con bellota, con racimo); el vaivén corre las hojas 1 px | `arte_objetos.py` | el cultivo `platano` |
+| `pila.png`, `pila_gota.png` | 32x32 | 2 columnas (brillo del agua) y 3 columnas (gota) | `arte_objetos.py` | la pila de la finca |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()` | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
