@@ -16,6 +16,7 @@ tipo = 1
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 20
 precio_compra = 60
+requiere_bandera = "colinos_regalados"
 herramienta = 0
 energia_por_uso = 0
 cultivo = ExtResource("3_cultivo")

@@ -3,8 +3,10 @@ extends Area2D
 ## Pozo de trucha en el río. Parada en la orilla, Diana lanza con E, espera
 ## el pique (el aviso cambia a "¡Pica!") y jala con E a tiempo.
 ##
-## Las reglas están en PescaSim; este nodo solo pasa el tiempo, lee la tecla
-## y muestra qué pasa.
+## Cada lance gasta energía y cada pozo da pocos peces al día
+## (EconomiaData.energia_por_lance y peces_por_pozo; el registro es Partida.pozos).
+## Las reglas están en PescaSim y PozosSim; este nodo solo pasa el tiempo, lee la
+## tecla y muestra qué pasa.
 
 ## Peces de este pozo y qué tan seguido salen: {id: peso}.
 @export var peces := {&"trucha": 3, &"capitan": 1}
@@ -60,6 +62,12 @@ func _lanzar() -> void:
 	if requiere_cana and not _tiene_cana():
 		_avisar("Necesitas una caña de pesca")
 		return
+	if Partida.pozos.quedan(_clave(), Partida.economia.peces_por_pozo) <= 0:
+		_avisar("Este pozo ya no da más hoy. Mañana vuelven las truchas.")
+		return
+	if not Partida.energia.gastar(Partida.economia.energia_por_lance):
+		_avisar("Diana está muy cansada. Mejor ir a dormir.")
+		return
 	_pesca = PescaSim.new(peces, _azar)
 	_aviso.text = "..."
 	# Diana se queda quieta mientras pesca.
@@ -83,9 +91,16 @@ func _soltar_jugador() -> void:
 
 
 func _dar_a_diana(pez: StringName) -> void:
+	Partida.pozos.sacar(_clave())
 	Partida.dar(pez, 1)
 	var item := Partida.item(pez)
 	_avisar("+1 " + (item.nombre if item else String(pez)))
+
+
+## "ruta del mapa:ruta del nodo": el mismo pozo aunque Diana salga del río y vuelva.
+func _clave() -> String:
+	var mapa := owner.scene_file_path if owner else ""
+	return "%s:%s" % [mapa, owner.get_path_to(self) if owner else name]
 
 
 func _tiene_cana() -> bool:

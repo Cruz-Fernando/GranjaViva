@@ -4,6 +4,8 @@ extends StaticBody2D
 ## al lado y un alimento en la mano (maíz, concentrado, pasto de corte: lo que tenga
 ## nutrientes en su ItemData), Diana echa una unidad de la mochila. Sin alimento en
 ## la mano, E dice cuánto queda.
+## Con una mejora en la mano (el comedero de tolva, el nidal), E la pone: ver
+## poner_mejora_en_mano(), que usa también el bebedero.
 ## Lo que hay adentro lo guarda la instalación de Partida.animales, no este nodo.
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
@@ -32,7 +34,11 @@ func _exit_tree() -> void:
 func _process(_delta: float) -> void:
 	if _jugador:
 		var alimento := _alimento_en_mano()
-		_aviso.text = ("E: echar %s" % alimento.nombre.to_lower()) if alimento else "E: ver comedero"
+		var mejora := mejora_en_mano(&"comedero")
+		if mejora:
+			_aviso.text = "E: poner %s" % mejora.nombre.to_lower()
+		else:
+			_aviso.text = ("E: echar %s" % alimento.nombre.to_lower()) if alimento else "E: ver comedero"
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -41,6 +47,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not Cercania.es_el_mas_cercano(self, _jugador):
 		return
 	get_viewport().set_input_as_handled()
+	if poner_mejora_en_mano(sim(), &"comedero"):
+		return
 	var alimento := _alimento_en_mano()
 	if alimento:
 		echar(alimento)
@@ -69,7 +77,8 @@ func echar(alimento: ItemData) -> bool:
 ## "Comedero: 2,5 de 5 (alcanza para 3 días)".
 func estado() -> String:
 	var lugar := sim()
-	var texto := "Comedero: %s de %s" % [numero(lugar.alimento), numero(lugar.instalacion.capacidad_comedero)]
+	var nombre := "Comedero de tolva" if lugar.tiene(&"comedero_tolva") else "Comedero"
+	var texto := "%s: %s de %s" % [nombre, numero(lugar.alimento), numero(lugar.capacidad_comedero())]
 	if not lugar.esta_vacio() and lugar.alimento > 0.0:
 		var dias := floori(lugar.dias_de_alimento())
 		texto += " (no alcanza para un día)" if dias < 1 else " (alcanza para %d %s)" % [dias, "día" if dias == 1 else "días"]
@@ -83,6 +92,32 @@ func _alimento_en_mano() -> ItemData:
 
 func _actualizar() -> void:
 	_sprite.frame = 1 if sim().alimento > 0.0 else 0
+
+
+## El objeto con mejora que Diana tiene en la mano, si se pone en [param donde]
+## (&"comedero" o &"bebedero"), o null.
+static func mejora_en_mano(donde: StringName) -> ItemData:
+	var item := Partida.item_en_mano()
+	if item == null or item.mejora == null or Partida.inventario.cantidad(item.id) <= 0:
+		return null
+	return item if item.mejora.se_pone_en in [&"", donde] else null
+
+
+## Si Diana tiene en la mano una mejora que va en [param donde], la pone en
+## [param lugar] y la gasta de la mochila (o dice por qué no). Devuelve true si
+## había una mejora en la mano (E ya quedó atendida).
+static func poner_mejora_en_mano(lugar: InstalacionSim, donde: StringName) -> bool:
+	var item := mejora_en_mano(donde)
+	if item == null:
+		return false
+	if lugar.tiene(item.mejora.id):
+		EventBus.mensaje.emit("Aquí ya hay %s." % item.mejora.nombre.to_lower())
+	elif not lugar.acepta_mejora(item.mejora):
+		EventBus.mensaje.emit("%s no sirve aquí." % item.nombre)
+	elif Partida.inventario.quitar(item.id):
+		lugar.poner_mejora(item.mejora)
+		EventBus.mensaje.emit("Listo: %s puesto en el %s." % [item.mejora.nombre.to_lower(), lugar.instalacion.nombre.to_lower()])
+	return true
 
 
 ## Con una cifra decimal y coma, como se escribe en Colombia: "2,5"; "5" si es entero.

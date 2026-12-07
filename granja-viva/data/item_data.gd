@@ -41,6 +41,12 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 @export_range(1, 4) var ancho: int = 1
 ## Solo animales: la raza del animal que llega al comprarlo.
 @export var raza: RazaData
+## Solo mejoras de animales (nidal, tolva, flotador): lo que hace al ponerlo con E en
+## el comedero o el bebedero. Se gasta al ponerlo.
+@export var mejora: MejoraData
+## Bandera de la historia (en Gente.relaciones.banderas) que hace falta para que la
+## tienda lo venda. Vacío: siempre. Ejemplo: el cuajo, con "receta_cuajada".
+@export var requiere_bandera: String = ""
 
 @export_group("Nutrientes (alimento)")
 ## Energía de una unidad como alimento (Mcal de energía metabolizable por kg).
@@ -50,6 +56,11 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 @export_range(0.0, 1.0, 0.005) var proteina: float = 0.0
 ## Fibra (fracción). Para validar con Diana.
 @export_range(0.0, 1.0, 0.005) var fibra: float = 0.0
+
+
+## La tienda lo puede vender con esas banderas de la historia.
+func disponible(banderas: Dictionary) -> bool:
+	return requiere_bandera == "" or bool(banderas.get(requiere_bandera, false))
 
 
 ## Sirve para llenar un comedero.

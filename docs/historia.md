@@ -108,7 +108,7 @@ Hay tres tipos: cadenas de personaje (historias de varias partes), encargos del 
 
 **Encargos del tablero de la tienda (ejemplos)**
 
-- "Necesito 3 docenas de huevos para el viernes" (Rosalba). Paga 180 Dz.
+- "Necesito una docena de huevos para el viernes" (Rosalba). Paga 150 Dz (un encargo paga entre el 110 y el 125 % del precio de la tienda; ver `docs/diseno/economia.md`).
 - "Busco una gallina criolla ponedora" (un vecino). Paga 300 Dz.
 - "Mi perro se perdió en el bosque" (un niño). Paga amistad y un hueso de regalo.
 - "Traigan 5 duraznos para la mermelada" (Don Aurelio). Paga 120 Dz.

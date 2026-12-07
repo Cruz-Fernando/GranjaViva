@@ -4,6 +4,8 @@ extends StaticBody2D
 ## Gasta la energía de un uso de la regadera y las cargas de agua que le falten al
 ## bebedero, hasta las que tenga la regadera. Sin la regadera, E dice cuánta agua queda.
 ## El bebedero no sirve para llenar la regadera: eso es en la quebrada o en la pila.
+## Con el kit de flotador en la mano, E lo pone (Comedero.poner_mejora_en_mano) y desde
+## esa noche el bebedero se llena solo.
 ## El agua la guarda la instalación de Partida.animales, no este nodo.
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
@@ -31,7 +33,11 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	if _jugador:
-		_aviso.text = "E: llenar bebedero" if _regadera_en_mano() else "E: ver bebedero"
+		var mejora := Comedero.mejora_en_mano(&"bebedero")
+		if mejora:
+			_aviso.text = "E: poner %s" % mejora.nombre.to_lower()
+		else:
+			_aviso.text = "E: llenar bebedero" if _regadera_en_mano() else "E: ver bebedero"
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -40,9 +46,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not Cercania.es_el_mas_cercano(self, _jugador):
 		return
 	get_viewport().set_input_as_handled()
+	if Comedero.poner_mejora_en_mano(sim(), &"bebedero"):
+		return
 	var regadera := _regadera_en_mano()
 	if regadera == null:
-		EventBus.mensaje.emit(estado() + " Se llena con la regadera.")
+		EventBus.mensaje.emit(estado() + (" Con el flotador siempre está lleno." if sim().bebedero_automatico() else " Se llena con la regadera."))
 	elif sim().bebedero_lleno():
 		EventBus.mensaje.emit("El bebedero ya está lleno.")
 	elif acepta_golpe(regadera):

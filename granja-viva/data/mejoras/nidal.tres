@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MejoraData" format=3]
+
+[ext_resource type="Script" path="res://data/mejora_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"nidal"
+nombre = "Nidal"
+instalacion = &"gallinero"
+notas = "Ficha: docs/diseno/mejoras/nidal.md. Para validar con Diana:
+- 1 por gallinero, con 4 puestos para las 8 gallinas.
+- los huevos sin recoger duran 2 noches en vez de 1.
+- bienestar +0,02 extra cada noche que la gallina esté bien cuidada (anidar)."
+noches_huevos = 2
+bienestar_extra = 0.02

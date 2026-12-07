@@ -14,5 +14,5 @@ id = &"gallina"
 nombre = "Gallina criolla"
 tipo = 4
 icono = SubResource("AtlasTexture_icono")
-precio_compra = 250
+precio_compra = 180
 raza = ExtResource("3_raza")

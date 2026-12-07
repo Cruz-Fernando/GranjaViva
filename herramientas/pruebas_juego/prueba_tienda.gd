@@ -132,8 +132,14 @@ func _ready() -> void:
 	_ok(Partida.dinero == antes_gallina - precio_gallina, "la gallina cuesta %d Dz: queda con %d" % [precio_gallina, Partida.dinero])
 	_ok(Partida.inventario.cantidad(&"gallina") == 0, "la gallina no entra a la mochila")
 	_ok(Partida.animales.gallinero.gallinas.size() == 1, "llega al gallinero")
+	_ok(Gente.relaciones.banderas.get("primera_gallina", false), "queda puesta la bandera primera_gallina")
 	await _esperar(2)
 	_ok(not _tiene_fila(tienda._vender, "Gallina"), "las gallinas no se venden en la tienda")
+	_ok(not _tiene_fila(tienda._comprar, "Cuajo"), "el cuajo no se vende antes de que Ruperta enseñe la cuajada")
+	Gente.relaciones.banderas["receta_cuajada"] = true
+	tienda._actualizar()
+	await _esperar(2)
+	_ok(_tiene_fila(tienda._comprar, "Cuajo"), "con receta_cuajada Aurelio vende cuajo")
 
 	# --- Sin plata, los botones se apagan
 	Partida.gastar_dinero(Partida.dinero - 25)

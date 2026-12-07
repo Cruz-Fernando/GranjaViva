@@ -1,7 +1,8 @@
 class_name CajonEnvio
 extends RefCounted
 ## El cajón de madera junto a la casa de la abuela. Lo que Diana deja ahí se lo
-## lleva el carro de la cooperativa en la noche, y al despertar ya le pagaron.
+## lleva la chiva de Yeison en la madrugada, y al despertar ya le pagaron (el 80 %
+## del precio de venta: Yeison cobra el flete; ver Partida.precio_cajon).
 ##
 ## No sabe de precios: quien vende le pasa una función que da el precio de cada id.
 

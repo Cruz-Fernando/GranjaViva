@@ -35,7 +35,7 @@ var dias_de_cuidado: int = 0
 ## Lo que produjo en la última noche (huevos, litros).
 var produjo: int = 0
 ## Días de gestación: -1 si no está preñada. Sube cada noche hasta la duración de su
-## raza (RazaData.dias_gestacion) y ahí se queda: el parto todavía no está en el juego.
+## raza (RazaData.dias_gestacion); esa noche pare (AnimalesSim) y vuelve a -1.
 var dias_prenez: int = -1
 ## Registro de la libreta de campo, una entrada por noche (la más nueva al final,
 ## máximo NOCHES_REGISTRO; lo más viejo se borra). Cada entrada es
@@ -45,13 +45,18 @@ var registro: Array[Dictionary] = []
 ## Lo producido en cada temporada desde que empezó la partida: índice de la
 ## temporada (0 = la primera) en texto -> total. Para la reunión del Acto 3.
 var por_temporada: Dictionary = {}
+## Id de la madre si nació en la finca (vacío si llegó comprada o regalada).
+var madre: String = ""
+## Si tomó calostro su primer día. Los que llegan ya lo tomaron.
+var tomo_calostro: bool = true
 
 
 ## Pasa un día de su vida. [param fraccion_comida] y [param fraccion_agua] (de 0 a 1)
 ## dicen qué parte de lo que necesitaba encontró en el comedero y el bebedero;
 ## [param factor_racion] qué tan buena era esa comida para su raza
-## (ver RazaData.factor_racion).
-func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, factor_racion: float) -> void:
+## (ver RazaData.factor_racion). [param bienestar_extra] es lo que suman las mejoras
+## de su instalación (el nidal) cada noche que esté bien cuidado y sano.
+func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, factor_racion: float, bienestar_extra := 0.0) -> void:
 	edad_dias += 1
 	comio_hoy = fraccion_comida > 0.0
 	bebio_hoy = fraccion_agua > 0.0
@@ -76,7 +81,7 @@ func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, fa
 	if enfermo:
 		bienestar -= ficha.bienestar_baja_enfermo
 	elif cuidado:
-		bienestar += ficha.bienestar_sube_con_cuidado
+		bienestar += ficha.bienestar_sube_con_cuidado + bienestar_extra
 	salud = clampf(salud, 0.0, 1.0)
 	bienestar = clampf(bienestar, 0.0, 1.0)
 
@@ -90,7 +95,7 @@ func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, fa
 	elif salud < ficha.umbral_enfermedad:
 		enfermar()
 
-	# La gestación avanza sola y se queda en el tope (sin parto por ahora).
+	# La gestación avanza sola hasta el tope; el parto lo hace AnimalesSim esa noche.
 	if esta_prenada():
 		dias_prenez = mini(dias_prenez + 1, ficha.dias_gestacion)
 
@@ -122,6 +127,16 @@ func quedar_sin_ordenar(ficha: RazaData, noches_seguidas: int, azar: RandomNumbe
 
 func esta_prenada() -> bool:
 	return dias_prenez >= 0
+
+
+## Ya cumplió la gestación de su raza: pare esta noche.
+func cumplio_gestacion(ficha: RazaData) -> bool:
+	return esta_prenada() and ficha != null and ficha.dias_gestacion > 0 and dias_prenez >= ficha.dias_gestacion
+
+
+## Nació en la finca y todavía toma solo leche de la madre (RazaData.dias_lactancia).
+func es_lactante(ficha: RazaData) -> bool:
+	return madre != "" and ficha != null and edad_dias < ficha.dias_lactancia
 
 
 ## Días que le faltan para cumplir la gestación (0 si ya cumplió o no está preñada).
@@ -233,6 +248,7 @@ func guardar() -> Dictionary:
 		"bebio_hoy": bebio_hoy, "dias_de_cuidado": dias_de_cuidado, "produjo": produjo,
 		"dias_prenez": dias_prenez, "registro": registro.duplicate(true),
 		"por_temporada": por_temporada.duplicate(),
+		"madre": madre, "tomo_calostro": tomo_calostro,
 	}
 
 
@@ -275,3 +291,5 @@ func cargar(datos: Dictionary) -> void:
 	if totales is Dictionary:
 		for clave in totales:
 			por_temporada[String(clave)] = int(totales[clave])
+	madre = String(datos.get("madre", ""))
+	tomo_calostro = bool(datos.get("tomo_calostro", true))

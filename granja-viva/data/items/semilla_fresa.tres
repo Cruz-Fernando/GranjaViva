@@ -15,6 +15,7 @@ nombre = "Plántulas de fresa"
 tipo = 1
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 15
+precio_compra = 35
 herramienta = 0
 energia_por_uso = 0
 cultivo = ExtResource("3_cultivo")

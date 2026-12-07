@@ -24,7 +24,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [ ] ¿Juego en español con traducción al inglés más adelante?
 - [ ] ¿Un personaje del pueblo inspirado en Diana?
 - [x] El cajón de envío frente a la tienda de Aurelio. **Decidido (05/12/2026): el cajón paga el 80 % de `precio_venta` (lo recoge la chiva de Yeison) y Aurelio entre el 90 y el 110 % según el cariño.**
-- [x] ¿Se equilibra la pesca? **Decidido (05/12/2026): gasta energía al lanzar, cada pozo da pocas truchas por día y la trucha baja de precio** (ver `docs/diseno/economia.md`).
+- [x] ¿Se equilibra la pesca? **Decidido (05/12/2026): gasta energía al lanzar, cada pozo da pocas truchas por día y la trucha baja de precio** (ver `docs/diseno/economia.md`). Hecho el 06/12/2026: 2 de energía por lance, 2 peces por pozo al día, trucha 40 y capitán 55.
 - [x] Precios nuevos. **Decidido (05/12/2026): se aplican todos los de `docs/diseno/economia.md`: gallina 180, concentrado 20, semilla de papa 25 y plántula de fresa 35 siempre en la tienda, receta para desgranar maíz y el encargo de Rosalba a 150 Dz la docena.**
 - [x] ¿Quién enseña la cuajada? **Decidido (05/12/2026): Ruperta, en su quesera; entra al MVP con su escena.**
 - [x] ¿La regadera se llena en el bebedero? **Decidido (05/12/2026): no; se llena en la quebrada o la pila, y ella llena el bebedero.**
@@ -65,8 +65,10 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 2] Las gallinas se entran al gallinero de noche y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
 - [Fase 1] La entrada de arriba del corral viejo queda abierta (para que Diana entre): que el corral de Lucero no la deje salir por ahí o pedir un portón (ya existe) · 30/11/2026
 - [Para decidir] La cerca del corral ya arreglada se puede desarmar con el hacha como cualquier cerca construida y queda un hueco aunque `corral_arreglado` siga puesta. ¿La del corral no se tala, o Lucero se sale por el hueco? · 30/11/2026
-- [Para decidir] Precio del huevo: el `.tres` dice 12 Dz, pero el encargo de Rosalba (3 docenas por 180 Dz) da 5 Dz por huevo. Ajustar uno de los dos con Diana · 30/11/2026
-- [Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1): hoy `dias_prenez` llega a `dias_gestacion` (28) y ahí se queda. Falta la escena del parto, la cría con calostro el primer día y que el corral tenga sitio para las dos · 30/11/2026
+- [x] ~~[Para decidir] Precio del huevo frente al encargo de Rosalba~~: el encargo queda en una docena por 150 Dz (`docs/historia.md`) · 06/12/2026
+- [x] ~~[Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1)~~: nace Aurora al cumplir la gestación, calostro el primer día, lactancia y sitio en el corral; se guarda · 06/12/2026
+- [Fase 1] Escena o líneas del parto de Lucero con la bandera `primer_parto` (guionistas), sprite de la ternera (artista; hoy es la vaca a escala) y números de la cría para validar con Diana (lactancia 56 días, 1 L al día, salud −0,75 sin calostro) · 06/12/2026
+- [Para decidir] Unificar `gallinas_llegaron` y `primera_gallina` en los diálogos; hoy se ponen las dos · 06/12/2026
 - [Para decidir] Secado y curva de lactancia: en la vida real la vaca se deja de ordeñar unas semanas antes del parto y la leche cambia a lo largo de la lactancia. Hoy Lucero da leche parejo hasta el final de la preñez. Decidir con Diana si se modela y con qué números · 30/11/2026
 - [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026
 - [Fase 2] Calidad de los huevos (corriente, buena, excelente) como la leche: `RazaData.calidad()` ya existe · 30/11/2026
@@ -82,6 +84,6 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 1] Banderas que leen los diálogos: `gallinas_llegaron` y `primera_gallina` son lo mismo (unificarlas o poner las dos con la primera gallina). `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 06/12/2026
 - [Fase 1] Los diálogos no pueden mirar la mochila: `ruperta_cuajada` debería salir cuando Diana le lleva 3 litros de leche buena. Una condición `tiene_objeto` (por ejemplo `{"tiene_objeto": "leche_buena", "cantidad": 3}`) lo resolvería · 06/12/2026
 - [Fase 1] La receta de la compostera está en la mochila desde el día 1; la ficha dice que aparece cuando la abuela la enseña (bandera `tierra_cansada` o 3 boñigas). Se puede hacer cuando exista `RecetaData.requiere_bandera` (gameplay B) · 06/12/2026
-- [Fase 1] El colino de plátano está en la tienda desde el día 1; la ficha dice que Aurelio lo vende después del regalo de la abuela (bandera `colinos_regalados`) · 06/12/2026
+- [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [Fase 1] Barra de agua de la regadera en la ranura: escuchar `Partida.regaderas.cambio(id, cargas, capacidad)`; el artista ya dibujó `barra_agua*.png` · 06/12/2026
 - [Fase 1] Tierra rica y cansada en el `Campo`: hoy la fertilidad no se ve, solo se dice con E. Los tiles ya están en el atlas (fila 6, x 4 a 7); falta elegirlos según `Partida.cultivos.banda(celda)` · 06/12/2026

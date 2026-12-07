@@ -15,6 +15,7 @@ nombre = "Papa de semilla"
 tipo = 1
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 10
+precio_compra = 25
 herramienta = 0
 energia_por_uso = 0
 cultivo = ExtResource("3_cultivo")

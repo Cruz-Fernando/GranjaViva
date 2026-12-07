@@ -24,6 +24,15 @@ const TIENDAS := {
 	&"aurelio": {"lugar": "tienda_aurelio", "nombre": "Tienda de Don Aurelio"},
 }
 const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tienda"}
+## Bandera de la historia que queda puesta cuando llega la primera gallina a la
+## finca. La usan varios diálogos y la radio como condición.
+const BANDERA_PRIMERA_GALLINA := "primera_gallina"
+## La misma bandera con otro nombre: la usan diálogos de Rosalba, Yeison, Saldaña y
+## Aurelio. Se ponen las dos hasta que los guionistas unifiquen.
+const BANDERA_GALLINAS_LLEGARON := "gallinas_llegaron"
+## Bandera de la historia que queda puesta con el primer parto en la finca (Lucero
+## pare a Aurora, el primer hito del Acto 1).
+const BANDERA_PRIMER_PARTO := "primer_parto"
 
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
@@ -46,6 +55,10 @@ func _ready() -> void:
 	radio.cargar_archivo()
 	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
 	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
+	# Partida se conecta antes (va antes en el orden de carga): cuando esto corre,
+	# el animal ya está en su instalación, si cupo.
+	EventBus.animal_llega.connect(func(_especie: StringName, _datos: Dictionary) -> void: anotar_animales(Partida.animales))
+	EventBus.cria_nacida.connect(func(_especie: StringName, _madre: String, _cria: String) -> void: relaciones.banderas[BANDERA_PRIMER_PARTO] = true)
 
 
 func nombre(id: StringName) -> String:
@@ -241,6 +254,15 @@ func _dia() -> String:
 
 func _temporada() -> String:
 	return Calendario.id_temporada(TimeManager.fecha.temporada)
+
+
+## Pone las banderas que dependen de los animales de la finca: primera_gallina (y
+## gallinas_llegaron) si el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
+## partida (así una partida vieja con gallinas también la tiene).
+func anotar_animales(animales: AnimalesSim) -> void:
+	if not animales.gallinero.esta_vacio():
+		relaciones.banderas[BANDERA_PRIMERA_GALLINA] = true
+		relaciones.banderas[BANDERA_GALLINAS_LLEGARON] = true
 
 
 ## Para el guardado.

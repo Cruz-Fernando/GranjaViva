@@ -53,6 +53,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
 | `clima_cambiado(hoy: String, manana: String)` | al amanecer y al cargar la partida. Cada uno es `"sol"`, `"nublado"` o `"lluvia"` (ver [Clima](#clima-sol-nublado-o-lluvia)) |
 | `radio_pedida` | Diana prende una radio; se abre la ventana con la emisión del día (ver [Radio](#radio-comunitaria)) |
+| `cria_nacida(especie, madre: String, cria: String)` | al amanecer, si anoche nació una cría en la finca (el parto de Lucero: Aurora). Gente pone la bandera `primer_parto` |
 | `mapa_cargado(ruta: String)` | `main` ya armó el mapa nuevo (`ruta` es su escena). Para lo que depende de dónde está Diana, como la lluvia |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
@@ -80,7 +81,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 
 Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar código. Las semillas apuntan a su cultivo y el cultivo dice qué producto da.
 
-**Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz y concentrado de postura.
+**Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz (la mazorca), maíz desgranado y concentrado de postura. La receta `desgranar_maiz` vuelve 1 mazorca en 3 de maíz desgranado (venta 12, los mismos nutrientes), para que alimentar con maíz propio salga más barato que el concentrado.
 
 **Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla). La vaca **no** se vende: Lucero solo llega como regalo de la abuela.
 
@@ -162,14 +163,16 @@ Lote cerrado: la primera noche con algo adentro se tapa y ya no recibe más. Cad
 
 ### Cajón de envío
 
-Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche se vende a `precio_venta` y el dinero se suma antes de guardar.
+Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche la chiva de Yeison se lo lleva y paga **el 80 % de `precio_venta`** (`Partida.precio_cajon(id)`); el dinero se suma antes de guardar. Ese 80 % está en `data/economia/economia.tres` (`EconomiaData.pago_cajon`). La tienda de Aurelio paga entre el 90 y el 110 % según el cariño (`TiendaSim.PAGO_MINIMO` y `PAGO_MAXIMO`): siempre más que el cajón.
 
 | Miembro | Para qué |
 | --- | --- |
 | `enviar_espacio(indice) -> bool` | pasa al cajón la pila de un espacio (no herramientas) |
 | `sacar_del_cajon(id) -> bool` | la devuelve a la mochila si cabe |
 | `vender_cajon() -> Dictionary` | `{"total": Dz, "vendido": {id: cantidad}}`. La llama el fin del día |
-| `cajon.contenido()`, `cajon.total(Partida.precio_de)` | lo que hay y cuánto daría |
+| `precio_cajon(id) -> int` | lo que paga el cajón por una unidad (el 80 % de `precio_de(id)`, redondeado) |
+| `texto_pago_cajon() -> String` | "La chiva de Yeison paga el 80 %" (la ventana del cajón lo muestra) |
+| `cajon.contenido()`, `cajon.total(Partida.precio_cajon)` | lo que hay y cuánto daría |
 | señal `envio_vendido(total, vendido)` | en la noche, si se vendió algo |
 
 Para poner otro cajón en otro mapa basta con instanciar la escena: todos comparten el mismo contenido.
@@ -194,6 +197,22 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | `echar_alimento(item, cuantos) -> int`, `alimento`, `energia`, `proteina`, `fibra`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
 | `llenar_bebedero(cargas := -1) -> int`, `agua_que_falta() -> int`, `agua`, `bebedero_lleno()` | el bebedero: echa hasta `cargas` de la regadera sin pasarse del borde y devuelve cuántas usó (0 si estaba lleno; -1 lo llena todo) |
 | `instalacion: InstalacionData` | capacidades (`data/instalaciones/gallinero.tres`, `corral.tres`) y `alimento_sugerido` para el aviso |
+| `mejoras: Array[StringName]`, `tiene(id)`, `acepta_mejora(ficha)`, `poner_mejora(ficha) -> bool` | las mejoras puestas (una de cada una; no se quitan en la Fase 1) |
+| `capacidad_comedero()`, `bebedero_automatico()`, `noches_huevos()`, `bienestar_extra()` | los efectos sumados de las mejoras. Usa `capacidad_comedero()` en vez de `instalacion.capacidad_comedero` |
+
+**Mejoras de animales** (`MejoraData`, `data/mejora_data.gd`; un `.tres` por mejora en `data/mejoras/`, con el nombre del id; `MejoraData.por_id(id)`). Cada una viene en un objeto con `ItemData.mejora` que va a la mochila y se pone con E en el comedero o el bebedero (`MejoraData.se_pone_en`: `&"comedero"`, `&"bebedero"` o vacío para cualquiera de los dos); se gasta al ponerla. Lo hace `Comedero.poner_mejora_en_mano(lugar, donde)`, que usa también el bebedero. Todo para validar con Diana:
+
+| Mejora (id) | Dónde | Cómo se consigue | Efecto |
+| --- | --- | --- | --- |
+| Nidal (`nidal`) | gallinero | receta: 3 leña + 4 fibra, desde `primera_gallina` | los huevos aguantan 2 noches; +0,02 de bienestar cada noche bien cuidada; E en un huevo recoge todos los que quepan |
+| Comedero de tolva (`comedero_tolva`) | gallinero, en el comedero | Aurelio, 300 Dz, desde `primera_gallina` | el comedero pasa de 5 a 20 |
+| Kit de flotador (`kit_flotador`) | gallinero o corral, en el bebedero | Aurelio, 400 Dz | cada noche el bebedero se llena antes de que beban |
+
+Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
+
+**Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`).
+
+**Cuajada** (`docs/diseno/objetos/cuajada.md`): se aprende con la escena `ruperta_cuajada`, que pone la bandera `receta_cuajada`. Desde ahí la mochila muestra tres recetas (`data/recetas/cuajada_leche_*.tres`: 3 leche buena, 4 corriente o 3 excelente, cada una con 1 cuajo → 1 cuajada) y Aurelio vende el cuajo (`cuajo`, compra 5, venta 1). La cuajada (`cuajada`) se vende a 95.
 
 | `animales.gallinero` | Para qué |
 | --- | --- |
@@ -222,7 +241,13 @@ Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `
 | `animales.todos() -> Array[AnimalSim]` | Lucero primero y después las gallinas |
 | `animales.instalacion_del_animal(animal)` | su gallinero o su corral |
 
-**Preñez.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño) y ahí se queda: el parto todavía no está en el juego.
+**Preñez y parto.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño); esa noche pare (`AnimalesSim.parir`, señal `AnimalesSim.nacio(cria, madre)`) y vuelve a -1. Nace la ternera **Aurora** (el primer nombre de `RazaData.nombres_crias`) con 0 días, `madre` = id de Lucero y `tomo_calostro = false`. Al amanecer Partida avisa en el HUD y emite `EventBus.cria_nacida`.
+
+- **El corral tiene sitio para las dos:** las crías nacidas en la finca (`AnimalSim.madre` no vacío) no ocupan el puesto de una adulta (`InstalacionSim.espacio_libre()`), así que sigue sin caber otra vaca. `corral.vaca()` es la adulta y `corral.crias()` las crías.
+- **Calostro el primer día:** la leche del día siguiente al parto es calostro (`corral.calostro`, `hay_calostro()`). `ordenar()` no lo da a la mochila; E en Lucero llama `corral.dar_calostro()` y Aurora lo toma (cuenta como el ordeño del día). Si nadie se lo da, esa noche Aurora amanece débil (`RazaData.salud_baja_sin_calostro` 0,75 y `bienestar_baja_sin_calostro` 0,3: enferma y se cura con cuidado) y `cria_sin_calostro_anoche` queda en `true` para avisar.
+- **Lactancia:** durante `RazaData.dias_lactancia` (56) la cría no come del pesebre ni bebe del bebedero (`InstalacionSim.come_del_comedero()`): le va bien si a la madre le alcanzó la comida. Se toma `leche_para_cria` (1 litro) de lo que da Lucero cada noche. No da leche hasta `edad_produccion_dias`.
+- Todos esos números están en `blanco_orejinegro.tres`, **para validar con Diana**. Se guardan `madre` y `tomo_calostro` en cada animal y `calostro` en el corral; las partidas viejas cargan sin crías, y una Lucero que se había quedado en el tope pare la noche siguiente.
+- En el mapa, `corral_animales.gd` dibuja a Aurora con la escena de la vaca a escala (`escala_cria`), al lado de la madre, hasta que el artista haga la ternera. Con E dice cómo está.
 
 **Contrato para que llegue Lucero** (lo emite la escena de la abuela, no los sistemas):
 
@@ -233,6 +258,19 @@ EventBus.animal_llega.emit(&"vaca", {"raza": "blanco_orejinegro", "nombre": "Luc
 Lo que falte sale de la raza: sin `"raza"`, la primera de la especie; sin `"nombre"`, el primero libre de la lista de la raza (Lucero); sin `"dias_prenez"` (o con -1) llega sin preñez. `dias_prenez` se recorta a la duración de la gestación. Si el corral ya tiene vaca, no entra (`cabe(&"vaca")` es `false`).
 
 En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja/Comedero` y `Granja/Bebedero` están al lado del gallinero. El corral es una escena aparte, `scenes/animals/corral_animales.tscn` (la vaca, el pesebre y el bebedero; la vaca solo aparece si está en el corral). Su origen es la esquina de arriba a la izquierda del corral por fuera de la cerca y ocupa 240 × 176 px (15 × 11 casillas). Los nodos `Comedero` y `Bebedero` tienen `instalacion` (`&"gallinero"` o `&"corral"`) para saber de quién son; el pesebre (`scenes/world/objetos/pesebre.tscn`) es el comedero del corral.
+
+### Pesca
+
+En el río hay 3 pozos (`scenes/world/objetos/punto_pesca.tscn`, en `rio.tscn` → `Pesca`). Cada lance gasta **2 de energía** (`EconomiaData.energia_por_lance`) y cada pozo da **2 peces al día** (`EconomiaData.peces_por_pozo`), que vuelven en la noche. La trucha vale 40 y el capitán 55. Los dos números están en `data/economia/economia.tres`, para validar con Diana.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.pozos` (clase `PozosSim`) | peces sacados hoy de cada pozo; la clave es "ruta del mapa:ruta del nodo", como en los recolectables |
+| `pozos.quedan(clave, limite) -> int`, `pozos.sacar(clave)` | cuántos da todavía y anotar uno |
+| `pozos.nuevo_dia()` | lo llama Partida al terminar el día |
+| `Partida.economia: EconomiaData` | `pago_cajon`, `energia_por_lance`, `peces_por_pozo` |
+
+Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos llenos.
 
 ### Energía y finca
 
@@ -322,14 +360,16 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
-## Historia: efectos de las escenas y bandera corral_arreglado
+## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
 - **Efecto `da_animal`** en las escenas de `data/dialogos/<id>.json`: `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`. `Gente.aplicar_efectos` emite `EventBus.animal_llega(&"vaca", datos)` con todo lo demás en `datos` (`raza`, `nombre`, `dias_prenez`, `edad_dias`); los números enteros llegan como `int`. Lo usa la escena `ines_regala_lucero`. `herramientas/revisar_dialogos.py` revisa sus claves.
 - **Efecto `da_objeto` con `cantidad`:** `{"da_objeto": "colino_platano", "cantidad": 2}` pone 2 en la mochila con `Partida.dar` y avisa "+2 Colino...". Sin `cantidad` da uno (`Gente.cantidad_de(efectos)`, que convierte el decimal del JSON y nunca da menos de 1). Si el objeto todavía no existe en `data/items/`, queda la bandera `tiene_<id>` como antes. `RelacionesSim.aplicar_efectos` devuelve `cantidad` en lo de "aparte" junto a `da_objeto`.
 - **Efecto `carino_a`:** `{"carino_a": {"rosalba": 3, "efrain": -2}}` da (o quita) cariño en puntos a otros vecinos desde la escena de uno; respeta los topes de cariño y los ids que no existen se ignoran. `revisar_dialogos.py` revisa que los vecinos estén en `personajes.json`, que los puntos sean enteros y que `cantidad` vaya junto a `da_objeto`.
 - **Bandera `corral_arreglado`** en `Gente.relaciones.banderas` (se guarda con los vecinos): queda puesta cuando Diana arregla los 4 tramos de la cerca del corral viejo, y en ese momento se emite `EventBus.mision_cumplida(&"cerca_corral")` una sola vez. Las reglas están en `CercaCorral` (`sim/cerca_corral.gd`): una bandera por tramo (`cerca_corral_tramo_1` a `_4`) y `lucero_regalada` cuando la abuela ya dio la vaca.
+- **Bandera `primer_parto`** (`Gente.BANDERA_PRIMER_PARTO`): queda puesta el amanecer después del primer parto en la finca (Lucero pare a Aurora). Sirve para la escena o las líneas del primer hito del Acto 1.
+- **Bandera `primera_gallina`** en `Gente.relaciones.banderas` (constante `Gente.BANDERA_PRIMERA_GALLINA`): queda puesta cuando llega la primera gallina al gallinero (comprada o regalada; Gente escucha `EventBus.animal_llega` después de Partida). `Gente.anotar_animales(Partida.animales)` la pone si el gallinero tiene alguna; el SaveManager la llama al cargar, así una partida vieja con gallinas también la tiene. La usan diálogos de Lucía, Fernando, Marleny, Julián y Efraín, y una noticia de la radio. Al mismo tiempo se pone `gallinas_llegaron` (`Gente.BANDERA_GALLINAS_LLEGARON`), el nombre que usan diálogos de Rosalba, Yeison, Saldaña y Aurelio, hasta que se unifiquen.
 
 ## Input Map
 
@@ -349,4 +389,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia` y `prueba_radio`).
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca` y `prueba_radio`).

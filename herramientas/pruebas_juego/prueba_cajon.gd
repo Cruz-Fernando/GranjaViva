@@ -1,5 +1,5 @@
 extends Node
-## Diana deja fríjoles en el cajón de envío, duerme y al despertar le pagaron.
+## Diana deja fríjoles en el cajón de envío, duerme y al despertar le pagaron el 80 %.
 
 var fallos := 0
 
@@ -49,7 +49,8 @@ func _ready() -> void:
 
 	await _clic(mochila._espacios[espacio])
 	_ok(Partida.cajon.cantidad(&"frijol") == 4 and Partida.inventario.cantidad(&"frijol") == 0, "un clic deja los 4 fríjoles en el cajón")
-	_ok(mochila._total_cajon.text.contains("140 Dz"), "dice cuánto se ganará: " + mochila._total_cajon.text)
+	_ok(mochila._total_cajon.text.contains("112 Dz"), "dice cuánto se ganará (el 80 %): " + mochila._total_cajon.text)
+	_ok(mochila._total_cajon.text.contains("La chiva de Yeison paga el 80 %"), "dice que la chiva paga el 80 %")
 
 	await _clic(mochila._espacios[0])
 	_ok(Partida.inventario.cantidad(&"azadon") == 1 and mochila._nota.text.contains("no se vende"), "el azadón no se vende: " + mochila._nota.text)
@@ -64,9 +65,9 @@ func _ready() -> void:
 
 	TimeManager.dormir()
 	await _esperar(2)
-	_ok(Partida.dinero == dinero_antes + 140, "al despertar le pagaron 140 Dz (tiene %d)" % Partida.dinero)
+	_ok(Partida.dinero == dinero_antes + 112, "al despertar le pagaron 112 Dz, el 80 %% (tiene %d)" % Partida.dinero)
 	_ok(Partida.cajon.esta_vacio(), "el cajón quedó vacío")
-	_ok(main.get_node("HUD/%Mensaje").text.contains("cooperativa"), "el HUD avisa la venta")
+	_ok(main.get_node("HUD/%Mensaje").text.contains("chiva de Yeison"), "el HUD avisa la venta")
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

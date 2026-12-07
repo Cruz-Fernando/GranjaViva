@@ -133,7 +133,8 @@ func test_vender_el_cajon_suma_duraznos() -> void:
 	var antes: int = partida.dinero
 	watch_signals(partida)
 	var venta: Dictionary = partida.vender_cajon()
-	var esperado: int = 2 * partida.item(&"frijol").precio_venta + partida.item(&"papa").precio_venta
+	# El cajón paga el 80 %: fríjol 35 → 28, papa 40 → 32.
+	var esperado: int = 2 * 28 + 32
 	assert_eq(venta["total"], esperado)
 	assert_eq(partida.dinero, antes + esperado)
 	assert_signal_emitted(partida, "envio_vendido")
@@ -210,6 +211,37 @@ func test_los_animales_no_se_venden_ni_se_envian() -> void:
 	assert_true(partida.se_vende(&"huevo"), "los huevos sí")
 
 
+func test_el_cajon_paga_el_80_por_ciento() -> void:
+	assert_almost_eq(partida.economia.pago_cajon, 0.8, 0.001)
+	assert_eq(partida.precio_cajon(&"frijol"), 28)
+	assert_eq(partida.precio_cajon(&"maiz"), 40)
+	assert_eq(partida.texto_pago_cajon(), "La chiva de Yeison paga el 80 %")
+
+
+func test_precios_de_la_economia_de_la_fase_1() -> void:
+	assert_eq(partida.item(&"gallina").precio_compra, 180)
+	assert_eq(partida.item(&"concentrado").precio_compra, 20)
+	assert_eq(partida.item(&"semilla_papa").precio_compra, 25, "la papa de semilla se vuelve a comprar")
+	assert_eq(partida.item(&"semilla_fresa").precio_compra, 35, "la plántula de fresa se vuelve a comprar")
+
+
+func test_desgranar_una_mazorca_da_tres_de_maiz_con_los_mismos_nutrientes() -> void:
+	var receta: RecetaData = null
+	for r: RecetaData in partida.recetas:
+		if r.resultado == &"maiz_desgranado":
+			receta = r
+	assert_not_null(receta, "existe la receta de desgranar")
+	partida.inventario.agregar(&"maiz", 1)
+	assert_true(partida.fabricar(receta))
+	assert_eq(partida.inventario.cantidad(&"maiz_desgranado"), 3)
+	var grano: ItemData = partida.item(&"maiz_desgranado")
+	var mazorca: ItemData = partida.item(&"maiz")
+	assert_true(grano.es_alimento())
+	assert_almost_eq(grano.proteina, mazorca.proteina, 0.001)
+	assert_almost_eq(grano.energia, mazorca.energia, 0.001)
+	assert_eq(grano.precio_venta, 12)
+
+
 func test_el_maiz_y_el_concentrado_son_alimento() -> void:
 	assert_true(partida.item(&"maiz").es_alimento())
 	assert_true(partida.item(&"concentrado").es_alimento())
@@ -224,3 +256,47 @@ func test_al_terminar_el_dia_pasan_la_noche_los_animales() -> void:
 	var edad: int = gallina.edad_dias
 	partida._al_terminar_dia(null)
 	assert_eq(gallina.edad_dias, edad + 1)
+
+
+# --- Cuajada: se aprende con Ruperta (bandera receta_cuajada).
+
+func _recetas_de_cuajada() -> Array:
+	return partida.recetas.filter(func(r: RecetaData) -> bool: return r.resultado == &"cuajada")
+
+
+func test_hay_tres_recetas_de_cuajada_segun_la_leche() -> void:
+	var por_leche := {}
+	for receta: RecetaData in _recetas_de_cuajada():
+		assert_eq(receta.ingredientes.get(&"cuajo", 0), 1, "toda cuajada lleva 1 cuajo")
+		for id in receta.ingredientes:
+			if id != &"cuajo":
+				por_leche[id] = receta.ingredientes[id]
+	assert_eq(por_leche, {&"leche_buena": 3, &"leche_corriente": 4, &"leche_excelente": 3})
+
+
+func test_la_cuajada_solo_se_ve_despues_de_ruperta() -> void:
+	for receta: RecetaData in _recetas_de_cuajada():
+		assert_eq(receta.requiere_bandera, "receta_cuajada")
+		assert_false(receta.disponible({}))
+		assert_true(receta.disponible({"receta_cuajada": true}))
+
+
+func test_el_cuajo_se_vende_solo_despues_de_ruperta() -> void:
+	var cuajo: ItemData = partida.item(&"cuajo")
+	assert_eq(cuajo.precio_compra, 5)
+	assert_eq(cuajo.precio_venta, 1)
+	assert_false(cuajo.disponible({}))
+	assert_true(cuajo.disponible({"receta_cuajada": true}))
+	assert_eq(partida.item(&"cuajada").precio_venta, 95)
+
+
+func test_hacer_cuajada_con_leche_buena() -> void:
+	var receta: RecetaData = null
+	for r: RecetaData in _recetas_de_cuajada():
+		if r.ingredientes.has(&"leche_buena"):
+			receta = r
+	partida.inventario.agregar(&"leche_buena", 3)
+	partida.inventario.agregar(&"cuajo", 1)
+	assert_true(partida.fabricar(receta))
+	assert_eq(partida.inventario.cantidad(&"cuajada"), 1)
+	assert_eq(partida.inventario.cantidad(&"leche_buena"), 0)

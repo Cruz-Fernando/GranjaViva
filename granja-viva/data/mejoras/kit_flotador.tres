@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MejoraData" format=3]
+
+[ext_resource type="Script" path="res://data/mejora_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"kit_flotador"
+nombre = "Bebedero con flotador"
+se_pone_en = &"bebedero"
+notas = "Ficha: docs/diseno/mejoras/bebedero_flotador.md. Para validar con Diana:
+- cada noche, antes de que los animales beban, el bebedero se llena hasta su capacidad.
+- sirve en el gallinero y en el corral; cada bebedero necesita su kit.
+- en la Fase 1 siempre llega agua a la pila."
+llena_bebedero = true

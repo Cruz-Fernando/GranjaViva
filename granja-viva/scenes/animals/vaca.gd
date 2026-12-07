@@ -4,7 +4,9 @@ extends CharacterBody2D
 ## su [member zona], va a comer al pesebre cuando tiene pasto y se echa a
 ## descansar (siempre de noche). Mueve la cola para espantar las moscas. Con E al lado: si tiene leche, Diana la ordeña (una vez al
 ## día) y la leche va a la mochila; si no, dice cómo está (síntomas, no barras)
-## y cuánto le falta para el parto.
+## y cuánto le falta para el parto. El día después del parto, E le saca el
+## calostro y se lo da a la cría. La cría (Aurora) usa esta misma escena a escala:
+## con E solo dice cómo está.
 ##
 ## No guarda nada: su ficha es un AnimalSim de Partida.animales.corral.
 ## La crea y la quita el corral (corral_animales.gd).
@@ -76,7 +78,12 @@ func actualizar() -> void:
 	if animal == null:
 		return
 	var corral := Partida.animales.corral
-	_aviso.text = ("E: ordeñar a %s" if corral.hay_leche() else "E: %s") % animal.nombre
+	if es_cria():
+		_aviso.text = "E: %s" % animal.nombre
+	elif corral.hay_calostro():
+		_aviso.text = "E: darle el calostro a %s" % corral.cria_sin_calostro().nombre
+	else:
+		_aviso.text = ("E: ordeñar a %s" if corral.hay_leche() else "E: %s") % animal.nombre
 	modulate = Color(0.8, 0.8, 0.76) if animal.enfermo else Color.WHITE
 
 
@@ -87,6 +94,11 @@ func descripcion() -> String:
 		return ""
 	var corral := Partida.animales.corral
 	var texto := animal.descripcion(corral.raza_de(animal))
+	if es_cria():
+		texto += " Es la cría de %s: tiene %d %s." % [_nombre_madre(animal), animal.edad_dias, "día" if animal.edad_dias == 1 else "días"]
+		if not animal.tomo_calostro:
+			texto += " No tomó calostro." if animal.edad_dias > 0 else " Todavía no ha tomado calostro."
+		return texto
 	if corral.mastitis_anoche:
 		texto += " Anoche se perdió la leche y, por no ordeñarla, le dio mastitis."
 	elif corral.leche_perdida > 0:
@@ -96,12 +108,28 @@ func descripcion() -> String:
 	return texto
 
 
-## Ordeña: la leche va a la mochila si cabe toda. Devuelve false si no hay leche
-## o no cabe (y no cambia nada).
+## Es la cría (nació en el corral y todavía no da leche).
+func es_cria() -> bool:
+	var animal := ficha()
+	if animal == null or animal.madre == "":
+		return false
+	var raza := Partida.animales.corral.raza_de(animal)
+	return raza == null or animal.edad_dias < raza.edad_produccion_dias
+
+
+## Ordeña: la leche va a la mochila si cabe toda. El día después del parto la leche
+## es calostro y va para la cría. Devuelve false si no hay leche o no cabe (y no
+## cambia nada).
 func ordenar() -> bool:
 	var corral := Partida.animales.corral
-	if not corral.hay_leche():
+	if es_cria() or not corral.hay_leche():
 		return false
+	if corral.hay_calostro():
+		var cria := corral.cria_sin_calostro()
+		corral.dar_calostro()
+		Efectos.recoger(self, global_position + Vector2(0, -8))
+		EventBus.mensaje.emit("Diana ordeña el calostro de %s y se lo da a %s: esa primera leche la protege." % [ficha().nombre, cria.nombre])
+		return true
 	var objeto := corral.objeto_leche()
 	if not Partida.inventario.cabe(objeto, corral.leche):
 		EventBus.mensaje.emit("La mochila está llena: no cabe la leche.")
@@ -113,6 +141,11 @@ func ordenar() -> bool:
 	return true
 
 
+func _nombre_madre(animal: AnimalSim) -> String:
+	var madre := Partida.animales.corral.buscar(animal.madre)
+	return madre.nombre if madre else "su madre"
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _jugador == null or not event.is_action_pressed("interactuar"):
 		return
@@ -120,7 +153,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	Sonido.tocar_en(&"mugido", global_position)
-	if not ordenar() and not Partida.animales.corral.hay_leche():
+	if not ordenar() and (es_cria() or not Partida.animales.corral.hay_leche()):
 		EventBus.mensaje.emit(descripcion())
 
 

@@ -21,6 +21,8 @@ const BANDERA_COMPOSTERA_HECHA := "compostera_hecha"
 ## Bandera (en Gente.relaciones.banderas) que se pone la primera vez que una casilla
 ## queda cansada: la leen los diálogos de la abuela para enseñar la rotación.
 const BANDERA_TIERRA_CANSADA := "tierra_cansada"
+## Lo que paga el cajón y los límites de la pesca (ver EconomiaData).
+const ECONOMIA := "res://data/economia/economia.tres"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -42,6 +44,9 @@ var animales := AnimalesSim.new()
 var regaderas := RegaderasSim.new()
 ## Las composteras que construyó Diana, por casilla (ver docs/diseno/instalaciones/compostera.md).
 var composteras := ComposterasSim.new()
+## Peces sacados hoy de cada pozo del río (el límite por pozo).
+var pozos := PozosSim.new()
+var economia: EconomiaData = load(ECONOMIA)
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -54,6 +59,8 @@ var sostenido: StringName = &""
 var _items := {}
 var _cultivos := {}
 var _venta_de_anoche := 0
+## Partos de anoche para avisar al amanecer: [cria, madre] (AnimalSim).
+var _partos_de_anoche: Array = []
 
 
 func _ready() -> void:
@@ -77,6 +84,7 @@ func _ready() -> void:
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
+	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
 
 
 func item(id: StringName) -> ItemData:
@@ -194,6 +202,17 @@ func precio_de(id: StringName) -> int:
 	return ficha.precio_venta if ficha else 0
 
 
+## Lo que paga el cajón de envío por una unidad: una parte del precio de venta
+## (EconomiaData.pago_cajon, el 80 %), porque la chiva de Yeison cobra el flete.
+func precio_cajon(id: StringName) -> int:
+	return roundi(precio_de(id) * economia.pago_cajon)
+
+
+## "La chiva de Yeison paga el 80 %", para la ventana del cajón.
+func texto_pago_cajon() -> String:
+	return "La chiva de Yeison paga el %d %%" % roundi(economia.pago_cajon * 100)
+
+
 ## Pasa al cajón de envío todo lo que hay en un espacio de la mochila.
 ## Devuelve false si está vacío o si eso no se vende.
 func enviar_espacio(indice: int) -> bool:
@@ -216,9 +235,9 @@ func sacar_del_cajon(id: StringName) -> bool:
 	return true
 
 
-## Vende lo del cajón y suma los Duraznos. La llama el fin del día.
+## Vende lo del cajón a precio_cajon() y suma los Duraznos. La llama el fin del día.
 func vender_cajon() -> Dictionary:
-	var venta := cajon.vender(precio_de)
+	var venta := cajon.vender(precio_cajon)
 	if venta["total"] > 0:
 		ganar_dinero(venta["total"])
 		envio_vendido.emit(venta["total"], venta["vendido"])
@@ -278,6 +297,7 @@ func guardar() -> Dictionary:
 		"animales": animales.guardar(),
 		"regaderas": regaderas.guardar(),
 		"composteras": composteras.guardar(),
+		"pozos": pozos.guardar(),
 	}
 
 
@@ -293,7 +313,9 @@ func cargar(datos: Dictionary) -> void:
 	animales.cargar(datos.get("animales", {}))
 	regaderas.cargar(datos.get("regaderas", {}))
 	composteras.cargar(datos.get("composteras", []))
+	pozos.cargar(datos.get("pozos", {}))
 	_venta_de_anoche = 0
+	_partos_de_anoche.clear()
 	elegir_ranura(int(datos.get("ranura", 0)))
 
 
@@ -357,11 +379,18 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
 	composteras.nuevo_dia(fecha.dia_total() if fecha else 0)
+	pozos.nuevo_dia()
 	_venta_de_anoche = vender_cajon()["total"]
 
 
 func _al_empezar_dia(_fecha: Fecha) -> void:
 	energia.recuperar_al_dormir(TimeManager.trasnocho)
 	if _venta_de_anoche > 0:
-		EventBus.mensaje.emit("El carro de la cooperativa pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
+		EventBus.mensaje.emit("La chiva de Yeison pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
 		_venta_de_anoche = 0
+	for parto in _partos_de_anoche:
+		var cria: AnimalSim = parto[0]
+		var madre: AnimalSim = parto[1]
+		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
+		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
+	_partos_de_anoche.clear()

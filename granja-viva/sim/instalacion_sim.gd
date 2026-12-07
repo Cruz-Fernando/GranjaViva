@@ -6,6 +6,11 @@ extends RefCounted
 ##
 ## El comedero mezcla lo que se le eche: guarda cuánto alimento hay y el promedio
 ## de sus nutrientes. Al comer, el promedio no cambia.
+##
+## Mejoras (MejoraData, data/mejoras/): el nidal, el comedero de tolva y el kit de
+## flotador. Se guardan por id en [member mejoras] y sus efectos se suman aquí:
+## capacidad_comedero(), el bebedero que se llena solo cada noche, noches_huevos()
+## y bienestar_extra().
 
 ## Cambió algo que se ve: animales, comedero, bebedero o lo que hay por recoger.
 signal cambio
@@ -19,6 +24,8 @@ var proteina: float = 0.0
 var fibra: float = 0.0
 ## Unidades de agua en el bebedero.
 var agua: float = 0.0
+## Ids de las mejoras puestas (MejoraData.id). En la Fase 1 no se quitan.
+var mejoras: Array[StringName] = []
 ## El azar de la producción. Las pruebas le ponen una semilla para que den siempre igual.
 var azar := RandomNumberGenerator.new()
 
@@ -40,8 +47,14 @@ func esta_vacio() -> bool:
 	return animales.is_empty()
 
 
+## Sitio para animales que llegan. Las crías nacidas aquí no ocupan el puesto de
+## una adulta: el corral de Lucero tiene sitio para ella y su ternera.
 func espacio_libre() -> int:
-	return maxi(0, instalacion.capacidad - animales.size())
+	var adultos := 0
+	for animal in animales:
+		if animal.madre == "":
+			adultos += 1
+	return maxi(0, instalacion.capacidad - adultos)
 
 
 ## Mete un animal. Devuelve false si ya no cabe.
@@ -75,9 +88,70 @@ func nombre_libre(ficha: RazaData) -> String:
 	return lista[0]
 
 
+## Cuánto alimento cabe en el comedero, con la tolva si la tiene.
+func capacidad_comedero() -> float:
+	var total := instalacion.capacidad_comedero
+	for ficha in fichas_mejoras():
+		total += ficha.capacidad_comedero_extra
+	return total
+
+
 ## Cuánto alimento más cabe en el comedero.
 func espacio_comedero() -> float:
-	return maxf(0.0, instalacion.capacidad_comedero - alimento)
+	return maxf(0.0, capacidad_comedero() - alimento)
+
+
+## Tiene puesta esa mejora (&"nidal", &"comedero_tolva", &"kit_flotador").
+func tiene(id_mejora: StringName) -> bool:
+	return id_mejora in mejoras
+
+
+## Se puede poner: sirve en esta instalación y todavía no la tiene.
+func acepta_mejora(ficha: MejoraData) -> bool:
+	return ficha != null and ficha.sirve_en(instalacion.id) and not tiene(ficha.id)
+
+
+## Pone una mejora. Devuelve false si no sirve aquí o ya la tiene (va una de cada una).
+func poner_mejora(ficha: MejoraData) -> bool:
+	if not acepta_mejora(ficha):
+		return false
+	mejoras.append(ficha.id)
+	cambio.emit()
+	return true
+
+
+## Las fichas de las mejoras puestas (las que ya no existan en data/ se saltan).
+func fichas_mejoras() -> Array[MejoraData]:
+	var fichas: Array[MejoraData] = []
+	for id_mejora in mejoras:
+		var ficha := MejoraData.por_id(id_mejora)
+		if ficha:
+			fichas.append(ficha)
+	return fichas
+
+
+## El bebedero se llena solo cada noche (el flotador).
+func bebedero_automatico() -> bool:
+	for ficha in fichas_mejoras():
+		if ficha.llena_bebedero:
+			return true
+	return false
+
+
+## Noches que aguantan los huevos sin recoger: 1, o más con el nidal.
+func noches_huevos() -> int:
+	var noches := 1
+	for ficha in fichas_mejoras():
+		noches = maxi(noches, ficha.noches_huevos)
+	return noches
+
+
+## Bienestar extra cada noche bien cuidada (anidar, con el nidal).
+func bienestar_extra() -> float:
+	var extra := 0.0
+	for ficha in fichas_mejoras():
+		extra += ficha.bienestar_extra
+	return extra
 
 
 ## Echa alimento al comedero, de a unidades enteras. Devuelve cuántas entraron
@@ -138,9 +212,12 @@ func pasar_dia_animales() -> void:
 	var necesita_agua := 0.0
 	for animal in animales:
 		var ficha := raza_de(animal)
-		if ficha:
+		if ficha and come_del_comedero(animal, ficha):
 			necesita_comida += ficha.consumo_diario
 			necesita_agua += ficha.agua_diaria
+	# El flotador llena el bebedero antes de que beban.
+	if bebedero_automatico():
+		agua = maxf(agua, instalacion.capacidad_bebedero)
 	var fraccion_comida := _fraccion(alimento, necesita_comida)
 	var fraccion_agua := _fraccion(agua, necesita_agua)
 	# Lo que comen tiene los nutrientes de antes de vaciarse el comedero.
@@ -150,12 +227,21 @@ func pasar_dia_animales() -> void:
 	if alimento < 0.0001:
 		_vaciar_comedero()
 
+	var extra := bienestar_extra()
 	for animal in animales:
 		var ficha := raza_de(animal)
 		if ficha == null:
 			continue
 		var factor := ficha.factor_racion(racion[0], racion[1], racion[2]) if fraccion_comida > 0.0 else 0.0
-		animal.pasar_dia(ficha, fraccion_comida, fraccion_agua, factor)
+		# La cría que lacta toma leche: le va bien si a la madre le alcanzó la comida.
+		if not come_del_comedero(animal, ficha):
+			factor = 1.0 if fraccion_comida > 0.0 else 0.0
+		animal.pasar_dia(ficha, fraccion_comida, fraccion_agua, factor, extra)
+
+
+## Come del comedero y bebe del bebedero. Una cría que lacta no: toma leche de la madre.
+func come_del_comedero(animal: AnimalSim, ficha: RazaData) -> bool:
+	return not animal.es_lactante(ficha)
 
 
 ## Los animales, el comedero y el bebedero para el guardado (solo tipos de JSON).
@@ -164,9 +250,12 @@ func guardar_base(clave: String) -> Dictionary:
 	var lista := []
 	for animal in animales:
 		lista.append(animal.guardar())
+	var ids := []
+	for id_mejora in mejoras:
+		ids.append(String(id_mejora))
 	return {
 		clave: lista, "alimento": alimento, "energia": energia, "proteina": proteina,
-		"fibra": fibra, "agua": agua,
+		"fibra": fibra, "agua": agua, "mejoras": ids,
 	}
 
 
@@ -179,6 +268,9 @@ func cargar_base(datos: Dictionary, clave: String) -> void:
 	proteina = float(datos.get("proteina", 0.0))
 	fibra = float(datos.get("fibra", 0.0))
 	agua = float(datos.get("agua", 0.0))
+	mejoras.clear()
+	for id_mejora in datos.get("mejoras", []):
+		mejoras.append(StringName(id_mejora))
 
 
 ## El nombre que se usa si la raza no trae lista de nombres.
