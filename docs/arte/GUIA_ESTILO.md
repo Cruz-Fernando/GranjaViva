@@ -13,7 +13,7 @@ distintos. La dirección visual está en [maqueta-v2.png](maqueta-v2.png).
 | Personajes | 16 x 24 px (Diana y los 13 vecinos), los pies en el borde de abajo |
 | Contorno | 1 px de `CONTORNO` (#2a1d14) alrededor de todo lo que no es suelo; las plantas usan `CONTORNO_PLANTA` (#1e3a1a) |
 | Luz | Desde arriba a la izquierda: lo claro (`_CLA`) arriba-izquierda, lo oscuro (`_OSC`) abajo-derecha |
-| Sombras | Sombra en el suelo como elipse semitransparente `(30, 50, 20, 90)`, solo en lo grande (árboles, edificios) |
+| Sombras | Sombra en el suelo como elipse semitransparente `SOMBRA_SUELO` `(20, 42, 46, 100)`, fresca y azulada |
 | Colores | Solo los de la paleta. Uno nuevo se agrega en `arte_temporal.py` con nombre en español y se anota aquí |
 | Estilo | Andes colombianos: guadua, teja de barro, bahareque, ruana, sombrero aguadeño, Blanco Orejinegro, gallina criolla. No se copian sprites, paletas ni poses de otros juegos |
 | Origen | Todo se dibuja con Python + Pillow desde `herramientas/`, con `random.Random(semilla)`: correr un script dos veces da los mismos PNG |
@@ -30,43 +30,54 @@ arriba a la izquierda y que en movimiento no "tiemble" (los pies no se corren).
 ## Paleta
 
 Está en `herramientas/arte_temporal.py`; `arte_mundo.py` y `arte_objetos.py` (lo de
-las fichas de diseño) la importan; `arte_mundo.py` agrega la suya. Valores en RGB.
+las fichas de diseño) la importan; `arte_mundo.py` agrega la suya.
+
+**La curva viva (ronda 3).** Todo píxel que se pinta con `Lienzo.p()` pasa por
+`vivo()`: sube un poco el contraste y la saturación (mucho menos en blancos, grises,
+contorno, tierras y maderas) y le da temperatura a cada rampa: en los verdes lo claro
+se va al amarillo (sol de páramo) y lo oscuro al azul (sombra fresca); en tierras,
+tejas y maderas lo claro se dora y lo oscuro se enrojece; el agua clara tira a
+turquesa. Por eso los valores RGB del código son la *base* y los hex de estas tablas
+son los que se ven en el juego (los que hay que usar en Godot, por ejemplo en
+`efectos.gd`). Para sacar el color final de uno nuevo:
+`python3 -c "import sys; sys.path.insert(0, 'herramientas'); import arte_temporal as a; print(a.vivo((r, g, b)))"`.
 
 ### Base (arte_temporal.py)
 
 | Nombre | Hex | Para qué |
 | --- | --- | --- |
-| `CONTORNO` | #2a1d14 | Contorno de todo |
-| `PASTO` / `_OSC` / `_CLA` / `_BRILLO` | #5f9a3c / #4a7d30 / #7cb84a / #9ccc5a | Suelo de pasto, matas |
-| `TIERRA` / `_OSC` / `_CLA` | #b98a56 / #9a6e42 / #d0a36c | Camino de tierra, polvo al caminar |
-| `ARADA` / `_OSC` / `_CLA` | #6e4a30 / #553722 / #845c3c | Tierra arada, terrones al arar |
-| `MOJADA` / `_OSC` / `_CLA` | #4a3222 / #382519 / #5c402c | Tierra regada |
-| `AGUA` / `_OSC` / `_CLA` | #3f7fb3 / #2f6290 / #6fa8d6 | Agua, gotas de la regadera |
-| `ESPUMA` | #cde6f2 | Espuma, brillo de las gotas |
-| `ORILLA` | #78603c | Borde de agua |
-| `BLANCO` / `BLANCO_SOMBRA` | #efe9da / #d6cdb8 | Paredes encaladas, chispas claras |
-| `TEJA` / `_OSC` / `_CLA` | #b5492f / #8a3322 / #d0653f | Techos de barro, bebedero |
-| `MADERA` / `_OSC` / `_CLA` | #8a5a34 / #6a4226 / #a8743f | Madera, cabos de herramientas, astillas |
-| `VERDE_PUERTA` / `_OSC` | #3f7d5f / #2c5e46 | Zócalos, postigos |
-| `AZUL_PUERTA` / `_OSC` | #3b6ea5 / #2c5482 | Puertas |
-| `VIDRIO` / `VIDRIO_BRILLO` | #364252 / #7896b0 | Ventanas |
-| `GUADUA` / `_OSC` / `_NUDO` / `_CLA` | #c4ba68 / #968c46 / #786e34 / #dcd48c | Guadua, paja |
-| `ROJO` | #cc3e38 | Ruana de Diana, flores |
-| `ROSADO` | #e87896 | Flores |
-| `AMARILLO` | #f0cc46 | Rayas de la ruana, maíz, brillos de cosecha |
-| `LILA` | #b084d6 | Flor de papa |
-| `NARANJA` | #f08c28 | Naranjas, chispas del pico |
-| `PARED_INT` / `_OSC` | #d6be96 / #bea47c | Paredes por dentro |
-| `PAPA` / `_OSC` / `_CLA` | #c4a068 / #a07c4c / #debe88 | Papa |
-| `FRESA` / `_OSC` / `_CLA` | #d6343c / #a6222e / #f06868 | Fresa |
-| `HUEVO` / `_OSC` / `_CLA` | #ecdec4 / #ccb896 / #faf4e6 | Huevos |
-| `CRESTA` / `PICO` | #d62e2e / #f0be3c | Cresta y pico/patas de la gallina |
-| `VACA` / `_OSC` / `_CLA` | #ece8dc / #c6c0b2 / #faf8f2 | Pelo blanco de la Blanco Orejinegro |
-| `VACA_NEGRO` / `VACA_HOCICO` | #282426 / #403a3c | Orejas, borla de la cola, hocico |
-| `CUERNO` / `PEZUNA` / `UBRE` | #ded2b0 / #342c28 / #e2a8a0 | Vaca |
-| `HOJA` / `_OSC` / `_CLA` | #60a040 / #447a2e / #8ec65c | Cultivos, hojas al arrancar maleza |
-| `CONTORNO_PLANTA` | #1e3a1a | Contorno de los cultivos |
-| `BELLOTA` | #7a2a48 | La flor morada del plátano (brillo `TEJA_OSC`) |
+| `CONTORNO` | #21140e | Contorno de todo |
+| `PASTO_SOMBRA` | #23624c | Matas hondas, sombra fresca bajo lo alto |
+| `PASTO` / `_OSC` / `_CLA` / `_BRILLO` | #62aa2d / #35803a / #9ac931 / #dfe450 | Suelo de pasto, matas |
+| `TIERRA` / `_OSC` / `_CLA` | #c09155 / #996740 / #dbb873 | Camino de tierra, polvo al caminar |
+| `ARADA` / `_OSC` / `_CLA` | #6c402c / #4d2b20 / #895738 | Tierra arada, terrones al arar |
+| `MOJADA` / `_OSC` / `_CLA` | #422520 / #2c1918 / #5d382f | Tierra regada |
+| `AGUA` / `_OSC` / `_CLA` | #2784ce / #1955a6 / #5ec4eb | Agua, gotas de la regadera |
+| `ESPUMA` | #e4f9fd | Espuma, brillo de las gotas |
+| `ORILLA` | #7c5832 | Borde de agua |
+| `BLANCO` / `BLANCO_SOMBRA` | #f6f3e5 / #dbd3c0 | Paredes encaladas, chispas claras |
+| `TEJA` / `_OSC` / `_CLA` | #c54323 / #8d251b / #e66f36 | Techos de barro, bebedero |
+| `MADERA` / `_OSC` / `_CLA` | #90542b / #653420 / #b67839 | Madera, cabos de herramientas, astillas |
+| `VERDE_PUERTA` / `_OSC` | #268a68 / #186255 | Zócalos, postigos |
+| `AZUL_PUERTA` / `_OSC` | #246ac0 / #184493 | Puertas |
+| `VIDRIO` / `VIDRIO_BRILLO` | #2b3753 / #77a5c5 | Ventanas |
+| `GUADUA` / `_OSC` / `_NUDO` / `_CLA` | #cfc861 / #9b8d3c / #77672c / #e9e68c | Guadua, paja |
+| `ROJO` | #e82621 | Ruana de Diana, flores |
+| `ROSADO` | #fd6d9c | Flores |
+| `AMARILLO` | #ffe33e | Rayas de la ruana, maíz, brillos de cosecha |
+| `LILA` | #af76eb | Flor de papa |
+| `NARANJA` | #ff941b | Naranjas, chispas del pico |
+| `PARED_INT` / `_OSC` | #dcc899 / #c3ac7b | Paredes por dentro |
+| `PAPA` / `_OSC` / `_CLA` | #caa965 / #a47c47 / #e5ca8a | Papa |
+| `FRESA` / `_OSC` / `_CLA` | #ea212b / #b21120 / #ff6060 | Fresa |
+| `HUEVO` / `_OSC` / `_CLA` | #f1e8cd / #d2c198 / #fdfcf5 | Huevos |
+| `CRESTA` / `PICO` | #eb1919 / #fbcf35 | Cresta y pico/patas de la gallina |
+| `VACA` / `_OSC` / `_CLA` | #f2f0e6 / #cbc5b7 / #ffffff | Pelo blanco de la Blanco Orejinegro |
+| `VACA_NEGRO` / `VACA_HOCICO` | #201d1f / #3a3537 | Orejas, borla de la cola, hocico |
+| `CUERNO` / `PEZUNA` / `UBRE` | #e4dcb6 / #2d2522 / #e8b2a4 | Vaca |
+| `HOJA` / `_OSC` / `_CLA` | #5eaa33 / #337e23 / #a7d451 | Cultivos, hojas al arrancar maleza |
+| `CONTORNO_PLANTA` | #123415 | Contorno de los cultivos |
+| `BELLOTA` | #7e1f42 | La flor morada del plátano (brillo `TEJA_OSC`) |
 | `CREMA` | #efe2c3 | Las hojas de la libreta y la tienda (en `arte_objetos.py`; la cuadrícula y el café son mezclas suaves de `BLANCO_SOMBRA` y `MADERA_CLA` sobre él) |
 
 Diana usa además su paleta propia (`PALETA_DIANA`): sombrero `(232, 220, 176)` y
@@ -77,13 +88,13 @@ herramientas es `(170, 176, 184)`, sombra `(140, 146, 156)` y filo `(220, 224, 2
 
 ### Del mundo (arte_mundo.py)
 
-`PIEDRA` #969288 (`_OSC` #706c64, `_CLA` #b8b4a8), `LOSA` #c4b8a0 / #a89a80,
-`ARCILLA` #b06840 / #925230, `AZUL_CASA` #5c8cc4 / #4670a2, `AMARILLO_CASA`
-#e8c46e / #cca654, `SALMON` #e89678 / #c8785e, `VERDE_CASA` #84b478 / #68965e,
-`BAHAREQUE` #ceb48c / #b09670, `MORA` #5c1e46 / #96326e, `UCHUVA` #f8ac28,
-`CAPACHO` #d6c48c, `GUAYABA` #c4d660 / `GUAYABA_ROSA` #ee8c8c, `TOMATE_ARBOL`
-#d64628, `DURAZNO` #faa05a / `DURAZNO_ROJO` #e25a46, `NEGRO_SUAVE` #282830.
-Ojo: `arte_mundo.py` tiene su propio `HOJA` (#46803a), más oscuro que el de los
+`PIEDRA` #979389 (`_OSC` #6e6a62, `_CLA` #bcb8ac), `LOSA` #c9bea4 / #ab9d81,
+`ARCILLA` #b66739 / #944b29, `AZUL_CASA` #4295e7 / #2d69bd, `AMARILLO_CASA`
+#fbdb5e / #ddae3f, `SALMON` #f6996b / #d4704f, `VERDE_CASA` #84c969 / #4e9e52,
+`BAHAREQUE` #d4be8d / #b49b6e, `MORA` #5b1442 / #9f256e, `UCHUVA` #ffb924,
+`CAPACHO` #dcd08e, `GUAYABA` #e5de55 / `GUAYABA_ROSA` #fb8989, `TOMATE_ARBOL`
+#e0431e, `DURAZNO` #ffb15c / `DURAZNO_ROJO` #ec5f40, `NEGRO_SUAVE` #222229.
+Ojo: `arte_mundo.py` tiene su propio `HOJA` (#318c34, con `_OSC` #1b5d4d verde azulado y `_CLA` #82bb34 verde amarillo), más oscuro que el de los
 cultivos; es el de los árboles del mundo.
 
 ## Hojas de sprites

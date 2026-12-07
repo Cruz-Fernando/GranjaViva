@@ -27,7 +27,7 @@ from arte_temporal import (
     VERDE_PUERTA, VERDE_PUERTA_OSC, AZUL_PUERTA, AZUL_PUERTA_OSC,
     VIDRIO, VIDRIO_BRILLO, GUADUA, GUADUA_OSC,
     ROJO, ROSADO, AMARILLO, LILA, NARANJA,
-    pasto, agua, piso_madera,
+    pasto, agua, piso_madera, SOMBRA_SUELO,
 )
 
 # ---------------------------------------------------------------- paleta nueva
@@ -38,14 +38,14 @@ LOSA = (196, 184, 160)
 LOSA_OSC = (168, 154, 128)
 ARCILLA = (176, 104, 64)
 ARCILLA_OSC = (146, 82, 48)
-AZUL_CASA = (92, 140, 196)
-AZUL_CASA_OSC = (70, 112, 162)
-AMARILLO_CASA = (232, 196, 110)
-AMARILLO_CASA_OSC = (204, 166, 84)
-SALMON = (232, 150, 120)
-SALMON_OSC = (200, 120, 94)
-VERDE_CASA = (132, 180, 120)
-VERDE_CASA_OSC = (104, 150, 94)
+AZUL_CASA = (80, 142, 214)
+AZUL_CASA_OSC = (60, 110, 176)
+AMARILLO_CASA = (242, 200, 96)
+AMARILLO_CASA_OSC = (212, 164, 70)
+SALMON = (238, 140, 108)
+SALMON_OSC = (204, 108, 84)
+VERDE_CASA = (118, 190, 112)
+VERDE_CASA_OSC = (86, 152, 92)
 BAHAREQUE = (206, 180, 140)
 BAHAREQUE_OSC = (176, 150, 112)
 MORA = (92, 30, 70)
@@ -57,9 +57,9 @@ GUAYABA_ROSA = (238, 140, 140)
 TOMATE_ARBOL = (214, 70, 40)
 DURAZNO = (250, 160, 90)
 DURAZNO_ROJO = (226, 90, 70)
-HOJA = (70, 128, 58)
-HOJA_OSC = (50, 98, 44)
-HOJA_CLA = (100, 160, 74)
+HOJA = (62, 134, 60)
+HOJA_OSC = (36, 94, 68)
+HOJA_CLA = (122, 174, 66)
 NEGRO_SUAVE = (40, 40, 48)
 
 SPRITES = SALIDA / "sprites" / "temporal" / "mundo"
@@ -122,7 +122,7 @@ def sombra(lz, cx, cy, rx, ry):
     for y in range(int(cy - ry), int(cy + ry) + 1):
         for x in range(int(cx - rx), int(cx + rx) + 1):
             if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1:
-                lz.p(x, y, (30, 50, 20, 90))
+                lz.p(x, y, SOMBRA_SUELO)
 
 
 def frutas(lz, cantidad, zona, dibujo):

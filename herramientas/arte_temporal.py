@@ -13,6 +13,7 @@ Después hay que correr herramientas/importar_arte_temporal.gd para que Godot
 arme el TileSet y las animaciones.
 """
 
+import colorsys
 import random
 from pathlib import Path
 
@@ -23,50 +24,86 @@ SALIDA = Path(__file__).resolve().parent.parent / "granja-viva" / "assets"
 
 # ---------------------------------------------------------------- paleta
 CONTORNO = (42, 29, 20)
-PASTO = (95, 154, 60)
-PASTO_OSC = (74, 125, 48)
-PASTO_CLA = (124, 184, 74)
-PASTO_BRILLO = (156, 204, 90)
-TIERRA = (185, 138, 86)
-TIERRA_OSC = (154, 110, 66)
-TIERRA_CLA = (208, 163, 108)
-ARADA = (110, 74, 48)
-ARADA_OSC = (85, 55, 34)
-ARADA_CLA = (132, 92, 60)
-MOJADA = (74, 50, 34)
-MOJADA_OSC = (56, 37, 25)
-MOJADA_CLA = (92, 64, 44)
-AGUA = (63, 127, 179)
-AGUA_OSC = (47, 98, 144)
-AGUA_CLA = (111, 168, 214)
-ESPUMA = (205, 230, 242)
-ORILLA = (120, 96, 60)
-BLANCO = (239, 233, 218)
-BLANCO_SOMBRA = (214, 205, 184)
-TEJA = (181, 73, 47)
-TEJA_OSC = (138, 51, 34)
-TEJA_CLA = (208, 101, 63)
-MADERA = (138, 90, 52)
-MADERA_OSC = (106, 66, 38)
-MADERA_CLA = (168, 116, 63)
-VERDE_PUERTA = (63, 125, 95)
-VERDE_PUERTA_OSC = (44, 94, 70)
-AZUL_PUERTA = (59, 110, 165)
-AZUL_PUERTA_OSC = (44, 84, 130)
-VIDRIO = (54, 66, 82)
-VIDRIO_BRILLO = (120, 150, 176)
-GUADUA = (196, 186, 104)
-GUADUA_OSC = (150, 140, 70)
-GUADUA_NUDO = (120, 110, 52)
-GUADUA_CLA = (220, 212, 140)
-ROJO = (204, 62, 56)
-ROSADO = (232, 120, 150)
-AMARILLO = (240, 204, 70)
-LILA = (176, 132, 214)
-NARANJA = (240, 140, 40)
+# Verdes andinos: la luz tira al amarillo (sol de páramo) y la sombra al azul.
+PASTO = (100, 160, 58)
+PASTO_OSC = (62, 124, 62)
+PASTO_CLA = (138, 186, 64)
+PASTO_BRILLO = (184, 212, 92)
+PASTO_SOMBRA = (44, 98, 70)  # matas hondas y sombra fresca debajo de lo alto
+# Tierra cálida, como el barro de la cordillera
+TIERRA = (186, 140, 90)
+TIERRA_OSC = (150, 106, 70)
+TIERRA_CLA = (212, 172, 116)
+ARADA = (110, 72, 50)
+ARADA_OSC = (82, 52, 38)
+ARADA_CLA = (136, 92, 62)
+MOJADA = (72, 46, 38)
+MOJADA_OSC = (52, 33, 30)
+MOJADA_CLA = (96, 64, 52)
+AGUA = (56, 132, 190)
+AGUA_OSC = (40, 96, 156)
+AGUA_CLA = (104, 180, 220)
+ESPUMA = (216, 240, 248)
+ORILLA = (124, 94, 56)
+BLANCO = (241, 235, 218)
+BLANCO_SOMBRA = (214, 204, 186)
+TEJA = (190, 72, 44)
+TEJA_OSC = (140, 48, 34)
+TEJA_CLA = (220, 106, 62)
+MADERA = (142, 90, 50)
+MADERA_OSC = (104, 62, 38)
+MADERA_CLA = (176, 120, 64)
+VERDE_PUERTA = (50, 132, 98)
+VERDE_PUERTA_OSC = (34, 98, 74)
+AZUL_PUERTA = (52, 112, 178)
+AZUL_PUERTA_OSC = (38, 82, 140)
+VIDRIO = (50, 64, 86)
+VIDRIO_BRILLO = (124, 158, 188)
+GUADUA = (200, 188, 100)
+GUADUA_OSC = (152, 140, 66)
+GUADUA_NUDO = (120, 108, 50)
+GUADUA_CLA = (226, 216, 138)
+ROJO = (212, 56, 52)
+ROSADO = (238, 116, 156)
+AMARILLO = (246, 208, 66)
+LILA = (172, 124, 222)
+NARANJA = (244, 138, 36)
 PARED_INT = (214, 190, 150)
 PARED_INT_OSC = (190, 164, 124)
+SOMBRA_SUELO = (20, 42, 46, 100)  # sombra semitransparente en el suelo, fresca y azulada
 BELLOTA = (122, 42, 72)  # flor morada del plátano (con brillo TEJA_OSC)
+
+
+_VIVOS = {}
+
+
+def vivo(c):
+    """La curva de color del juego: todo lo que se pinta pasa por aquí.
+
+    Sube un poco el contraste y la saturación (más a lo que ya tiene color; los
+    blancos, grises y el contorno casi no cambian) y corre el matiz según la luz:
+    en los verdes lo claro se va al amarillo y lo oscuro al azul, en las tierras y
+    maderas lo claro se dora y lo oscuro se enrojece, y el agua clara tira a
+    turquesa. Así cada rampa de tres tonos tiene temperatura y no solo brillo.
+    """
+    clave = c[:3]
+    if clave not in _VIVOS:
+        r, g, b = (v / 255 for v in clave)
+        h, l, s = colorsys.rgb_to_hls(r, g, b)
+        grados = h * 360
+        luz = 0.5 + (l - 0.5) * 1.08
+        peso = min(1.0, max(0.0, (s - 0.06) / 0.25))
+        # Las tierras y maderas suben menos: si no, el camino se vuelve naranja.
+        sat = min(1.0, s * (1.0 + (0.12 if 5 <= grados < 55 else 0.25) * peso))
+        if 55 <= grados <= 170:
+            grados -= max(-1.0, min(1.0, (l - 0.42) / 0.16)) * 12 * peso
+        elif 5 <= grados < 55:
+            grados += max(-1.0, min(1.0, (l - 0.45) / 0.2)) * 5 * peso
+        elif 185 <= grados <= 240:
+            grados -= max(-1.0, min(1.0, (l - 0.5) / 0.2)) * 6 * peso
+        r, g, b = colorsys.hls_to_rgb((grados % 360) / 360, max(0.0, min(1.0, luz)), sat)
+        _VIVOS[clave] = (round(r * 255), round(g * 255), round(b * 255))
+    return _VIVOS[clave] + tuple(c[3:])
 
 
 class Lienzo:
@@ -79,7 +116,9 @@ class Lienzo:
         self.azar = random.Random(semilla)
 
     def p(self, x, y, c):
+        """Pinta un píxel; el color pasa por vivo() (ver arriba)."""
         if 0 <= x < self.ancho and 0 <= y < self.alto:
+            c = vivo(c)
             self.px[x, y] = c if len(c) == 4 else c + (255,)
 
     def get(self, x, y):
@@ -864,16 +903,16 @@ def arbol(tipo, semilla):
     """Árbol de 32x48 con la base del tronco abajo al centro."""
     lz = Lienzo(32, 48, semilla)
     colores = {
-        "guayacan": ((232, 190, 52), (198, 150, 36), (252, 226, 112)),
-        "verde": ((70, 128, 58), (50, 98, 44), (100, 160, 74)),
-        "naranjo": ((62, 120, 54), (44, 92, 40), (92, 150, 68)),
+        "guayacan": ((240, 192, 44), (206, 140, 34), (255, 232, 116)),
+        "verde": ((62, 134, 60), (36, 94, 68), (122, 174, 66)),
+        "naranjo": ((54, 122, 58), (32, 86, 64), (104, 158, 62)),
     }[tipo]
     base, osc, cla = colores
     # Sombra en el suelo
     for y in range(42, 48):
         for x in range(6, 26):
             if ((x - 15.5) / 10) ** 2 + ((y - 45) / 3) ** 2 <= 1:
-                lz.p(x, y, (30, 50, 20, 90))
+                lz.p(x, y, SOMBRA_SUELO)
     # Tronco
     lz.rect(13, 28, 18, 46, MADERA_OSC)
     lz.rect(14, 28, 15, 46, MADERA)
