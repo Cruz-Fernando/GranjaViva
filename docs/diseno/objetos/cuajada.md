@@ -67,9 +67,13 @@ la misión "El queso de Ruperta" pide leche excelente, no cuajada.
 
 ## Para el guionista
 
-- **Doña Ruperta**, escena `ruperta_cuajada`: le enseña regañando ("Venga para acá, que
-  así no se corta una cuajada"). Si Diana ya sabía (por un libro o por Inés), celos de
-  maestra, como dice su ficha.
+- ~~**Doña Ruperta**, escena `ruperta_cuajada`~~ **escrita** en `data/dialogos/ruperta.json`:
+  le enseña en la quesera, pone `receta_cuajada` y da +4 de cariño en el paso de la sal
+  (así queda aunque Diana cierre antes de las opciones). Si Diana contesta que la abuela
+  ya le había contado, celos 1 y la escena `ruperta_cuajada_ines`. **Condición:** 3
+  corazones y la bandera `ruperta_lucero_vista`, o sea el día después de que le enseña a
+  ordeñar a Lucero. Los diálogos todavía no pueden mirar la mochila; si algún día hay una
+  condición como `tiene_objeto`, se le agregan los 3 litros de leche buena.
 - Hoy los vecinos tienen `queso_campesino` en sus gustos (Inés, Efraín, Camila,
   Julián), no `cuajada`. Sugerencia: a Inés, Julián y Yeison les gusta la cuajada
   (Yeison ama la "arepa con queso").

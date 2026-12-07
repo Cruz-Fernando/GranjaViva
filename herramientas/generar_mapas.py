@@ -296,6 +296,8 @@ def escenas_base():
                                    ancho=16, alto=16, ruta="res://scenes/world/objetos/punto_pesca.tscn",
                                    centrado=True)
     CATALOGO["aviso"] = dict(textura=None, ruta="res://scenes/world/objetos/aviso.tscn")
+    # La radio está hecha a mano (scenes/world/objetos/radio.tscn); aquí solo se pone.
+    CATALOGO["radio"] = dict(textura=None, ruta="res://scenes/world/objetos/radio.tscn")
     CATALOGO["arbol"] = dict(textura=RAIZ / "assets/sprites/temporal/arbol_verde.png", ancho=32, alto=48,
                              ruta="res://scenes/world/objetos/arbol.tscn")
 
@@ -1143,6 +1145,8 @@ def interiores():
     m.poner("Muebles", "radio_cabina", 15, 3.6)
     m.aviso(15, 4.4, "Radio comunitaria Los Chorros")
     m.poner("Muebles", "equipos_antena", 3, 3.6)
+    # La radio que suena va sobre la cabina, sin su dibujo: la cabina ya tiene el suyo.
+    m.poner("Muebles", "radio", 15, 59 / T, mostrar_sprite=False)
     m.punto("casa_comunal_radio", 15, 4.6)
     m.punto("casa_comunal_equipos", 3, 4.6)
     lista.append(m)

@@ -86,11 +86,11 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 ### Guionistas
 
-1. Escena de Inés que regala los 2 colinos (necesita `da_objeto` con cantidad).
-2. Escena `ruperta_cuajada` (pone la bandera `receta_cuajada`, +4 de cariño).
-3. Líneas de Aurelio para vender colino, regadera de zinc, tolva, flotador y cuajo, y
-   de Inés para la rotación y la compostera.
-4. Las notas de la abuela para la libreta (6 a 8, cortas).
+1. ~~Escena de Inés que regala los 2 colinos (necesita `da_objeto` con cantidad).~~ Hecha: `ines_colinos`; el revisor ya acepta `cantidad`.
+2. ~~Escena `ruperta_cuajada` (pone la bandera `receta_cuajada`, +4 de cariño).~~ Hecha.
+3. ~~Líneas de Aurelio para vender colino, regadera de zinc, tolva, flotador y cuajo, y
+   de Inés para la rotación y la compostera.~~ Hechas (ver "En el juego" en sus fichas).
+4. ~~Las notas de la abuela para la libreta (6 a 8, cortas).~~ Hechas: 8 en `data/libreta/notas_abuela.json`.
 5. Alinear los gustos de `personajes.json` con los ids de los objetos (`huevos` →
    `huevo`, `leche` → las tres calidades, `abono_o_compost` → `compost`) y sumar
    `platano` y `cuajada` donde tenga sentido.

@@ -58,6 +58,7 @@ Sabe de remedios, cocina como nadie y cuenta los cuentos de las Chorritas, los e
 | 8 | — | `ines_llegada` | Prólogo: el termo de agua de panela en la plaza, las llaves y la libreta |
 | — | — | `ines_encargo_corral` | Misión de la historia (Acto 1): después del prólogo le encarga arreglar los 4 tramos caídos de la cerca del corral viejo. Abre la misión `cerca_corral` |
 | — | — | `ines_regala_lucero` | Con la bandera `corral_arreglado`, una sola vez: le regala a Lucero, Blanco Orejinegro preñada, que Ruperta le cuidaba (efecto `da_animal`) |
+| — | — | `ines_colinos` | Después de `ines_encargo_corral`, en la casa azul: le regala 2 colinos de plátano hartón de la mata del bisabuelo (`da_objeto: colino_platano` con `cantidad: 2`). Pone `colinos_regalados`; desde ahí Aurelio vende colinos |
 | 8 | 70 | `ines_receta_perdida` | Abre la misión "La receta perdida" (sancocho de cuatro temporadas) |
 | 9 | 70 | `ines_foto_ramon` | Le muestra a Diana la foto del abuelo Ramón con la primera vaca Blanco Orejinegro. Le regala el *sombrero del abuelo* |
 | 10 | 80 | `ines_ojos` | El secreto. Abre el favor de vida |
@@ -100,3 +101,9 @@ Se acuesta a las 21:00. Si Diana toca la puerta después, abre en bata y la rega
 - Refranes de campo, a veces mal citados a propósito.
 - Habla despacio y con historias. Cuando está preocupada hace preguntas en vez de regañar: "¿Y usted sí comió?".
 - Nunca dice "te quiero": lo dice con comida.
+
+## En el juego
+
+- `ines_colinos` regala los 2 colinos de plátano (`da_objeto: colino_platano`, `cantidad: 2`) y pone `colinos_regalados`.
+- Líneas de charla sobre la rotación (fríjol después del maíz) y la compostera (boñiga compostada, nunca fresca; voltear cada semana). **Para validar con Diana.**
+- Banderas nuevas que lee y que todavía nadie pone: `tierra_cansada` (cuando una casilla queda cansada, suelo vivo) y `compostera_hecha` (cuando Diana arma su primera compostera). Mientras no existan, esas dos líneas no salen y quedan las generales.

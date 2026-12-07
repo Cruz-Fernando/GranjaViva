@@ -6,7 +6,8 @@ claves conocidas, ids únicos, textos que caben en la caja de diálogo y
 condiciones con valores válidos.
 
 Uso: python3 herramientas/revisar_dialogos.py [archivo.json ...]
-Sin argumentos revisa todos los .json de la carpeta de diálogos.
+Sin argumentos revisa todos los .json de la carpeta de diálogos y las notas de la
+abuela para la libreta (data/libreta/notas_abuela.json).
 Sale con código 1 si encuentra errores.
 """
 
@@ -17,6 +18,10 @@ from pathlib import Path
 
 CARPETA = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "dialogos"
 MAX_LETRAS = 120
+NOTAS_ABUELA = CARPETA.parent / "libreta" / "notas_abuela.json"
+# Lo que cabe en una página de la libreta (docs/diseno/objetos/libreta_de_campo.md).
+MAX_LETRAS_NOTA = 300
+MAX_LETRAS_TITULO = 30
 
 TIPOS = {
     "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",
@@ -33,8 +38,8 @@ ROMANCE = {"amigos", "interes", "saliendo", "novios", "casados", "ex", "libre", 
 TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"}
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
-EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
-           "da_animal"}
+EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "cantidad",
+           "reconcilia", "da_animal"}
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
@@ -117,6 +122,14 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
             errores.append(f"{donde}: reconcilia solo puede ser true")
         elif clave == "da_animal":
             revisar_animal(valor, donde, errores)
+        elif clave == "da_objeto" and (not isinstance(valor, str) or not ID_VALIDO.match(valor)):
+            errores.append(f"{donde}: da_objeto debe ser el id de un objeto de data/items/")
+        elif clave == "cantidad":
+            # {"da_objeto": "colino_platano", "cantidad": 2}: cuántos da. Sin cantidad, da uno.
+            if not _es_entero(valor) or valor < 1:
+                errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
+            if "da_objeto" not in efectos:
+                errores.append(f"{donde}: cantidad solo sirve junto a da_objeto")
 
 
 def revisar_animal(valor, donde: str, errores: list) -> None:
@@ -219,6 +232,40 @@ def revisar_archivo(ruta: Path) -> tuple[list, list]:
     return errores, avisos
 
 
+def revisar_notas(ruta: Path) -> list:
+    """Notas de la abuela: {"notas": [{"id", "titulo", "texto", "requiere_bandera"}]}."""
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"{ruta.name}: JSON inválido en la línea {e.lineno}: {e.msg}"]
+    errores, ids = [], set()
+    notas = datos.get("notas")
+    if not isinstance(notas, list) or not notas:
+        return [f"{ruta.name}: falta la lista 'notas'"]
+    for i, nota in enumerate(notas):
+        donde = f"{ruta.name} nota {nota.get('id', i)}"
+        for clave in nota:
+            if clave not in ("id", "titulo", "texto", "requiere_bandera"):
+                errores.append(f"{donde}: clave desconocida '{clave}'")
+        id_ = nota.get("id")
+        if not isinstance(id_, str) or not ID_VALIDO.match(id_) or not id_.startswith("nota_"):
+            errores.append(f"{donde}: el id debe ser minúscula y empezar por 'nota_'")
+        elif id_ in ids:
+            errores.append(f"{donde}: id repetido '{id_}'")
+        ids.add(id_)
+        titulo, texto = nota.get("titulo"), nota.get("texto")
+        if not isinstance(titulo, str) or not titulo.strip() or len(titulo) > MAX_LETRAS_TITULO:
+            errores.append(f"{donde}: el título debe tener de 1 a {MAX_LETRAS_TITULO} letras")
+        if not isinstance(texto, str) or not texto.strip():
+            errores.append(f"{donde}: falta el texto")
+        elif len(texto) > MAX_LETRAS_NOTA:
+            errores.append(f"{donde}: el texto tiene {len(texto)} letras (máximo {MAX_LETRAS_NOTA})")
+        bandera = nota.get("requiere_bandera", "")
+        if not isinstance(bandera, str) or (bandera and not ID_VALIDO.match(bandera)):
+            errores.append(f"{donde}: requiere_bandera debe ser un id en minúscula o vacío")
+    return errores
+
+
 def main(argumentos: list) -> int:
     rutas = [Path(a) for a in argumentos] or sorted(CARPETA.glob("*.json"))
     if not rutas:
@@ -236,6 +283,14 @@ def main(argumentos: list) -> int:
             datos = json.loads(ruta.read_text(encoding="utf-8"))
             print(f"OK     {ruta.name}: {len(datos.get('lineas', []))} líneas, "
                   f"{len(datos.get('escenas', []))} escenas")
+    if not argumentos and NOTAS_ABUELA.exists():
+        errores = revisar_notas(NOTAS_ABUELA)
+        for error in errores:
+            print(f"ERROR  {error}")
+        total_errores += len(errores)
+        if not errores:
+            print(f"OK     {NOTAS_ABUELA.name}: "
+                  f"{len(json.loads(NOTAS_ABUELA.read_text(encoding='utf-8'))['notas'])} notas")
     return 1 if total_errores else 0
 
 

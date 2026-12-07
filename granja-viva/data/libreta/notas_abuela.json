@@ -1,0 +1,53 @@
+{
+  "_ayuda": "Notas de la abuela Inés para la pestaña 'Notas de la abuela' de la libreta de campo. Van en este orden en el índice. Una nota se ve cuando Diana tiene la bandera 'requiere_bandera' (vacío = desde el prólogo). Texto de 300 letras como máximo, con la voz de Inés. Lo revisa herramientas/revisar_dialogos.py.",
+  "notas": [
+    {
+      "id": "nota_agua",
+      "titulo": "El agua de la quebrada",
+      "texto": "Cuando me casé con Ramón, la quebrada daba para regar todo el lote y sobraba. Ahora toca bajar con la regadera. Los viejos decían que donde se tumba el monte de arriba se seca el agua de abajo. Tenían razón.",
+      "requiere_bandera": ""
+    },
+    {
+      "id": "nota_rotacion",
+      "titulo": "Por qué rotar",
+      "texto": "Maíz, después fríjol, después papa, y otra vez. La tierra se cansa si uno le pide siempre lo mismo. El fríjol le devuelve la fuerza: por eso va después del maíz. Tierra pálida es tierra cansada.",
+      "requiere_bandera": ""
+    },
+    {
+      "id": "nota_compostera",
+      "titulo": "La compostera",
+      "texto": "Boñiga, maleza y pasto viejo, en capas. Húmeda como un trapo exprimido: ni seca ni encharcada. Se voltea cada semana. La boñiga fresca quema las matas; compostada es oro. Cuando huele a monte y no a corral, ya está.",
+      "requiere_bandera": ""
+    },
+    {
+      "id": "nota_nidal",
+      "titulo": "El nido de las gallinas",
+      "texto": "Gallina contenta pone en su nido. Un cajón con paja seca, en un rincón oscurito y levantado del suelo. Los huevos salen limpios y juntos, y nadie los pisa. El de mi mamá era tejido de fique.",
+      "requiere_bandera": ""
+    },
+    {
+      "id": "nota_vaca_prenada",
+      "titulo": "Vaca preñada",
+      "texto": "Agua limpia siempre, sombra, buen pasto y que nadie la corra. Unos dos meses antes del parto se deja de ordeñar, para que la ubre descanse. El calostro de los primeros días es todito del ternero.",
+      "requiere_bandera": "lucero_regalada"
+    },
+    {
+      "id": "nota_platano",
+      "titulo": "La mata del bisabuelo",
+      "texto": "El plátano de detrás de la casa lo sembró el papá de Ramón. Cuando una mata se tumba, del pie le sale un hijo, y por eso nunca se acaba. Así quisiera yo que fuera esta familia.",
+      "requiere_bandera": "colinos_regalados"
+    },
+    {
+      "id": "nota_cuajada",
+      "titulo": "Cuajada",
+      "texto": "Leche tibia como sale de la vaca, el cuajo que diga el sobre y quieta media hora. Se corta en cuadritos, se desuera y se sala. Esto me lo enseñó la mamá de Ruperta. A Ruperta no le digan.",
+      "requiere_bandera": "receta_cuajada"
+    },
+    {
+      "id": "nota_chorrita",
+      "titulo": "Las Chorritas",
+      "texto": "Hoy la volví a ver en el primer chorro, sentada en una gota que no se caía. Chiquitica, y brilla como agua con sol. Ramón dice que fue el reflejo. Yo sé lo que vi. Solo salen donde el agua está contenta.",
+      "requiere_bandera": "lucero_parida"
+    }
+  ]
+}

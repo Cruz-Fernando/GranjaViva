@@ -63,6 +63,16 @@
     { "id": "radio_noticia_cuento", "tipo": "noticia", "texto": "Doña Golondrina anuncia un cuento nuevo para el sábado: el de las Chorritas de las tres cascadas. No se lo pierdan.", "cond": { "bandera": "cuento_chorritas_pedido" } },
     { "id": "radio_noticia_altamira", "tipo": "noticia", "texto": "Llegaron unos señores de Inversiones Altamira que quieren comprar fincas. La Junta pide pensarlo bien antes de firmar.", "cond": { "bandera": "altamira_llego" } },
     { "id": "radio_noticia_chorritas", "tipo": "noticia", "texto": "Varios vecinos juran haber visto lucecitas en las cascadas. Doña Inés dice que son las Chorritas. Aquí le creemos.", "cond": { "bandera": "chorritas_vistas" } },
+    { "id": "radio_noticia_colinos", "tipo": "noticia", "texto": "Doña Inés le dio a su nieta colinos de la mata vieja de La Esperanza. Ese plátano tiene más años que esta radio.", "cond": { "bandera": "colinos_regalados" } },
+    { "id": "radio_noticia_rotar", "tipo": "noticia", "texto": "Consejo para la siembra: después del maíz, fríjol. Las leguminosas le devuelven nitrógeno a la tierra cansada.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "radio_noticia_rotar_segundas", "tipo": "noticia", "texto": "No siembren lo mismo en el mismo pedazo temporada tras temporada. Roten, vecinos, que la tierra también se cansa.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "radio_noticia_compost", "tipo": "noticia", "texto": "La boñiga compostada es abono gratis. Fresca no, que quema las matas: a la compostera y se voltea cada semana.", "cond": { "temporada": "veranillo" } },
+    { "id": "radio_noticia_compostera", "tipo": "noticia", "texto": "En La Esperanza ya tienen compostera. Doña Inés dice que así hacía Ramón, antes de que llegaran los bultos de químico.", "cond": { "bandera": "compostera_hecha" } },
+    { "id": "radio_noticia_regar", "tipo": "noticia", "texto": "Con este sol, rieguen temprano o al caer la tarde. Al mediodía el agua se la toma el sol antes que la mata.", "cond": { "temporada": "verano_grande" } },
+    { "id": "radio_noticia_alumna", "tipo": "noticia", "texto": "Doña Ruperta cuenta que tiene alumna nueva en la quesera. Que aprende rápido, dice. Viniendo de ella, es un milagro.", "cond": { "bandera": "receta_cuajada" } },
+    { "id": "radio_noticia_cuajo", "tipo": "noticia", "texto": "Don Aurelio avisa que ya tiene cuajo en la tienda. Del bueno, dice él. Los reclamos, a doña Ruperta.", "cond": { "bandera": "receta_cuajada" } },
+    { "id": "radio_noticia_aurora_camina", "tipo": "noticia", "texto": "Dicen que la ternera Aurora ya anda detrás de Lucero por todo el corral. Desde la cabina, saludos a La Esperanza.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "radio_noticia_calostro", "tipo": "noticia", "texto": "Dice la doctora Camila: el ternero recién nacido tiene que mamar calostro en las primeras horas. Es su primera defensa.", "cond": { "bandera": "lucero_parida" } },
 
     { "id": "radio_cierre_general", "tipo": "cierre", "texto": "Esto fue Radio Los Chorros. Cuiden el agua, cuiden los animales y cuídense ustedes. Hasta mañana.", "peso": 2 },
     { "id": "radio_cierre_chepe", "tipo": "cierre", "texto": "Hasta aquí llegamos, vecinos. Chepe Arenas se despide: a trabajar, que el día no espera." },
@@ -70,6 +80,7 @@
     { "id": "radio_cierre_domingo", "tipo": "cierre", "texto": "Feliz domingo, vecinos. Nos oímos mañana, si Dios quiere y la antena aguanta.", "cond": { "dia_semana": "domingo" } },
     { "id": "radio_cierre_lluvia", "tipo": "cierre", "texto": "Nos vamos. Guarden la leña seca, que mañana llueve. Radio Los Chorros, la voz de la vereda.", "cond": { "clima_manana": "lluvia" } },
     { "id": "radio_cierre_verano", "tipo": "cierre", "texto": "Hasta mañana. Y recuerden: en verano grande, ni una chispa cerca del monte seco.", "cond": { "temporada": "verano_grande" } },
+    { "id": "radio_cierre_aurora", "tipo": "cierre", "texto": "Hasta mañana, vecinos. Y que la ternera Aurora crezca sana, que esa también es de la vereda.", "cond": { "bandera": "lucero_parida" } },
     { "id": "radio_cierre_ingeniero", "tipo": "cierre", "texto": "Hasta mañana. Si se cae la señal, échenle la culpa al ingeniero. Él dice que es el viento.", "cond": { "bandera": "fernando_llego" } }
   ]
 }
