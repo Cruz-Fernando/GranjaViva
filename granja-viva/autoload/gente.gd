@@ -27,8 +27,8 @@ const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tiend
 ## Bandera de la historia que queda puesta cuando llega la primera gallina a la
 ## finca. La usan varios diálogos y la radio como condición.
 const BANDERA_PRIMERA_GALLINA := "primera_gallina"
-## La misma bandera con otro nombre: la usan diálogos de Rosalba, Yeison, Saldaña y
-## Aurelio. Se ponen las dos hasta que los guionistas unifiquen.
+## El nombre viejo de la misma bandera. Los diálogos ya solo usan primera_gallina
+## (07/12/2026), pero se sigue poniendo por compatibilidad con partidas viejas.
 const BANDERA_GALLINAS_LLEGARON := "gallinas_llegaron"
 ## Bandera de la historia que queda puesta con el primer parto en la finca (Lucero
 ## pare a Aurora, el primer hito del Acto 1).
@@ -262,7 +262,7 @@ func _temporada() -> String:
 
 
 ## Pone las banderas que dependen de los animales de la finca: primera_gallina (y
-## gallinas_llegaron) si el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
+## gallinas_llegaron, su nombre viejo) si el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
 ## partida (así una partida vieja con gallinas también la tiene).
 func anotar_animales(animales: AnimalesSim) -> void:
 	if not animales.gallinero.esta_vacio():

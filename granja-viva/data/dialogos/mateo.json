@@ -26,7 +26,7 @@
     { "id": "mateo_charla_lluvias", "tipo": "charla", "texto": "Llegaron las lluvias y con ellas el barro. Ahí sí me llueven motos varadas: tengo trabajo para un mes.", "cond": { "temporada": "primeras_lluvias" } },
     { "id": "mateo_charla_veranillo", "tipo": "charla", "texto": "En veranillo es el Festival de cometas. De niño le ganaba a todo el mundo. Todavía tengo la mejor del pueblo.", "cond": { "temporada": "veranillo" } },
     { "id": "mateo_charla_segundas", "tipo": "charla", "texto": "Con estos aguaceros el camino se derrumba y la chiva no sube. Uno se queda aquí, encerrado como gallina.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "mateo_charla_gallinas", "tipo": "charla", "texto": "¿Ya tiene gallinas? Recoja los huevos todos los días, que si se quedan, una los pica y les coge el vicio a todas.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "mateo_charla_gallinas", "tipo": "charla", "texto": "¿Ya tiene gallinas? Recoja los huevos todos los días, que si se quedan, una los pica y les coge el vicio a todas.", "cond": { "bandera": "primera_gallina" } },
     { "id": "mateo_charla_lucero", "tipo": "charla", "texto": "¿Doña Inés le regaló a Lucero? Uy, esa vaca es fina. Ahora sí quedó amarrada a la vereda, la de la ciudad.", "cond": { "bandera": "lucero_regalada" } },
     { "id": "mateo_charla_aurora", "tipo": "charla", "texto": "Supe que nació la ternera y que usted misma atendió el parto. Ahí sí me calló la boca, Diana.", "cond": { "bandera": "lucero_parida" } },
     { "id": "mateo_charla_fernando", "tipo": "charla", "texto": "¿Ya conoció al de la antena? El niño de ciudad. Con esos tenis no le dura una semana a la vereda.", "cond": { "bandera": "fernando_llego" } },

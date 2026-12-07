@@ -69,7 +69,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1)~~: nace Aurora al cumplir la gestación, calostro el primer día, lactancia y sitio en el corral; se guarda · 06/12/2026
 - [Fase 1] Escena o líneas del parto de Lucero con la bandera `primer_parto` (guionistas), sprite de la ternera (artista; hoy es la vaca a escala) y números de la cría para validar con Diana (lactancia 56 días, 1 L al día, salud −0,75 sin calostro) · 06/12/2026
 - [Arte] Sprite de la ternera Aurora: el 07/12/2026 todavía no hay (`assets/sprites/temporal/` no tiene `ternera.png`), así que `corral_animales.gd` la sigue dibujando con la escena de la vaca a escala 0,6 (`escala_cria`). Cuando el artista la haga: una hoja con los mismos cuadros que `vaca.png`, y cambiar la textura de la cría en `corral_animales.gd` y su retrato en `LibretaSim.retrato_animal` (hoy usa el de Lucero) · 07/12/2026
-- [Para decidir] Unificar `gallinas_llegaron` y `primera_gallina` en los diálogos; hoy se ponen las dos · 06/12/2026
+- [x] ~~[Para decidir] Unificar `gallinas_llegaron` y `primera_gallina` en los diálogos~~: los JSON usan solo `primera_gallina`; el código pone las dos por las partidas viejas · 07/12/2026
 - [Para decidir] Secado y curva de lactancia: en la vida real la vaca se deja de ordeñar unas semanas antes del parto y la leche cambia a lo largo de la lactancia. Hoy Lucero da leche parejo hasta el final de la preñez. Decidir con Diana si se modela y con qué números · 30/11/2026
 - [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026
 - [Fase 2] Calidad de los huevos (corriente, buena, excelente) como la leche: `RazaData.calidad()` ya existe · 30/11/2026
@@ -82,7 +82,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Para decidir] Tormenta: `revisar_dialogos.py` acepta el clima "tormenta", pero el juego solo tiene sol, nublado y lluvia. ¿Se agrega como cuarto clima o se quita del revisor? · 05/12/2026
 - [Para decidir] Los precios de la radio son los `precio_venta` fijos de `data/items/`. El diseño habla de precios por oferta (Market): que cambien por temporada o por lo que se vendió · 05/12/2026
 - [x] ~~[Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`~~: ya la pone `generar_mapas.py` (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`); regenerar no la borra · 06/12/2026
-- [Fase 1] Banderas que leen los diálogos: `gallinas_llegaron` y `primera_gallina` son lo mismo (unificarlas o poner las dos con la primera gallina). `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 06/12/2026
+- [x] ~~[Fase 1] Banderas que leen los diálogos~~: unificadas en `primera_gallina`; `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 07/12/2026
 - [x] ~~[Fase 1] Los diálogos no pueden mirar la mochila~~: condición `tiene_objeto` con `cantidad` y efecto `quita_objeto`; `ruperta_cuajada` sale con 3 litros de leche buena y Ruperta se los queda · 07/12/2026
 - [x] ~~[Fase 1] La receta de la compostera está en la mochila desde el día 1~~: pide la bandera `receta_compostera`, que llega con `tierra_cansada` o con la tercera boñiga recogida · 07/12/2026
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026

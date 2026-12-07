@@ -28,7 +28,7 @@
     { "id": "aurelio_charla_flotador", "tipo": "charla", "texto": "El kit de flotador es como un mayordomo: no come, no pide prima y nunca le deja el bebedero seco.", "cond": { "lugar": "tienda_aurelio" } },
     { "id": "aurelio_charla_flotador_pila", "tipo": "charla", "texto": "Flotador, manguera hasta la pila y listo: el bebedero se llena solo. Usted se ahorra los viajes con el balde.", "cond": { "lugar": "tienda_aurelio" } },
     { "id": "aurelio_charla_colino", "tipo": "charla", "texto": "Ya tengo colinos de hartón, patrona. Del bueno, no esa cosa de la ciudad. Una mata y tiene plátano toda la vida.", "cond": { "bandera": "colinos_regalados" } },
-    { "id": "aurelio_charla_tolva", "tipo": "charla", "texto": "Con comedero de tolva las gallinas comen solas y usted duerme hasta las seis. Eso sí: llénelo de maíz, no de promesas.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "aurelio_charla_tolva", "tipo": "charla", "texto": "Con comedero de tolva las gallinas comen solas y usted duerme hasta las seis. Eso sí: llénelo de maíz, no de promesas.", "cond": { "bandera": "primera_gallina" } },
     { "id": "aurelio_charla_cuajo", "tipo": "charla", "texto": "Doña Ruperta me mandó razón: que tenga cuajo del bueno para la nieta de Inés. Ahí lo tiene, el sobre a cinco.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "aurelio_charla_cuajada_ruperta", "tipo": "charla", "texto": "Si me trae cuajada, se la recibo. Y si tiene la mano de doña Ruperta, se la pago bien. Esa señora no falla.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "aurelio_charla_resentido", "tipo": "resentido", "texto": "Le vendo, porque vender es mi oficio. Pero no me pida rebaja.", "cond": { "corazones_max": -1 } },
