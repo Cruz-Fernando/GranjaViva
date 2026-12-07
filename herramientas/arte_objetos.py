@@ -466,6 +466,167 @@ def icono_compostera(lz, ox, oy):
         lz.rect(ox + x, oy + 5, ox + x, oy + 14, MADERA_OSC)
 
 
+# ---------------------------------------------------------------- mejoras de los animales
+MAIZ_OSC = (214, 170, 40)  # el mismo amarillo oscuro del maíz de comedero.png
+
+
+def nidal_cuadro(con_huevos):
+    """Fila de 4 cajones de tabla con paja, 32x16. Con huevos asoman en la paja."""
+    lz = Lienzo(32, 16, 90 + con_huevos)
+    lz.rect(0, 2, 31, 14, MADERA)
+    lz.rect(0, 2, 31, 2, MADERA_CLA)  # el techito
+    lz.rect(0, 3, 31, 3, MADERA_OSC)
+    for i in range(4):
+        x0 = i * 8
+        lz.rect(x0 + 1, 5, x0 + 6, 11, MADERA_OSC)  # el hueco del cajón
+        for x in range(x0 + 1, x0 + 7):
+            lz.p(x, 10, GUADUA if (x + i) % 2 else GUADUA_CLA)
+            lz.p(x, 11, GUADUA_OSC if x % 3 else GUADUA)
+        lz.p(x0 + 2, 9, GUADUA)
+        lz.p(x0 + 5, 9, GUADUA_CLA)
+        if con_huevos and i != 2:
+            lz.rect(x0 + 3, 8, x0 + 4, 10, HUEVO)
+            lz.p(x0 + 3, 8, HUEVO_CLA)
+            lz.p(x0 + 4, 10, HUEVO_OSC)
+        lz.rect(x0 + 7, 4, x0 + 7, 14, MADERA_CLA if i < 3 else MADERA)  # tabla que separa
+    lz.rect(0, 12, 31, 14, MADERA)
+    lz.rect(0, 12, 31, 12, MADERA_CLA)
+    lz.rect(0, 14, 31, 14, MADERA_OSC)
+    lz.rect(1, 15, 2, 15, MADERA_OSC)
+    lz.rect(29, 15, 30, 15, MADERA_OSC)
+    lz.contorno()
+    return lz
+
+
+def nidal():
+    """64x16: 2 cuadros de 32x16 (vacío, con huevos)."""
+    lz = Lienzo(64, 16)
+    for c in range(2):
+        lz.pegar(nidal_cuadro(c), c * 32, 0)
+    return lz
+
+
+def comedero_tolva_cuadro(nivel):
+    """Comedero de tabla con una tolva de lámina encima, 16x32 (base abajo).
+    nivel: 0 vacío, 1 a medias, 2 lleno. El maíz se ve por la ventanita."""
+    lz = Lienzo(16, 32, 95 + nivel)
+    # tolva de lámina: ancha arriba y en embudo abajo
+    lz.rect(3, 3, 12, 16, BLANCO_SOMBRA)
+    lz.rect(3, 3, 12, 3, BLANCO)
+    lz.rect(3, 4, 3, 16, VIDRIO_BRILLO)
+    lz.rect(11, 4, 12, 16, PARED_INT_OSC)
+    for i, y in enumerate(range(17, 21)):
+        lz.rect(4 + i // 2, y, 11 - i // 2, y, BLANCO_SOMBRA)
+        lz.p(4 + i // 2, y, VIDRIO_BRILLO)
+        lz.p(11 - i // 2, y, PARED_INT_OSC)
+    lz.rect(2, 2, 13, 2, PARED_INT_OSC)  # la tapa
+    lz.rect(5, 1, 10, 1, PARED_INT_OSC)
+    # ventanita con el maíz adentro
+    lz.rect(6, 6, 9, 14, VIDRIO)
+    lleno_desde = {0: 15, 1: 11, 2: 7}[nivel]
+    for y in range(lleno_desde, 15):
+        for x in range(6, 10):
+            lz.p(x, y, AMARILLO if (x + y) % 3 else MAIZ_OSC)
+    lz.p(6, 6, VIDRIO_BRILLO)
+    for y in (4, 15):
+        lz.p(4, y, CONTORNO)  # remaches
+        lz.p(10, y, CONTORNO)
+    # canoa de madera abajo
+    lz.rect(1, 22, 14, 28, MADERA)
+    lz.rect(1, 22, 14, 22, MADERA_CLA)
+    lz.rect(2, 23, 13, 24, MADERA_OSC)
+    lz.rect(1, 28, 14, 28, MADERA_OSC)
+    for x in (2, 13):
+        lz.rect(x, 28, x, 29, MADERA_OSC)
+    lz.rect(5, 21, 10, 21, PARED_INT_OSC)  # la boca de la tolva
+    if nivel:
+        for x in range(2, 14):
+            lz.p(x, 23, AMARILLO if x % 3 else MAIZ_OSC)
+            if nivel == 2:
+                lz.p(x, 22, MAIZ_OSC if x % 2 else AMARILLO)
+    lz.contorno()
+    return lz
+
+
+def comedero_tolva():
+    """48x32: 3 cuadros de 16x32 (vacío, a medias, lleno)."""
+    lz = Lienzo(48, 32)
+    for nivel in range(3):
+        lz.pegar(comedero_tolva_cuadro(nivel), nivel * 16, 0)
+    return lz
+
+
+def bebedero_flotador_cuadro(lleno):
+    """El bebedero de barro de siempre con la cajita del flotador en una esquina,
+    la bola naranja y la manguera que sale por la izquierda. 16x16."""
+    lz = Lienzo(T, T, 98 + lleno)
+    elipse_simple(lz, 8.5, 11.5, 6.5, 3.5, TEJA_OSC, TEJA)
+    elipse_simple(lz, 8.5, 10.5, 5, 2, (110, 70, 48), (128, 84, 58))
+    if lleno:
+        elipse_simple(lz, 8.5, 10.5, 4.5, 1.6, AGUA_OSC, AGUA)
+        lz.p(7, 10, ESPUMA)
+    else:
+        elipse_simple(lz, 9.5, 11, 2.5, 0.9, AGUA_OSC, AGUA)
+    # cajita del flotador, arriba a la derecha
+    lz.rect(11, 4, 15, 9, BLANCO_SOMBRA)
+    lz.rect(11, 4, 15, 4, BLANCO)
+    lz.rect(15, 5, 15, 9, PARED_INT_OSC)
+    bola_y = 8 if lleno else 9
+    lz.rect(12, bola_y, 13, bola_y + 1, NARANJA)
+    lz.p(12, bola_y, AMARILLO)
+    lz.contorno()
+    # la manguera va después del contorno: es un trazo de 1 px
+    lz.rect(0, 7, 9, 7, CONTORNO)
+    return lz
+
+
+def bebedero_flotador():
+    """32x16: 2 cuadros (con poca agua, lleno)."""
+    lz = Lienzo(32, 16)
+    for c in range(2):
+        lz.pegar(bebedero_flotador_cuadro(c), c * 16, 0)
+    return lz
+
+
+def icono_nidal(lz, ox, oy):
+    """Dos cajones de nidal con un huevo en la paja."""
+    lz.rect(ox + 1, oy + 4, ox + 14, oy + 13, MADERA)
+    lz.rect(ox + 1, oy + 4, ox + 14, oy + 4, MADERA_CLA)
+    for x0 in (2, 9):
+        lz.rect(ox + x0, oy + 6, ox + x0 + 4, oy + 10, MADERA_OSC)
+        lz.rect(ox + x0, oy + 10, ox + x0 + 4, oy + 10, GUADUA)
+        lz.p(ox + x0 + 1, oy + 9, GUADUA_CLA)
+    lz.rect(ox + 10, oy + 8, ox + 11, oy + 9, HUEVO)
+    lz.p(ox + 10, oy + 8, HUEVO_CLA)
+    lz.rect(ox + 7, oy + 5, ox + 8, oy + 13, MADERA_CLA)
+    lz.rect(ox + 1, oy + 11, ox + 14, oy + 13, MADERA)
+    lz.rect(ox + 1, oy + 11, ox + 14, oy + 11, MADERA_CLA)
+
+
+def icono_tolva(lz, ox, oy):
+    """La tolva de lámina con la ventanita de maíz."""
+    lz.rect(ox + 4, oy + 1, ox + 11, oy + 11, BLANCO_SOMBRA)
+    lz.rect(ox + 4, oy + 1, ox + 11, oy + 1, BLANCO)
+    lz.rect(ox + 4, oy + 2, ox + 4, oy + 11, VIDRIO_BRILLO)
+    lz.rect(ox + 10, oy + 2, ox + 11, oy + 11, PARED_INT_OSC)
+    lz.rect(ox + 6, oy + 4, ox + 8, oy + 9, VIDRIO)
+    lz.rect(ox + 6, oy + 6, ox + 8, oy + 9, AMARILLO)
+    lz.p(ox + 7, oy + 7, MAIZ_OSC)
+    lz.rect(ox + 2, oy + 12, ox + 13, oy + 14, MADERA)
+    lz.rect(ox + 2, oy + 12, ox + 13, oy + 12, AMARILLO)
+
+
+def icono_flotador(lz, ox, oy):
+    """El kit del flotador: la bola naranja con su varilla y un rollo de manguera."""
+    elipse_simple(lz, ox + 9, oy + 10, 5, 4, CONTORNO, VIDRIO)
+    elipse_simple(lz, ox + 9, oy + 10, 2.4, 1.6, (0, 0, 0, 0), (0, 0, 0, 0))
+    lz.p(ox + 7, oy + 7, VIDRIO_BRILLO)
+    lz.p(ox + 6, oy + 8, VIDRIO_BRILLO)
+    linea(lz, ox + 3, oy + 6, ox + 8, oy + 2, BLANCO_SOMBRA)
+    elipse_simple(lz, ox + 3.5, oy + 4.5, 2.4, 2.4, (200, 110, 30), NARANJA)
+    lz.p(ox + 2, oy + 3, AMARILLO)
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -478,6 +639,9 @@ ICONOS_NUEVOS = [
     (5, 3, icono_compost),
     (6, 3, icono_boniga),
     (7, 3, icono_compostera),
+    (0, 4, icono_nidal),
+    (1, 4, icono_tolva),
+    (2, 4, icono_flotador),
 ]
 FILAS_ICONOS = 5
 
@@ -506,6 +670,9 @@ def main():
     compostera().img.save(SPRITES / "compostera.png")
     compostera_vapor().img.save(SPRITES / "compostera_vapor.png")
     boniga_suelo().img.save(SPRITES / "boniga.png")
+    nidal().img.save(SPRITES / "nidal.png")
+    comedero_tolva().img.save(SPRITES / "comedero_tolva.png")
+    bebedero_flotador().img.save(SPRITES / "bebedero_flotador.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 

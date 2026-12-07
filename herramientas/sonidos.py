@@ -350,6 +350,50 @@ def recoger_boniga():
     return plaf
 
 
+def grano():
+    """Maíz que cae en el comedero: muchos granitos que golpean la madera."""
+    azar = random.Random(116)
+    largo = 0.4
+    partes = [(envolvente(paso_alto(ruido(largo, azar), 2500), 0.03, 1.5, sostener=0.4), 0.15)]
+    t = 0.0
+    while t < largo - 0.03:
+        hz = azar.uniform(1800, 3200)
+        golpe = envolvente(mezclar((tono(0.025, hz), 0.6), (paso_alto(ruido(0.025, azar), 3000), 0.6)), 0.001, 4)
+        partes.append((con_retraso(golpe, t), azar.uniform(0.3, 0.7) * (1 - t / largo * 0.5)))
+        t += azar.uniform(0.008, 0.022)
+    return mezclar(*partes)
+
+
+def cacareo_huevo():
+    """La gallina avisa que puso: "co-co-co-cooo-ec", más largo y orgulloso."""
+    azar = random.Random(117)
+    partes = []
+    for dura, hz0, hz1, pausa in ((0.05, 600, 660, 0.04), (0.05, 610, 680, 0.04), (0.05, 620, 690, 0.05),
+                                  (0.2, 700, 1050, 0.0)):
+        voz = mezclar((tono(dura, hz0, hz1, "sierra"), 1.0), (ruido(dura, azar), 0.15))
+        voz = paso_bajo(paso_alto(voz, 400), 2600)
+        partes.append(envolvente(voz, 0.004, 1.6))
+        partes.append(silencio(pausa))
+    return seguidas(*partes)
+
+
+def recoger_huevos():
+    """Toc-toc suave: dos huevos que se tocan en la mano."""
+    def toc(hz):
+        return envolvente(mezclar((tono(0.06, hz), 1.0), (tono(0.06, hz * 2.7), 0.3)), 0.001, 5)
+    return mezclar((toc(1250), 0.8), (con_retraso(toc(1350), 0.09), 0.6))
+
+
+def chorrito():
+    """Chorrito de manguera que llena el bebedero y se corta cuando sube el flotador."""
+    azar = random.Random(118)
+    chorro = paso_bajo(paso_alto(ruido(0.5, azar), 700), 3500)
+    burbujas = [0.7 + 0.3 * math.sin(2 * math.pi * 11 * i / FRECUENCIA) for i in range(muestras(0.5))]
+    chorro = [c * b for c, b in zip(chorro, burbujas)]
+    chorro = barrido_bajo(chorro, 1400, 3200)
+    return envolvente(chorro, 0.04, 6, sostener=0.75)
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
@@ -357,6 +401,7 @@ SONIDOS = {
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
     "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
     "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
+    "grano": grano, "cacareo_huevo": cacareo_huevo, "recoger_huevos": recoger_huevos, "chorrito": chorrito,
 }
 
 

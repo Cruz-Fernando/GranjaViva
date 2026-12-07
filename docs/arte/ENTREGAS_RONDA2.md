@@ -26,6 +26,9 @@ columnas de izquierda a derecha.
 | Compost (puñado oscuro) | 5, 3 | `Rect2(80, 48, 16, 16)` | `data/items/compost.tres` |
 | Boñiga (con su mosca) | 6, 3 | `Rect2(96, 48, 16, 16)` | `data/items/boniga.tres` |
 | Compostera | 7, 3 | `Rect2(112, 48, 16, 16)` | El ítem para construirla |
+| Nidal | 0, 4 | `Rect2(0, 64, 16, 16)` | La mejora del nidal (`MejoraData`) |
+| Comedero de tolva | 1, 4 | `Rect2(16, 64, 16, 16)` | La mejora de la tolva |
+| Kit del flotador (bola y manguera) | 2, 4 | `Rect2(32, 64, 16, 16)` | La mejora del bebedero con flotador |
 
 La regadera de lata de siempre (`Rect2(16, 0, 16, 16)`) ahora tiene una gota de agua
 en la boca: es la "llena".
@@ -89,3 +92,15 @@ son tiles sueltos que casan con cualquier vecino (no tienen máscaras de unión)
 | `boniga.png` | 16x16 | 1 | La boñiga en el corral, aplastada contra el pasto (base abajo) |
 | `voltear_compost.wav` | 0,3 s | | Al voltear el montón (con una sacudida por tween y `Efectos` `&"terrones"`) |
 | `recoger_boniga.wav` | 0,15 s | | Al recoger una boñiga del corral |
+
+## Mejoras de los animales ([nidal](../diseno/mejoras/nidal.md), [tolva](../diseno/mejoras/comedero_tolva.md), [flotador](../diseno/mejoras/bebedero_flotador.md))
+
+| Archivo | Tamaño | Cuadros | Para |
+| --- | --- | --- | --- |
+| `nidal.png` | 64x16 | 2 de 32x16: vacío, con huevos | El nidal del gallinero (2 casillas de ancho, base abajo) |
+| `comedero_tolva.png` | 48x32 | 3 de 16x32: vacío, a medias, lleno | Reemplaza la textura de `comedero.tscn` cuando tiene la tolva: `hframes = 3` y `offset = Vector2(0, -16)` (hoy es `Vector2(0, -8)`) para que la base quede en el mismo sitio. Con la tolva, `frame` = 0 si no hay alimento, 1 si queda menos de la mitad y 2 si más |
+| `bebedero_flotador.png` | 32x16 | 2 de 16x16: con poca agua, lleno | Reemplaza `bebedero.png` en los dos bebederos (gallinero y corral, los dos usan `bebedero.tscn`) cuando tienen el flotador. Mismo tamaño y `hframes = 2`. La manguera sale por el borde izquierdo a 7 px de arriba |
+| `grano.wav` | 0,4 s | | Al llenar un comedero (el de tolva y también el de hoy) |
+| `cacareo_huevo.wav` | 0,5 s | | En la mañana, la gallina que puso en el nidal (con `Sonido.tocar_en`) |
+| `recoger_huevos.wav` | 0,15 s | | Al recoger los huevos del nidal |
+| `chorrito.wav` | 0,5 s | | Opcional: el flotador llena el bebedero en la mañana, si Diana está cerca |
