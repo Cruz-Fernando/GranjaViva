@@ -627,6 +627,33 @@ def icono_flotador(lz, ox, oy):
     lz.p(ox + 2, oy + 3, AMARILLO)
 
 
+def icono_cuajada(lz, ox, oy):
+    """Un bloque de cuajada blanca y blandita sobre una hoja de plátano."""
+    elipse_simple(lz, ox + 7.5, oy + 11, 7, 3.4, PASTO_OSC, PASTO)
+    linea(lz, ox + 2, oy + 12, ox + 13, oy + 10, PASTO_OSC)
+    lz.rect(ox + 4, oy + 5, ox + 11, oy + 11, BLANCO)
+    lz.rect(ox + 5, oy + 4, ox + 10, oy + 4, BLANCO)
+    lz.rect(ox + 10, oy + 5, ox + 11, oy + 11, BLANCO_SOMBRA)
+    lz.rect(ox + 4, oy + 11, ox + 11, oy + 11, BLANCO_SOMBRA)
+    lz.p(ox + 6, oy + 7, BLANCO_SOMBRA)  # huequitos del suero
+    lz.p(ox + 8, oy + 9, BLANCO_SOMBRA)
+    lz.p(ox + 5, oy + 5, (250, 248, 242))
+
+
+def icono_cuajo(lz, ox, oy):
+    """Frasquito de cuajo con tapa de corcho y etiqueta amarilla."""
+    lz.rect(ox + 5, oy + 5, ox + 10, oy + 14, VIDRIO_BRILLO)
+    lz.rect(ox + 6, oy + 6, ox + 9, oy + 13, ESPUMA)
+    lz.rect(ox + 9, oy + 6, ox + 10, oy + 14, VIDRIO)
+    lz.rect(ox + 6, oy + 3, ox + 9, oy + 4, VIDRIO_BRILLO)
+    lz.rect(ox + 6, oy + 1, ox + 9, oy + 2, MADERA_CLA)
+    lz.p(ox + 9, oy + 2, MADERA)
+    lz.rect(ox + 5, oy + 8, ox + 10, oy + 11, AMARILLO)
+    lz.rect(ox + 6, oy + 9, ox + 9, oy + 9, MADERA_OSC)
+    lz.rect(ox + 6, oy + 10, ox + 8, oy + 10, MADERA)
+    lz.p(ox + 6, oy + 6, BLANCO)
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -642,6 +669,8 @@ ICONOS_NUEVOS = [
     (0, 4, icono_nidal),
     (1, 4, icono_tolva),
     (2, 4, icono_flotador),
+    (3, 4, icono_cuajada),
+    (4, 4, icono_cuajo),
 ]
 FILAS_ICONOS = 5
 

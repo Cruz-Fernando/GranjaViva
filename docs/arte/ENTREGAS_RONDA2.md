@@ -29,6 +29,8 @@ columnas de izquierda a derecha.
 | Nidal | 0, 4 | `Rect2(0, 64, 16, 16)` | La mejora del nidal (`MejoraData`) |
 | Comedero de tolva | 1, 4 | `Rect2(16, 64, 16, 16)` | La mejora de la tolva |
 | Kit del flotador (bola y manguera) | 2, 4 | `Rect2(32, 64, 16, 16)` | La mejora del bebedero con flotador |
+| Cuajada (en hoja de plátano) | 3, 4 | `Rect2(48, 64, 16, 16)` | `data/items/cuajada.tres` |
+| Cuajo (frasquito con etiqueta amarilla) | 4, 4 | `Rect2(64, 64, 16, 16)` | `data/items/cuajo.tres` |
 
 La regadera de lata de siempre (`Rect2(16, 0, 16, 16)`) ahora tiene una gota de agua
 en la boca: es la "llena".
@@ -104,3 +106,11 @@ son tiles sueltos que casan con cualquier vecino (no tienen máscaras de unión)
 | `cacareo_huevo.wav` | 0,5 s | | En la mañana, la gallina que puso en el nidal (con `Sonido.tocar_en`) |
 | `recoger_huevos.wav` | 0,15 s | | Al recoger los huevos del nidal |
 | `chorrito.wav` | 0,5 s | | Opcional: el flotador llena el bebedero en la mañana, si Diana está cerca |
+
+## Cuajada y cuajo ([ficha](../diseno/objetos/cuajada.md))
+
+Los dos íconos están en la tabla de `iconos.png` de arriba (fila 4, columnas 3 y 4).
+
+| Archivo | Tamaño | Para |
+| --- | --- | --- |
+| `chapoteo.wav` | 0,3 s | Al fabricar la cuajada |

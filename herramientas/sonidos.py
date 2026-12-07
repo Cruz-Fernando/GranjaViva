@@ -394,6 +394,14 @@ def chorrito():
     return envolvente(chorro, 0.04, 6, sostener=0.75)
 
 
+def chapoteo():
+    """Al cuajar la leche: la mano en la olla, un chapoteo corto."""
+    azar = random.Random(119)
+    agua = envolvente(barrido_bajo(paso_alto(ruido(0.3, azar), 300), 3000, 900), 0.005, 2.5)
+    gotas = [(con_retraso(burbuja(0.04, hz, hz * 1.5), t), 0.4) for t, hz in ((0.06, 600), (0.13, 820), (0.19, 700))]
+    return mezclar((agua, 0.8), *gotas)
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
@@ -402,6 +410,7 @@ SONIDOS = {
     "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
     "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
     "grano": grano, "cacareo_huevo": cacareo_huevo, "recoger_huevos": recoger_huevos, "chorrito": chorrito,
+    "chapoteo": chapoteo,
 }
 
 

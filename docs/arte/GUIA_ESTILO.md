@@ -100,7 +100,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
-| `iconos.png` | 16x16 | 8 x 3; ver el docstring de `iconos()` | `iconos()` | `data/items/*.tres` |
+| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py` | `iconos()` | `data/items/*.tres` |
 | `leche.png` | 16x16 | 3 columnas (corriente, buena, excelente) | `iconos_leche()` | ítems de leche |
 | `huevo.png`, `cerca_rota.png`, `cursor.png` | 16x16 | 1 cuadro | `arte_temporal.py` | objetos del mundo |
 | `cama.png`, `letrero.png`, `cajon_envio.png`, `matera.png`, `porton_*.png` | 16x24 | 1 cuadro, base abajo | `arte_temporal.py` | objetos |
@@ -209,6 +209,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `llenar_regadera`, `regadera_vacia` | Llenar la regadera; querer regar sin agua | por conectar |
 | `echar_compost` | Echar compost en una casilla | por conectar |
 | `voltear_compost`, `recoger_boniga` | Voltear la compostera; recoger una boñiga | por conectar |
+| `chapoteo` | Al fabricar la cuajada | por conectar |
 | `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

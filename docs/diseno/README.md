@@ -25,7 +25,7 @@ validar con Diana"**.
 | [Nidal](mejoras/nidal.md) | 1 | definida, dibujada | gameplay, artista |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida, dibujada | gameplay, artista |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida, dibujada | gameplay, artista |
-| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida | gameplay, guionistas |
+| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida, dibujada | gameplay, guionistas |
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | definida | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
@@ -54,7 +54,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
 6. **Mejoras:** nidal de 32x16 (2 cuadros), comedero con tolva (3 cuadros), bebederos con
    flotador (2 cuadros cada uno), íconos de los tres; sonidos de grano, cacareo y
    chorrito. **Dibujada.**
-7. **Cuajada y cuajo:** dos íconos de 16x16.
+7. **Cuajada y cuajo:** dos íconos de 16x16. **Dibujada** (y el chapoteo al fabricar).
 8. **Libreta:** marco en 9 partes, 4 pestañas, íconos de 8x8, retratos de 16x16,
    animaciones de abrir (3 cuadros) y pasar página (4 cuadros); sonidos de abrir, página
    y lápiz.
