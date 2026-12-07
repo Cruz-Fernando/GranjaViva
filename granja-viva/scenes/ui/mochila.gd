@@ -183,6 +183,8 @@ func _fabricar(receta: RecetaData) -> void:
 		EventBus.mensaje.emit("La mochila está llena.")
 		return
 	if Partida.fabricar(receta):
+		if receta.sonido != &"":
+			Sonido.tocar(receta.sonido)
 		EventBus.mensaje.emit("+%d %s" % [receta.cantidad, Partida.item(receta.resultado).nombre])
 	_actualizar()
 

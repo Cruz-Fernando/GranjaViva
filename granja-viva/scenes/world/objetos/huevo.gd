@@ -52,7 +52,12 @@ func recoger() -> bool:
 		return false
 	Partida.dar(&"huevo", recogidos)
 	EventBus.mensaje.emit("+%d %s" % [recogidos, Partida.item(&"huevo").nombre])
-	Efectos.recoger(self, global_position + Vector2(0, -6))
+	if gallinero.tiene(&"nidal"):
+		Efectos.en(self, &"brillo", global_position + Vector2(0, -6))
+		Efectos.agachar(self)
+		Sonido.tocar(&"recoger_huevos")
+	else:
+		Efectos.recoger(self, global_position + Vector2(0, -6))
 	queue_free()
 	return true
 

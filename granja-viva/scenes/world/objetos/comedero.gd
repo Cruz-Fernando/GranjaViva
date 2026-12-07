@@ -82,6 +82,8 @@ func echar(alimento: ItemData) -> bool:
 	if not Partida.inventario.quitar(alimento.id):
 		return false
 	lugar.echar_alimento(alimento)
+	if instalacion == &"gallinero":
+		Sonido.tocar_en(&"grano", global_position)
 	EventBus.mensaje.emit("−1 %s. %s" % [alimento.nombre, estado()])
 	return true
 

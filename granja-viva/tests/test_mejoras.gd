@@ -239,3 +239,22 @@ func test_el_nidal_se_ve_en_el_gallinero() -> void:
 	assert_eq(nidal.frame, 1 if real.huevos > 0 else 0)
 	real.mejoras.assign(antes)
 	Partida.animales.cambio.emit()
+
+
+func test_la_gallina_cacarea_en_la_manana_si_puso_en_el_nidal() -> void:
+	var gallinas_script := load("res://scenes/animals/gallinas.gd")
+	gallinero.huevos = 2
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1), "sin nidal no")
+	gallinero.poner_mejora(_mejora(&"nidal"))
+	assert_true(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1))
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, 5), "una vez al día")
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 15 * 60, -1), "en la tarde no")
+	gallinero.huevos = 0
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1), "sin huevos no")
+
+
+func test_la_cuajada_chapotea() -> void:
+	for calidad in ["buena", "corriente", "excelente"]:
+		var receta: RecetaData = load("res://data/recetas/cuajada_leche_%s.tres" % calidad)
+		assert_eq(receta.sonido, &"chapoteo")
+		assert_true(FileAccess.file_exists("res://assets/audio/chapoteo.wav") or ResourceLoader.exists("res://assets/audio/chapoteo.wav"))

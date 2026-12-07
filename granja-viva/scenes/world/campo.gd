@@ -107,7 +107,7 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 				if tierra.abonar(celda, item.abono):
 					Partida.inventario.quitar(item.id)
 					Sonido.tocar(&"echar_compost")
-					return _con_jugo(true, celda, &"terrones")
+					return _con_jugo(true, celda, &"compost")
 				EventBus.mensaje.emit("Esta tierra ya está rica: no le cabe más compost.")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:

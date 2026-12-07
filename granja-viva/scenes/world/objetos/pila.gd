@@ -54,7 +54,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	var regadera := _regadera_en_mano()
 	if regadera:
-		Partida.llenar_regadera(regadera)
+		if Partida.llenar_regadera(regadera):
+			Efectos.en(self, &"llenar", global_position + Vector2(0, -14))
 	else:
 		EventBus.mensaje.emit("La pila de la abuela. Todavía le llega agua.")
 

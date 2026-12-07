@@ -10,6 +10,12 @@ extends Node2D
 const ESCENA_GALLINA := preload("res://scenes/animals/gallina.tscn")
 const ESCENA_HUEVO := preload("res://scenes/world/objetos/huevo.tscn")
 const TEXTURA_NIDAL := preload("res://assets/sprites/temporal/nidal.png")
+## Hasta qué hora de la mañana cacarea la gallina que puso en el nidal (minuto del día).
+const CACAREO_HASTA := 10 * 60
+
+## Último día (Fecha.dia_total) en que cacareó, para que sea una vez al día
+## aunque Diana entre y salga de la finca.
+static var _dia_cacareo := -1
 
 ## Corralito donde caminan las gallinas, relativo a este nodo.
 @export var zona := Rect2(-8, 8, 36, 36)
@@ -36,7 +42,24 @@ func _ready() -> void:
 	_nidal.visible = false
 	add_child(_nidal)
 	Partida.animales.cambio.connect(_actualizar)
+	TimeManager.dia_empezado.connect(_cacarear_si_toca.unbind(1))
 	_actualizar(true)
+	_cacarear_si_toca.call_deferred()
+
+
+## En la mañana, la gallina que puso en el nidal lo anuncia (una vez al día).
+static func toca_cacareo(gallinero: GallineroSim, hoy: int, minuto_del_dia: int, ultimo_dia: int) -> bool:
+	return gallinero.tiene(&"nidal") and gallinero.huevos > 0 and minuto_del_dia < CACAREO_HASTA and ultimo_dia != hoy
+
+
+func _cacarear_si_toca() -> void:
+	var hoy := TimeManager.fecha.dia_total()
+	if not is_inside_tree() or not toca_cacareo(Partida.animales.gallinero, hoy, TimeManager.minuto_del_dia, _dia_cacareo):
+		return
+	_dia_cacareo = hoy
+	var lista := gallinas().values()
+	var donde: Vector2 = lista.pick_random().global_position if not lista.is_empty() else _nidal.global_position
+	Sonido.tocar_en(&"cacareo_huevo", donde)
 
 
 ## Gallinas que hay en el mapa, por id.

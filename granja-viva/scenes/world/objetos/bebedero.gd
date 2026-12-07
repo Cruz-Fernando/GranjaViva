@@ -11,6 +11,11 @@ extends StaticBody2D
 ## (cuadro 0 con poca agua, 1 lleno o con la mitad o más).
 
 const TEXTURA_FLOTADOR := preload("res://assets/sprites/temporal/bebedero_flotador.png")
+## Hasta qué hora de la mañana suena el chorrito del flotador al acercarse.
+const CHORRITO_HASTA := 10 * 60
+
+## Instalación -> último día en que sonó el chorrito (una vez al día por bebedero).
+static var _dia_chorrito := {}
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
 @export var instalacion: StringName = &"gallinero"
@@ -123,6 +128,18 @@ func _al_entrar_cuerpo(cuerpo: Node2D) -> void:
 		_jugador = cuerpo
 		_aviso.show()
 		Cercania.entrar(self)
+		_chorrito_si_toca()
+
+
+## En la mañana, si el flotador llenó el bebedero, al acercarse Diana se oye el
+## chorrito (una vez al día).
+func _chorrito_si_toca() -> void:
+	var lugar := sim()
+	var hoy := TimeManager.fecha.dia_total()
+	if not lugar.bebedero_automatico() or TimeManager.minuto_del_dia >= CHORRITO_HASTA or _dia_chorrito.get(instalacion, -1) == hoy:
+		return
+	_dia_chorrito[instalacion] = hoy
+	Sonido.tocar_en(&"chorrito", global_position)
 
 
 func _al_salir_cuerpo(cuerpo: Node2D) -> void:

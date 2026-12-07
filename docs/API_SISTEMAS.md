@@ -288,6 +288,20 @@ Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos ll
 - `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
 - `Partida.finca` (clase `FincaSim`): lo talado, quitado, construido y desbloqueado en la finca.
 
+### Sonidos y efectos de la granja
+
+Lo que suena y salta en el mundo (los sonidos en `res://assets/audio/`, los efectos de `Efectos`):
+
+| Cuándo | Sonido | Efecto |
+| --- | --- | --- |
+| Llenar la regadera en la quebrada (`MapaFinca`) o en la pila | `llenar_regadera` (lo pone `Partida.llenar_regadera`) | `&"llenar"`, en la casilla de agua o sobre la pila |
+| Echar compost en una casilla | `echar_compost` | `&"compost"` |
+| Echar alimento en el comedero del gallinero (con o sin tolva) | `grano` (`Sonido.tocar_en`) | |
+| Recoger los huevos del nidal | `recoger_huevos` (en vez de `cosechar`) | `&"brillo"` |
+| En la mañana (antes de las 10), con el nidal y huevos, al cargar la finca o al amanecer | `cacareo_huevo`, una vez al día, donde está una gallina (`gallinas.gd`, `toca_cacareo()`) | |
+| En la mañana, con el flotador, al acercarse Diana al bebedero | `chorrito`, una vez al día por bebedero | |
+| Fabricar la cuajada | `chapoteo`: `RecetaData.sonido` (vacío en las demás recetas) | |
+
 ## Clima: sol, nublado o lluvia
 
 El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.gd`) dice el clima de hoy y el de mañana. Cada amanecer el pronóstico de ayer se cumple (`hoy = manana`) y se sortea uno nuevo para mañana con las probabilidades de la temporada de mañana. Así la radio nunca falla el pronóstico. La partida nueva empieza con sol.

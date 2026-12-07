@@ -107,7 +107,8 @@ func _al_pedir_accion(celda: Vector2i, accion: StringName) -> void:
 	if item == null:
 		return
 	if item.herramienta == ItemData.Herramienta.REGADERA and es_fuente_de_agua(celda):
-		Partida.llenar_regadera(item)
+		if Partida.llenar_regadera(item):
+			Efectos.en_celda(self, celda, &"llenar")
 		return
 	if item.tipo == ItemData.Tipo.HERRAMIENTA and _trabajar_objeto(celda, item):
 		return
