@@ -132,6 +132,7 @@ func _ready() -> void:
 	_ok(Partida.dinero == antes_gallina - precio_gallina, "la gallina cuesta %d Dz: queda con %d" % [precio_gallina, Partida.dinero])
 	_ok(Partida.inventario.cantidad(&"gallina") == 0, "la gallina no entra a la mochila")
 	_ok(Partida.animales.gallinero.gallinas.size() == 1, "llega al gallinero")
+	_ok(Gente.relaciones.banderas.get("primera_gallina", false), "queda puesta la bandera primera_gallina")
 	await _esperar(2)
 	_ok(not _tiene_fila(tienda._vender, "Gallina"), "las gallinas no se venden en la tienda")
 

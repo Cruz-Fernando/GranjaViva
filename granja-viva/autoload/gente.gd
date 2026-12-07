@@ -24,6 +24,9 @@ const TIENDAS := {
 	&"aurelio": {"lugar": "tienda_aurelio", "nombre": "Tienda de Don Aurelio"},
 }
 const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tienda"}
+## Bandera de la historia que queda puesta cuando llega la primera gallina a la
+## finca. La usan varios diálogos y la radio como condición.
+const BANDERA_PRIMERA_GALLINA := "primera_gallina"
 
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
@@ -42,6 +45,9 @@ func _ready() -> void:
 	dialogos.cargar_carpeta(DIALOGOS)
 	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
 	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
+	# Partida se conecta antes (va antes en el orden de carga): cuando esto corre,
+	# el animal ya está en su instalación, si cupo.
+	EventBus.animal_llega.connect(func(_especie: StringName, _datos: Dictionary) -> void: anotar_animales(Partida.animales))
 
 
 func nombre(id: StringName) -> String:
@@ -227,6 +233,14 @@ func _dia() -> String:
 
 func _temporada() -> String:
 	return Calendario.id_temporada(TimeManager.fecha.temporada)
+
+
+## Pone las banderas que dependen de los animales de la finca: primera_gallina si
+## el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
+## partida (así una partida vieja con gallinas también la tiene).
+func anotar_animales(animales: AnimalesSim) -> void:
+	if not animales.gallinero.esta_vacio():
+		relaciones.banderas[BANDERA_PRIMERA_GALLINA] = true
 
 
 ## Para el guardado.
