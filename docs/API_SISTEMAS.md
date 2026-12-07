@@ -332,7 +332,11 @@ La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronósti
 
 ## Libreta de campo
 
-Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas. El arte es temporal (cajas de color dibujadas en código); el marco, las pestañas y los íconos los hace el artista según la [ficha](diseno/objetos/libreta_de_campo.md).
+Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas.
+
+**Arte** (del artista, [entregas](arte/ENTREGAS_RONDA2.md#libreta-de-campo)): el libro es `libreta_abierta.png` en (104, 36); las pestañas, `libreta_pestanas.png` (fila 1 la elegida); los íconos de estado, los corazones, la gota y la espiga, `libreta_iconos.png` (enum `Icono` de `libreta.gd`, en el orden de la hoja); la ayuda de las teclas va en un papelito con `libreta.png` en 9 partes (`NinePatchRect`, márgenes 12). Los retratos de 16x16 (`retratos/<nombre>.png`) salen en las listas de animales y vecinos y a escala 2 en las fichas: `LibretaSim.retrato_animal(animal)` da el pelaje de la gallina (el mismo color que en el mapa) o `lucero` para la vaca y su cría, y `LibretaSim.ruta_retrato(nombre)` la ruta o "" si no existe (un vecino sin retrato usa su cara de la hoja de caminar). Las barras y la gráfica se pintan en código con los colores de la ficha.
+
+**Animaciones y sonidos:** abrir pasa los 3 cuadros de `libreta_abrir.png` (60 ms cada uno) con `abrir_libreta`; cerrar, los mismos al revés: el juego sigue de una vez y la libreta se esconde al terminar (L durante el cierre la abre otra vez). Cambiar de pestaña pasa los 4 cuadros de `libreta_pagina.png` (40 ms) con `pasar_pagina`. La primera vez que se lee una nota de la abuela suena `lapiz` y queda la bandera `nota_leida_<id>` (`LibretaSim.leer(nota, banderas)`, `es_nueva()`); las que faltan por leer dicen "(nueva)" en la lista.
 
 Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático, con pruebas): `estado(animal, raza)` (`"bien"`, `"atencion"`, `"enferma"`), `atencion(animales, buscar_raza)`, `nivel_racion(hay, requerida)` y `texto_racion(instalacion, raza)` ("falta" por debajo del 90 % de lo que pide la raza, "sobra" por encima del 125 %, **para validar con Diana**), `texto_produccion`, `resumen(registro)`, `por_noche(animales, hoy, noches)` (huevos del gallinero por noche), `sembrado(cultivos)`, `vecinos_conocidos(relaciones, ids)` (le han hablado, tuvo una escena o recibió un regalo) y `decimal(valor)` ("2,6").
 
@@ -348,7 +352,7 @@ Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el 
 
 **Mapa de la huerta:** cada casilla es un cuadrito del color de su fertilidad (verde rica, café buena, claro cansada, blanco agotada) con un punto en el medio por lo de hoy (amarillo lista, azul regada, oscuro sembrada). Debajo, el conteo por banda: `LibretaSim.fertilidad_huerta(cultivos)` (`[agotada, cansada, normal, rica]`) y `texto_fertilidad(cuantas)` ("Tierra: 3 rica · 5 buena").
 
-**Falta:** el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
+**Falta:** el día en que llegó cada animal; los favores abiertos de cada vecino.
 
 ## SaveManager: guardado
 

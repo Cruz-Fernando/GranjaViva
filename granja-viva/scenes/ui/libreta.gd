@@ -4,8 +4,10 @@ extends Control
 ## la ficha de lo elegido. Mientras está abierta el juego queda en pausa, como la
 ## tienda. Ficha de diseño: docs/diseno/objetos/libreta_de_campo.md.
 ##
-## Arte temporal hecho con cajas de color: el marco, las pestañas y los íconos
-## definitivos los dibuja el artista. Las cuentas salen de LibretaSim.
+## El arte es del artista (docs/arte/ENTREGAS_RONDA2.md, "Libreta de campo"): la
+## libreta abierta, las pestañas, los íconos de 8x8, los retratos de 16x16 y las
+## animaciones de abrir, cerrar y pasar página. Las barras y la gráfica se pintan
+## con los colores de la ficha. Las cuentas salen de LibretaSim.
 ##
 ## Q/E o ←/→: pestaña · ↑/↓: elegir · rueda: bajar en la ficha · L o Esc: cerrar.
 
@@ -44,6 +46,24 @@ const PESTANA := Vector2(20, 48)
 const Y_PESTANAS: Array[int] = [52, 104, 156, 208]
 const NOCHES_GRAFICA := 14
 
+# Arte de la libreta.
+const TEX_ABIERTA := preload("res://assets/sprites/temporal/libreta_abierta.png")
+const TEX_MARCO := preload("res://assets/sprites/temporal/libreta.png")
+const TEX_ABRIR := preload("res://assets/sprites/temporal/libreta_abrir.png")
+const TEX_PAGINA := preload("res://assets/sprites/temporal/libreta_pagina.png")
+const TEX_PESTANAS := preload("res://assets/sprites/temporal/libreta_pestanas.png")
+const TEX_ICONOS := preload("res://assets/sprites/temporal/libreta_iconos.png")
+## Los íconos de 8x8 de libreta_iconos.png, en su orden.
+enum Icono { BIEN, ATENCION, ENFERMA, CORAZON, CORAZON_VACIO, GOTA, ESPIGA }
+const ICONO_ESTADO := {LibretaSim.BIEN: Icono.BIEN, LibretaSim.ATENCION: Icono.ATENCION, LibretaSim.ENFERMA: Icono.ENFERMA}
+## Márgenes de las 9 partes de libreta.png (4 de cuero y 8 de papel).
+const MARGEN_MARCO := 12
+## Cuánto dura cada cuadro de abrir o cerrar (3 cuadros) y de pasar página (4).
+const CUADRO_ABRIR := 0.06
+const CUADRO_PAGINA := 0.04
+## Alto de las filas de la lista con retrato.
+const ALTO_FILA_RETRATO := 16
+
 var pestana := Pestana.ANIMALES
 ## Lo elegido en la lista de cada pestaña.
 var elegido: Array[int] = [0, 0, 0, 0]
@@ -51,8 +71,16 @@ var elegido: Array[int] = [0, 0, 0, 0]
 var _izquierda: VBoxContainer
 var _derecha: VBoxContainer
 var _desplazar: ScrollContainer
-var _pestanas: Array[Panel] = []
+var _pestanas: Array[TextureRect] = []
+var _paginas: Array[Control] = []
+var _libro: TextureRect
+## Encima del libro mientras se abre, se cierra o se pasa la página.
+var _hoja: TextureRect
+var _anim: Tween
+## Se está cerrando: el juego ya siguió y la libreta no recibe teclas.
+var _cerrando := false
 var _notas: Array = []
+var _iconos := {}  # Icono -> AtlasTexture
 
 
 func _ready() -> void:
@@ -64,6 +92,11 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _cerrando:
+		if event.is_action_pressed("libreta") and not get_tree().paused:
+			get_viewport().set_input_as_handled()
+			abrir()
+		return
 	if not visible:
 		if event.is_action_pressed("libreta") and not get_tree().paused:
 			get_viewport().set_input_as_handled()
@@ -86,27 +119,67 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func abrir() -> void:
-	if visible:
+	if visible and not _cerrando:
 		return
+	_cerrando = false
 	_notas = LibretaSim.cargar_notas()
 	show()
 	get_tree().paused = true
-	Sonido.tocar(&"mochila_abrir")
+	Sonido.tocar(&"abrir_libreta")
 	actualizar()
+	_animar(TEX_ABRIR, [0, 1, 2], CUADRO_ABRIR, false, _terminar_animacion)
 
 
+## Cierra con la animación de abrir al revés. El juego sigue desde ya; la libreta
+## se esconde al terminar.
 func cerrar() -> void:
-	if not visible:
+	if not visible or _cerrando:
 		return
-	hide()
+	_cerrando = true
 	get_tree().paused = false
-	Sonido.tocar(&"mochila_cerrar")
+	Sonido.tocar(&"abrir_libreta")
+	_animar(TEX_ABRIR, [2, 1, 0], CUADRO_ABRIR, false, func() -> void:
+		_cerrando = false
+		hide())
 
 
 func cambiar_pestana(nueva: int) -> void:
 	pestana = nueva as Pestana
-	Sonido.tocar(&"mochila_abrir")
+	Sonido.tocar(&"pasar_pagina")
 	actualizar()
+	_animar(TEX_PAGINA, [0, 1, 2, 3], CUADRO_PAGINA, true, _terminar_animacion)
+
+
+## Pasa los cuadros de [param textura] (tira de 432x280) encima del libro, con las
+## páginas escondidas, y al final llama [param al_final]. Si había otra animación,
+## la corta. [param con_pestanas]: las pestañas se ven mientras tanto.
+func _animar(textura: Texture2D, cuadros: Array, duracion: float, con_pestanas: bool, al_final: Callable) -> void:
+	if _anim:
+		_anim.kill()
+	_mostrar_libro(false, con_pestanas)
+	var recorte := AtlasTexture.new()
+	recorte.atlas = textura
+	_hoja.texture = recorte
+	_hoja.show()
+	_anim = create_tween()
+	for cuadro: int in cuadros:
+		_anim.tween_callback(func() -> void: recorte.region = Rect2(cuadro * LIBRO.size.x, 0, LIBRO.size.x, LIBRO.size.y))
+		_anim.tween_interval(duracion)
+	_anim.tween_callback(func() -> void:
+		_hoja.hide()
+		al_final.call())
+
+
+func _terminar_animacion() -> void:
+	_mostrar_libro(true, true)
+
+
+func _mostrar_libro(si: bool, con_pestanas: bool) -> void:
+	_libro.visible = si
+	for pagina in _paginas:
+		pagina.visible = si
+	for marca in _pestanas:
+		marca.visible = con_pestanas
 
 
 ## Elige la fila [param indice] de la lista de la pestaña (se recorta a la lista).
@@ -122,7 +195,8 @@ func actualizar() -> void:
 		hijo.get_parent().remove_child(hijo)
 		hijo.queue_free()
 	for i in _pestanas.size():
-		_pestanas[i].position.x = LIBRO.end.x - (0 if i == pestana else 4)
+		var recorte := _pestanas[i].texture as AtlasTexture
+		recorte.region = Rect2(i * PESTANA.x, (1 if i == pestana else 0) * PESTANA.y, PESTANA.x, PESTANA.y)
 	_desplazar.scroll_vertical = 0
 	elegido[pestana] = clampi(elegido[pestana], 0, maxi(0, _cuantos_en_lista() - 1))
 	match pestana:
@@ -161,8 +235,9 @@ func _pagina_animales() -> void:
 	for i in animales.size():
 		var animal := animales[i]
 		var ficha := Partida.animales.raza(animal.raza)
-		var fila := _fila_lista(i)
-		fila.add_child(_Icono.nuevo(LibretaSim.estado(animal, ficha)))
+		var fila := _fila_lista(i, ALTO_FILA_RETRATO)
+		fila.add_child(_retrato(LibretaSim.retrato_animal(animal)))
+		fila.add_child(_icono(ICONO_ESTADO.get(LibretaSim.estado(animal, ficha), Icono.BIEN)))
 		fila.add_child(_etiqueta(animal.nombre, TINTA))
 	var aviso := LibretaSim.atencion(animales, Partida.animales.raza)
 	_espacio(_izquierda)
@@ -173,8 +248,15 @@ func _pagina_animales() -> void:
 func _ficha_animal(animal: AnimalSim) -> void:
 	var ficha := Partida.animales.raza(animal.raza)
 	var lugar := Partida.animales.instalacion_del_animal(animal)
-	_titulo(_derecha, animal.nombre)
-	_texto(_derecha, "%s · %s" % [ficha.nombre if ficha else String(animal.raza), LibretaSim.texto_edad(animal.edad_dias)], TINTA)
+	var cabeza := HBoxContainer.new()
+	cabeza.add_theme_constant_override("separation", 4)
+	cabeza.add_child(_retrato(LibretaSim.retrato_animal(animal), 2))
+	var datos := VBoxContainer.new()
+	datos.add_theme_constant_override("separation", 0)
+	datos.add_child(_etiqueta(animal.nombre, MADERA_OSC))
+	datos.add_child(_etiqueta("%s · %s" % [ficha.nombre if ficha else String(animal.raza), LibretaSim.texto_edad(animal.edad_dias)], TINTA))
+	cabeza.add_child(datos)
+	_derecha.add_child(cabeza)
 	_linea(_derecha)
 	if ficha:
 		_barra("Potencial", 1.0, "%s %s" % [LibretaSim.decimal(ficha.potencial), LibretaSim.unidad(ficha)])
@@ -271,8 +353,8 @@ func _pagina_cultivos() -> void:
 	var fila: Dictionary = filas[elegido[Pestana.CULTIVOS]]
 	_titulo(_derecha, fila["nombre"])
 	_texto(_derecha, "Casillas: %d" % fila["casillas"], TINTA)
-	_texto(_derecha, "Listas hoy: %d" % fila["listas"], TINTA)
-	_texto(_derecha, "Regadas hoy: %d" % fila["regadas"], TINTA)
+	_con_icono(_derecha, Icono.ESPIGA, "Listas hoy: %d" % fila["listas"])
+	_con_icono(_derecha, Icono.GOTA, "Regadas hoy: %d" % fila["regadas"])
 	if fila["listas"] == 0:
 		_texto(_derecha, "Próxima cosecha: en %d días regados" % fila["proxima"], TINTA)
 	_linea(_derecha)
@@ -303,27 +385,32 @@ func _pagina_vecinos() -> void:
 		return
 	for i in vecinos.size():
 		var id := StringName(vecinos[i])
-		var fila := _fila_lista(i)
+		var fila := _fila_lista(i, ALTO_FILA_RETRATO)
+		fila.add_child(_retrato(String(id)))
 		var nombre := _etiqueta(Gente.nombre(id), TINTA)
-		nombre.custom_minimum_size.x = 84
+		nombre.custom_minimum_size.x = 76
 		nombre.clip_text = true
 		fila.add_child(nombre)
-		fila.add_child(_Corazones.nuevo(Gente.relaciones.corazones(id)))
+		fila.add_child(_corazones(Gente.relaciones.corazones(id)))
 	_ficha_vecino(StringName(vecinos[elegido[Pestana.VECINOS]]))
 
 
 func _ficha_vecino(id: StringName) -> void:
 	var cabeza := HBoxContainer.new()
-	var retrato := TextureRect.new()
+	cabeza.add_theme_constant_override("separation", 4)
+	var retrato := _retrato(String(id), 2)
 	var hoja := Gente.sprite(id)
-	if hoja:
+	if retrato.texture == null and hoja:
+		# Sin retrato dibujado: la cara recortada de su hoja de caminar.
 		var recorte := AtlasTexture.new()
 		recorte.atlas = hoja
 		recorte.region = Rect2(0, 0, 16, 24)
 		retrato.texture = recorte
-	retrato.custom_minimum_size = Vector2(16, 24)
+		retrato.custom_minimum_size = Vector2(16, 24)
 	cabeza.add_child(retrato)
-	cabeza.add_child(_etiqueta(Gente.nombre(id), MADERA_OSC))
+	var nombre := _etiqueta(Gente.nombre(id), MADERA_OSC)
+	nombre.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	cabeza.add_child(nombre)
 	_derecha.add_child(cabeza)
 	var corazones := Gente.relaciones.corazones(id)
 	_texto(_derecha, "Corazones: %d de 10" % maxi(0, corazones) if corazones >= 0 else "Está muy disgustado con usted", ROJO if corazones < 0 else TINTA)
@@ -362,10 +449,14 @@ func _pagina_notas() -> void:
 	if notas.is_empty():
 		_texto(_izquierda, "Las páginas de la abuela todavía están en blanco para usted.", TINTA, true)
 		return
+	var nota: Dictionary = notas[elegido[Pestana.NOTAS]]
+	# La primera vez que se lee una nota, la abuela "escribe": suena el lápiz.
+	if LibretaSim.leer(nota, Gente.relaciones.banderas):
+		Sonido.tocar(&"lapiz")
 	for i in notas.size():
 		var fila := _fila_lista(i)
-		fila.add_child(_etiqueta(String(notas[i].get("titulo", "")), TINTA))
-	var nota: Dictionary = notas[elegido[Pestana.NOTAS]]
+		var nueva := LibretaSim.es_nueva(notas[i], Gente.relaciones.banderas)
+		fila.add_child(_etiqueta(String(notas[i].get("titulo", "")) + (" (nueva)" if nueva else ""), TINTA))
 	_titulo(_derecha, String(nota.get("titulo", "")))
 	_texto(_derecha, String(nota.get("texto", "")), TINTA, true)
 
@@ -408,12 +499,62 @@ func _espacio(pagina: VBoxContainer) -> void:
 	pagina.add_child(hueco)
 
 
+## Un ícono de 8x8 de libreta_iconos.png.
+func _icono(cual: Icono) -> TextureRect:
+	if not _iconos.has(cual):
+		var recorte := AtlasTexture.new()
+		recorte.atlas = TEX_ICONOS
+		recorte.region = Rect2(cual * 8, 0, 8, 8)
+		_iconos[cual] = recorte
+	var icono := TextureRect.new()
+	icono.texture = _iconos[cual]
+	icono.custom_minimum_size = Vector2(8, 8)
+	icono.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icono.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return icono
+
+
+## Diez corazones de 8x8: llenos hasta el cariño y vacíos después.
+func _corazones(corazones: int) -> HBoxContainer:
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 0)
+	fila.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	fila.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for i in 10:
+		fila.add_child(_icono(Icono.CORAZON if i < clampi(corazones, 0, 10) else Icono.CORAZON_VACIO))
+	return fila
+
+
+## El retrato de 16x16 (retratos/<nombre>.png) a escala [param escala]. Si no
+## existe queda un hueco del mismo tamaño, sin textura.
+func _retrato(nombre: String, escala := 1) -> TextureRect:
+	var retrato := TextureRect.new()
+	var ruta := LibretaSim.ruta_retrato(nombre)
+	if ruta != "":
+		retrato.texture = load(ruta)
+	retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	retrato.custom_minimum_size = Vector2(16, 16) * escala
+	retrato.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	retrato.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return retrato
+
+
+## Una línea de texto con su ícono adelante (la gota, la espiga).
+func _con_icono(pagina: VBoxContainer, cual: Icono, texto: String) -> void:
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 3)
+	fila.add_child(_icono(cual))
+	fila.add_child(_etiqueta(texto, TINTA))
+	pagina.add_child(fila)
+
+
 ## Una fila de la lista de la izquierda que se puede elegir con el ratón.
-func _fila_lista(indice: int) -> HBoxContainer:
+func _fila_lista(indice: int, alto := 12) -> HBoxContainer:
 	var boton := Button.new()
 	boton.flat = true
 	boton.focus_mode = Control.FOCUS_NONE
-	boton.custom_minimum_size = Vector2(ANCHO_TEXTO - 4, 12)
+	boton.custom_minimum_size = Vector2(ANCHO_TEXTO - 4, alto)
 	var caja := StyleBoxFlat.new()
 	caja.bg_color = Color(MADERA_CLA, 0.35) if indice == elegido[pestana] else Color(0, 0, 0, 0)
 	for estado in ["normal", "hover", "pressed"]:
@@ -453,21 +594,22 @@ func _armar() -> void:
 	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(fondo)
 
-	# Pestañas por fuera del borde derecho (van antes que el libro para quedar debajo).
+	# Pestañas por fuera del borde derecho: libreta_pestanas.png, fila 1 la elegida
+	# (sobresale 4 px más). La región la pone actualizar().
 	for i in NOMBRES_PESTANA.size():
-		var marca := Panel.new()
-		var estilo := StyleBoxFlat.new()
-		estilo.bg_color = COLOR_PESTANA[i]
-		estilo.border_color = MADERA_OSC
-		estilo.set_border_width_all(1)
-		estilo.corner_radius_top_right = 3
-		estilo.corner_radius_bottom_right = 3
-		marca.add_theme_stylebox_override("panel", estilo)
+		var marca := TextureRect.new()
+		var recorte := AtlasTexture.new()
+		recorte.atlas = TEX_PESTANAS
+		recorte.region = Rect2(i * PESTANA.x, 0, PESTANA.x, PESTANA.y)
+		marca.texture = recorte
 		marca.position = Vector2(LIBRO.end.x, Y_PESTANAS[i])
-		marca.size = PESTANA + Vector2(4, 0)
+		marca.size = PESTANA
+		marca.mouse_filter = Control.MOUSE_FILTER_STOP
 		var nombre := _etiqueta(NOMBRES_PESTANA[i], TINTA if i == Pestana.NOTAS else CREMA, 8)
+		nombre.add_theme_color_override("font_outline_color", TINTA)
+		nombre.add_theme_constant_override("outline_size", 0 if i == Pestana.NOTAS else 2)
 		nombre.rotation = PI / 2
-		nombre.position = Vector2(PESTANA.x - 2, 4)
+		nombre.position = Vector2(PESTANA.x - 5, 4)
 		nombre.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		marca.add_child(nombre)
 		marca.gui_input.connect(func(e: InputEvent) -> void:
@@ -476,24 +618,13 @@ func _armar() -> void:
 		add_child(marca)
 		_pestanas.append(marca)
 
-	var tapa := Panel.new()
-	var cuero := StyleBoxFlat.new()
-	cuero.bg_color = CREMA
-	cuero.border_color = MADERA_OSC
-	cuero.set_border_width_all(BORDE)
-	cuero.set_corner_radius_all(2)
-	tapa.add_theme_stylebox_override("panel", cuero)
-	tapa.position = LIBRO.position
-	tapa.size = LIBRO.size
-	tapa.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(tapa)
-
-	var lomo := ColorRect.new()
-	lomo.color = MADERA
-	lomo.position = Vector2(LIBRO.position.x + BORDE + ANCHO_PAGINA, LIBRO.position.y + BORDE)
-	lomo.size = Vector2(LOMO, LIBRO.size.y - BORDE * 2)
-	lomo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(lomo)
+	# La libreta abierta: tapa, dos páginas y el lomo, ya dibujados.
+	_libro = TextureRect.new()
+	_libro.texture = TEX_ABIERTA
+	_libro.position = LIBRO.position
+	_libro.size = LIBRO.size
+	_libro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_libro)
 
 	var x_izquierda := LIBRO.position.x + BORDE + MARGEN
 	var x_derecha := x_izquierda + ANCHO_PAGINA + LOMO
@@ -516,14 +647,34 @@ func _armar() -> void:
 	_derecha = VBoxContainer.new()
 	_derecha.add_theme_constant_override("separation", 1)
 	_desplazar.add_child(_derecha)
+	_paginas = [pagina_izquierda, _desplazar]
 
-	var ayuda := _etiqueta("Q/E: pestaña   ↑↓: elegir   rueda: bajar   L o Esc: cerrar", CREMA, 8)
-	ayuda.add_theme_color_override("font_outline_color", TINTA)
-	ayuda.add_theme_constant_override("outline_size", 3)
-	ayuda.position = Vector2(LIBRO.position.x, 326)
-	ayuda.size = Vector2(LIBRO.size.x, 10)
+	# Encima de todo, la hoja de las animaciones (abrir, cerrar, pasar página).
+	_hoja = TextureRect.new()
+	_hoja.position = LIBRO.position
+	_hoja.size = LIBRO.size
+	_hoja.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hoja.hide()
+	add_child(_hoja)
+
+	# La ayuda de las teclas, en un papelito con el marco de libreta.png.
+	var papel := NinePatchRect.new()
+	papel.texture = TEX_MARCO
+	papel.patch_margin_left = MARGEN_MARCO
+	papel.patch_margin_top = MARGEN_MARCO
+	papel.patch_margin_right = MARGEN_MARCO
+	papel.patch_margin_bottom = MARGEN_MARCO
+	papel.axis_stretch_horizontal = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	papel.axis_stretch_vertical = NinePatchRect.AXIS_STRETCH_MODE_TILE
+	papel.position = Vector2(LIBRO.position.x + 60, LIBRO.end.y + 4)
+	papel.size = Vector2(LIBRO.size.x - 120, 24)
+	papel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(papel)
+	var ayuda := _etiqueta("Q/E: pestaña   ↑↓: elegir   rueda: bajar   L o Esc: cerrar", TINTA, 8)
+	ayuda.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ayuda.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(ayuda)
+	ayuda.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	papel.add_child(ayuda)
 
 
 ## Barra de 100x6: verde desde 0,8, amarilla de 0,5 a 0,8 y roja debajo.
@@ -594,47 +745,3 @@ class _MapaHuerta extends Control:
 			var punto: Color = celdas[celda][1]
 			if punto.a > 0.0:
 				draw_rect(Rect2(esquina + Vector2.ONE * floorf((paso - 1) / 2.0), Vector2.ONE), punto)
-
-
-## Ícono de estado de 8x8: punto verde (bien), "!" amarillo (atención) o cruz roja (enferma).
-class _Icono extends Control:
-	var tipo := ""
-
-	static func nuevo(estado: String) -> Control:
-		var icono := _Icono.new()
-		icono.tipo = estado
-		icono.custom_minimum_size = Vector2(8, 8)
-		icono.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		return icono
-
-	func _draw() -> void:
-		match tipo:
-			LibretaSim.BIEN:
-				draw_rect(Rect2(2, 2, 4, 4), PASTO)
-			LibretaSim.ATENCION:
-				draw_rect(Rect2(3, 0, 2, 5), AMARILLO)
-				draw_rect(Rect2(3, 6, 2, 2), AMARILLO)
-			LibretaSim.ENFERMA:
-				draw_rect(Rect2(3, 0, 2, 8), ROJO)
-				draw_rect(Rect2(0, 3, 8, 2), ROJO)
-
-
-## Diez corazones de 7x6: llenos (ROJO) hasta el cariño y vacíos después.
-class _Corazones extends Control:
-	const FORMA: Array[String] = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
-	var llenos := 0
-
-	static func nuevo(corazones: int) -> Control:
-		var fila := _Corazones.new()
-		fila.llenos = clampi(corazones, 0, 10)
-		fila.custom_minimum_size = Vector2(80, 6)
-		fila.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		return fila
-
-	func _draw() -> void:
-		for i in 10:
-			var color := ROJO if i < llenos else BLANCO_SOMBRA
-			for y in FORMA.size():
-				for x in FORMA[y].length():
-					if FORMA[y][x] == "X":
-						draw_rect(Rect2(i * 8 + x, y, 1, 1), color)

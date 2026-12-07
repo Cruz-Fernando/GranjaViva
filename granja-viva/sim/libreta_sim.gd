@@ -227,6 +227,43 @@ static func saber_de(cultivo: CultivoData) -> String:
 	return texto
 
 
+## Bandera que queda puesta cuando Diana lee una nota por primera vez (suena el lápiz).
+const BANDERA_NOTA_LEIDA := "nota_leida_%s"
+## Carpeta de los retratos de 16x16 (vecinos por su id, animales por su pelaje).
+const CARPETA_RETRATOS := "res://assets/sprites/temporal/retratos/"
+## Los pelajes de las gallinas, en el orden de las filas de gallinas.png.
+const PELAJES_GALLINA: Array[String] = ["gallina_colorada", "gallina_negra", "gallina_blanca"]
+
+
+## La nota todavía no se ha leído.
+static func es_nueva(nota: Dictionary, banderas: Dictionary) -> bool:
+	return not banderas.has(BANDERA_NOTA_LEIDA % String(nota.get("id", "")))
+
+
+## La marca como leída. Devuelve true si era nueva.
+static func leer(nota: Dictionary, banderas: Dictionary) -> bool:
+	if not es_nueva(nota, banderas):
+		return false
+	banderas[BANDERA_NOTA_LEIDA % String(nota.get("id", ""))] = true
+	return true
+
+
+## El nombre del retrato de un animal: el pelaje de la gallina (el mismo que usa
+## gallina.gd para su color) o "lucero" para la vaca y su cría.
+static func retrato_animal(animal: AnimalSim) -> String:
+	if animal.especie == &"gallina":
+		return PELAJES_GALLINA[posmod(hash(animal.id), PELAJES_GALLINA.size())]
+	if animal.especie == &"vaca":
+		return "lucero"
+	return ""
+
+
+## La ruta del retrato, o "" si no existe.
+static func ruta_retrato(nombre: String) -> String:
+	var ruta := CARPETA_RETRATOS + nombre + ".png"
+	return ruta if nombre != "" and ResourceLoader.exists(ruta) else ""
+
+
 ## Las notas de la abuela que ya se abrieron con las banderas de la historia,
 ## en el orden del archivo. [param notas] es la lista "notas" de notas_abuela.json.
 static func notas_visibles(notas: Array, banderas: Dictionary) -> Array:

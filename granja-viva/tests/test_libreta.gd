@@ -296,3 +296,29 @@ func test_notas_que_se_abren_con_banderas() -> void:
 	assert_eq(LibretaSim.notas_visibles(notas, {}).size(), 1)
 	assert_eq(LibretaSim.notas_visibles(notas, {"chorritas_vistas": true}).size(), 2)
 	assert_eq(LibretaSim.cargar_notas("res://no_existe.json"), [])
+
+
+func test_las_notas_nuevas_suenan_una_vez() -> void:
+	var banderas := {}
+	var nota := {"id": "agua", "titulo": "El agua", "texto": "..."}
+	assert_true(LibretaSim.es_nueva(nota, banderas))
+	assert_true(LibretaSim.leer(nota, banderas), "la primera vez es nueva")
+	assert_false(LibretaSim.es_nueva(nota, banderas))
+	assert_false(LibretaSim.leer(nota, banderas), "la segunda ya no")
+	assert_true(banderas.has("nota_leida_agua"))
+
+
+func test_los_retratos_de_los_animales_y_los_vecinos() -> void:
+	var gallina := _animal()
+	gallina.id = "gallina_3"
+	var pelaje := LibretaSim.retrato_animal(gallina)
+	assert_eq(pelaje, LibretaSim.PELAJES_GALLINA[posmod(hash("gallina_3"), 3)], "el mismo color que en el mapa")
+	assert_ne(LibretaSim.ruta_retrato(pelaje), "")
+	var vaca := AnimalSim.new()
+	vaca.especie = &"vaca"
+	assert_eq(LibretaSim.retrato_animal(vaca), "lucero")
+	assert_ne(LibretaSim.ruta_retrato("lucero"), "")
+	for id in ["aurelio", "ines", "ruperta", "yeison"]:
+		assert_ne(LibretaSim.ruta_retrato(id), "", "retrato de " + id)
+	assert_eq(LibretaSim.ruta_retrato("nadie"), "")
+	assert_eq(LibretaSim.ruta_retrato(""), "")

@@ -26,7 +26,7 @@ validar con Diana"**.
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | **en código**, dibujada y conectada (falta la manguera, 07/12/2026) | mapas |
 | [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | **en código**, dibujada | — |
-| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada (falta conectar el arte) | funcionalidades, artista |
+| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
 **Nota (06/12/2026):** ya están en `data/` los `.tres` de las mejoras y de la cuajada; los íconos apuntan a la fila 4 de `iconos.png` del artista.
@@ -87,8 +87,8 @@ Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 2. **Guardado** de todo lo nuevo: agua de la regadera, fertilidad, composteras,
    boñigas, mejoras y registros. Con valores por defecto para cargar partidas viejas.
 3. ~~**Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
-   acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026), con arte
-   temporal. ~~Falta la fertilidad en el mapa de la huerta.~~ Hecha (07/12/2026).
+   acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026); con el arte
+   del artista desde el 07/12/2026. ~~Falta la fertilidad en el mapa de la huerta.~~ Hecha (07/12/2026).
 4. ~~**Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.~~ Hecho.
 5. ~~**Pesca**: energía por lance y límite de peces por pozo (ver
    [economía](economia.md#problemas-que-encontré-para-decidir)).~~ Hecho por gameplay
