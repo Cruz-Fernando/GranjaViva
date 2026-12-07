@@ -97,3 +97,8 @@ La tienda abre de 7:00 a 19:00 y cierra en los festivales. Con lluvia no cambia 
 - Dichos de negocio: "El que fía no cobra", "Cuentas claras".
 - Comenta las noticias del periódico atrasado como si fueran de hoy.
 - Cuando está celoso, se hace el ofendido de forma teatral.
+
+## En el juego
+
+- Líneas de vender lo nuevo de la Fase 1 en `data/dialogos/aurelio.json`: regadera de zinc y kit de flotador (charla con `lugar: tienda_aurelio`), colino (`colinos_regalados`, la pone `ines_colinos`), comedero de tolva (`gallinas_llegaron`), cuajo y cuajada (`receta_cuajada`, la pone `ruperta_cuajada`). Tres líneas de tipo `tienda` con peso 0,5 para que salgan de vez en cuando al abrir la tienda sin tapar las del precio según el cariño.
+- Banderas de otros que lee: `colinos_regalados`, `receta_cuajada` y `gallinas_llegaron` (todavía nadie la pone; otros diálogos usan `primera_gallina` para lo mismo: hay que unificarlas o poner las dos cuando llega la primera gallina).

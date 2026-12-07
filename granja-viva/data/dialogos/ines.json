@@ -32,6 +32,12 @@
     { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "lucero_parida" } },
     { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
     { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
+    { "id": "ines_charla_rotacion", "tipo": "charla", "texto": "La tierra se cansa como uno, mija. Después del maíz siémbrele fríjol, que el fríjol le devuelve lo que el maíz se lleva." },
+    { "id": "ines_charla_rotacion_ramon", "tipo": "charla", "texto": "Su abuelo nunca sembraba lo mismo dos veces seguidas en el mismo pedazo. Decía que la tierra también se aburre." },
+    { "id": "ines_charla_rotacion_cansada", "tipo": "charla", "texto": "¿Tiene un pedazo de tierra pálida? Eso es cansancio, mija. Fríjol o compost, y en una temporada se repone.", "cond": { "bandera": "tierra_cansada" }, "peso": 2 },
+    { "id": "ines_charla_compostera", "tipo": "charla", "texto": "Lo que la tierra da, a la tierra vuelve. Hasta la boñiga de Lucero, mija, que eso es oro. Pero compostada.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "ines_charla_compostera_fresca", "tipo": "charla", "texto": "La boñiga fresca no se le echa a la huerta, que quema las matas. Primero a la compostera, con maleza y hojas secas." },
+    { "id": "ines_charla_compostera_voltear", "tipo": "charla", "texto": "Al compost hay que voltearlo cada semana. Si no le entra aire se pudre y huele a diablo. Bien hecho, huele a monte.", "cond": { "bandera": "compostera_hecha" } },
     { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
     { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
 

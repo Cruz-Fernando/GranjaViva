@@ -101,3 +101,9 @@ Se acuesta a las 21:00. Si Diana toca la puerta después, abre en bata y la rega
 - Refranes de campo, a veces mal citados a propósito.
 - Habla despacio y con historias. Cuando está preocupada hace preguntas en vez de regañar: "¿Y usted sí comió?".
 - Nunca dice "te quiero": lo dice con comida.
+
+## En el juego
+
+- `ines_colinos` regala los 2 colinos de plátano (`da_objeto: colino_platano`, `cantidad: 2`) y pone `colinos_regalados`.
+- Líneas de charla sobre la rotación (fríjol después del maíz) y la compostera (boñiga compostada, nunca fresca; voltear cada semana). **Para validar con Diana.**
+- Banderas nuevas que lee y que todavía nadie pone: `tierra_cansada` (cuando una casilla queda cansada, suelo vivo) y `compostera_hecha` (cuando Diana arma su primera compostera). Mientras no existan, esas dos líneas no salen y quedan las generales.
