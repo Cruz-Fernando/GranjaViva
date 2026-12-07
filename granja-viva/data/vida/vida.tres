@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 notas = "Ver docs/diseno/vida_y_enemigos.md.
 - Decidido por el usuario el 07/12/2026: 5 corazones; cada golpe de un enemigo quita 1; se curan solos: el primero a los 15 s sin golpes y después uno cada 1,3 s (un golpe reinicia la cuenta).
-- Con 0 corazones Diana se desmaya: despierta en la cama de la abuela a la mañana siguiente con la mitad de la energía y le paga 50 Dz a la Dra. Camila (o lo que tenga). No pierde objetos.
+- Con 0 corazones Diana se desmaya: despierta en la cama de la abuela a la mañana siguiente con la mitad de la energía y le paga 50 Dz a la Dra. Camila (o lo que tenga). No pierde objetos. Queda la bandera diana_se_desmayo y la abuela Inés amanece preocupada (ánimo 1).
 - Para validar jugando: la invulnerabilidad de 0,8 s y el retroceso de 10 px."
 corazones = 5
 segundos_invulnerable = 0.8
@@ -17,3 +17,4 @@ segundos_retroceso = 0.12
 fraccion_energia_desmayo = 0.5
 cobro_desmayo = 50
 segundos_desmayo = 1.2
+animo_ines_desmayo = 1.0

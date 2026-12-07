@@ -33,5 +33,8 @@ extends Resource
 ## Lo que cobra la Dra. Camila por atenderla (decidido: 50 Dz). Si Diana no tiene
 ## tanto, paga lo que tenga; nunca queda debiendo.
 @export_range(0, 1000) var cobro_desmayo: int = 50
+## Ánimo "preocupada" que le queda a la abuela Inés el día después del desmayo
+## (de 0 a 3; cada noche baja según su perdón). Lo leen sus diálogos.
+@export_range(0.0, 3.0, 0.1) var animo_ines_desmayo: float = 1.0
 ## Segundos que se ve a Diana desmayada antes de pasar a la mañana siguiente.
 @export_range(0.0, 5.0, 0.1) var segundos_desmayo: float = 1.2

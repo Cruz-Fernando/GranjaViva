@@ -28,6 +28,10 @@ const VIDA := "res://data/vida/vida.tres"
 ## Al desmayarse, Diana despierta aquí, junto a la cama (Llegadas/Cama).
 const MAPA_DESMAYO := "res://scenes/world/casa_abuela.tscn"
 const LLEGADA_DESMAYO := "Cama"
+## Bandera (en Gente.relaciones.banderas) que queda después del primer desmayo; la
+## leen los diálogos. Ese día la abuela amanece con el ánimo "preocupada".
+const BANDERA_DESMAYO := "diana_se_desmayo"
+const ANIMO_DESMAYO := "preocupada"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -468,6 +472,8 @@ func _despertar_del_desmayo() -> void:
 	var cobro := cobro_por_desmayo()
 	if cobro > 0:
 		gastar_dinero(cobro)
+	Gente.relaciones.banderas[BANDERA_DESMAYO] = true
+	Gente.relaciones.aplicar_efectos(&"ines", {"animo": {ANIMO_DESMAYO: vida.datos.animo_ines_desmayo}})
 	var aviso := texto_desmayo(cobro)
 	# Después del fundido del amanecer, para que se alcance a leer.
 	if is_inside_tree():

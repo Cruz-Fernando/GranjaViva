@@ -84,6 +84,8 @@ func _ready() -> void:
 	_ok(Partida.dinero == dinero - 50, "pagó 50 Dz a la Dra. Camila (%d → %d)" % [dinero, Partida.dinero])
 	_ok(Partida.inventario.cantidad(&"azadon") == azadones and Partida.inventario.cantidad(&"semilla_frijol") == semillas, "no perdió nada de la mochila")
 	_ok(Partida.vida.actual == 5 and not jugador.desmayada, "despertó con los 5 corazones y se puede mover")
+	_ok(Gente.relaciones.banderas.get(Partida.BANDERA_DESMAYO, false), "queda la bandera diana_se_desmayo")
+	_ok(Gente.relaciones.relacion(&"ines").animos.get("preocupada", 0.0) > 0.0, "la abuela Inés amaneció preocupada")
 	await get_tree().create_timer(1.2).timeout
 	var hud_mensaje: Label = main.get_node("HUD/Mensaje")
 	_ok(hud_mensaje.text.contains("Camila"), "el HUD explica lo que pasó: %s" % hud_mensaje.text)
