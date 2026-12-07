@@ -26,7 +26,7 @@ func _process(_delta: float) -> void:
 	_cursor.visible = false
 	var jugador := get_tree().get_first_node_in_group("jugador") as Jugador
 	var item := Partida.item_en_mano()
-	if jugador == null or item == null or item.tipo == ItemData.Tipo.PRODUCTO:
+	if jugador == null or item == null or (item.tipo == ItemData.Tipo.PRODUCTO and item.abono <= 0):
 		return
 	var celda := jugador.celda_objetivo()
 	if _mapa.contiene(celda):
@@ -34,18 +34,30 @@ func _process(_delta: float) -> void:
 		_cursor.visible = true
 
 
-## Si hay algo listo en la casilla lo cosecha y devuelve true.
+## Si hay algo listo en la casilla lo cosecha y devuelve true. Cuánto da depende
+## de la fertilidad de la casilla (suelo vivo).
 func intentar_cosechar(celda: Vector2i) -> bool:
 	if not Partida.cultivos.esta_lista(celda):
 		return false
 	var listo := Partida.cultivos.parcela(celda).cultivo
-	if not Partida.inventario.cabe(listo.producto, listo.cantidad_cosecha):
+	var cantidad := Partida.cultivos.cantidad_de_cosecha(celda)
+	if not Partida.inventario.cabe(listo.producto, cantidad):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return true
 	var cultivo := Partida.cultivos.cosechar(celda)
-	Partida.dar(cultivo.producto, cultivo.cantidad_cosecha)
+	Partida.dar(cultivo.producto, cantidad)
 	Efectos.recoger(self, to_global(Vector2(celda * TAMANO_TILE) + Vector2(8, 6)))
-	EventBus.mensaje.emit("+%d %s" % [cultivo.cantidad_cosecha, Partida.item(cultivo.producto).nombre])
+	EventBus.mensaje.emit("+%d %s" % [cantidad, Partida.item(cultivo.producto).nombre])
+	return true
+
+
+## Lo que dice Diana al mirar (E) una casilla arada sin nada sembrado. Devuelve
+## false si no es una casilla así.
+func mirar_tierra(celda: Vector2i) -> bool:
+	var parcela := Partida.cultivos.parcela(celda)
+	if parcela == null or parcela.cultivo != null:
+		return false
+	EventBus.mensaje.emit(SueloData.texto(Partida.cultivos.banda(celda)))
 	return true
 
 
@@ -72,6 +84,14 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 						return false
 					if _mapa.gastar_energia(item) and Partida.gastar_agua(item):
 						return _con_jugo(tierra.regar(celda), celda, &"gotas")
+		ItemData.Tipo.PRODUCTO:
+			# El compost: sube la fertilidad de la casilla arada, sin gastar energía.
+			if item.abono > 0 and parcela:
+				if tierra.abonar(celda, item.abono):
+					Partida.inventario.quitar(item.id)
+					Sonido.tocar(&"echar_compost")
+					return _con_jugo(true, celda, &"terrones")
+				EventBus.mensaje.emit("Esta tierra ya está rica: no le cabe más compost.")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:
 				if tierra.falta_espacio(celda, item.cultivo):

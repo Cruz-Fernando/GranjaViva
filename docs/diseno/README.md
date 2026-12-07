@@ -18,7 +18,7 @@ validar con Diana"**.
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
 | [Plátano](cultivos/platano.md) | 1 | **en código** (arte temporal; falta que la abuela regale los colinos) | artista, guionistas |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código** (falta el dibujo de la tierra rica y cansada) | artista |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código** (falta la barra de agua en la ranura y el arte) | artista, funcionalidades |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | **en código** (en la finca, con sprite temporal) | artista |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |

@@ -11,6 +11,7 @@ dias_a_cosecha = 14
 rebrota_cada = 0
 producto = &"maiz"
 cantidad_cosecha = 2
+efecto_suelo = -15
 etapas = ExtResource("2_etapas")
 fila_en_hoja = 1
 numero_de_etapas = 5

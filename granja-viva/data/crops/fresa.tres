@@ -11,6 +11,7 @@ dias_a_cosecha = 8
 rebrota_cada = 4
 producto = &"fresa"
 cantidad_cosecha = 2
+efecto_suelo = -3
 etapas = ExtResource("2_etapas")
 fila_en_hoja = 4
 numero_de_etapas = 5

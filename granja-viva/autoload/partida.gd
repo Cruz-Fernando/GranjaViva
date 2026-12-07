@@ -14,6 +14,10 @@ signal envio_vendido(total: int, vendido: Dictionary)
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 const CARPETA_CULTIVOS := "res://data/crops/"
+const SUELO := "res://data/suelo/suelo.tres"
+## Bandera (en Gente.relaciones.banderas) que se pone la primera vez que una casilla
+## queda cansada: la leen los diálogos de la abuela para enseñar la rotación.
+const BANDERA_TIERRA_CANSADA := "tierra_cansada"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -57,6 +61,8 @@ func _ready() -> void:
 		var ficha: CultivoData = load(CARPETA_CULTIVOS + archivo)
 		_cultivos[ficha.id] = ficha
 	inventario.pila_de = _pila_de
+	cultivos.suelo = load(SUELO)
+	cultivos.tierra_cansada.connect(_al_cansarse_la_tierra)
 	for id in HERRAMIENTAS_INICIALES:
 		inventario.agregar(id)
 	for id in REGALO_DE_LA_ABUELA:
@@ -307,6 +313,10 @@ func _al_llegar_animal(especie: StringName, datos: Dictionary) -> void:
 	var animal := animales.recibir(especie, datos)
 	if animal:
 		EventBus.mensaje.emit("%s llegó al %s." % [animal.nombre, "gallinero" if especie == &"gallina" else "corral"])
+
+
+func _al_cansarse_la_tierra(_celda: Vector2i) -> void:
+	Gente.relaciones.banderas[BANDERA_TIERRA_CANSADA] = true
 
 
 ## Las herramientas van de a una por espacio; lo demás se apila.

@@ -27,6 +27,9 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 @export var capacidad_agua: int = 0
 ## Solo semillas: qué cultivo nace.
 @export var cultivo: CultivoData
+## Solo abonos (el compost): cuánto sube la fertilidad de una casilla arada al
+## echarle uno. 0: no es abono.
+@export var abono: int = 0
 ## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).
 @export var colocacion: Colocacion = Colocacion.NINGUNA
 @export var escena: PackedScene

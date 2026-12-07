@@ -22,6 +22,9 @@ extends Resource
 ## Casillas alrededor donde no puede haber otra mata del mismo cultivo (1: las 8
 ## vecinas). 0: se siembra pegado. Otros cultivos sí pueden ir al lado.
 @export var separacion: int = 0
+## Cuánto cambia la fertilidad de la casilla en cada cosecha (suelo vivo): el maíz
+## y la papa la gastan, el fríjol (leguminosa) la devuelve. Para validar con Diana.
+@export_range(-50, 50) var efecto_suelo: int = 0
 ## Golpes de hacha para tumbar la mata (0: el hacha no le hace nada).
 @export var golpes_hacha: int = 0
 ## Lo que devuelve la mata tumbada (id de un ItemData; el colino del plátano).

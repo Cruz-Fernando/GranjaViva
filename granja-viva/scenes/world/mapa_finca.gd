@@ -100,6 +100,8 @@ func _al_pedir_accion(celda: Vector2i, accion: StringName) -> void:
 			_quitar_tile(celda, {&"fibra": 1})
 			Efectos.en_celda(self, celda, &"hojas")
 			Efectos.agachar(self)
+		else:
+			campo.mirar_tierra(celda)
 		return
 	var item := Partida.item_en_mano()
 	if item == null:
