@@ -81,8 +81,9 @@ En orden. Cada bloque cierra algo que se puede jugar.
 3. **Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
    acción `libreta` en la tecla L, pausa del reloj.
 4. **Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.
-5. **Pesca**, si el usuario lo aprueba: energía por lance y límite de peces por pozo
-   (ver [economía](economia.md#problemas-que-encontré-para-decidir)).
+5. ~~**Pesca**: energía por lance y límite de peces por pozo (ver
+   [economía](economia.md#problemas-que-encontré-para-decidir)).~~ Hecho por gameplay
+   el 06/12/2026.
 
 ### Guionistas
 

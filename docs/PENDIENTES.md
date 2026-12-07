@@ -24,7 +24,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [ ] ¿Juego en español con traducción al inglés más adelante?
 - [ ] ¿Un personaje del pueblo inspirado en Diana?
 - [x] El cajón de envío frente a la tienda de Aurelio. **Decidido (05/12/2026): el cajón paga el 80 % de `precio_venta` (lo recoge la chiva de Yeison) y Aurelio entre el 90 y el 110 % según el cariño.**
-- [x] ¿Se equilibra la pesca? **Decidido (05/12/2026): gasta energía al lanzar, cada pozo da pocas truchas por día y la trucha baja de precio** (ver `docs/diseno/economia.md`).
+- [x] ¿Se equilibra la pesca? **Decidido (05/12/2026): gasta energía al lanzar, cada pozo da pocas truchas por día y la trucha baja de precio** (ver `docs/diseno/economia.md`). Hecho el 06/12/2026: 2 de energía por lance, 2 peces por pozo al día, trucha 40 y capitán 55.
 - [x] Precios nuevos. **Decidido (05/12/2026): se aplican todos los de `docs/diseno/economia.md`: gallina 180, concentrado 20, semilla de papa 25 y plántula de fresa 35 siempre en la tienda, receta para desgranar maíz y el encargo de Rosalba a 150 Dz la docena.**
 - [x] ¿Quién enseña la cuajada? **Decidido (05/12/2026): Ruperta, en su quesera; entra al MVP con su escena.**
 - [x] ¿La regadera se llena en el bebedero? **Decidido (05/12/2026): no; se llena en la quebrada o la pila, y ella llena el bebedero.**

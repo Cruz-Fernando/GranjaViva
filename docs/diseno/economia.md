@@ -11,7 +11,8 @@ cambia el juego: son cuentas y propuestas para que decida el usuario.
 (`data/economia/economia.tres`) y Aurelio entre el 90 y el 110 %; gallina 180,
 concentrado 20, papa de semilla 25 y plántula de fresa 35 en la tienda; receta
 `desgranar_maiz` (1 mazorca → 3 de `maiz_desgranado`); encargo de Rosalba a 150 Dz
-la docena (`docs/historia.md`). Las tablas de abajo muestran los precios de antes.
+la docena (`docs/historia.md`). Pesca: 2 de energía por lance, 2 peces por pozo al
+día, trucha 40 y capitán 55. Las tablas de abajo muestran los precios de antes.
 
 ## 1. Precios actuales
 

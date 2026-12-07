@@ -185,6 +185,19 @@ Lo que falte sale de la raza: sin `"raza"`, la primera de la especie; sin `"nomb
 
 En la finca, el nodo `Granja/Gallinas` dibuja las gallinas y los huevos; `Granja/Comedero` y `Granja/Bebedero` están al lado del gallinero. El corral es una escena aparte, `scenes/animals/corral_animales.tscn` (la vaca, el pesebre y el bebedero; la vaca solo aparece si está en el corral). Su origen es la esquina de arriba a la izquierda del corral por fuera de la cerca y ocupa 240 × 176 px (15 × 11 casillas). Los nodos `Comedero` y `Bebedero` tienen `instalacion` (`&"gallinero"` o `&"corral"`) para saber de quién son; el pesebre (`scenes/world/objetos/pesebre.tscn`) es el comedero del corral.
 
+### Pesca
+
+En el río hay 3 pozos (`scenes/world/objetos/punto_pesca.tscn`, en `rio.tscn` → `Pesca`). Cada lance gasta **2 de energía** (`EconomiaData.energia_por_lance`) y cada pozo da **2 peces al día** (`EconomiaData.peces_por_pozo`), que vuelven en la noche. La trucha vale 40 y el capitán 55. Los dos números están en `data/economia/economia.tres`, para validar con Diana.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.pozos` (clase `PozosSim`) | peces sacados hoy de cada pozo; la clave es "ruta del mapa:ruta del nodo", como en los recolectables |
+| `pozos.quedan(clave, limite) -> int`, `pozos.sacar(clave)` | cuántos da todavía y anotar uno |
+| `pozos.nuevo_dia()` | lo llama Partida al terminar el día |
+| `Partida.economia: EconomiaData` | `pago_cajon`, `energia_por_lance`, `peces_por_pozo` |
+
+Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos llenos.
+
 ### Energía y finca
 
 - `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
@@ -252,7 +265,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los peces sacados hoy de cada pozo, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efecto da_animal y bandera corral_arreglado
 
@@ -276,4 +289,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia` y `prueba_radio`).
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca` y `prueba_radio`).

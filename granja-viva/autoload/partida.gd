@@ -31,6 +31,8 @@ var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 var cajon := CajonEnvio.new()
 var animales := AnimalesSim.new()
+## Peces sacados hoy de cada pozo del río (el límite por pozo).
+var pozos := PozosSim.new()
 var economia: EconomiaData = load(ECONOMIA)
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
@@ -250,6 +252,7 @@ func guardar() -> Dictionary:
 		"finca": finca.guardar(),
 		"cajon": cajon.guardar(),
 		"animales": animales.guardar(),
+		"pozos": pozos.guardar(),
 	}
 
 
@@ -263,6 +266,7 @@ func cargar(datos: Dictionary) -> void:
 	finca.cargar(datos.get("finca", {}))
 	cajon.cargar(datos.get("cajon", {}))
 	animales.cargar(datos.get("animales", {}))
+	pozos.cargar(datos.get("pozos", {}))
 	_venta_de_anoche = 0
 	elegir_ranura(int(datos.get("ranura", 0)))
 
@@ -316,6 +320,7 @@ func _al_terminar_dia(_fecha: Fecha) -> void:
 	# si llueve, la lluvia de la madrugada riega y los cultivos amanecen mojados.
 	cultivos.nuevo_dia(Clima.llueve_manana())
 	animales.nuevo_dia()
+	pozos.nuevo_dia()
 	_venta_de_anoche = vender_cajon()["total"]
 
 

@@ -13,6 +13,6 @@ id = &"capitan"
 nombre = "Capitán"
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
-precio_venta = 80
+precio_venta = 55
 herramienta = 0
 energia_por_uso = 0
