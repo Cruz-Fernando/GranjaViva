@@ -147,3 +147,15 @@ los colores de la ficha (`PASTO` desde 0,8, `AMARILLO` de 0,5 a 0,8, `ROJO` deba
 
 `lluvia.tscn` ya usa las tres texturas y `lluvia.gd` prende y apaga las tres capas
 juntas; no hay que hacer nada más.
+
+## Música (ya conectada)
+
+| Archivo | Largo | Para |
+| --- | --- | --- |
+| `res://assets/audio/musica/finca_dia.wav` | 32,7 s, en bucle | El día al aire libre. Aire de pasillo lento en 3/4 y mi menor, a 88 por minuto: bajo de guitarra, tiple rasgueando y una flauta con la melodía. Compuesta aquí y sintetizada por `herramientas/musica.py` |
+
+El bucle está en el `.import` (`edit/loop_mode=2`) y el final empata con el principio.
+`Sonido` la pone sola al cargar un mapa al aire libre (con un fundido de 1,5 s, a
+-14 dB) y la apaga despacio bajo techo. Para otras piezas: `Sonido.poner_musica(&"nombre")`
+y `Sonido.quitar_musica()`. Sin ventana (las pruebas) no suena. Queda por decidir si
+se calla de noche o si la noche lleva otra pieza.

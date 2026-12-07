@@ -216,5 +216,15 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `chapoteo` | Al fabricar la cuajada | por conectar |
 | `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página; abrir una nota nueva | por conectar |
 | `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
-- Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
-  andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.
+- Nada de música ni sonidos descargados.
+
+### Música
+
+- Se sintetiza con `herramientas/musica.py` (solo librería estándar, determinista) en
+  `granja-viva/assets/audio/musica/`. Instrumentos andinos y de cuerda: el tiple y la
+  guitarra son cuerdas pulsadas (Karplus-Strong) y la flauta un seno con vibrato y
+  soplo. Ritmos de aquí (pasillo, bambuco), melodías propias: no se copian canciones.
+- Va en bucle: la cola que sobra se suma al principio y el `.import` lleva
+  `edit/loop_mode=2`. Pico en -7 dBFS y en el juego a -14 dB, por debajo de los efectos.
+- `finca_dia`: pasillo lento en mi menor, 16 compases de 3/4 a 88 por minuto (32,7 s).
+  Suena al aire libre; `Sonido` la funde al entrar y salir de los techos.

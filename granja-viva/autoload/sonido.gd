@@ -10,6 +10,11 @@ extends Node
 ## y al salir avisaría que quedaron recursos en uso.
 ## Además escucha unas señales globales: la plata que entra o sale (monedas),
 ## el cambio de mapa (puerta) y el fin del día (dormir).
+##
+## Música: Sonido.poner_musica(&"finca_dia") / Sonido.quitar_musica(). Sola,
+## suena la del día al aire libre y se apaga despacio bajo techo (escucha
+## EventBus.mapa_cargado). Las piezas salen de herramientas/musica.py y van en
+## bucle (el bucle está en su .import).
 
 const CARPETA := "res://assets/audio/"
 ## Cuántos sonidos pueden sonar a la vez.
@@ -32,6 +37,13 @@ const SEPARACION_MINIMA := 0.04
 const DISTANCIA_MAXIMA := 260.0
 ## Al arrancar se carga la partida y cambia la plata: eso no suena.
 const SILENCIO_AL_ARRANCAR_MS := 800
+const CARPETA_MUSICA := "res://assets/audio/musica/"
+## La música va por debajo de los efectos.
+const VOLUMEN_MUSICA := -14.0
+const MUSICA_APAGADA := -40.0
+## Segundos que tarda la música en entrar o en irse.
+const FUNDIDO := 1.5
+const MUSICA_DEL_DIA := &"finca_dia"
 
 var _sonidos := {}  # StringName -> AudioStream (o null si no se pudo cargar)
 var _voces: Array[AudioStreamPlayer] = []
@@ -42,6 +54,9 @@ var _ultima_vez := {}  # StringName -> segundos
 var _azar := RandomNumberGenerator.new()
 var _dinero := 0
 var _mudo := false
+var _musica: AudioStreamPlayer
+var _musica_actual := &""
+var _fundido: Tween
 
 
 func _ready() -> void:
@@ -58,6 +73,10 @@ func _ready() -> void:
 		voz.max_distance = DISTANCIA_MAXIMA
 		add_child(voz)
 		_voces_mundo.append(voz)
+	_musica = AudioStreamPlayer.new()
+	_musica.volume_db = MUSICA_APAGADA
+	add_child(_musica)
+	EventBus.mapa_cargado.connect(_al_cargar_mapa)
 	_dinero = Partida.dinero
 	Partida.dinero_cambiado.connect(_al_cambiar_dinero)
 	EventBus.cambio_de_mapa_pedido.connect(func(_ruta: String, _llegada: String) -> void: tocar(&"puerta"))
@@ -73,6 +92,8 @@ func _exit_tree() -> void:
 	for voz in _voces_mundo:
 		voz.stop()
 		voz.stream = null
+	_musica.stop()
+	_musica.stream = null
 	_sonidos.clear()
 
 
@@ -124,3 +145,42 @@ func _al_cambiar_dinero(dinero: int) -> void:
 	_dinero = dinero
 	if cambio and Time.get_ticks_msec() > SILENCIO_AL_ARRANCAR_MS:
 		tocar(&"monedas")
+
+
+## Pone una pieza de música en bucle (el nombre del .wav de assets/audio/musica/),
+## entrando despacio. Si ya está sonando, la deja seguir.
+func poner_musica(nombre: StringName) -> void:
+	if _mudo or (nombre == _musica_actual and _musica.playing):
+		return
+	var ruta := CARPETA_MUSICA + String(nombre) + ".wav"
+	if not ResourceLoader.exists(ruta):
+		return
+	_musica_actual = nombre
+	_musica.stream = load(ruta)
+	_musica.volume_db = MUSICA_APAGADA
+	_musica.play()
+	_fundir_a(VOLUMEN_MUSICA, false)
+
+
+## Apaga la música despacio.
+func quitar_musica() -> void:
+	if not _musica.playing:
+		return
+	_musica_actual = &""
+	_fundir_a(MUSICA_APAGADA, true)
+
+
+func _fundir_a(volumen: float, parar: bool) -> void:
+	if _fundido:
+		_fundido.kill()
+	_fundido = create_tween()
+	_fundido.tween_property(_musica, "volume_db", volumen, FUNDIDO)
+	if parar:
+		_fundido.tween_callback(_musica.stop)
+
+
+func _al_cargar_mapa(ruta: String) -> void:
+	if Lluvia.es_al_aire_libre(ruta):
+		poner_musica(MUSICA_DEL_DIA)
+	else:
+		quitar_musica()

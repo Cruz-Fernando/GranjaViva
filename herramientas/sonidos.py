@@ -147,8 +147,11 @@ def suavizar_bordes(senal, segundos=0.004):
     return salida
 
 
-def guardar(nombre, senal, pico=PICO_MAXIMO):
-    senal = suavizar_bordes(normalizar(senal, pico))
+def guardar(nombre, senal, pico=PICO_MAXIMO, suavizar=True):
+    """[suavizar] en False para lo que va en bucle (la música): sus bordes empatan."""
+    senal = normalizar(senal, pico)
+    if suavizar:
+        senal = suavizar_bordes(senal)
     SALIDA.mkdir(parents=True, exist_ok=True)
     with wave.open(str(SALIDA / f"{nombre}.wav"), "wb") as archivo:
         archivo.setnchannels(1)
