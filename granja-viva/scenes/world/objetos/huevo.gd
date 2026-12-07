@@ -39,11 +39,19 @@ func recoger() -> bool:
 		return false
 	recogido = true
 	Cercania.salir(self)
-	if not Partida.animales.gallinero.recoger_huevo():
+	var gallinero := Partida.animales.gallinero
+	# Con el nidal los huevos están juntos: se recogen todos los que quepan.
+	var cuantos := 1
+	if gallinero.tiene(&"nidal"):
+		cuantos = gallinero.huevos
+		while cuantos > 1 and not Partida.inventario.cabe(&"huevo", cuantos):
+			cuantos -= 1
+	var recogidos := gallinero.recoger_huevos(cuantos)
+	if recogidos == 0:
 		queue_free()
 		return false
-	Partida.dar(&"huevo")
-	EventBus.mensaje.emit("+1 %s" % Partida.item(&"huevo").nombre)
+	Partida.dar(&"huevo", recogidos)
+	EventBus.mensaje.emit("+%d %s" % [recogidos, Partida.item(&"huevo").nombre])
 	Efectos.recoger(self, global_position + Vector2(0, -6))
 	queue_free()
 	return true

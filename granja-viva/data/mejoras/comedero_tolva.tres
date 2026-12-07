@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MejoraData" format=3]
+
+[ext_resource type="Script" path="res://data/mejora_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"comedero_tolva"
+nombre = "Comedero de tolva"
+instalacion = &"gallinero"
+se_pone_en = &"comedero"
+notas = "Ficha: docs/diseno/mejoras/comedero_tolva.md. Para validar con Diana:
+- el comedero del gallinero pasa de 5 a 20 unidades (unos 20 días con 8 gallinas).
+- Lucero no tiene tolva: el pasto se da fresco."
+capacidad_comedero_extra = 15.0

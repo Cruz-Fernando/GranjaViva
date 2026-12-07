@@ -94,6 +94,9 @@ func _actualizar() -> void:
 	for hijo in _recetas.get_children():
 		hijo.queue_free()
 	for receta in Partida.recetas:
+		# Las recetas que se aprenden (la cuajada, el nidal) salen con su bandera.
+		if not receta.disponible(Gente.relaciones.banderas):
+			continue
 		var boton := Button.new()
 		var ingredientes: PackedStringArray = []
 		for id in receta.ingredientes:

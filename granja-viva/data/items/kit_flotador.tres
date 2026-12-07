@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/bebedero.png" id="2_icono"]
+[ext_resource type="Resource" path="res://data/mejoras/kit_flotador.tres" id="3_mejora"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icono"]
+atlas = ExtResource("2_icono")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_script")
+id = &"kit_flotador"
+nombre = "Kit de flotador"
+tipo = 2
+icono = SubResource("AtlasTexture_icono")
+precio_compra = 400
+mejora = ExtResource("3_mejora")

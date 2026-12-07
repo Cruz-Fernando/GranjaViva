@@ -69,7 +69,8 @@ func _actualizar() -> void:
 		hijo.queue_free()
 
 	for item: ItemData in _ordenados(Partida.items()):
-		if item.precio_compra <= 0:
+		# Lo que pide una bandera (el cuajo, la tolva) solo se vende cuando está puesta.
+		if item.precio_compra <= 0 or not item.disponible(Gente.relaciones.banderas):
 			continue
 		var precio := TiendaSim.precio_compra(item.precio_compra, f)
 		if item.tipo == ItemData.Tipo.ANIMAL:

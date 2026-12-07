@@ -142,5 +142,41 @@ func _ready() -> void:
 	dinero = Partida.dinero
 	_ok(not Partida.comprar(&"gallina", 1, precio) and Partida.dinero == dinero, "lleno: no compra ni cobra")
 
+	# --- Mejoras: la tolva en el comedero, el flotador en el bebedero y el nidal
+	Partida.inventario.agregar(&"comedero_tolva", 1)
+	_con(&"comedero_tolva")
+	await _pararse(Vector2i(34, 10), Vector2.LEFT)
+	await _esperar(2)
+	_ok(comedero.get_node("Aviso").text.contains("poner comedero de tolva"), "con la tolva en la mano: " + comedero.get_node("Aviso").text)
+	await _pulsar("interactuar")
+	_ok(sim.tiene(&"comedero_tolva") and Partida.inventario.cantidad(&"comedero_tolva") == 0, "la tolva quedó puesta y se gastó")
+	_ok(is_equal_approx(sim.capacidad_comedero(), 20.0), "ahora caben 20 en el comedero")
+
+	Partida.inventario.agregar(&"kit_flotador", 1)
+	_con(&"kit_flotador")
+	await _pararse(Vector2i(34, 11), Vector2.LEFT)
+	await _pulsar("interactuar")
+	_ok(sim.tiene(&"kit_flotador"), "el flotador quedó puesto en el bebedero")
+
+	Partida.inventario.agregar(&"nidal", 1)
+	_con(&"nidal")
+	await _pararse(Vector2i(34, 10), Vector2.LEFT)
+	await _pulsar("interactuar")
+	_ok(sim.tiene(&"nidal"), "el nidal quedó puesto en el gallinero")
+
+	# Con el nidal, E en un huevo los recoge todos.
+	var huevos_antes := Partida.inventario.cantidad(&"huevo")
+	sim.huevos = 3
+	sim.cambio.emit()
+	await _esperar(1)
+	var primero: Huevo = nodo_gallinas.huevos()[0]
+	j.global_position = primero.global_position + Vector2(0, 12)
+	j.mirando = Vector2.UP
+	await _esperar(3)
+	await _pulsar("interactuar")
+	await _esperar(2)
+	_ok(Partida.inventario.cantidad(&"huevo") == huevos_antes + 3, "con el nidal se recogen los 3 de una vez")
+	_ok(sim.huevos == 0 and nodo_gallinas.huevos().is_empty(), "no queda ninguno en el nidal")
+
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

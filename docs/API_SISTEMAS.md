@@ -155,6 +155,20 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | `echar_alimento(item, cuantos) -> int`, `alimento`, `energia`, `proteina`, `fibra`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
 | `llenar_bebedero() -> bool`, `agua`, `bebedero_lleno()` | el bebedero (se llena con la regadera) |
 | `instalacion: InstalacionData` | capacidades (`data/instalaciones/gallinero.tres`, `corral.tres`) y `alimento_sugerido` para el aviso |
+| `mejoras: Array[StringName]`, `tiene(id)`, `acepta_mejora(ficha)`, `poner_mejora(ficha) -> bool` | las mejoras puestas (una de cada una; no se quitan en la Fase 1) |
+| `capacidad_comedero()`, `bebedero_automatico()`, `noches_huevos()`, `bienestar_extra()` | los efectos sumados de las mejoras. Usa `capacidad_comedero()` en vez de `instalacion.capacidad_comedero` |
+
+**Mejoras de animales** (`MejoraData`, `data/mejora_data.gd`; un `.tres` por mejora en `data/mejoras/`, con el nombre del id; `MejoraData.por_id(id)`). Cada una viene en un objeto con `ItemData.mejora` que va a la mochila y se pone con E en el comedero o el bebedero (`MejoraData.se_pone_en`: `&"comedero"`, `&"bebedero"` o vacío para cualquiera de los dos); se gasta al ponerla. Lo hace `Comedero.poner_mejora_en_mano(lugar, donde)`, que usa también el bebedero. Todo para validar con Diana:
+
+| Mejora (id) | Dónde | Cómo se consigue | Efecto |
+| --- | --- | --- | --- |
+| Nidal (`nidal`) | gallinero | receta: 3 leña + 4 fibra, desde `primera_gallina` | los huevos aguantan 2 noches; +0,02 de bienestar cada noche bien cuidada; E en un huevo recoge todos los que quepan |
+| Comedero de tolva (`comedero_tolva`) | gallinero, en el comedero | Aurelio, 300 Dz, desde `primera_gallina` | el comedero pasa de 5 a 20 |
+| Kit de flotador (`kit_flotador`) | gallinero o corral, en el bebedero | Aurelio, 400 Dz | cada noche el bebedero se llena antes de que beban |
+
+Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
+
+**Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`).
 
 | `animales.gallinero` | Para qué |
 | --- | --- |

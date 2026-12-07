@@ -39,8 +39,9 @@ var dias_prenez: int = -1
 ## Pasa un día de su vida. [param fraccion_comida] y [param fraccion_agua] (de 0 a 1)
 ## dicen qué parte de lo que necesitaba encontró en el comedero y el bebedero;
 ## [param factor_racion] qué tan buena era esa comida para su raza
-## (ver RazaData.factor_racion).
-func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, factor_racion: float) -> void:
+## (ver RazaData.factor_racion). [param bienestar_extra] es lo que suman las mejoras
+## de su instalación (el nidal) cada noche que esté bien cuidado y sano.
+func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, factor_racion: float, bienestar_extra := 0.0) -> void:
 	edad_dias += 1
 	comio_hoy = fraccion_comida > 0.0
 	bebio_hoy = fraccion_agua > 0.0
@@ -65,7 +66,7 @@ func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, fa
 	if enfermo:
 		bienestar -= ficha.bienestar_baja_enfermo
 	elif cuidado:
-		bienestar += ficha.bienestar_sube_con_cuidado
+		bienestar += ficha.bienestar_sube_con_cuidado + bienestar_extra
 	salud = clampf(salud, 0.0, 1.0)
 	bienestar = clampf(bienestar, 0.0, 1.0)
 

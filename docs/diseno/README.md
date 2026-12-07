@@ -22,9 +22,9 @@ validar con Diana"**.
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida | gameplay, artista |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | definida | artista, mapas |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
-| [Nidal](mejoras/nidal.md) | 1 | definida | gameplay, artista |
-| [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
-| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida | gameplay, artista |
+| [Nidal](mejoras/nidal.md) | 1 | en código (falta el sprite y el ícono) | artista |
+| [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | en código (falta el sprite y el ícono) | artista |
+| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | en código (faltan sprites, ícono y la manguera) | artista, mapas |
 | [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida | gameplay, guionistas |
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | definida | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
@@ -67,8 +67,9 @@ En orden. Cada bloque cierra algo que se puede jugar.
    cada cultivo, la cosecha según la banda y usar el compost.
 4. **Compostera y boñiga:** `CompostaSim`, la escena de 2 casillas, las boñigas del
    corral y los `.tres` de compost, boñiga y la receta.
-5. **Mejoras de animales:** `MejoraData`, `InstalacionSim.mejoras`, y los efectos de
-   nidal, flotador y tolva.
+5. ~~**Mejoras de animales:** `MejoraData`, `InstalacionSim.mejoras`, y los efectos de
+   nidal, flotador y tolva.~~ Hecho el 06/12/2026 (íconos temporales: huevo, comedero
+   y bebedero).
 6. **Cuajada:** `RecetaData.requiere_bandera` e `ItemData.requiere_bandera`, las tres
    recetas y el cuajo en la tienda.
 
