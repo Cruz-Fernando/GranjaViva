@@ -23,6 +23,11 @@ const BANDERA_COMPOSTERA_HECHA := "compostera_hecha"
 const BANDERA_TIERRA_CANSADA := "tierra_cansada"
 ## Lo que paga el cajón y los límites de la pesca (ver EconomiaData).
 const ECONOMIA := "res://data/economia/economia.tres"
+## Los corazones de Diana y el desmayo (ver VidaData).
+const VIDA := "res://data/vida/vida.tres"
+## Al desmayarse, Diana despierta aquí, junto a la cama (Llegadas/Cama).
+const MAPA_DESMAYO := "res://scenes/world/casa_abuela.tscn"
+const LLEGADA_DESMAYO := "Cama"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -47,6 +52,12 @@ var composteras := ComposterasSim.new()
 ## Peces sacados hoy de cada pozo del río (el límite por pozo).
 var pozos := PozosSim.new()
 var economia: EconomiaData = load(ECONOMIA)
+## Los corazones de Diana: los golpes de los enemigos los bajan y se curan solos.
+var vida := VidaSim.new(load(VIDA))
+## Si es false no aparecen enemigos ni pasan sus eventos (enjambres, ratas, zorro).
+## main.gd lo prende solo en la partida de verdad: las pruebas que juegan solas
+## instancian main dentro de otra escena y no se topan con nada.
+var enemigos_activos := false
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -61,6 +72,8 @@ var _cultivos := {}
 var _venta_de_anoche := 0
 ## Partos de anoche para avisar al amanecer: [cria, madre] (AnimalSim).
 var _partos_de_anoche: Array = []
+## Diana se desmayó: al amanecer despierta con media energía y paga a la Dra. Camila.
+var _desmayo_pendiente := false
 
 
 func _ready() -> void:
@@ -85,6 +98,30 @@ func _ready() -> void:
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
 	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
+	vida.cambio.connect(func(actual: int, maximo: int) -> void: EventBus.vida_cambio.emit(actual, maximo))
+	vida.desmayada.connect(_al_desmayarse)
+
+
+## Los corazones se curan con el tiempo (no corre con el juego en pausa).
+func _process(delta: float) -> void:
+	vida.avanzar(delta)
+
+
+## Un enemigo golpea a Diana desde [param origen]: le quita [param danio] corazones.
+## Devuelve false si no le hizo nada (acaba de recibir otro golpe o está desmayada).
+## [param fuente] es quién fue (&"abeja", &"rata"...), para los sonidos y avisos.
+func golpear_a_diana(origen: Vector2, danio := 1, fuente: StringName = &"") -> bool:
+	if not vida.recibir_golpe(danio):
+		return false
+	if not vida.desmayo:
+		EventBus.diana_golpeada.emit(origen, fuente)
+	return true
+
+
+## Lo que cobra la Dra. Camila por atender un desmayo: lo de VidaData o lo que
+## Diana tenga, sin quedar debiendo.
+func cobro_por_desmayo() -> int:
+	return clampi(vida.datos.cobro_desmayo, 0, maxi(dinero, 0))
 
 
 func item(id: StringName) -> ItemData:
@@ -316,6 +353,8 @@ func cargar(datos: Dictionary) -> void:
 	pozos.cargar(datos.get("pozos", {}))
 	_venta_de_anoche = 0
 	_partos_de_anoche.clear()
+	_desmayo_pendiente = false
+	vida.llenar()
 	elegir_ranura(int(datos.get("ranura", 0)))
 
 
@@ -385,6 +424,7 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 
 func _al_empezar_dia(_fecha: Fecha) -> void:
 	energia.recuperar_al_dormir(TimeManager.trasnocho)
+	vida.llenar()
 	if _venta_de_anoche > 0:
 		EventBus.mensaje.emit("La chiva de Yeison pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
 		_venta_de_anoche = 0
@@ -394,3 +434,33 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
 		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
 	_partos_de_anoche.clear()
+	if _desmayo_pendiente:
+		_despertar_del_desmayo()
+
+
+## Diana se quedó sin corazones: se ve un momento en el suelo y pasa a la mañana
+## siguiente en la cama de la abuela (como dormir). Los enemigos oyen la señal y se van.
+func _al_desmayarse() -> void:
+	_desmayo_pendiente = true
+	Sonido.tocar(&"desmayo")
+	EventBus.diana_desmayada.emit()
+	if not is_inside_tree():
+		return
+	await get_tree().create_timer(vida.datos.segundos_desmayo, false).timeout
+	if not _desmayo_pendiente:
+		return  # ya amaneció por otro lado (se cargó la partida, durmió a las 2 a. m.)
+	EventBus.cambio_de_mapa_pedido.emit(MAPA_DESMAYO, LLEGADA_DESMAYO)
+	TimeManager.dormir()
+
+
+## La mañana después del desmayo: media energía, el cobro de la Dra. Camila y el aviso.
+## No pierde nada de la mochila.
+func _despertar_del_desmayo() -> void:
+	_desmayo_pendiente = false
+	energia.actual = roundi(energia.maximo * vida.datos.fraccion_energia_desmayo)
+	energia.cambio.emit(energia.actual, energia.maximo)
+	var cobro := cobro_por_desmayo()
+	if cobro > 0:
+		gastar_dinero(cobro)
+	var pago := "le pagó %s" % formatear_dinero(cobro) if cobro > 0 else "no tenía con qué pagarle"
+	EventBus.mensaje.emit("Diana se desmayó. La Dra. Camila la atendió y la trajeron a la cama de la abuela: %s. Despertó con media energía." % pago)
