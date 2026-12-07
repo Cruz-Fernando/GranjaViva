@@ -32,6 +32,7 @@
     { "id": "ruperta_charla_gallinas_cascara", "tipo": "charla", "texto": "La cáscara de huevo no la bote: tuéstela, muélala y désela a las gallinas. Así ponen huevo de cáscara dura.", "cond": { "bandera": "gallinas_llegaron" } },
     { "id": "ruperta_charla_mision_queso", "tipo": "charla", "texto": "¿Y mi leche de tres días? No me venga con dos. Tres, niña. Tres seguidos.", "cond": { "bandera": "mision_queso_ruperta_abierta" } },
     { "id": "ruperta_charla_arequipe", "tipo": "charla", "texto": "¿Ya practicó el arequipe? Revuelva sin parar, que si se pega en la paila, todo sabe a quemado.", "cond": { "bandera": "receta_arequipe_ruperta" } },
+    { "id": "ruperta_charla_cuajada", "tipo": "charla", "texto": "¿Le quedó aguada la cuajada? O calentó mucho la leche o la cortó antes de tiempo. Paciencia, niña, paciencia.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "ruperta_charla_secreto", "tipo": "charla", "texto": "Lo que le conté de Ramón queda entre usted, yo y la Virgen. Y la Virgen no habla, niña.", "cond": { "bandera": "ruperta_secreto_contado" } },
     { "id": "ruperta_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Ay, niña, no me endulce tanto que me sube el azúcar. …Gracias." },
     { "id": "ruperta_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ve, al menos usted salió educada. Eso no lo sacó de esa, lo sacó de Ramón." },
@@ -101,6 +102,32 @@
       "id": "ruperta_lucero_universidad",
       "pasos": [
         { "habla": "ruperta", "texto": "¿Ah, sí? Pues la universidad lo aprendió de nosotras. Dígales a sus profesores que Ruperta les manda saludes." }
+      ]
+    },
+    {
+      "id": "ruperta_cuajada",
+      "cond": { "corazones_min": 3, "bandera": "ruperta_lucero_vista", "sin_bandera": "receta_cuajada" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "A ver esa leche, niña. …Limpia y con cuerpo. Venga a la quesera, que hoy le enseño la cuajada." },
+        { "habla": "ruperta", "texto": "Es lo primero que una aprende con la leche. A mí me enseñó mi mamá a los siete años, trepada en un banquito." },
+        { "habla": "ruperta", "texto": "La leche se calienta apenas tibia, como sale de la vaca. Meta el dedo: si le quema, se pasó y el cuajo no agarra." },
+        { "habla": "ruperta", "texto": "El cuajo, lo que diga el sobre, disuelto en un poquito de agua. Se revuelve y se deja quieta. Quieta, niña." },
+        { "habla": "ruperta", "texto": "A la media hora, si el cuchillo la corta limpio como una gelatina, se corta en cuadritos y se mueve despacio." },
+        { "habla": "ruperta", "texto": "Se escurre el suero, se junta con las manos y se le echa sal. Envuelta en hoja de plátano se mantiene fresca.", "efectos": { "carino": 4, "bandera": "receta_cuajada" } },
+        { "habla": "ruperta", "texto": "Con tres litros de leche buena sale una libra. Con leche flaca se gastan cuatro. Por eso: vaca bien comida." },
+        { "habla": "ruperta", "texto": "Y el suero no me lo bote a la quebrada, que la ensucia. Désela a alguien que tenga marranos y se lo agradece." },
+        { "habla": "ruperta", "texto": "Ya le mandé razón a Aurelio para que tenga cuajo del bueno. Cómpreselo a él, no a cualquiera." },
+        { "opciones": [
+          { "texto": "Gracias, doña Ruperta. Me quedó clarito.", "efectos": { "confianza": 3 } },
+          { "texto": "Mi abuela ya me había contado algo de eso.", "efectos": { "animo": { "celos": 1 } }, "sigue": "ruperta_cuajada_ines" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_cuajada_ines",
+      "pasos": [
+        { "habla": "ruperta", "texto": "¿Esa? ¿Esa le enseñó cuajada? Si la corta con afán y le queda como caucho. Olvídese de lo que le dijo." },
+        { "habla": "ruperta", "texto": "Ahora sí aprendió bien. Y no me ponga esa cara, que yo no soy celosa. Es que tengo razón." }
       ]
     },
     {

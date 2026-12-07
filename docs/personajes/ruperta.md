@@ -55,6 +55,7 @@ Viuda, sin hijos, tiene la casa llena de matas y de gatos. Es regañona y orgull
 | --- | --- | --- | --- |
 | 3 | 40 | `ruperta_visita` | Conoce a Diana: "Usted es la nieta de Inés. Tiene los mismos ojos de entrometida" |
 | 3 | — | `ruperta_lucero` | Con la bandera `lucero_regalada`: Lucero pasó un tiempo en su potrero y le enseña a Diana a ordeñarla con higiene |
+| 3 | — | `ruperta_cuajada` | Después de `ruperta_lucero`: le enseña la cuajada en la quesera (+4 de cariño, bandera `receta_cuajada`). Si Diana dice que la abuela ya le había contado, celos 1 |
 | 4 | 45 | `ruperta_queso` | Abre la misión "El queso de Ruperta" |
 | 6 | 55 | `ruperta_arequipe` | Le enseña el arequipe. Le hace jurar que no le dice a Inés el secreto de la receta |
 | 8 | 65 | `ruperta_ramon` | El secreto |
@@ -94,11 +95,12 @@ Celos de maestra (ver arriba). También se pone celosa si Diana visita a Inés t
 
 ## En el juego
 
-Escenas escritas en `data/dialogos/ruperta.json`: `ruperta_visita` (presentación, después del prólogo), `ruperta_lucero`, `ruperta_queso`, `ruperta_arequipe` y `ruperta_ramon`. Falta `ruperta_cuaderno` (10 corazones).
+Escenas escritas en `data/dialogos/ruperta.json`: `ruperta_visita` (presentación, después del prólogo), `ruperta_lucero`, `ruperta_cuajada`, `ruperta_queso`, `ruperta_arequipe` y `ruperta_ramon`. Falta `ruperta_cuaderno` (10 corazones).
 
 - Dato nuevo: fue novia de Ramón cuando tenía diecisiete años.
 - `ruperta_lucero` enseña el ordeño higiénico: pezones lavados y secos con un trapo por vaca, despunte en un tarro oscuro para ver grumos (mastitis), sellador al terminar, y colar, tapar y enfriar la leche rápido. **Para validar con Diana.**
 - Sus líneas también hablan de secar a Lucero unos dos meses antes del parto, del calostro (no se vende ni se hace queso con él), de dejarle un cuarto de la ubre a Aurora, del retiro de la leche de vacas con remedio y de las gallinas (baño de ceniza contra el piojillo, cáscara tostada y molida). **Para validar con Diana**; el secado todavía no existe en el juego.
+- `ruperta_cuajada` enseña la cuajada: leche tibia como sale de la vaca, el cuajo que diga el sobre, media hora quieta, cortar cuando el cuchillo sale limpio, desuerar y salar; 3 L de leche buena por libra (4 de leche flaca) y el suero no va a la quebrada. **Para validar con Diana.** Como el juego no sabe si Diana trae leche, la escena sale el día después de `ruperta_lucero` (ver `docs/diseno/objetos/cuajada.md`).
 - `ruperta_queso` abre la misión `queso_ruperta` ("El queso de Ruperta" de la historia). `ruperta_arequipe` deja la bandera `receta_arequipe_ruperta`.
-- Banderas que ponen sus escenas: `ruperta_conocida`, `ruperta_lucero_vista`, `receta_arequipe_ruperta` y `ruperta_secreto_contado`.
+- Banderas que ponen sus escenas: `ruperta_conocida`, `ruperta_lucero_vista`, `receta_cuajada`, `receta_arequipe_ruperta` y `ruperta_secreto_contado`.
 - Banderas de otros que lee: `prologo_visto`, `lucero_regalada`, `lucero_parida` y `gallinas_llegaron` (todavía nadie la pone).
