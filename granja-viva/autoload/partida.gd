@@ -462,5 +462,14 @@ func _despertar_del_desmayo() -> void:
 	var cobro := cobro_por_desmayo()
 	if cobro > 0:
 		gastar_dinero(cobro)
-	var pago := "le pagó %s" % formatear_dinero(cobro) if cobro > 0 else "no tenía con qué pagarle"
-	EventBus.mensaje.emit("Diana se desmayó. La Dra. Camila la atendió y la trajeron a la cama de la abuela: %s. Despertó con media energía." % pago)
+	var aviso := texto_desmayo(cobro)
+	# Después del fundido del amanecer, para que se alcance a leer.
+	if is_inside_tree():
+		await get_tree().create_timer(1.0, false).timeout
+	EventBus.mensaje.emit(aviso)
+
+
+## "Diana se desmayó. La Dra. Camila la atendió: 50 Dz. Amaneció en la cama de la abuela."
+static func texto_desmayo(cobro: int) -> String:
+	var pago := ": %s" % formatear_dinero(cobro) if cobro > 0 else " sin cobrarle"
+	return "Diana se desmayó. La Dra. Camila la atendió%s. Amaneció en la cama de la abuela." % pago

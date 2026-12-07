@@ -43,6 +43,9 @@ position = Vector2(24, 140)
 [node name="Entrada" type="Marker2D" parent="Llegadas" unique_id=1701419211]
 position = Vector2(120, 128)
 
+[node name="Cama" type="Marker2D" parent="Llegadas"]
+position = Vector2(56, 64)
+
 [node name="PuertaSalida" parent="." unique_id=2072298226 instance=ExtResource("6_nt2bv")]
 position = Vector2(120, 154)
 mapa_destino = "res://scenes/world/finca.tscn"
