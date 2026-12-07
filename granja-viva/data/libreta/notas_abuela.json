@@ -32,6 +32,12 @@
       "requiere_bandera": "lucero_regalada"
     },
     {
+      "id": "nota_ternera",
+      "titulo": "La ternera",
+      "texto": "Que mame el calostro en las primeras horas, todito. El ombligo se moja con yodo. Cama seca, sin corrientes de aire y la madre cerca para que la lama. Si a las doce horas la vaca no ha botado la placenta, no se jala: se llama a la doctora. Ternera bien criada, vaca buena mañana.",
+      "requiere_bandera": "primer_parto"
+    },
+    {
       "id": "nota_platano",
       "titulo": "La mata del bisabuelo",
       "texto": "El plátano de detrás de la casa lo sembró el papá de Ramón. Cuando una mata se tumba, del pie le sale un hijo, y por eso nunca se acaba. Así quisiera yo que fuera esta familia.",
@@ -42,6 +48,18 @@
       "titulo": "Cuajada",
       "texto": "Leche tibia como sale de la vaca, el cuajo que diga el sobre y quieta media hora. Se corta en cuadritos, se desuera y se sala. Esto me lo enseñó la mamá de Ruperta. A Ruperta no le digan.",
       "requiere_bandera": "receta_cuajada"
+    },
+    {
+      "id": "nota_abejas",
+      "titulo": "Las abejas de monte",
+      "texto": "Ramón nunca quemó un panal. Los sacaba con humo de boñiga seca, de madrugada, y dejaba la mitad de la miel y toda la cría. Decía que el que mata abejas se queda sin durazno y sin mora. Si se alborotan: no manotear, taparse la cara y al agua de la quebrada.",
+      "requiere_bandera": ""
+    },
+    {
+      "id": "nota_picadura",
+      "titulo": "Picaduras y mordeduras",
+      "texto": "El aguijón de abeja se raspa con la uña o el filo del cuchillo; si se pellizca, se exprime el veneno. Trapo con agua fría. Si se hincha la boca o cuesta respirar, al médico ligerito. La avispa no deja aguijón: pica y vuelve. Mordedura de culebra: ni torniquete ni cuchillo. Al hospital.",
+      "requiere_bandera": ""
     },
     {
       "id": "nota_chorrita",
