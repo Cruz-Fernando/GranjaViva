@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scenes/ui/mapa_mundo.gd" id="6_mapa"]
 [ext_resource type="Script" path="res://scenes/ui/radio.gd" id="7_radio"]
 [ext_resource type="Script" path="res://scenes/ui/libreta.gd" id="8_libreta"]
+[ext_resource type="Script" path="res://scenes/ui/icono_clima.gd" id="9_clima"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 content_margin_left = 8.0
@@ -62,7 +63,19 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_marco")
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Fecha" type="Label" parent="Reloj/Lineas"]
+[node name="FilaFecha" type="HBoxContainer" parent="Reloj/Lineas"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IconoClima" type="Control" parent="Reloj/Lineas/FilaFecha"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(9, 9)
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("9_clima")
+
+[node name="Fecha" type="Label" parent="Reloj/Lineas/FilaFecha"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.15, 0.08, 1)
