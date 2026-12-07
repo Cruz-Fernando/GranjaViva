@@ -925,6 +925,64 @@ def retratos():
     return hechos
 
 
+# ---------------------------------------------------------------- lluvia y radio
+def lluvia_gota():
+    """Gota de lluvia de 2x7, ya inclinada como cae (un poco hacia la izquierda):
+    transparente arriba y más fuerte abajo."""
+    lz = Lienzo(2, 7)
+    for y in range(7):
+        x = 1 if y < 4 else 0
+        a = 60 + y * 30
+        lz.p(x, y, (AGUA_CLA if y < 5 else ESPUMA) + (a,))
+    return lz
+
+
+def lluvia_gota_lejos():
+    """Gota de las de atrás, más chica y tenue: 1x4."""
+    lz = Lienzo(1, 4)
+    for y in range(4):
+        lz.p(0, y, AGUA_CLA + (40 + y * 30,))
+    return lz
+
+
+def lluvia_salpicadura():
+    """La gotica que rebota al pegar en el suelo: 5x3, se ve un instante."""
+    lz = Lienzo(5, 3)
+    claro = ESPUMA + (200,)
+    for x, y in ((0, 2), (1, 1), (3, 1), (4, 2)):
+        lz.p(x, y, claro)
+    lz.p(2, 0, AGUA_CLA + (180,))
+    lz.p(2, 2, AGUA_CLA + (140,))
+    return lz
+
+
+def radio():
+    """Radio de transistores de la abuela, 16x16: caja de madera, parlante de
+    rejilla, el dial con la aguja roja, dos perillas y la antena."""
+    lz = Lienzo(T, T, 130)
+    lz.rect(1, 6, 14, 14, MADERA)
+    lz.rect(1, 6, 14, 6, MADERA_CLA)
+    lz.rect(1, 7, 1, 14, MADERA_CLA)
+    lz.rect(2, 14, 14, 14, MADERA_OSC)
+    lz.rect(14, 7, 14, 14, MADERA_OSC)
+    lz.rect(3, 8, 8, 12, GUADUA_CLA)  # rejilla del parlante, de tela
+    for y in (9, 11):
+        lz.rect(3, y, 8, y, GUADUA_OSC)
+    lz.rect(10, 8, 12, 9, CREMA)  # el dial
+    lz.p(11, 8, ROJO)
+    lz.p(11, 9, ROJO)
+    lz.p(10, 11, CONTORNO)  # perillas
+    lz.p(12, 11, CONTORNO)
+    lz.p(10, 12, VIDRIO)
+    lz.p(12, 12, VIDRIO)
+    lz.rect(2, 15, 3, 15, MADERA_OSC)  # paticas
+    lz.rect(12, 15, 13, 15, MADERA_OSC)
+    lz.contorno()
+    linea(lz, 12, 5, 14, 0, VIDRIO_BRILLO)  # la antena, delgadita (sin contorno)
+    lz.p(14, 0, BLANCO)
+    return lz
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -982,6 +1040,10 @@ def main():
     (SPRITES / "retratos").mkdir(exist_ok=True)
     for nombre, img in retratos().items():
         img.save(SPRITES / "retratos" / f"{nombre}.png")
+    lluvia_gota().img.save(SPRITES / "lluvia_gota.png")
+    lluvia_gota_lejos().img.save(SPRITES / "lluvia_gota_lejos.png")
+    lluvia_salpicadura().img.save(SPRITES / "lluvia_salpicadura.png")
+    radio().img.save(SPRITES / "radio.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 

@@ -116,6 +116,8 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `comedero_tolva.png` | 16x32 | 3 columnas (vacío, a medias, lleno) | `arte_objetos.py` | `comedero.tscn` con la tolva |
 | `bebedero_flotador.png` | 16x16 | 2 columnas (poca agua, lleno) | `arte_objetos.py` | `bebedero.tscn` con el flotador |
 | `libreta*.png`, `retratos/*.png` | varios | Ver la libreta en [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | la libreta de campo |
+| `lluvia_gota.png`, `lluvia_gota_lejos.png`, `lluvia_salpicadura.png` | 2x7, 1x4, 5x3 | 1 cuadro, con transparencia | `arte_objetos.py` | `scenes/world/lluvia.tscn` (tres capas de `CPUParticles2D`) |
+| `radio.png` | 16x16 | 1 cuadro | `arte_objetos.py` | `radio.tscn` |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada) | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |

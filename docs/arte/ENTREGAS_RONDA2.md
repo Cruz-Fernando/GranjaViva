@@ -135,3 +135,15 @@ los colores de la ficha (`PASTO` desde 0,8, `AMARILLO` de 0,5 a 0,8, `ROJO` deba
 `BLANCO_SOMBRA`; leche corriente `BLANCO_SOMBRA`, buena `AGUA_CLA`, excelente
 `AMARILLO`). En Godot: `Color8(95, 154, 60)`, `Color8(240, 204, 70)`,
 `Color8(204, 62, 56)`, `Color8(214, 205, 184)` y `Color8(111, 168, 214)`.
+
+## Lluvia y radio (ya conectadas)
+
+| Archivo | Tamaño | Para |
+| --- | --- | --- |
+| `lluvia_gota.png` | 2x7 | Las gotas de cerca (nodo `Gotas` de `scenes/world/lluvia.tscn`), ya inclinadas como caen |
+| `lluvia_gota_lejos.png` | 1x4 | Las de atrás, más lentas y tenues (nodo `Lejos`) |
+| `lluvia_salpicadura.png` | 5x3 | Goticas que rebotan en el suelo por toda la pantalla (nodo `Salpicaduras`, 0,22 s cada una) |
+| `radio.png` | 16x16 | La radio de la casa de la abuela y de la casa comunal (`scenes/world/objetos/radio.tscn`); mismo tamaño y sitio que la temporal |
+
+`lluvia.tscn` ya usa las tres texturas y `lluvia.gd` prende y apaga las tres capas
+juntas; no hay que hacer nada más.
