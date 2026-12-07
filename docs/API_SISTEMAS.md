@@ -139,9 +139,12 @@ Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la
 | `Partida.regaderas` (clase `RegaderasSim`, `sim/regaderas_sim.gd`) | el agua de cada regadera, por id. Una que nunca se ha usado está llena |
 | `regaderas.cargas(ficha)`, `disponibles(ficha)` (-1 si no se acaba), `alcanza(ficha, n)`, `esta_vacia()`, `esta_llena()` | leer |
 | `regaderas.gastar(ficha, n) -> bool`, `llenar(ficha) -> int` | cambiar (sin avisos) |
-| señal `regaderas.cambio(id, cargas, capacidad)` | para la barra de agua de la ranura |
+| señal `regaderas.cambio(id, cargas, capacidad)` | la escucha la barra de abajo (`scenes/ui/barra.gd`) para la barrita de agua |
+| `Partida.icono_de(ficha) -> Texture2D` | el ícono que se ve: la regadera sin agua muestra `ItemData.icono_vacia` (la barra y la mochila lo usan) |
 | `Partida.llenar_regadera(ficha) -> bool` | llena y avisa en el HUD ("ya está llena" o cuántas cargas tiene); suena `llenar_regadera` |
 | `Partida.gastar_agua(ficha, n) -> bool` | gasta; si no alcanza avisa que está vacía (suena `regadera_vacia`) y no gasta |
+
+**En la barra de abajo:** cada ranura con una regadera lleva debajo del ícono una barrita de 12x2 (`TextureProgressBar` en `Capa/Agua`, con `barra_agua_fondo.png` y `barra_agua.png`). Con menos de 3 cargas el relleno parpadea con `barra_agua_poca.png` cada 0,25 s. Se redibuja con `regaderas.cambio`, al cambiar la mochila o la ranura y al cargar la partida. Vacía, la regadera muestra su ícono sin agua (`icono_vacia` en `regadera.tres` y `regadera_zinc.tres`: columnas 2 y 4 de la fila 3 de `iconos.png`).
 
 Un mapa nuevo con agua donde se pueda llenar necesita el custom data `agua` en su TileSet (el de la finca lo tiene en las filas 2 y 3 del atlas; lo pone `herramientas/importar_arte_temporal.gd`) y que su script atienda la regadera como `MapaFinca`.
 

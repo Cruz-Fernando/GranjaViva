@@ -25,6 +25,8 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 ## Solo regaderas: cuántas cargas de agua le caben (1 carga riega una casilla o es
 ## una unidad de agua del bebedero). 0: nunca se acaba.
 @export var capacidad_agua: int = 0
+## Solo regaderas: el ícono cuando no le queda agua (vacío: usa el de siempre).
+@export var icono_vacia: Texture2D
 ## Solo semillas: qué cultivo nace.
 @export var cultivo: CultivoData
 ## Solo abonos (el compost): cuánto sube la fertilidad de una casilla arada al

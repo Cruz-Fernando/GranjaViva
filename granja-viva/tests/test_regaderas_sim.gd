@@ -82,3 +82,32 @@ func test_partida_vieja_sin_agua_carga_llena() -> void:
 	agua.gastar(LATA, 5)
 	agua.cargar({})
 	assert_eq(agua.cargas(LATA), 12)
+
+
+func test_la_regadera_vacia_cambia_de_icono() -> void:
+	var antes := Partida.regaderas.guardar()
+	Partida.regaderas.llenar(LATA)
+	assert_eq(Partida.icono_de(LATA), LATA.icono)
+	Partida.regaderas.gastar(LATA, LATA.capacidad_agua)
+	assert_eq(Partida.icono_de(LATA), LATA.icono_vacia)
+	assert_ne(LATA.icono_vacia, null)
+	assert_eq((ZINC.icono_vacia as AtlasTexture).region, Rect2(64, 48, 16, 16))
+	assert_null(Partida.icono_de(null))
+	Partida.regaderas.cargar(antes)
+
+
+func test_la_barra_muestra_el_agua_de_la_regadera() -> void:
+	var barra: HBoxContainer = load("res://scenes/ui/barra.gd").new()
+	add_child_autofree(barra)
+	var i := Partida.inventario.buscar(LATA.id)
+	if i < 0 or i >= Inventario.ESPACIOS_BARRA:
+		pending("la regadera no está en la barra de la partida de prueba")
+		return
+	var antes := Partida.regaderas.guardar()
+	Partida.regaderas.llenar(LATA)
+	Partida.regaderas.gastar(LATA, 10)
+	var agua: TextureProgressBar = barra.get_child(i).get_node("Capa/Agua")
+	assert_true(agua.visible)
+	assert_eq(int(agua.max_value), 12)
+	assert_eq(int(agua.value), 2)
+	Partida.regaderas.cargar(antes)

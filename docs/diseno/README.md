@@ -19,7 +19,7 @@ validar con Diana"**.
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | en código (cajón al 80 %, precios nuevos y desgranar) | gameplay |
 | [Plátano](cultivos/platano.md) | 1 | **en código**, dibujada (falta conectar el arte) | gameplay |
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
-| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada (falta la barra de agua en la ranura) | funcionalidades |
+| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada y conectada (barra de agua e ícono de vacía, 07/12/2026) | — |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
 | [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada (falta conectar el sprite) | gameplay |

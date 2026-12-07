@@ -267,6 +267,15 @@ func gastar_agua(ficha: ItemData, cargas := 1) -> bool:
 	return false
 
 
+## El ícono que se ve de un objeto: la regadera sin agua muestra el de vacía.
+func icono_de(ficha: ItemData) -> Texture2D:
+	if ficha == null:
+		return null
+	if ficha.icono_vacia and RegaderasSim.tiene_capacidad(ficha) and regaderas.esta_vacia(ficha):
+		return ficha.icono_vacia
+	return ficha.icono
+
+
 func puede_fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		if inventario.cantidad(id) < receta.ingredientes[id]:
