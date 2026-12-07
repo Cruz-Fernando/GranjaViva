@@ -2,7 +2,8 @@ extends PanelContainer
 ## La ventana de la radio comunitaria. Se abre con EventBus.radio_pedida y
 ## "transmite" la emisión del día línea por línea, letra por letra: saludo,
 ## pronóstico de mañana, precios, una noticia y el cierre (RadioSim arma el texto).
-## La emisión es la misma todo el día: el azar se siembra con la fecha.
+## La emisión es la misma todo el día y no repite siempre lo mismo: la arma
+## Gente.radio (RadioSim), que recuerda qué líneas ya sonaron.
 ## E adelanta; al final E (o Esc) apaga la radio. Mientras suena, el juego queda en pausa.
 
 const LETRAS_POR_SEGUNDO := 45.0
@@ -18,7 +19,6 @@ const ANCHO_TEXTO := 412.0
 ## Lo que dice la emisión de hoy, en orden.
 var lineas: Array[String] = []
 
-var _radio := RadioSim.new()
 var _mostradas := 0
 var _tween: Tween
 var _escribiendo: Label
@@ -37,8 +37,7 @@ func _ready() -> void:
 func abrir() -> void:
 	if visible:
 		return
-	_radio.cargar_archivo()
-	lineas = emision_de_hoy(_radio)
+	lineas = emision_de_hoy(Gente.radio)
 	for hijo in _lista.get_children():
 		hijo.queue_free()
 	_mostradas = 0
@@ -58,7 +57,7 @@ static func emision_de_hoy(radio: RadioSim) -> Array[String]:
 	for p: Dictionary in RadioSim.elegir_precios(Partida.items(), azar):
 		precios.append({"producto": p["producto"], "precio": Partida.formatear_dinero(p["precio"])})
 	var marcas := {"dia": fecha.dia, "temporada": Calendario.nombre_temporada(fecha.temporada)}
-	return radio.transmision(Gente.contexto_general(), precios, marcas, azar)
+	return radio.emision_del_dia(fecha.dia_total(), Gente.contexto_general(), precios, marcas, azar)
 
 
 func cerrar() -> void:

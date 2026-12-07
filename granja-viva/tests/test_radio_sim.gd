@@ -136,3 +136,87 @@ func test_el_radio_json_del_juego_se_lee_si_ya_existe() -> void:
 	assert_true(radio.cargar_archivo(), "radio.json está mal escrito")
 	for linea in radio.transmision(_ctx(), PRECIOS, MARCAS, azar):
 		assert_false(linea.is_empty(), "una línea quedó vacía")
+
+
+# --- Rotación: que no repita siempre lo mismo ---
+
+const JSON_ROTACION := """{"lineas": [
+	{"id": "saludo_1", "tipo": "saludo", "texto": "Buenos días."},
+	{"id": "saludo_2", "tipo": "saludo", "texto": "Arriba, vereda."},
+	{"id": "noticia_a", "tipo": "noticia", "texto": "A"},
+	{"id": "noticia_b", "tipo": "noticia", "texto": "B"},
+	{"id": "noticia_c", "tipo": "noticia", "texto": "C"},
+	{"id": "noticia_lucero", "tipo": "noticia", "texto": "Llegó Lucero.", "cond": {"bandera": "lucero_regalada"}},
+	{"id": "cierre_1", "tipo": "cierre", "texto": "Chao."}
+]}"""
+
+
+## La noticia de cada uno de [param dias] días seguidos (empezando en el 10).
+func _noticias(dias: int, ctx: Dictionary, desde := 10) -> Array:
+	var dichas := []
+	for dia in range(desde, desde + dias):
+		dichas.append(radio.transmision(ctx, [], MARCAS, azar, dia)[2])
+	return dichas
+
+
+func test_las_noticias_rotan_sin_repetir_hasta_oirlas_todas() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	var noticias := _noticias(3, _ctx())
+	noticias.sort()
+	assert_eq(noticias, ["A", "B", "C"], "tres días, tres noticias distintas")
+	var cuarta: String = radio.transmision(_ctx(), [], MARCAS, azar, 13)[2]
+	assert_true(cuarta in ["A", "B", "C"], "después vuelve a empezar")
+	assert_ne(_noticias(1, _ctx(), 14)[0], cuarta, "y no repite la de ayer")
+
+
+func test_los_saludos_tambien_rotan() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	var lunes := radio.transmision(_ctx(), [], MARCAS, azar, 1)[0]
+	var martes := radio.transmision(_ctx(), [], MARCAS, azar, 2)[0]
+	assert_ne(lunes, martes)
+
+
+func test_una_noticia_nueva_sale_primero_y_respeta_su_bandera() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	assert_false("Llegó Lucero." in _noticias(3, _ctx()), "sin la bandera no se dice")
+	var con_lucero := _ctx({"banderas": {"lucero_regalada": true}})
+	assert_eq(_noticias(1, con_lucero, 13)[0], "Llegó Lucero.", "la noticia nueva sale apenas se cumple")
+	assert_ne(_noticias(1, con_lucero, 14)[0], "Llegó Lucero.", "y al otro día rota con las demás")
+
+
+func test_sin_dia_no_recuerda_nada() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	radio.transmision(_ctx(), [], MARCAS, azar)
+	assert_eq(radio.escuchadas, {})
+
+
+func test_la_emision_del_dia_es_la_misma_todo_el_dia() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	var manana := radio.emision_del_dia(5, _ctx(), [], MARCAS, azar)
+	var tarde := radio.emision_del_dia(5, _ctx({"banderas": {"lucero_regalada": true}}), [], MARCAS, azar)
+	assert_eq(tarde, manana, "aunque cambie algo en el día, la emisión no cambia")
+	assert_ne(radio.emision_del_dia(6, _ctx(), [], MARCAS, azar)[2], manana[2], "al otro día hay otra noticia")
+
+
+func test_lo_escuchado_se_guarda_y_una_partida_vieja_empieza_en_blanco() -> void:
+	radio.cargar_texto(JSON_ROTACION)
+	radio.transmision(_ctx(), [], MARCAS, azar, 4)
+	var guardado: Dictionary = JSON.parse_string(JSON.stringify(radio.guardar()))
+	var otra := RadioSim.new()
+	otra.cargar(guardado)
+	assert_eq(otra.escuchadas, radio.escuchadas)
+	assert_typeof(otra.escuchadas.values()[0], TYPE_INT)
+	otra.cargar({})
+	assert_eq(otra.escuchadas, {})
+
+
+func test_en_el_radio_json_del_juego_las_noticias_de_una_semana_no_se_repiten() -> void:
+	if not FileAccess.file_exists(RadioSim.ARCHIVO):
+		pass_test("data/radio/radio.json todavía no existe")
+		return
+	radio.cargar_archivo()
+	var noticias := _noticias(7, _ctx({"temporada": "veranillo"}))
+	var distintas := {}
+	for n in noticias:
+		distintas[n] = true
+	assert_eq(distintas.size(), 7, "siete días, siete noticias distintas")

@@ -28,6 +28,9 @@ const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tiend
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
 var horarios := Horarios.new()
+## La radio comunitaria: sus líneas y cuáles ya sonaron (para no repetirlas).
+## Vive aquí porque es la voz de la vereda y se guarda con los vecinos.
+var radio := RadioSim.new()
 var datos := {}
 
 var _azar := RandomNumberGenerator.new()
@@ -40,6 +43,7 @@ func _ready() -> void:
 		relaciones.agregar(StringName(id), int(d["carino_inicial"]), int(d["confianza_inicial"]), float(d["perdon"]))
 	horarios.cargar(HORARIOS)
 	dialogos.cargar_carpeta(DIALOGOS)
+	radio.cargar_archivo()
 	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
 	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
 
@@ -231,8 +235,10 @@ func _temporada() -> String:
 
 ## Para el guardado.
 func guardar() -> Dictionary:
-	return {"relaciones": relaciones.guardar()}
+	return {"relaciones": relaciones.guardar(), "radio": radio.guardar()}
 
 
+## La radio llegó después: en una partida vieja ninguna línea ha sonado todavía.
 func cargar(datos: Dictionary) -> void:
 	relaciones.cargar(datos.get("relaciones", {}))
+	radio.cargar(datos.get("radio", {}))
