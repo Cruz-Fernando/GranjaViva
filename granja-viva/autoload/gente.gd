@@ -27,6 +27,9 @@ const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tiend
 ## Bandera de la historia que queda puesta cuando llega la primera gallina a la
 ## finca. La usan varios diálogos y la radio como condición.
 const BANDERA_PRIMERA_GALLINA := "primera_gallina"
+## La misma bandera con otro nombre: la usan diálogos de Rosalba, Yeison, Saldaña y
+## Aurelio. Se ponen las dos hasta que los guionistas unifiquen.
+const BANDERA_GALLINAS_LLEGARON := "gallinas_llegaron"
 
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
@@ -235,12 +238,13 @@ func _temporada() -> String:
 	return Calendario.id_temporada(TimeManager.fecha.temporada)
 
 
-## Pone las banderas que dependen de los animales de la finca: primera_gallina si
-## el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
+## Pone las banderas que dependen de los animales de la finca: primera_gallina (y
+## gallinas_llegaron) si el gallinero tiene alguna. Se llama cuando llega un animal y al cargar la
 ## partida (así una partida vieja con gallinas también la tiene).
 func anotar_animales(animales: AnimalesSim) -> void:
 	if not animales.gallinero.esta_vacio():
 		relaciones.banderas[BANDERA_PRIMERA_GALLINA] = true
+		relaciones.banderas[BANDERA_GALLINAS_LLEGARON] = true
 
 
 ## Para el guardado.

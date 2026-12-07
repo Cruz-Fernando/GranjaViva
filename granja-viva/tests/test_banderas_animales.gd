@@ -24,6 +24,7 @@ func test_con_la_primera_gallina_queda_puesta() -> void:
 	animales.recibir(&"gallina")
 	gente.anotar_animales(animales)
 	assert_true(gente.relaciones.banderas.get("primera_gallina", false))
+	assert_true(gente.relaciones.banderas.get("gallinas_llegaron", false), "el otro nombre que usan algunos diálogos")
 
 
 func test_el_nombre_es_el_que_usan_los_dialogos() -> void:
