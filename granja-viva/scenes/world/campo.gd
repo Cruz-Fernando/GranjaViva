@@ -59,6 +59,10 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 				ItemData.Herramienta.AZADON:
 					if _mapa.casilla_libre(celda) and _mapa.gastar_energia(item):
 						return _con_jugo(tierra.arar(celda), celda, &"tierra")
+				ItemData.Herramienta.HACHA:
+					if parcela and parcela.cultivo and parcela.cultivo.golpes_hacha > 0 and _mapa.gastar_energia(item):
+						_golpear_mata(celda)
+						return true
 				ItemData.Herramienta.REGADERA:
 					if parcela == null or parcela.mojada:
 						return false
@@ -70,10 +74,28 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 						return _con_jugo(tierra.regar(celda), celda, &"gotas")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:
+				if tierra.falta_espacio(celda, item.cultivo):
+					EventBus.mensaje.emit("El %s necesita su espacio." % item.cultivo.nombre.to_lower())
+					return false
 				if Partida.inventario.quitar(item.id):
 					return _con_jugo(tierra.sembrar(celda, item.cultivo), celda, &"terrones")
 				EventBus.mensaje.emit("Ya no quedan %s." % item.nombre.to_lower())
 	return false
+
+
+## Un hachazo a la mata (el plátano): con los golpes de su ficha cae, la casilla
+## queda arada y vacía y devuelve su hijo (el colino) para sembrarlo en otro lado.
+func _golpear_mata(celda: Vector2i) -> void:
+	var cultivo := Partida.cultivos.parcela(celda).cultivo
+	Efectos.en_celda(self, celda, &"hojas")
+	Sonido.tocar(&"machete")
+	_saltito(celda)
+	if not Partida.finca.golpear("mata:%d,%d" % [celda.x, celda.y], cultivo.golpes_hacha):
+		return
+	Partida.cultivos.tumbar(celda)
+	if cultivo.al_tumbar != &"":
+		Partida.dar(cultivo.al_tumbar)
+		EventBus.mensaje.emit("+1 %s" % Partida.item(cultivo.al_tumbar).nombre)
 
 
 ## Si se hizo algo, suelta las partículas en la casilla (solo adorno).
@@ -112,10 +134,12 @@ func _dibujar_celda(celda: Vector2i) -> void:
 		sprite = Sprite2D.new()
 		sprite.centered = false
 		sprite.region_enabled = true
-		sprite.offset = Vector2(-8, -30)
 		sprite.position = Vector2(celda * TAMANO_TILE) + Vector2(8, 15)
 		_nodo_plantas.add_child(sprite)
 		_plantas[celda] = sprite
+	# El pie de la mata centrado en la casilla y apoyado abajo, sea del tamaño que sea.
+	var cuadro := parcela.cultivo.tamano_cuadro
+	sprite.offset = Vector2(-cuadro.x / 2.0, -(cuadro.y - 2.0))
 	var etapa := parcela.cultivo.etapa_para(parcela.dias)
 	sprite.texture = parcela.cultivo.etapas
-	sprite.region_rect = Rect2(etapa * 16, parcela.cultivo.fila_en_hoja * 32, 16, 32)
+	sprite.region_rect = Rect2(etapa * cuadro.x, parcela.cultivo.fila_en_hoja * cuadro.y, cuadro.x, cuadro.y)

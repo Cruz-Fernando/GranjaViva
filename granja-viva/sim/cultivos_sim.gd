@@ -59,9 +59,22 @@ func regar(celda: Vector2i) -> bool:
 	return true
 
 
+## Si la mata no cabe ahí por estar muy cerca de otra igual (CultivoData.separacion).
+func falta_espacio(celda: Vector2i, cultivo: CultivoData) -> bool:
+	var radio := cultivo.separacion if cultivo else 0
+	for dy in range(-radio, radio + 1):
+		for dx in range(-radio, radio + 1):
+			if dx == 0 and dy == 0:
+				continue
+			var vecina := parcela(celda + Vector2i(dx, dy))
+			if vecina and vecina.cultivo and vecina.cultivo.id == cultivo.id:
+				return true
+	return false
+
+
 func sembrar(celda: Vector2i, cultivo: CultivoData) -> bool:
 	var p := parcela(celda)
-	if p == null or p.cultivo != null:
+	if p == null or p.cultivo != null or falta_espacio(celda, cultivo):
 		return false
 	p.cultivo = cultivo
 	p.dias = 0
@@ -88,6 +101,19 @@ func cosechar(celda: Vector2i) -> CultivoData:
 		p.dias = 0
 	cambio.emit(celda)
 	return cosechado
+
+
+## Tumba la mata con el hacha (ya recibió sus golpes) y devuelve el cultivo que
+## había (o null). La casilla queda arada y vacía.
+func tumbar(celda: Vector2i) -> CultivoData:
+	var p := parcela(celda)
+	if p == null or p.cultivo == null:
+		return null
+	var tumbado := p.cultivo
+	p.cultivo = null
+	p.dias = 0
+	cambio.emit(celda)
+	return tumbado
 
 
 ## Pasa la noche: crece lo que se regó (o lo que mojó la lluvia) y la tierra se seca.

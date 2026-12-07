@@ -111,13 +111,17 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | Miembro | Para qué |
 | --- | --- |
 | `arar(celda)`, `desarar(celda)`, `regar(celda)`, `sembrar(celda, cultivo)` | devuelven `true` si hicieron algo |
+| `falta_espacio(celda, cultivo) -> bool` | hay otra mata del mismo cultivo a menos de `CultivoData.separacion` casillas (el plátano: las 8 vecinas). `sembrar()` devuelve `false` y el `Campo` avisa "El plátano necesita su espacio" |
+| `tumbar(celda) -> CultivoData` | quita la mata (la casilla queda arada). El `Campo` lo hace con el hacha cuando el cultivo tiene `golpes_hacha > 0`: cuenta los golpes en `Partida.finca` (clave `"mata:x,y"`), gasta la energía del hacha en cada uno y da `al_tumbar` (el colino) |
 | `esta_lista(celda)`, `cosechar(celda) -> CultivoData` | los que rebrotan (pasto, fresa) se quedan sembrados |
 | `nuevo_dia(llovio)` | lo llama Partida al terminar el día: crece lo regado y la tierra se seca |
 | señal `cambio(celda)` | para redibujar la casilla |
 
 **Dónde se puede arar:** el `MapaFinca` revisa el custom data `arable` del tile en la capa `Suelo` (`es_suelo_firme(celda)`) y que no haya objetos, pisos ni cuerpos encima (`casilla_libre(celda)`). Un mapa nuevo con cultivos necesita ese custom data en su TileSet.
 
-Cultivos de ahora: fríjol, maíz, pasto de corte, papa y fresa.
+Cultivos de ahora: fríjol, maíz, pasto de corte, papa, fresa y **plátano** (perenne: 14 días al primer racimo de 4 y después cada 7; se siembra con `colino_platano`, que Aurelio vende a 60 Dz).
+
+**Matas de otro tamaño.** `CultivoData.tamano_cuadro` (16x32 por defecto) dice el tamaño de cada cuadro de la hoja de etapas; el `Campo` pone el pie de la mata centrado abajo de su casilla, así una de 32x48 (`assets/sprites/temporal/platano.png`, 5 cuadros en una fila) se sale 8 px a cada lado y se ordena por y con Diana. Las matas no tienen colisión.
 
 ### Regadera: el agua en cargas
 

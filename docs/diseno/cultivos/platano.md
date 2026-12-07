@@ -5,7 +5,7 @@
 | id | cultivo `platano`, producto `platano`, semilla `colino_platano` |
 | Tipo | cultivo perenne |
 | Fase | 1 (MVP: el cuarto cultivo de la hoja de ruta) |
-| Estado | definida |
+| Estado | en código: `data/crops/platano.tres`, `data/items/platano.tres` y `colino_platano.tres`. Arte temporal en `assets/sprites/temporal/platano.png` (mismo nombre que el definitivo) y los íconos en `iconos_nuevos.png` (cuadros 0 y 1) hasta que el artista los pase a `iconos.png`. El colino ya está en la tienda desde el día 1 |
 | Quién la tiene | artista (sprites), gameplay (dibujo de 32x48 y separación) |
 
 ## Para qué sirve
