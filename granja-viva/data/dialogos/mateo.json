@@ -32,6 +32,8 @@
     { "id": "mateo_charla_fernando", "tipo": "charla", "texto": "¿Ya conoció al de la antena? El niño de ciudad. Con esos tenis no le dura una semana a la vereda.", "cond": { "bandera": "fernando_llego" } },
     { "id": "mateo_charla_porqueriza", "tipo": "charla", "texto": "Estuve sacando cuentas de los cerdos. Con sus números, la porqueriza se paga en un año. Si me fío de sus números.", "cond": { "bandera": "mision_me_quedo_o_me_voy_abierta" } },
     { "id": "mateo_charla_pasaje", "tipo": "charla", "texto": "Del pasaje, ni una palabra, ¿listo? Todavía no sé qué hacer con él.", "cond": { "bandera": "mateo_secreto_contado" } },
+    { "id": "mateo_charla_panal", "tipo": "charla", "texto": "Una vez le tiré piedra a un panal. Dos semanas con la cara como una arepa. No sea como yo, Diana.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_zorro", "tipo": "charla", "texto": "El zorro ya le sacó tres gallinas a mi mamá. Ahora duermo con la ventana abierta pa' oírlo. Y nada, el muy vivo.", "cond": { "bandera": "primera_gallina" } },
     { "id": "mateo_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Bueno, bueno, no se ponga tan amable que me pongo nervioso." },
     { "id": "mateo_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ja. Usted es rara, Diana. Pero rara de la buena." },
     { "id": "mateo_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Uy. Eso por aquí no me lo dice nadie. Gracias." },

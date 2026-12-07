@@ -35,6 +35,12 @@
     { "id": "lucia_charla_chorritas", "tipo": "charla", "texto": "Ahora todo el mundo habla de las Chorritas. Mi abuelo Toño estaría feliz. Él sí creía.", "cond": { "bandera": "chorritas_vistas" } },
     { "id": "lucia_charla_tono", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4 } },
     { "id": "lucia_charla_cancion", "tipo": "charla", "texto": "La canción que les canto no tiene letra. Es un mmm largo, como el zumbido. Mi abuelo la inventó.", "cond": { "corazones_min": 6 } },
+    { "id": "lucia_charla_panal_monte", "tipo": "charla", "texto": "Si encuentra un panal de monte, no lo queme ni lo fumigue. Avíseme. Esas abejas polinizan media vereda.", "cond": { "corazones_min": 0 } },
+    { "id": "lucia_charla_persiguen", "tipo": "charla", "texto": "Si se le alborotan, no manotee, que eso las enoja más. Tápese la cara y corra. Si la siguen, al agua de la quebrada.", "cond": { "corazones_min": 0 } },
+    { "id": "lucia_charla_enjambre", "tipo": "charla", "texto": "En verano se enjambran. Una bola de abejas colgada de una rama va de paso, buscando casa. No la toque.", "cond": { "temporada": "verano_grande" } },
+    { "id": "lucia_charla_enjambre_caja", "tipo": "charla", "texto": "Si ve un enjambre, avíseme ligerito. Con una caja y paciencia lo meto en una colmena y no se pierde.", "cond": { "temporada": "veranillo" } },
+    { "id": "lucia_charla_avispas", "tipo": "charla", "texto": "Las avispas no son abejas, Diana. La abeja pica una vez y se muere; la avispa pica y vuelve. A esas no se arrime.", "cond": { "temporada": "verano_grande" } },
+    { "id": "lucia_charla_miel_monte", "tipo": "charla", "texto": "¿Ya tiene ahumador? Del panal de monte saque solo lo de la orilla y deje la mitad. Ellas también tienen que comer.", "cond": { "bandera": "receta_ahumador" } },
     { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1 } },
 
     { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },

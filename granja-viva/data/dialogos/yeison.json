@@ -32,6 +32,8 @@
     { "id": "yeison_charla_aurora", "tipo": "charla", "texto": "¡Supe lo de la ternera! Ya le compuse canción: \"Aurora, Aurorita, la ternera más bonita\". Un temazo.", "cond": { "bandera": "primer_parto" } },
     { "id": "yeison_charla_secreto", "tipo": "charla", "texto": "Gracias por lo del otro día, doña Diana. Ya sabe… lo de las gafas. Usted es una tumba.", "cond": { "bandera": "yeison_secreto_contado" } },
     { "id": "yeison_charla_clases", "tipo": "charla", "texto": "¡Hoy aprendí la che! La che de chiva. Toda la vida manejando una y no sabía cómo se escribía.", "cond": { "bandera": "yeison_va_a_clases" } },
+    { "id": "yeison_charla_enjambre", "tipo": "charla", "texto": "¡Doña Diana! Ayer se me metió un enjambre en el techo de la chiva. ¡Llegué a Vega Caliente con mil pasajeras zumbando!", "cond": { "temporada": "verano_grande" } },
+    { "id": "yeison_charla_zorro", "tipo": "charla", "texto": "Anoche en la curva del Alto se me atravesó un zorro con una gallina en la boca. ¡Iba más rápido que La Consentida!", "cond": { "bandera": "primera_gallina" } },
     { "id": "yeison_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "¡Uy, doña Diana! Eso merece canción. Ya se la invento por el camino." },
     { "id": "yeison_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Usted sí es buena gente. En tres pueblos no hay otra igual. Bueno, en dos y medio." },
     { "id": "yeison_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Jaja, gracias. Con eso tengo para pitar contento todo el camino." },

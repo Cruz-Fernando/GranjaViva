@@ -33,6 +33,9 @@
     { "id": "julian_charla_ovidio", "tipo": "charla", "texto": "Mi papá me enseñó a leer el río. Uno se sienta, no dice nada, y el río va contando.", "cond": { "corazones_min": 4 } },
     { "id": "julian_charla_otra_agua", "tipo": "charla", "texto": "El río no se repite. Uno vuelve al mismo pozo y ya es otra agua. Por eso no me aburro.", "cond": { "corazones_min": 6 } },
     { "id": "julian_charla_vega", "tipo": "charla", "texto": "Mi papá dice que en Vega Caliente el río es café y lento. Que extraña este. Yo lo extraño a él.", "cond": { "corazones_min": 8 } },
+    { "id": "julian_charla_abejas_agua", "tipo": "charla", "texto": "¿Abejas detrás? Al agua. Ellas no nadan.", "cond": { "temporada": "verano_grande" } },
+    { "id": "julian_charla_culebra", "tipo": "charla", "texto": "Mire dónde pisa en el rastrojo. Culebra.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "julian_charla_zorro", "tipo": "charla", "texto": "El zorro baja de noche por la orilla. Lo he visto. No es malo, tiene hambre. Cierre bien el gallinero.", "cond": { "bandera": "primera_gallina" } },
     { "id": "julian_resentido", "tipo": "resentido", "texto": "No.", "cond": { "corazones_max": -1 } },
 
     { "id": "julian_regalo_ama", "tipo": "regalo_ama", "texto": "…Gracias. Esto lo voy a guardar." },

@@ -34,6 +34,8 @@
     { "id": "rosalba_charla_saldana", "tipo": "charla", "texto": "El ingeniero de los pinos duerme arriba. Pide el tinto sin azúcar, ¿usted cree? Algo raro tiene ese señor.", "cond": { "bandera": "altamira_llego" } },
     { "id": "rosalba_charla_fernando", "tipo": "charla", "texto": "¿Ya vio al muchacho de la antena? Bien buen mozo, ¿no? Yo no digo nada. Pero bien buen mozo.", "cond": { "bandera": "fernando_llego" } },
     { "id": "rosalba_charla_secreto", "tipo": "charla", "texto": "Lo de Yuli queda entre las dos, mi amor. Primera vez en la vida que le pido a alguien que no cuente nada.", "cond": { "bandera": "rosalba_secreto_contado" } },
+    { "id": "rosalba_charla_avispero", "tipo": "charla", "texto": "¿Supo que Don Aurelio tumbó un avispero con la escoba? Quedó con un ojo cerrado. Pero no le diga que le conté, mamita.", "cond": { "temporada": "verano_grande" } },
+    { "id": "rosalba_charla_zorro", "tipo": "charla", "texto": "Dicen que el zorro se comió las gallinas de doña Fanny. La nuera dice que fue el cuñado, otro zorro. Yo no digo nada.", "cond": { "bandera": "primera_gallina" } },
     { "id": "rosalba_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "¡Ay, mi amor, qué querida! Venga le doy un pandeyuca por eso." },
     { "id": "rosalba_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Usted sí es de las buenas, corazón. Eso lo voy a contar, ¿ah? Pero bonito." },
     { "id": "rosalba_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Ay, mamita, me alegró la mañana. Y eso que ya venía alegre." },

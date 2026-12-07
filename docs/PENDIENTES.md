@@ -59,6 +59,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 - [x] ~~[Fase 1] Guardar los animales~~: hecho, formato versión 2 · 05/12/2026
 - [Fase 1] Para la vaca: nutrientes del pasto de corte y del fríjol en sus `.tres`, y fibra requerida en la raza · 30/11/2026
+- [Fase 1] Banderas nuevas de los diálogos para el código: `receta_ahumador` (la pone la escena `efrain_ahumador`; que desbloquee la receta del ahumador con `requiere_bandera`) y `diana_se_desmayo` (debe ponerla el juego al desmayarse; la leen `camila_desmayo`, `ines_desmayo` y la radio). Sería bueno que el desmayo ponga a Inés **preocupada** · 07/12/2026
 - [x] ~~[Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo~~: hecho con la fórmula provisional, para validar con Diana · 06/12/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026

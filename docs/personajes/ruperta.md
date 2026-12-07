@@ -105,3 +105,4 @@ Escenas escritas en `data/dialogos/ruperta.json`: `ruperta_visita` (presentació
 - `ruperta_queso` abre la misión `queso_ruperta` ("El queso de Ruperta" de la historia). `ruperta_arequipe` deja la bandera `receta_arequipe_ruperta`.
 - Banderas que ponen sus escenas: `ruperta_conocida`, `ruperta_lucero_vista`, `receta_cuajada`, `receta_arequipe_ruperta` y `ruperta_secreto_contado`.
 - Banderas de otros que lee: `prologo_visto`, `lucero_regalada`, `primer_parto` y `gallinas_llegaron` (todavía nadie la pone).
+- Charlas nuevas: ratas en el gallinero (tapar el grano, recoger huevos a diario, gato y no veneno; `primera_gallina`) y la culebra en la leña apilada.

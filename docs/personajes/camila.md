@@ -103,3 +103,4 @@ En la ronda de fincas de los martes pasa por la `finca` entre las 14:00 y las 15
 
 - `camila_parto` y `camila_desmayo` van primero en sus escenas: salen apenas Diana la visita después del parto o del desmayo. Las dos se ven una sola vez aunque la bandera quede puesta.
 - El cobro de 50 Dz por el desmayo lo hace el juego (vida y enemigos); la escena solo lo explica.
+- Charlas nuevas de primeros auxilios: mordedura de culebra (quieta, sin torniquete, sin chupar ni cortar, al hospital por el suero; lluvias), picadura de abeja (raspar el aguijón, frío; si se hincha la boca o cuesta respirar, al hospital; veranillo) y ratas en el gallinero (salmonela y leptospira, sin veneno al alcance; `primera_gallina`). **Para validar con Diana.**

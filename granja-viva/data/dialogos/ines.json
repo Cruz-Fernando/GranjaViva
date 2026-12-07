@@ -42,6 +42,8 @@
     { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
     { "id": "ines_charla_desmayo", "tipo": "charla", "texto": "Usted trabaja como su abuelo: hasta que el cuerpo dice basta. Y el cuerpo no avisa dos veces, mija.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 2 },
     { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
+    { "id": "ines_charla_miel_ramon", "tipo": "charla", "texto": "Su abuelo sacaba miel con humo de boñiga seca y nunca mató una abeja. Decía: abeja muerta, durazno sin flor.", "cond": { "bandera": "receta_ahumador" } },
+    { "id": "ines_charla_picadura", "tipo": "charla", "texto": "Pa' la picadura de abeja, raspar el aguijón y un trapo con agua fría. Mi mamá ponía barro… la doctora dirá que no.", "cond": { "temporada": "veranillo" } },
 
     { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar." },
     { "id": "ines_regalo_ama", "tipo": "regalo_ama", "texto": "¡Esto sí es un regalo! Usted sí sabe lo que le gusta a esta vieja." },

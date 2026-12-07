@@ -102,3 +102,4 @@ Escenas escritas en `data/dialogos/mateo.json`: `mateo_reto` (presentación, des
 - `mateo_cerdos` abre la misión `me_quedo_o_me_voy` (bandera `mision_me_quedo_o_me_voy_abierta`).
 - Banderas que ponen sus escenas: `mateo_conocido`, `mateo_moto_vista`, `mateo_cita_vista`, `mateo_solo_amigos` y `mateo_secreto_contado` (ya le contó lo del pasaje).
 - Banderas de otros que lee: `prologo_visto`, `lucero_regalada`, `primer_parto`, `fernando_llego` y `gallinas_llegaron` (todavía nadie la pone: debería ponerse cuando llega la primera gallina a la finca).
+- Charlas nuevas: la vez que le tiró piedra a un panal y el zorro que le saca gallinas a su mamá (`primera_gallina`).

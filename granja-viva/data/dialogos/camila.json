@@ -27,6 +27,10 @@
     { "id": "camila_charla_fernando", "tipo": "charla", "texto": "Fernando vino a preguntarme si las gallinas muerden. Le dije que sí. Para que se cuide.", "cond": { "corazones_min": 4, "bandera": "fernando_llego" } },
     { "id": "camila_charla_finca_bien", "tipo": "charla", "texto": "Revisé sus registros. Animales sanos, pesos al día. Así se hace.", "cond": { "bandera": "finca_sana_temporada" }, "peso": 3 },
     { "id": "camila_charla_aurora", "tipo": "charla", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "primer_parto" } },
+    { "id": "camila_charla_culebra", "tipo": "charla", "texto": "Mordedura de culebra: quieta, sin torniquete, sin chupar, sin cortar. Derecho al hospital. Solo el suero sirve.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "camila_charla_culebra_perro", "tipo": "charla", "texto": "Esta semana atendí dos perros mordidos por culebra en el rastrojo. Con lluvias salen. Usted no ande en chanclas.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "camila_charla_picadura", "tipo": "charla", "texto": "Picadura de abeja: raspe el aguijón y trapo frío. Si se le hincha la boca o le cuesta respirar, al hospital, ya.", "cond": { "temporada": "veranillo" } },
+    { "id": "camila_charla_ratas", "tipo": "charla", "texto": "Las ratas en el gallinero traen salmonela y leptospira. Comida tapada, huevos recogidos y nada de veneno al alcance.", "cond": { "bandera": "primera_gallina" } },
     { "id": "camila_charla_resentida", "tipo": "resentido", "texto": "Si viene por un animal, la atiendo. Si viene a conversar, tengo trabajo.", "cond": { "corazones_max": -1 } },
 
     { "id": "camila_regalo_ama_miel", "tipo": "regalo_ama", "texto": "Miel. Para la garganta de tanto gritarle a la gente que vacune. Gracias, de verdad." },
