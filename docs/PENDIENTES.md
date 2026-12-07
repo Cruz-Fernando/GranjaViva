@@ -87,3 +87,4 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [x] ~~[Fase 1] Barra de agua de la regadera en la ranura~~: hecha, con el parpadeo y el ícono de vacía · 07/12/2026
 - [x] ~~[Fase 1] Tierra rica y cansada en el `Campo`~~: `Campo.tile_de(banda, mojada)` y el mapa de la huerta de la libreta por fertilidad · 07/12/2026
+- [x] ~~[Fase 1] Sprites de las mejoras~~: el comedero con tolva, el bebedero con flotador y el nidal cambian de dibujo; falta la manguera de la pila a los bebederos (mapas) · 07/12/2026

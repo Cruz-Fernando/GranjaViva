@@ -22,9 +22,9 @@ validar con Diana"**.
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada y conectada (barra de agua e ícono de vacía, 07/12/2026) | — |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
-| [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada (falta conectar el sprite) | gameplay |
-| [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada (falta conectar el sprite) | gameplay |
-| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | **en código**, dibujada (falta conectar el sprite y la manguera) | gameplay, mapas |
+| [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
+| [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
+| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | **en código**, dibujada y conectada (falta la manguera, 07/12/2026) | mapas |
 | [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | **en código**, dibujada | — |
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada (falta conectar el arte) | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
@@ -75,8 +75,8 @@ Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 4. **Compostera y boñiga:** `CompostaSim`, la escena de 2 casillas, las boñigas del
    corral y los `.tres` de compost, boñiga y la receta.
 5. ~~**Mejoras de animales:** `MejoraData`, `InstalacionSim.mejoras`, y los efectos de
-   nidal, flotador y tolva.~~ Hecho el 06/12/2026 (íconos temporales: huevo, comedero
-   y bebedero).
+   nidal, flotador y tolva.~~ Hecho el 06/12/2026. Los sprites del nidal, la tolva y
+   el flotador se ven desde el 07/12/2026.
 6. ~~**Cuajada:** `RecetaData.requiere_bandera` e `ItemData.requiere_bandera`, las tres
    recetas y el cuajo en la tienda.~~ Hecho el 06/12/2026.
 

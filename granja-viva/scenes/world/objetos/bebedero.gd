@@ -7,11 +7,16 @@ extends StaticBody2D
 ## Con el kit de flotador en la mano, E lo pone (Comedero.poner_mejora_en_mano) y desde
 ## esa noche el bebedero se llena solo.
 ## El agua la guarda la instalación de Partida.animales, no este nodo.
+## Con el flotador cambia de dibujo: bebedero_flotador.png, del mismo tamaño
+## (cuadro 0 con poca agua, 1 lleno o con la mitad o más).
+
+const TEXTURA_FLOTADOR := preload("res://assets/sprites/temporal/bebedero_flotador.png")
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
 @export var instalacion: StringName = &"gallinero"
 
 var _jugador: Jugador
+var _textura_normal: Texture2D
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _alcance: Area2D = $Alcance
@@ -23,6 +28,7 @@ func _ready() -> void:
 	_aviso.hide()
 	_alcance.body_entered.connect(_al_entrar_cuerpo)
 	_alcance.body_exited.connect(_al_salir_cuerpo)
+	_textura_normal = _sprite.texture
 	Partida.animales.cambio.connect(_actualizar)
 	_actualizar()
 
@@ -103,7 +109,13 @@ func _regadera_en_mano() -> ItemData:
 
 
 func _actualizar() -> void:
-	_sprite.frame = 1 if sim().agua > 0.0 else 0
+	var lugar := sim()
+	if lugar.bebedero_automatico():
+		_sprite.texture = TEXTURA_FLOTADOR
+		_sprite.frame = 1 if lugar.agua >= lugar.instalacion.capacidad_bebedero / 2.0 else 0
+	else:
+		_sprite.texture = _textura_normal
+		_sprite.frame = 1 if lugar.agua > 0.0 else 0
 
 
 func _al_entrar_cuerpo(cuerpo: Node2D) -> void:

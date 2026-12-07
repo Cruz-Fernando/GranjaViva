@@ -211,6 +211,12 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | Comedero de tolva (`comedero_tolva`) | gallinero, en el comedero | Aurelio, 300 Dz, desde `primera_gallina` | el comedero pasa de 5 a 20 |
 | Kit de flotador (`kit_flotador`) | gallinero o corral, en el bebedero | Aurelio, 400 Dz | cada noche el bebedero se llena antes de que beban |
 
+**Cómo se ven** (arte del artista en `assets/sprites/temporal/`):
+
+- **Tolva:** el comedero del gallinero cambia a `comedero_tolva.png` (`hframes = 3`, `offset = Vector2(0, -16)`): cuadro 0 vacío, 1 con menos de la mitad y 2 con la mitad o más (`Comedero.cuadro_tolva(alimento, capacidad)`). Sin tolva vuelve al dibujo de la escena.
+- **Flotador:** los bebederos (`bebedero.tscn`, gallinero y corral) cambian a `bebedero_flotador.png`: cuadro 1 con la mitad o más del agua y 0 con menos.
+- **Nidal:** el nodo `Gallinas` crea un `Sprite2D` `Nidal` (`nidal.png`, 2 cuadros: vacío y con huevos) en `posicion_nidal` (centro de la base, `Vector2(4, 13)` desde el nodo, encima de los nidos). Con el nidal los huevos no se dibujan sueltos, pero siguen ahí para recogerlos con E. Falta la manguera (`Line2D`) de la pila a los bebederos con flotador (mapas).
+
 Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
 
 **Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`).
