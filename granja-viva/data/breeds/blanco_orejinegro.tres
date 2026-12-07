@@ -19,7 +19,9 @@ Todo lo demás es valor de juego, para validar con Diana:
 - enferma con salud < 0,4 y se cura con 3 días seguidos de cuidado. Más rústica que la gallina: sin comida la salud baja 0,1 (no 0,15).
 - leche buena desde 0,6 y excelente desde 0,85 de nutrición × salud × bienestar.
 - cada noche sin ordeñar: salud −0,1 y 20 % de mastitis por cada noche seguida.
-- subidas y bajadas diarias de salud y bienestar."
+- subidas y bajadas diarias de salud y bienestar.
+- parto: la cría (Aurora la primera) toma solo leche de la madre 56 días (2 temporadas) y se toma 1 litro cada noche.
+- sin calostro el primer día: salud −0,75 (enferma y se cura con cuidado, como cualquier enfermedad) y bienestar −0,3."
 producto = &"leche"
 potencial = 5.0
 edad_produccion_dias = 900
@@ -45,3 +47,8 @@ bienestar_baja_enfermo = 0.1
 salud_baja_sin_ordeno = 0.1
 riesgo_mastitis_por_dia = 0.2
 dias_gestacion = 28
+nombres_crias = PackedStringArray("Aurora", "Alborada", "Rocío")
+dias_lactancia = 56
+leche_para_cria = 1
+salud_baja_sin_calostro = 0.75
+bienestar_baja_sin_calostro = 0.3

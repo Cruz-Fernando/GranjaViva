@@ -94,6 +94,20 @@ extends Resource
 ## Días que dura la gestación. 0: la raza no gesta en el juego (las gallinas).
 ## El diseño dice que una vaca gesta en una temporada de juego (28 días).
 @export_range(0, 400) var dias_gestacion: int = 0
+## Nombres para las crías que nacen en la finca, en orden (la primera de Lucero es
+## Aurora, docs/historia.md). Si se acaban, se usan los de [member nombres].
+@export var nombres_crias: PackedStringArray = []
+## Días que la cría solo toma leche de la madre: no come del pesebre ni bebe del
+## bebedero. Para validar con Diana.
+@export_range(0, 400) var dias_lactancia: int = 0
+## Litros de la leche de la madre que se toma la cría cada noche mientras lacta:
+## esos no quedan para ordeñar. Para validar con Diana.
+@export_range(0, 20) var leche_para_cria: int = 0
+## Cuánto baja la salud de una cría que no tomó calostro su primer día (el diseño:
+## "crías que necesitan calostro el primer día"). Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var salud_baja_sin_calostro: float = 0.0
+## Cuánto baja su bienestar ese día. Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var bienestar_baja_sin_calostro: float = 0.0
 
 
 ## La calidad de lo que produce según qué tan bien está (nutrición × salud × bienestar):

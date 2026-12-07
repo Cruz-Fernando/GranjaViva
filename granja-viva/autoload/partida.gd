@@ -46,6 +46,8 @@ var sostenido: StringName = &""
 var _items := {}
 var _cultivos := {}
 var _venta_de_anoche := 0
+## Partos de anoche para avisar al amanecer: [cria, madre] (AnimalSim).
+var _partos_de_anoche: Array = []
 
 
 func _ready() -> void:
@@ -65,6 +67,7 @@ func _ready() -> void:
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
+	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
 
 
 func item(id: StringName) -> ItemData:
@@ -268,6 +271,7 @@ func cargar(datos: Dictionary) -> void:
 	animales.cargar(datos.get("animales", {}))
 	pozos.cargar(datos.get("pozos", {}))
 	_venta_de_anoche = 0
+	_partos_de_anoche.clear()
 	elegir_ranura(int(datos.get("ranura", 0)))
 
 
@@ -329,3 +333,9 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 	if _venta_de_anoche > 0:
 		EventBus.mensaje.emit("La chiva de Yeison pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
 		_venta_de_anoche = 0
+	for parto in _partos_de_anoche:
+		var cria: AnimalSim = parto[0]
+		var madre: AnimalSim = parto[1]
+		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
+		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
+	_partos_de_anoche.clear()

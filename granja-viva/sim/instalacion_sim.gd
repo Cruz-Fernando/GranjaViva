@@ -47,8 +47,14 @@ func esta_vacio() -> bool:
 	return animales.is_empty()
 
 
+## Sitio para animales que llegan. Las crías nacidas aquí no ocupan el puesto de
+## una adulta: el corral de Lucero tiene sitio para ella y su ternera.
 func espacio_libre() -> int:
-	return maxi(0, instalacion.capacidad - animales.size())
+	var adultos := 0
+	for animal in animales:
+		if animal.madre == "":
+			adultos += 1
+	return maxi(0, instalacion.capacidad - adultos)
 
 
 ## Mete un animal. Devuelve false si ya no cabe.
@@ -196,7 +202,7 @@ func pasar_dia_animales() -> void:
 	var necesita_agua := 0.0
 	for animal in animales:
 		var ficha := raza_de(animal)
-		if ficha:
+		if ficha and come_del_comedero(animal, ficha):
 			necesita_comida += ficha.consumo_diario
 			necesita_agua += ficha.agua_diaria
 	# El flotador llena el bebedero antes de que beban.
@@ -217,7 +223,15 @@ func pasar_dia_animales() -> void:
 		if ficha == null:
 			continue
 		var factor := ficha.factor_racion(racion[0], racion[1], racion[2]) if fraccion_comida > 0.0 else 0.0
+		# La cría que lacta toma leche: le va bien si a la madre le alcanzó la comida.
+		if not come_del_comedero(animal, ficha):
+			factor = 1.0 if fraccion_comida > 0.0 else 0.0
 		animal.pasar_dia(ficha, fraccion_comida, fraccion_agua, factor, extra)
+
+
+## Come del comedero y bebe del bebedero. Una cría que lacta no: toma leche de la madre.
+func come_del_comedero(animal: AnimalSim, ficha: RazaData) -> bool:
+	return not animal.es_lactante(ficha)
 
 
 ## Los animales, el comedero y el bebedero para el guardado (solo tipos de JSON).

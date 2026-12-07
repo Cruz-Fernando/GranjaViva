@@ -13,6 +13,8 @@ extends RefCounted
 
 ## Algo cambió (un animal, el comedero, los huevos). Las escenas se redibujan.
 signal cambio
+## Anoche nació una cría (el parto de Lucero: la ternera Aurora, docs/historia.md).
+signal nacio(cria: AnimalSim, madre: AnimalSim)
 
 const CARPETA_RAZAS := "res://data/breeds/"
 const GALLINERO := "res://data/instalaciones/gallinero.tres"
@@ -116,11 +118,55 @@ func recibir(especie: StringName, datos: Dictionary = {}) -> AnimalSim:
 func nuevo_dia() -> void:
 	gallinero.nuevo_dia()
 	corral.nuevo_dia()
+	_partos(corral)
+
+
+## Las que cumplieron la gestación paren esta noche. La cría nace en la misma
+## instalación (aunque esté llena: un parto no se puede atajar), con 0 días, sin
+## calostro todavía, y la leche de mañana de la madre es calostro.
+func _partos(lugar: InstalacionSim) -> void:
+	for madre in lugar.animales.duplicate():
+		var ficha := raza(madre.raza)
+		if madre.cumplio_gestacion(ficha):
+			parir(lugar, madre, ficha)
+
+
+## La madre pare: nace la cría (un nombre de RazaData.nombres_crias) y la madre
+## queda sin preñez. Devuelve la cría.
+func parir(lugar: InstalacionSim, madre: AnimalSim, ficha: RazaData) -> AnimalSim:
+	var cria := AnimalSim.new()
+	cria.id = "%s_%d" % [madre.especie, _siguiente_id]
+	_siguiente_id += 1
+	cria.especie = madre.especie
+	cria.raza = madre.raza
+	cria.edad_dias = 0
+	cria.madre = madre.id
+	cria.tomo_calostro = false
+	cria.nombre = _nombre_de_cria(lugar, ficha)
+	madre.dias_prenez = -1
+	lugar.animales.append(cria)
+	if lugar is CorralSim:
+		lugar.calostro = true
+	lugar.cambio.emit()
+	nacio.emit(cria, madre)
+	return cria
 
 
 ## Para el guardado: solo tipos de JSON.
 func guardar() -> Dictionary:
 	return {"siguiente_id": _siguiente_id, "gallinero": gallinero.guardar(), "corral": corral.guardar()}
+
+
+## El primer nombre de cría de la raza que no tenga nadie del sitio; si se acaban,
+## uno de la lista general.
+func _nombre_de_cria(lugar: InstalacionSim, ficha: RazaData) -> String:
+	var usados := {}
+	for animal in lugar.animales:
+		usados[animal.nombre] = true
+	for nombre in ficha.nombres_crias:
+		if not usados.has(nombre):
+			return nombre
+	return lugar.nombre_libre(ficha)
 
 
 func cargar(datos: Dictionary) -> void:

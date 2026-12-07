@@ -35,6 +35,10 @@ signal mision_cumplida(id: StringName)
 ## o &"vaca"; [param datos] trae lo que se sepa de él (nombre, raza, dias_prenez...).
 signal animal_llega(especie: StringName, datos: Dictionary)
 
+## Anoche nació una cría en la finca (el parto de Lucero: la ternera Aurora).
+## [param madre] y [param cria] son los nombres. Lo emite Partida al amanecer.
+signal cria_nacida(especie: StringName, madre: String, cria: String)
+
 ## Cambió el clima: al amanecer o al cargar la partida. Cada uno es "sol",
 ## "nublado" o "lluvia" (ver el autoload Clima).
 signal clima_cambiado(hoy: String, manana: String)

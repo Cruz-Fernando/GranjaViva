@@ -66,7 +66,10 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 1] La entrada de arriba del corral viejo queda abierta (para que Diana entre): que el corral de Lucero no la deje salir por ahí o pedir un portón (ya existe) · 30/11/2026
 - [Para decidir] La cerca del corral ya arreglada se puede desarmar con el hacha como cualquier cerca construida y queda un hueco aunque `corral_arreglado` siga puesta. ¿La del corral no se tala, o Lucero se sale por el hueco? · 30/11/2026
 - [x] ~~[Para decidir] Precio del huevo frente al encargo de Rosalba~~: el encargo queda en una docena por 150 Dz (`docs/historia.md`) · 06/12/2026
-- [Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1): hoy `dias_prenez` llega a `dias_gestacion` (28) y ahí se queda. Falta la escena del parto, la cría con calostro el primer día y que el corral tenga sitio para las dos · 30/11/2026
+- [x] ~~[Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1)~~: nace Aurora al cumplir la gestación, calostro el primer día, lactancia y sitio en el corral; se guarda · 06/12/2026
+- [Fase 1] Escena o líneas del parto de Lucero con la bandera `primer_parto` (guionistas), sprite de la ternera (artista; hoy es la vaca a escala) y números de la cría para validar con Diana (lactancia 56 días, 1 L al día, salud −0,75 sin calostro) · 06/12/2026
+- [Fase 1] Colino de plátano en la tienda: su `.tres` (gameplay A) debe llevar `requiere_bandera = "colinos_regalados"` (pedido del guionista) · 06/12/2026
+- [Para decidir] Unificar `gallinas_llegaron` y `primera_gallina` en los diálogos; hoy se ponen las dos · 06/12/2026
 - [Para decidir] Secado y curva de lactancia: en la vida real la vaca se deja de ordeñar unas semanas antes del parto y la leche cambia a lo largo de la lactancia. Hoy Lucero da leche parejo hasta el final de la preñez. Decidir con Diana si se modela y con qué números · 30/11/2026
 - [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026
 - [Fase 2] Calidad de los huevos (corriente, buena, excelente) como la leche: `RazaData.calidad()` ya existe · 30/11/2026

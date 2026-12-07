@@ -16,7 +16,11 @@ extends InstalacionSim
 ## ordeñar (AnimalSim.quedar_sin_ordenar). Con mastitis no da leche y se cura con
 ## unos días de cuidado, como cualquier enfermedad. Nunca muere.
 ##
-## Por ahora cabe una sola vaca: la leche y las noches sin ordeñar son del corral.
+## Por ahora cabe una sola vaca adulta: la leche y las noches sin ordeñar son del
+## corral. Su cría (Aurora, que nace en el corral; ver AnimalesSim) no ocupa ese
+## puesto. El primer día la leche de la madre es calostro: Diana lo ordeña y se lo
+## da a la cría (dar_calostro). Si no, la cría amanece débil. Mientras lacta, la
+## cría se toma parte de la leche (RazaData.leche_para_cria) y no come del pesebre.
 
 ## Litros listos para ordeñar (los produjo anoche).
 var leche: int = 0
@@ -30,15 +34,58 @@ var leche_perdida: int = 0
 var noches_sin_ordenar: int = 0
 ## Si anoche le dio mastitis por no ordeñarla (para avisar).
 var mastitis_anoche: bool = false
+## La leche de hoy es calostro: es para la cría que nació anoche, no para la mochila.
+var calostro: bool = false
+## Si anoche una cría se quedó sin calostro (para avisar).
+var cria_sin_calostro_anoche: bool = false
 
 
 func _init(datos_instalacion: InstalacionData = null, buscar_raza := Callable()) -> void:
 	super(datos_instalacion, buscar_raza)
 
 
-## La vaca del corral, o null si todavía no ha llegado.
+## La vaca del corral (la adulta, no su cría), o null si todavía no ha llegado.
 func vaca() -> AnimalSim:
+	for animal in animales:
+		if animal.madre == "":
+			return animal
 	return animales[0] if not animales.is_empty() else null
+
+
+## Las crías nacidas en el corral.
+func crias() -> Array[AnimalSim]:
+	var lista: Array[AnimalSim] = []
+	for animal in animales:
+		if animal.madre != "":
+			lista.append(animal)
+	return lista
+
+
+## La cría que todavía no ha tomado calostro (o null).
+func cria_sin_calostro() -> AnimalSim:
+	for cria in crias():
+		if not cria.tomo_calostro and cria.edad_dias == 0:
+			return cria
+	return null
+
+
+## Hay calostro para darle a la cría recién nacida.
+func hay_calostro() -> bool:
+	return calostro and leche > 0 and cria_sin_calostro() != null
+
+
+## Diana ordeña el calostro y se lo da a la cría. Cuenta como el ordeño del día.
+## Devuelve false si no hay calostro o no hay cría que lo necesite.
+func dar_calostro() -> bool:
+	if not hay_calostro():
+		return false
+	cria_sin_calostro().tomo_calostro = true
+	leche = 0
+	calostro = false
+	noches_sin_ordenar = 0
+	ordenada_hoy = true
+	cambio.emit()
+	return true
 
 
 ## El objeto que llega a la mochila al ordeñar: "leche_buena"...
@@ -56,7 +103,7 @@ func hay_leche() -> bool:
 ## leche hasta mañana. 0 si no hay nada que ordeñar. Quien llama pone la leche
 ## en la mochila con objeto_leche() (y antes mira si cabe).
 func ordenar() -> int:
-	if leche <= 0:
+	if leche <= 0 or hay_calostro():
 		return 0
 	var litros := leche
 	leche = 0
@@ -74,15 +121,21 @@ func nuevo_dia() -> void:
 	noches_sin_ordenar = noches_sin_ordenar + 1 if leche_perdida > 0 else 0
 	mastitis_anoche = false
 	ordenada_hoy = false
+	calostro = false
+	_cuidar_recien_nacidas()
 	pasar_dia_animales()
 	for animal in animales:
 		var ficha := raza_de(animal)
 		if ficha == null:
 			continue
+		# Solo la adulta da leche (y le puede dar mastitis): la cría no se ordeña.
+		if animal.madre != "" and animal.edad_dias < ficha.edad_produccion_dias:
+			continue
 		if noches_sin_ordenar > 0 and animal.quedar_sin_ordenar(ficha, noches_sin_ordenar, azar):
 			mastitis_anoche = true
 		leche += animal.producir(ficha, azar)
 		calidad = ficha.calidad(animal.indice_calidad())
+	leche = maxi(0, leche - _leche_de_las_crias())
 	cambio.emit()
 
 
@@ -93,6 +146,7 @@ func guardar() -> Dictionary:
 	datos["calidad"] = String(calidad)
 	datos["noches_sin_ordenar"] = noches_sin_ordenar
 	datos["ordenada_hoy"] = ordenada_hoy
+	datos["calostro"] = calostro
 	return datos
 
 
@@ -102,6 +156,8 @@ func cargar(datos: Dictionary) -> void:
 	calidad = StringName(datos.get("calidad", "corriente"))
 	noches_sin_ordenar = int(datos.get("noches_sin_ordenar", 0))
 	ordenada_hoy = bool(datos.get("ordenada_hoy", false))
+	calostro = bool(datos.get("calostro", false))
+	cria_sin_calostro_anoche = false
 	leche_perdida = 0
 	mastitis_anoche = false
 	cambio.emit()
@@ -109,3 +165,26 @@ func cargar(datos: Dictionary) -> void:
 
 func _nombre_generico() -> String:
 	return "Vaca"
+
+
+## La cría que nació anoche y hoy no tomó calostro amanece débil (salud y bienestar
+## bajan según su raza). Corre antes de pasar el día, cuando todavía tiene 0 días.
+func _cuidar_recien_nacidas() -> void:
+	cria_sin_calostro_anoche = false
+	for cria in crias():
+		var ficha := raza_de(cria)
+		if ficha == null or cria.tomo_calostro or cria.edad_dias > 0:
+			continue
+		cria.salud = clampf(cria.salud - ficha.salud_baja_sin_calostro, 0.0, 1.0)
+		cria.bienestar = clampf(cria.bienestar - ficha.bienestar_baja_sin_calostro, 0.0, 1.0)
+		cria_sin_calostro_anoche = true
+
+
+## Litros de esta noche que se toman las crías que lactan.
+func _leche_de_las_crias() -> int:
+	var litros := 0
+	for cria in crias():
+		var ficha := raza_de(cria)
+		if cria.es_lactante(ficha):
+			litros += ficha.leche_para_cria
+	return litros

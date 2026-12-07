@@ -32,8 +32,12 @@ var dias_de_cuidado: int = 0
 ## Lo que produjo en la última noche (huevos, litros).
 var produjo: int = 0
 ## Días de gestación: -1 si no está preñada. Sube cada noche hasta la duración de su
-## raza (RazaData.dias_gestacion) y ahí se queda: el parto todavía no está en el juego.
+## raza (RazaData.dias_gestacion); esa noche pare (AnimalesSim) y vuelve a -1.
 var dias_prenez: int = -1
+## Id de la madre si nació en la finca (vacío si llegó comprada o regalada).
+var madre: String = ""
+## Si tomó calostro su primer día. Los que llegan ya lo tomaron.
+var tomo_calostro: bool = true
 
 
 ## Pasa un día de su vida. [param fraccion_comida] y [param fraccion_agua] (de 0 a 1)
@@ -80,7 +84,7 @@ func pasar_dia(ficha: RazaData, fraccion_comida: float, fraccion_agua: float, fa
 	elif salud < ficha.umbral_enfermedad:
 		enfermar()
 
-	# La gestación avanza sola y se queda en el tope (sin parto por ahora).
+	# La gestación avanza sola hasta el tope; el parto lo hace AnimalesSim esa noche.
 	if esta_prenada():
 		dias_prenez = mini(dias_prenez + 1, ficha.dias_gestacion)
 
@@ -112,6 +116,16 @@ func quedar_sin_ordenar(ficha: RazaData, noches_seguidas: int, azar: RandomNumbe
 
 func esta_prenada() -> bool:
 	return dias_prenez >= 0
+
+
+## Ya cumplió la gestación de su raza: pare esta noche.
+func cumplio_gestacion(ficha: RazaData) -> bool:
+	return esta_prenada() and ficha != null and ficha.dias_gestacion > 0 and dias_prenez >= ficha.dias_gestacion
+
+
+## Nació en la finca y todavía toma solo leche de la madre (RazaData.dias_lactancia).
+func es_lactante(ficha: RazaData) -> bool:
+	return madre != "" and ficha != null and edad_dias < ficha.dias_lactancia
 
 
 ## Días que le faltan para cumplir la gestación (0 si ya cumplió o no está preñada).
@@ -195,7 +209,7 @@ func guardar() -> Dictionary:
 		"edad_dias": edad_dias, "salud": salud, "bienestar": bienestar, "nutricion": nutricion,
 		"enfermo": enfermo, "enfermedad": String(enfermedad), "comio_hoy": comio_hoy,
 		"bebio_hoy": bebio_hoy, "dias_de_cuidado": dias_de_cuidado, "produjo": produjo,
-		"dias_prenez": dias_prenez,
+		"dias_prenez": dias_prenez, "madre": madre, "tomo_calostro": tomo_calostro,
 	}
 
 
@@ -222,3 +236,5 @@ func cargar(datos: Dictionary) -> void:
 	dias_de_cuidado = int(datos.get("dias_de_cuidado", 0))
 	produjo = int(datos.get("produjo", 0))
 	dias_prenez = maxi(-1, int(datos.get("dias_prenez", -1)))
+	madre = String(datos.get("madre", ""))
+	tomo_calostro = bool(datos.get("tomo_calostro", true))

@@ -53,6 +53,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
 | `clima_cambiado(hoy: String, manana: String)` | al amanecer y al cargar la partida. Cada uno es `"sol"`, `"nublado"` o `"lluvia"` (ver [Clima](#clima-sol-nublado-o-lluvia)) |
 | `radio_pedida` | Diana prende una radio; se abre la ventana con la emisión del día (ver [Radio](#radio-comunitaria)) |
+| `cria_nacida(especie, madre: String, cria: String)` | al amanecer, si anoche nació una cría en la finca (el parto de Lucero: Aurora). Gente pone la bandera `primer_parto` |
 | `mapa_cargado(ruta: String)` | `main` ya armó el mapa nuevo (`ruta` es su escena). Para lo que depende de dónde está Diana, como la lluvia |
 
 ## Partida: dinero, mochila, tierra, finca y cajón
@@ -189,7 +190,13 @@ Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `
 
 **La leche de Lucero.** Cada noche come del pesebre (pasto de corte: energía, proteína y fibra) y bebe; la leche que da queda para ordeñar al día siguiente. La calidad sale de nutrición × salud × bienestar con los umbrales de `blanco_orejinegro.tres`. Si no se ordeña, en la noche se pierde, la salud baja un poco y hay riesgo de mastitis (20 % por cada noche seguida sin ordeñar, para validar con Diana). Con mastitis no da leche y se cura con cuidado.
 
-**Preñez.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño) y ahí se queda: el parto todavía no está en el juego.
+**Preñez y parto.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño); esa noche pare (`AnimalesSim.parir`, señal `AnimalesSim.nacio(cria, madre)`) y vuelve a -1. Nace la ternera **Aurora** (el primer nombre de `RazaData.nombres_crias`) con 0 días, `madre` = id de Lucero y `tomo_calostro = false`. Al amanecer Partida avisa en el HUD y emite `EventBus.cria_nacida`.
+
+- **El corral tiene sitio para las dos:** las crías nacidas en la finca (`AnimalSim.madre` no vacío) no ocupan el puesto de una adulta (`InstalacionSim.espacio_libre()`), así que sigue sin caber otra vaca. `corral.vaca()` es la adulta y `corral.crias()` las crías.
+- **Calostro el primer día:** la leche del día siguiente al parto es calostro (`corral.calostro`, `hay_calostro()`). `ordenar()` no lo da a la mochila; E en Lucero llama `corral.dar_calostro()` y Aurora lo toma (cuenta como el ordeño del día). Si nadie se lo da, esa noche Aurora amanece débil (`RazaData.salud_baja_sin_calostro` 0,75 y `bienestar_baja_sin_calostro` 0,3: enferma y se cura con cuidado) y `cria_sin_calostro_anoche` queda en `true` para avisar.
+- **Lactancia:** durante `RazaData.dias_lactancia` (56) la cría no come del pesebre ni bebe del bebedero (`InstalacionSim.come_del_comedero()`): le va bien si a la madre le alcanzó la comida. Se toma `leche_para_cria` (1 litro) de lo que da Lucero cada noche. No da leche hasta `edad_produccion_dias`.
+- Todos esos números están en `blanco_orejinegro.tres`, **para validar con Diana**. Se guardan `madre` y `tomo_calostro` en cada animal y `calostro` en el corral; las partidas viejas cargan sin crías, y una Lucero que se había quedado en el tope pare la noche siguiente.
+- En el mapa, `corral_animales.gd` dibuja a Aurora con la escena de la vaca a escala (`escala_cria`), al lado de la madre, hasta que el artista haga la ternera. Con E dice cómo está.
 
 **Contrato para que llegue Lucero** (lo emite la escena de la abuela, no los sistemas):
 
@@ -287,6 +294,7 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 
 - **Efecto `da_animal`** en las escenas de `data/dialogos/<id>.json`: `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`. `Gente.aplicar_efectos` emite `EventBus.animal_llega(&"vaca", datos)` con todo lo demás en `datos` (`raza`, `nombre`, `dias_prenez`, `edad_dias`); los números enteros llegan como `int`. Lo usa la escena `ines_regala_lucero`. `herramientas/revisar_dialogos.py` revisa sus claves.
 - **Bandera `corral_arreglado`** en `Gente.relaciones.banderas` (se guarda con los vecinos): queda puesta cuando Diana arregla los 4 tramos de la cerca del corral viejo, y en ese momento se emite `EventBus.mision_cumplida(&"cerca_corral")` una sola vez. Las reglas están en `CercaCorral` (`sim/cerca_corral.gd`): una bandera por tramo (`cerca_corral_tramo_1` a `_4`) y `lucero_regalada` cuando la abuela ya dio la vaca.
+- **Bandera `primer_parto`** (`Gente.BANDERA_PRIMER_PARTO`): queda puesta el amanecer después del primer parto en la finca (Lucero pare a Aurora). Sirve para la escena o las líneas del primer hito del Acto 1.
 - **Bandera `primera_gallina`** en `Gente.relaciones.banderas` (constante `Gente.BANDERA_PRIMERA_GALLINA`): queda puesta cuando llega la primera gallina al gallinero (comprada o regalada; Gente escucha `EventBus.animal_llega` después de Partida). `Gente.anotar_animales(Partida.animales)` la pone si el gallinero tiene alguna; el SaveManager la llama al cargar, así una partida vieja con gallinas también la tiene. La usan diálogos de Lucía, Fernando, Marleny, Julián y Efraín, y una noticia de la radio. Al mismo tiempo se pone `gallinas_llegaron` (`Gente.BANDERA_GALLINAS_LLEGARON`), el nombre que usan diálogos de Rosalba, Yeison, Saldaña y Aurelio, hasta que se unifiquen.
 
 ## Input Map
