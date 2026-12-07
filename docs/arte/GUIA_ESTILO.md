@@ -29,8 +29,8 @@ arriba a la izquierda y que en movimiento no "tiemble" (los pies no se corren).
 
 ## Paleta
 
-Está en `herramientas/arte_temporal.py`; `arte_mundo.py` la importa y agrega la
-suya. Valores en RGB.
+Está en `herramientas/arte_temporal.py`; `arte_mundo.py` y `arte_objetos.py` (lo de
+las fichas de diseño) la importan; `arte_mundo.py` agrega la suya. Valores en RGB.
 
 ### Base (arte_temporal.py)
 
@@ -66,6 +66,7 @@ suya. Valores en RGB.
 | `CUERNO` / `PEZUNA` / `UBRE` | #ded2b0 / #342c28 / #e2a8a0 | Vaca |
 | `HOJA` / `_OSC` / `_CLA` | #60a040 / #447a2e / #8ec65c | Cultivos, hojas al arrancar maleza |
 | `CONTORNO_PLANTA` | #1e3a1a | Contorno de los cultivos |
+| `BELLOTA` | #7a2a48 | La flor morada del plátano (brillo `TEJA_OSC`) |
 
 Diana usa además su paleta propia (`PALETA_DIANA`): sombrero `(232, 220, 176)` y
 `(200, 186, 140)`, pelo `(70, 42, 28)`, piel `(224, 168, 120)` y `(192, 132, 88)`,
@@ -106,6 +107,8 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `arbol_*.png` | 32x48 | 1 cuadro, tronco abajo al centro | `arbol()` | `arbol.tscn` |
 | `casa_abuela.png` | 112x96 | 1 cuadro | `casa_abuela()` | finca |
 | `mundo/*.png` | varios | Frutales y silvestres: 2 columnas (con fruta, sin fruta). Mariposas y abeja: 2 columnas (alas abiertas, cerradas). `cascadas.png`: 3 columnas | `arte_mundo.py` | `scenes/world/objetos/mundo/` |
+| `platano.png`, `platano_vaiven.png` | 32x48 | 5 columnas (colino, joven, grande, con bellota, con racimo); el vaivén corre las hojas 1 px | `arte_objetos.py` | el cultivo `platano` |
+| Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()` | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
 
@@ -194,5 +197,6 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `dialogo` | Cada 4 letras mientras se escribe un diálogo | `dialogo.gd` |
 | `puerta` | Al cambiar de mapa | `Sonido` (señal `EventBus.cambio_de_mapa_pedido`) |
 | `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
+| `machete` | Cosechar el plátano y cada golpe al tumbarlo | por conectar (ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md)) |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

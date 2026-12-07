@@ -66,6 +66,7 @@ LILA = (176, 132, 214)
 NARANJA = (240, 140, 40)
 PARED_INT = (214, 190, 150)
 PARED_INT_OSC = (190, 164, 124)
+BELLOTA = (122, 42, 72)  # flor morada del plátano (con brillo TEJA_OSC)
 
 
 class Lienzo:
@@ -1628,6 +1629,9 @@ def main():
     iconos_leche().img.save(sprites / "leche.png")
     cerca_rota().img.save(sprites / "cerca_rota.png")
     print("Arte temporal generado en", SALIDA)
+    # Lo nuevo de las fichas de diseño, y las filas de íconos que agrega a iconos.png
+    import arte_objetos
+    arte_objetos.main()
 
 
 if __name__ == "__main__":

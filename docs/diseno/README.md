@@ -17,7 +17,7 @@ validar con Diana"**.
 | Ficha | Fase | Estado | Quién la tiene ahora |
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
-| [Plátano](cultivos/platano.md) | 1 | definida | artista, gameplay |
+| [Plátano](cultivos/platano.md) | 1 | definida, dibujada | artista, gameplay |
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida | gameplay, artista |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | definida | artista, mapas |
@@ -41,6 +41,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 1. **Plátano:** hoja `platano.png` de 5 cuadros de 32x48; íconos de plátano y colino;
    color nuevo `BELLOTA`; vaivén de 2 cuadros (opcional); sonido `machete.wav`.
+   **Dibujada** (ver [entregas](../arte/ENTREGAS_RONDA2.md)).
 2. **Regadera:** íconos de regadera vacía y de zinc; barra de agua de 12x2 en la ranura;
    partículas al llenar; sonidos `llenar_regadera.wav` y `regadera_vacia.wav`.
 3. **Pila** de 32x32 con brillo de agua (2 cuadros) y gota (3 cuadros).

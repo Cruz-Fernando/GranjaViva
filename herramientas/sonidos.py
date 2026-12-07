@@ -287,11 +287,23 @@ def dormir():
     return mezclar(*notas)
 
 
+# ---------------------------------------------------------------- ronda 2 (fichas de docs/diseno/)
+def machete():
+    """Machetazo a la mata de plátano: silbido del aire y un corte seco y jugoso."""
+    azar = random.Random(111)
+    silbido = barrido_bajo(paso_alto(ruido(0.12, azar), 1500), 2500, 7000)
+    silbido = envolvente(silbido, 0.06, 1.2, sostener=0.3)
+    corte = envolvente(mezclar((paso_alto(ruido(0.14, azar), 1200), 1.0), (tono(0.14, 2300, 1900), 0.25)), 0.001, 6)
+    golpe = envolvente(mezclar((tono(0.14, 170, 90), 1.0), (paso_bajo(ruido(0.14, azar), 600), 0.5)), 0.002, 4)
+    return mezclar((silbido, 0.35), (con_retraso(corte, 0.11), 0.8), (con_retraso(golpe, 0.11), 0.7))
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
     "monedas": monedas, "mochila_abrir": mochila_abrir, "mochila_cerrar": mochila_cerrar,
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
+    "machete": machete,
 }
 
 
