@@ -113,16 +113,16 @@ position = Vector2(262.0, 154.0)
 [node name="RadioCabina" parent="Muebles" instance=ExtResource("9")]
 position = Vector2(240.0, 58.0)
 
-[node name="Radio" parent="Muebles" instance=ExtResource("11")]
-position = Vector2(240.0, 59.0)
-mostrar_sprite = false
-
 [node name="Aviso2" parent="Avisos" instance=ExtResource("7")]
 position = Vector2(240.0, 70.0)
 texto = "Radio comunitaria Los Chorros"
 
 [node name="EquiposAntena" parent="Muebles" instance=ExtResource("10")]
 position = Vector2(48.0, 58.0)
+
+[node name="Radio" parent="Muebles" instance=ExtResource("11")]
+position = Vector2(240.0, 59.0)
+mostrar_sprite = false
 
 [node name="Llegadas" type="Node2D" parent="."]
 
