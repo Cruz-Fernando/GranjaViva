@@ -38,7 +38,7 @@ Viuda, sin hijos, tiene la casa llena de matas y de gatos. Es regañona y orgull
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Leche* de calidad excelente, *panela*, *flores silvestres* para sus matas | Huevos, maíz, *durazno*, *café tostado de la finca* | *Queso campesino* comprado en tienda ("Eso es caucho") | *Arequipe de Inés* |
+| *Leche* de calidad excelente, *panela*, *flores silvestres* para sus matas | Huevos, maíz, *durazno*, *café tostado de la finca*, cuajada | *Queso campesino* comprado en tienda ("Eso es caucho") | *Arequipe de Inés* |
 
 ## Qué le pide a Diana
 

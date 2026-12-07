@@ -45,12 +45,23 @@ func _ready() -> void:
 	_ok(lluvia.esta_lloviendo(), "al salir sigue lloviendo")
 
 	# --- Escampa
+	var icono: Control = main.get_node("HUD").get_node("%IconoClima")
+	_ok(icono.clima == ClimaSim.LLUVIA, "el HUD muestra la lluvia junto a la fecha")
 	Clima.poner(ClimaSim.NUBLADO)
 	await _esperar(1)
 	_ok(not lluvia.esta_lloviendo() and lluvia.get_node("Tinte").visible, "nublado: sin gotas pero la luz apagada")
+	_ok(icono.clima == ClimaSim.NUBLADO, "el ícono del HUD pasa a nublado")
 	Clima.poner(ClimaSim.SOL)
 	await _esperar(1)
 	_ok(not lluvia.get_node("Tinte").visible, "con sol la luz vuelve a ser normal")
+	_ok(icono.clima == ClimaSim.SOL, "y a sol")
+
+	# La fecha más larga con el ícono cabe en el recuadro del reloj.
+	var fecha: Label = main.get_node("HUD").get_node("%Fecha")
+	fecha.text = "Segundas lluvias · Día 28"
+	await _esperar(1)
+	var reloj: Control = main.get_node("HUD/Reloj")
+	_ok(reloj.get_combined_minimum_size().x <= reloj.size.x, "la fecha más larga cabe con el ícono (%d de %d px)" % [reloj.get_combined_minimum_size().x, reloj.size.x])
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

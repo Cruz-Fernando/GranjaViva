@@ -167,9 +167,19 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | `objeto_leche() -> StringName` | el objeto que va a la mochila: `leche_corriente`, `leche_buena` o `leche_excelente` |
 | `leche_perdida`, `noches_sin_ordenar`, `mastitis_anoche` | para avisar lo que pasó anoche por no ordeñar |
 
-Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`, `registro`, `por_temporada`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
 
 **La leche de Lucero.** Cada noche come del pesebre (pasto de corte: energía, proteína y fibra) y bebe; la leche que da queda para ordeñar al día siguiente. La calidad sale de nutrición × salud × bienestar con los umbrales de `blanco_orejinegro.tres`. Si no se ordeña, en la noche se pierde, la salud baja un poco y hay riesgo de mastitis (20 % por cada noche seguida sin ordeñar, para validar con Diana). Con mastitis no da leche y se cura con cuidado.
+
+**Registro por noche (libreta de campo).** Cada noche, después de `animales.nuevo_dia()`, Partida llama `animales.anotar_noche(fecha.dia_total())` y cada animal guarda en `registro` una entrada `{"dia", "produjo", "calidad", "comio", "bebio", "enfermo"}` (`calidad` es la de la leche de Lucero; vacía en las gallinas). Se guardan las últimas **28 noches** (`AnimalSim.NOCHES_REGISTRO`); lo más viejo se borra. Aparte, `por_temporada` suma lo producido en cada temporada desde el inicio (clave: índice de la temporada en texto, `"0"` es la primera), para la reunión del Acto 3. Las dos cosas entran en `guardar()`/`cargar()`; un animal de una partida vieja carga con el registro vacío.
+
+| Miembro | Para qué |
+| --- | --- |
+| `animal.anotar_noche(dia, calidad = "")` | anota la noche (lo usa `AnimalesSim.anotar_noche`) |
+| `animal.ultimas_noches(n) -> Array[Dictionary]` | las `n` más nuevas |
+| `animal.condicion_corporal() -> float` | de 1 a 5 en pasos de 0,25. **Provisional:** `1 + 2,5 × nutrición` hasta que Diana dé el modelo |
+| `animales.todos() -> Array[AnimalSim]` | Lucero primero y después las gallinas |
+| `animales.instalacion_del_animal(animal)` | su gallinero o su corral |
 
 **Preñez.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño) y ahí se queda: el parto todavía no está en el juego.
 
@@ -207,11 +217,13 @@ El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.
 
 **Los diálogos** reciben `"clima"` (el de hoy) y `"clima_manana"` en el contexto (`Gente.contexto(id)` y `Gente.contexto_general()`), y `Dialogos.cumple()` entiende la condición `"clima_manana"`. Ojo: `revisar_dialogos.py` acepta también `"tormenta"`, pero ese clima todavía no existe en el juego, así que esas líneas no salen.
 
+**En el HUD:** un ícono de 9x9 junto a la fecha (`HUD/Reloj/Lineas/FilaFecha/IconoClima`, `scenes/ui/icono_clima.gd`) dibuja el clima de hoy: sol, nublado o lluvia. Se entera por `clima_cambiado`. El dibujo es temporal en código; si existe `res://assets/sprites/ui/clima_<sol|nublado|lluvia>.png`, usa esa imagen.
+
 **Lo que se ve:** `scenes/world/lluvia.tscn` (va en `main.tscn`, antes del HUD) pone gotas (`CPUParticles2D`) y una luz más gris con lluvia, y un poco más apagada con nublado. Solo al aire libre: no llueve en `casa_abuela.tscn`, `cueva.tscn` ni en `scenes/world/interiores/` (`Lluvia.es_al_aire_libre(ruta)`). Es temporal y está aislada para que el artista la cambie sin tocar nada más; se entera del clima por `clima_cambiado` y del mapa por `mapa_cargado`. Una escena nueva en `scenes/world/` que no sea un mapa (como esta) hay que agregarla a las listas `NO_SON_*` de `tests/test_conexiones.gd`, `tests/test_mapa_mundo.gd` y `prueba_puertas.gd`.
 
 ## Radio comunitaria
 
-Hay una radio en la mesa de la casa de la finca (`casa_abuela.tscn`, `Muebles/Radio`) y otra en la cabina de la casa comunal (`interiores/casa_comunal.tscn`, `Muebles/Radio`, con `mostrar_sprite = false` porque la cabina ya se ve). La escena es `scenes/world/objetos/radio.tscn` (sprite temporal `assets/sprites/temporal/radio.png`, 16x16): con E emite `EventBus.radio_pedida` y la ventana `HUD/Radio` (`scenes/ui/radio.gd`) transmite línea por línea, letra por letra y con una pausa entre líneas. E adelanta; al final E o Esc la apagan. Mientras suena el juego está en pausa. La emisión es la misma todo el día (el azar se siembra con la fecha).
+Hay una radio en la mesa de la casa de la finca (`casa_abuela.tscn`, `Muebles/Radio`) y otra en la cabina de la casa comunal (`interiores/casa_comunal.tscn`, `Muebles/Radio`, con `mostrar_sprite = false` porque la cabina ya se ve). La escena es `scenes/world/objetos/radio.tscn` (sprite temporal `assets/sprites/temporal/radio.png`, 16x16): con E emite `EventBus.radio_pedida` y la ventana `HUD/Radio` (`scenes/ui/radio.gd`) transmite línea por línea, letra por letra y con una pausa entre líneas. E adelanta; al final E o Esc la apagan. Mientras suena el juego está en pausa. La emisión es la misma todo el día y cambia de un día a otro sin repetir siempre las mismas líneas (ver abajo).
 
 La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronóstico de mañana, 2 o 3 precios, una noticia de la vereda y el cierre.
 
@@ -221,11 +233,30 @@ La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronósti
 {"lineas": [{"id": "...", "tipo": "saludo|pronostico|precios|noticia|cierre", "texto": "...", "cond": {...}, "peso": 1}]}
 ```
 
-- Se elige como en los diálogos: se descartan las que no cumplen `cond`, gana la más específica y entre empatadas decide `peso`. Las condiciones son las de `Dialogos.cumple()` más `"clima_manana": "sol|nublado|lluvia"` (para el pronóstico). El contexto es `Gente.contexto_general()`: `temporada`, `clima`, `clima_manana`, `hora`, `dia_semana`, `banderas` (no hay `corazones` ni `lugar`).
+- **Rotación:** se descartan las que no cumplen `cond` y, de las que quedan, se toma la que hace más tiempo no suena (las que nunca han sonado van primero); solo entre esas gana la más específica y después decide `peso`. Así una noticia nueva, que se abre con su `bandera`, sale el primer día y después todas van rotando: no se repite una línea hasta que hayan sonado las demás que cumplen. `RadioSim.escuchadas` (id → `dia_total` en que sonó) se guarda con los vecinos: la radio vive en `Gente.radio` y `Gente.guardar()` la lleva en `"radio"`; una partida vieja empieza sin nada escuchado.
+- La emisión de un día se arma una sola vez (`Gente.radio.emision_del_dia(dia_total, ...)`) y se repite igual el resto del día, aunque cambie una bandera. Las condiciones son las de `Dialogos.cumple()` más `"clima_manana": "sol|nublado|lluvia"` (para el pronóstico). El contexto es `Gente.contexto_general()`: `temporada`, `clima`, `clima_manana`, `hora`, `dia_semana`, `banderas` (no hay `corazones` ni `lugar`).
 - Marcas en los textos: `{producto}` y `{precio}` (en las de precios), `{dia}` (número del día) y `{temporada}` ("Primeras lluvias").
 - Precios: `RadioSim.elegir_precios(items, azar)` toma de 2 a 3 productos (`ItemData.Tipo.PRODUCTO`) con su `precio_venta`, lo que paga el mercado; el precio llega como "15 Dz". Cada precio usa una línea de tipo `precios` sin repetir la frase si hay varias. No se usa `precio_compra` porque la frase no sabe si es para comprar o para vender.
 - Si el archivo no existe, está mal escrito o le falta un tipo, ese tipo dice una frase de respaldo (`RadioSim.RESPALDO`, y para el pronóstico `RESPALDO_PRONOSTICO` según el clima de mañana). Nunca falla.
 - Las pruebas cargan el JSON desde texto: `RadioSim.new().cargar_texto(texto)`.
+
+## Libreta de campo
+
+Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas. El arte es temporal (cajas de color dibujadas en código); el marco, las pestañas y los íconos los hace el artista según la [ficha](diseno/objetos/libreta_de_campo.md).
+
+Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático, con pruebas): `estado(animal, raza)` (`"bien"`, `"atencion"`, `"enferma"`), `atencion(animales, buscar_raza)`, `nivel_racion(hay, requerida)` y `texto_racion(instalacion, raza)` ("falta" por debajo del 90 % de lo que pide la raza, "sobra" por encima del 125 %, **para validar con Diana**), `texto_produccion`, `resumen(registro)`, `por_noche(animales, hoy, noches)` (huevos del gallinero por noche), `sembrado(cultivos)`, `vecinos_conocidos(relaciones, ids)` (le han hablado, tuvo una escena o recibió un regalo) y `decimal(valor)` ("2,6").
+
+**Regalos descubiertos:** cada regalo aceptado queda en `Relacion.descubiertos` (id del objeto → categoría) y no se borra con la temporada, a diferencia de `regalos_temporada`. `Gente.relaciones.descubiertos(id)` los devuelve agrupados: `{"ama": [&"hierbabuena"], "gusta": [], "neutro": [], "disgusta": [], "odia": []}` (siempre las cinco, en orden de id). Se guardan con los vecinos; una partida vieja carga sin ninguno.
+
+**Notas de la abuela:** `data/libreta/notas_abuela.json`, lo escriben los guionistas. Si no existe, la pestaña dice que las páginas están en blanco.
+
+```json
+{"notas": [{"id": "chorrita", "titulo": "La Chorrita", "texto": "...", "requiere_bandera": "chorritas_vistas"}]}
+```
+
+Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el orden del archivo.
+
+**Falta:** el mapa de la huerta pinta cada casilla por su estado (seca, regada, lista) y no por fertilidad, porque el suelo vivo no existe todavía; el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
 
 ## SaveManager: guardado
 
@@ -250,11 +281,13 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
-## Historia: efecto da_animal y bandera corral_arreglado
+## Historia: efectos de las escenas y bandera corral_arreglado
 
 - **Efecto `da_animal`** en las escenas de `data/dialogos/<id>.json`: `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`. `Gente.aplicar_efectos` emite `EventBus.animal_llega(&"vaca", datos)` con todo lo demás en `datos` (`raza`, `nombre`, `dias_prenez`, `edad_dias`); los números enteros llegan como `int`. Lo usa la escena `ines_regala_lucero`. `herramientas/revisar_dialogos.py` revisa sus claves.
+- **Efecto `da_objeto` con `cantidad`:** `{"da_objeto": "colino_platano", "cantidad": 2}` pone 2 en la mochila con `Partida.dar` y avisa "+2 Colino...". Sin `cantidad` da uno (`Gente.cantidad_de(efectos)`, que convierte el decimal del JSON y nunca da menos de 1). Si el objeto todavía no existe en `data/items/`, queda la bandera `tiene_<id>` como antes. `RelacionesSim.aplicar_efectos` devuelve `cantidad` en lo de "aparte" junto a `da_objeto`.
+- **Efecto `carino_a`:** `{"carino_a": {"rosalba": 3, "efrain": -2}}` da (o quita) cariño en puntos a otros vecinos desde la escena de uno; respeta los topes de cariño y los ids que no existen se ignoran. `revisar_dialogos.py` revisa que los vecinos estén en `personajes.json`, que los puntos sean enteros y que `cantidad` vaya junto a `da_objeto`.
 - **Bandera `corral_arreglado`** en `Gente.relaciones.banderas` (se guarda con los vecinos): queda puesta cuando Diana arregla los 4 tramos de la cerca del corral viejo, y en ese momento se emite `EventBus.mision_cumplida(&"cerca_corral")` una sola vez. Las reglas están en `CercaCorral` (`sim/cerca_corral.gd`): una bandera por tramo (`cerca_corral_tramo_1` a `_4`) y `lucero_regalada` cuando la abuela ya dio la vaca.
 
 ## Input Map
@@ -266,6 +299,7 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `interactuar` | E | clic derecho |
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
+| `libreta` | L | |
 | `ranura_1` … `ranura_12` | 1 a 0, - e = | |
 | `barra_siguiente`, `barra_anterior` | | rueda |
 

@@ -38,7 +38,7 @@ Su hijo Wilmer se fue a la ciudad a los dieciocho y casi no llama. Desde entonce
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Café tostado de la finca*, *tamal*, *cuerda de fique* | Maíz, *panela*, *leche*, *queso campesino* | *Flores silvestres* ("¿Y yo qué hago con eso?"), *miel* | *Plántula de pino* |
+| *Café tostado de la finca*, *tamal*, *cuerda de fique* | Maíz, *panela*, *leche*, *queso campesino*, cuajada, plátano | *Flores silvestres* ("¿Y yo qué hago con eso?"), *miel* | *Plántula de pino* |
 
 ## Qué le pide a Diana
 

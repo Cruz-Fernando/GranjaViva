@@ -18,13 +18,17 @@
     "hierbabuena"
    ],
    "gusta": [
-    "huevos",
-    "leche",
+    "huevo",
+    "leche_corriente",
+    "leche_buena",
+    "leche_excelente",
     "queso_campesino",
     "durazno",
     "panela",
     "maiz",
-    "frijol"
+    "frijol",
+    "cuajada",
+    "platano"
    ],
    "disgusta": [
     "gaseosa",
@@ -56,8 +60,12 @@
    "gusta": [
     "maiz",
     "panela",
-    "leche",
-    "queso_campesino"
+    "leche_corriente",
+    "leche_buena",
+    "leche_excelente",
+    "queso_campesino",
+    "cuajada",
+    "platano"
    ],
    "disgusta": [
     "flores_silvestres",
@@ -87,10 +95,11 @@
     "cafe_tostado_de_la_finca"
    ],
    "gusta": [
-    "huevos",
+    "huevo",
     "queso_campesino",
     "durazno",
-    "frutas"
+    "frutas",
+    "platano"
    ],
    "disgusta": [
     "remedio_casero"
@@ -119,11 +128,12 @@
     "almojabanas"
    ],
    "gusta": [
-    "huevos",
+    "huevo",
     "maiz",
     "frijol",
     "panela",
-    "cosechas_de_calidad_buena"
+    "cosechas_de_calidad_buena",
+    "platano"
    ],
    "disgusta": [
     "cosechas_de_calidad_corriente",
@@ -148,15 +158,16 @@
   "celoso": 0.8,
   "regalos": {
    "ama": [
-    "leche_de_calidad_excelente",
+    "leche_excelente",
     "panela",
     "flores_silvestres_para_sus_matas"
    ],
    "gusta": [
-    "huevos",
+    "huevo",
     "maiz",
     "durazno",
-    "cafe_tostado_de_la_finca"
+    "cafe_tostado_de_la_finca",
+    "cuajada"
    ],
    "disgusta": [
     "queso_campesino_comprado_en_tienda"
@@ -185,10 +196,13 @@
     "arequipe"
    ],
    "gusta": [
-    "leche",
+    "leche_corriente",
+    "leche_buena",
+    "leche_excelente",
     "maiz",
     "miel",
-    "flores_silvestres"
+    "flores_silvestres",
+    "cuajada"
    ],
    "disgusta": [
     "pan_de_vega_caliente"
@@ -217,10 +231,11 @@
     "pluma_de_barranquero"
    ],
    "gusta": [
-    "huevos",
+    "huevo",
     "miel",
     "durazno",
-    "frutas"
+    "frutas",
+    "platano"
    ],
    "disgusta": [
     "gaseosa"
@@ -251,13 +266,17 @@
    "gusta": [
     "casi_cualquier_comida",
     "durazno",
-    "cafe_tostado_de_la_finca"
+    "cafe_tostado_de_la_finca",
+    "cuajada",
+    "platano"
    ],
    "disgusta": [
     "flores_silvestres"
    ],
    "odia": [
-    "leche"
+    "leche_corriente",
+    "leche_buena",
+    "leche_excelente"
    ]
   }
  },
@@ -283,7 +302,7 @@
     "miel",
     "durazno",
     "almojabanas",
-    "huevos"
+    "huevo"
    ],
    "disgusta": [
     "leche_sin_hervir",
@@ -314,9 +333,10 @@
    ],
    "gusta": [
     "maiz",
-    "huevos",
+    "huevo",
     "durazno",
-    "cafe_tostado_de_la_finca"
+    "cafe_tostado_de_la_finca",
+    "platano"
    ],
    "disgusta": [
     "flores_silvestres",
@@ -348,8 +368,9 @@
    "gusta": [
     "durazno",
     "frutas",
-    "huevos",
-    "cafe_tostado_de_la_finca"
+    "huevo",
+    "cafe_tostado_de_la_finca",
+    "platano"
    ],
    "disgusta": [
     "panela"
@@ -381,8 +402,9 @@
    "gusta": [
     "maiz",
     "papa",
-    "huevos",
-    "queso_campesino"
+    "huevo",
+    "queso_campesino",
+    "cuajada"
    ],
    "disgusta": [
     "arequipe",
@@ -420,7 +442,7 @@
     "comida_cruda"
    ],
    "odia": [
-    "abono_o_compost"
+    "compost"
    ]
   }
  }

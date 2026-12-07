@@ -28,6 +28,9 @@ const RESPUESTA_TIENDA := {"texto": "Quiero comprar y vender.", "accion": "tiend
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
 var horarios := Horarios.new()
+## La radio comunitaria: sus líneas y cuáles ya sonaron (para no repetirlas).
+## Vive aquí porque es la voz de la vereda y se guarda con los vecinos.
+var radio := RadioSim.new()
 var datos := {}
 
 var _azar := RandomNumberGenerator.new()
@@ -40,6 +43,7 @@ func _ready() -> void:
 		relaciones.agregar(StringName(id), int(d["carino_inicial"]), int(d["confianza_inicial"]), float(d["perdon"]))
 	horarios.cargar(HORARIOS)
 	dialogos.cargar_carpeta(DIALOGOS)
+	radio.cargar_archivo()
 	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
 	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
 
@@ -139,9 +143,10 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	var aparte := relaciones.aplicar_efectos(id, efectos)
 	if aparte.has("da_objeto"):
 		var objeto := StringName(aparte["da_objeto"])
+		var cuantos := cantidad_de(aparte)
 		if Partida.item(objeto):
-			Partida.dar(objeto)
-			EventBus.mensaje.emit("+1 %s" % Partida.item(objeto).nombre)
+			Partida.dar(objeto, cuantos)
+			EventBus.mensaje.emit("+%d %s" % [cuantos, Partida.item(objeto).nombre])
 		else:
 			relaciones.banderas["tiene_" + String(objeto)] = true
 	if aparte.has("abre_mision"):
@@ -149,6 +154,15 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	if aparte.has("da_animal"):
 		var animal := datos_de_animal(aparte["da_animal"])
 		EventBus.animal_llega.emit(StringName(animal.get("especie", "")), animal.get("datos", {}))
+
+
+## Cuántos da el efecto "da_objeto": el "cantidad" que va al lado
+## ({"da_objeto": "colino_platano", "cantidad": 2}), o 1 si no lo trae o no sirve.
+static func cantidad_de(efectos: Dictionary) -> int:
+	var cantidad: Variant = efectos.get("cantidad", 1)
+	if not (cantidad is int or cantidad is float):
+		return 1
+	return maxi(1, roundi(cantidad))
 
 
 ## Separa el efecto "da_animal" de una escena ({"especie": "vaca", "raza": ...,
@@ -231,8 +245,10 @@ func _temporada() -> String:
 
 ## Para el guardado.
 func guardar() -> Dictionary:
-	return {"relaciones": relaciones.guardar()}
+	return {"relaciones": relaciones.guardar(), "radio": radio.guardar()}
 
 
+## La radio llegó después: en una partida vieja ninguna línea ha sonado todavía.
 func cargar(datos: Dictionary) -> void:
 	relaciones.cargar(datos.get("relaciones", {}))
+	radio.cargar(datos.get("radio", {}))

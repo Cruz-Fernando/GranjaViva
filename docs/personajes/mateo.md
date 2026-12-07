@@ -38,7 +38,7 @@ Quiere irse a la ciudad "a ser alguien". Es orgulloso, impaciente, chistoso y un
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Tamal*, *mineral de hierro* (para las motos), *arepa con huevo* | Maíz, huevos, *durazno*, *café tostado de la finca* | *Flores silvestres*, *miel* ("Muy dulce") | Pasto de corte |
+| *Tamal*, *mineral de hierro* (para las motos), *arepa con huevo* | Maíz, huevos, *durazno*, *café tostado de la finca*, plátano | *Flores silvestres*, *miel* ("Muy dulce") | Pasto de corte |
 
 ## Qué le pide a Diana
 

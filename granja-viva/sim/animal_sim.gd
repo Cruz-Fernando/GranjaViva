@@ -9,6 +9,9 @@ extends RefCounted
 ##
 ## No sabe de escenas ni de dibujos; la escena del animal solo lee esta ficha.
 
+## Cuántas noches guarda el registro de la libreta de campo (una temporada).
+const NOCHES_REGISTRO := 28
+
 var id: String = ""
 var nombre: String = ""
 var especie: StringName = &""
@@ -34,6 +37,14 @@ var produjo: int = 0
 ## Días de gestación: -1 si no está preñada. Sube cada noche hasta la duración de su
 ## raza (RazaData.dias_gestacion) y ahí se queda: el parto todavía no está en el juego.
 var dias_prenez: int = -1
+## Registro de la libreta de campo, una entrada por noche (la más nueva al final,
+## máximo NOCHES_REGISTRO; lo más viejo se borra). Cada entrada es
+## {"dia": dia_total, "produjo": int, "calidad": "corriente|buena|excelente|",
+## "comio": bool, "bebio": bool, "enfermo": bool}. La llena anotar_noche().
+var registro: Array[Dictionary] = []
+## Lo producido en cada temporada desde que empezó la partida: índice de la
+## temporada (0 = la primera) en texto -> total. Para la reunión del Acto 3.
+var por_temporada: Dictionary = {}
 
 
 ## Pasa un día de su vida. [param fraccion_comida] y [param fraccion_agua] (de 0 a 1)
@@ -149,6 +160,32 @@ func producir(ficha: RazaData, azar: RandomNumberGenerator) -> int:
 	return unidades
 
 
+## Anota la noche [param dia] (Fecha.dia_total()) en el registro: lo que produjo,
+## la calidad (vacía si no aplica, como en los huevos), si comió, bebió y si está
+## enferma. Se llama después de pasar_dia() y producir().
+func anotar_noche(dia: int, calidad := "") -> void:
+	registro.append({
+		"dia": dia, "produjo": produjo, "calidad": calidad,
+		"comio": comio_hoy, "bebio": bebio_hoy, "enfermo": enfermo,
+	})
+	while registro.size() > NOCHES_REGISTRO:
+		registro.pop_front()
+	if produjo > 0:
+		var clave := str(maxi(0, dia - 1) / Calendario.DIAS_POR_TEMPORADA)
+		por_temporada[clave] = int(por_temporada.get(clave, 0)) + produjo
+
+
+## Las últimas [param noches] entradas del registro (o menos si no hay tantas).
+func ultimas_noches(noches: int) -> Array[Dictionary]:
+	return registro.slice(maxi(0, registro.size() - noches))
+
+
+## Condición corporal de 1 a 5 en pasos de 0,25. Provisional mientras Diana da el
+## modelo: 1 + 2,5 × nutrición (con nutrición 1 da 3,5, la ideal para una vaca de leche).
+func condicion_corporal() -> float:
+	return snappedf(1.0 + 2.5 * nutricion, 0.25)
+
+
 ## Cómo se ve, en palabras: el diseño pide síntomas y no barras de vida.
 func descripcion(ficha: RazaData) -> String:
 	var sintomas: PackedStringArray = []
@@ -194,7 +231,8 @@ func guardar() -> Dictionary:
 		"edad_dias": edad_dias, "salud": salud, "bienestar": bienestar, "nutricion": nutricion,
 		"enfermo": enfermo, "enfermedad": String(enfermedad), "comio_hoy": comio_hoy,
 		"bebio_hoy": bebio_hoy, "dias_de_cuidado": dias_de_cuidado, "produjo": produjo,
-		"dias_prenez": dias_prenez,
+		"dias_prenez": dias_prenez, "registro": registro.duplicate(true),
+		"por_temporada": por_temporada.duplicate(),
 	}
 
 
@@ -221,3 +259,19 @@ func cargar(datos: Dictionary) -> void:
 	dias_de_cuidado = int(datos.get("dias_de_cuidado", 0))
 	produjo = int(datos.get("produjo", 0))
 	dias_prenez = maxi(-1, int(datos.get("dias_prenez", -1)))
+	# El registro llegó después: las partidas viejas empiezan con la libreta en blanco.
+	registro.clear()
+	for d: Variant in datos.get("registro", []):
+		if d is Dictionary:
+			registro.append({
+				"dia": int(d.get("dia", 0)), "produjo": int(d.get("produjo", 0)),
+				"calidad": String(d.get("calidad", "")), "comio": bool(d.get("comio", true)),
+				"bebio": bool(d.get("bebio", true)), "enfermo": bool(d.get("enfermo", false)),
+			})
+	while registro.size() > NOCHES_REGISTRO:
+		registro.pop_front()
+	por_temporada.clear()
+	var totales: Variant = datos.get("por_temporada", {})
+	if totales is Dictionary:
+		for clave in totales:
+			por_temporada[String(clave)] = int(totales[clave])

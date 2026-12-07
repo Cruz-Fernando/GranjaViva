@@ -38,8 +38,10 @@ ROMANCE = {"amigos", "interes", "saliendo", "novios", "casados", "ex", "libre", 
 TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"}
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
-EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "cantidad",
-           "reconcilia", "da_animal"}
+EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
+           "da_animal", "cantidad", "carino_a"}
+# Vecinos que pueden recibir cariño con "carino_a" (los de personajes.json).
+PERSONAJES = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "personajes" / "personajes.json"
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
@@ -125,11 +127,32 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
         elif clave == "da_objeto" and (not isinstance(valor, str) or not ID_VALIDO.match(valor)):
             errores.append(f"{donde}: da_objeto debe ser el id de un objeto de data/items/")
         elif clave == "cantidad":
-            # {"da_objeto": "colino_platano", "cantidad": 2}: cuántos da. Sin cantidad, da uno.
-            if not _es_entero(valor) or valor < 1:
-                errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
             if "da_objeto" not in efectos:
-                errores.append(f"{donde}: cantidad solo sirve junto a da_objeto")
+                errores.append(f"{donde}: 'cantidad' va junto a 'da_objeto'")
+            elif not _es_entero(valor) or valor < 1:
+                errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
+        elif clave == "carino_a":
+            revisar_carino_a(valor, donde, errores)
+
+
+def _vecinos() -> set:
+    try:
+        return set(json.loads(PERSONAJES.read_text(encoding="utf-8")))
+    except (OSError, ValueError):
+        return set()
+
+
+def revisar_carino_a(valor, donde: str, errores: list) -> None:
+    """carino_a: cariño para otros vecinos, como {"rosalba": 3, "efrain": -2}."""
+    if not isinstance(valor, dict) or not valor:
+        errores.append(f"{donde}: carino_a debe ser como {{\"rosalba\": 3}}")
+        return
+    vecinos = _vecinos()
+    for vecino, puntos in valor.items():
+        if vecinos and vecino not in vecinos:
+            errores.append(f"{donde}: carino_a nombra a '{vecino}', que no está en personajes.json")
+        if not _es_entero(puntos):
+            errores.append(f"{donde}: el cariño para '{vecino}' debe ser un entero")
 
 
 def revisar_animal(valor, donde: str, errores: list) -> None:

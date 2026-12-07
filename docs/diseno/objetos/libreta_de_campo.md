@@ -5,7 +5,7 @@
 | id | `libreta` (pantalla, no ocupa espacio en la mochila) |
 | Tipo | objeto de la historia e interfaz |
 | Fase | 1 ("libreta de campo sencilla" en la hoja de ruta) |
-| Estado | definida |
+| Estado | en código (06/12/2026), con arte temporal |
 | Quién la tiene | funcionalidades (pantalla y registros), artista (marco, íconos, animaciones), guionistas (notas de la abuela) |
 
 ## Para qué sirve
@@ -143,14 +143,14 @@ temporada); lo más viejo se borra.
 | Qué | ¿Lo soporta el código de hoy? |
 | --- | --- |
 | Los cuatro factores, la ración, la preñez, el estado | **Sí:** todo está en `AnimalSim`, `RazaData` e `InstalacionSim` |
-| Registro por noche | **No.** Propuesta: `AnimalSim.registro: Array` de diccionarios `{"dia", "produjo", "calidad", "comio", "bebio"}`, máx. 28, que se llena en `pasar_dia()`/`producir()` y entra en `guardar()`/`cargar()` |
-| Condición corporal | **No.** Provisional desde la nutrición (ver arriba) hasta que Diana dé el modelo |
+| Registro por noche | **Sí:** `AnimalSim.registro` (`{"dia", "produjo", "calidad", "comio", "bebio", "enfermo"}`, máx. 28) y `por_temporada`, que llena `AnimalesSim.anotar_noche()` cada noche y entran en el guardado |
+| Condición corporal | **Provisional:** `AnimalSim.condicion_corporal()` desde la nutrición (ver arriba) hasta que Diana dé el modelo |
 | Fertilidad por casilla | **No:** depende del [suelo vivo](../cultivos/suelo_vivo.md) |
 | Corazones y horario de cada vecino | **Sí:** `Gente.relaciones.corazones(id)`, `Gente.lugar_actual(id)` |
-| Regalos descubiertos | **No.** `regalos_temporada` se borra cada temporada. Hace falta `RelacionesSim.descubiertos: {vecino: {objeto: categoría}}`, guardado |
-| Notas de la abuela | **Los datos sí, la pantalla no.** Están en `data/libreta/notas_abuela.json`: `{"notas": [{id, titulo, texto, requiere_bandera}]}` en el orden del índice; `requiere_bandera` vacío es desde el prólogo. La nota se ve si `Gente.relaciones.banderas` tiene esa bandera. Títulos de 30 letras y textos de 300 como máximo (lo revisa `revisar_dialogos.py`) |
-| Tecla L | **No.** La acción `libreta` en el Input Map la agrega sistemas (`project.godot`) |
-| Pantalla | `scenes/ui/libreta.gd` y su nodo en el HUD, al estilo de `tienda.gd` |
+| Regalos descubiertos | **Sí:** `Relacion.descubiertos` y `RelacionesSim.descubiertos(id)`, guardados |
+| Notas de la abuela | **Sí:** la pestaña lee `data/libreta/notas_abuela.json` (`{"notas": [{id, titulo, texto, requiere_bandera}]}`, 8 notas en el orden del índice); `requiere_bandera` vacío es desde el prólogo. Títulos de 30 letras y textos de 300 como máximo (lo revisa `revisar_dialogos.py`) |
+| Tecla L | **Sí:** acción `libreta` |
+| Pantalla | **Sí:** `scenes/ui/libreta.gd` en `HUD/Libreta`, con las cuentas en `sim/libreta_sim.gd` |
 
 Pruebas: el registro guarda 28 noches y borra lo viejo; se guarda y se carga; la
 condición corporal provisional da 3,5 con nutrición 1.

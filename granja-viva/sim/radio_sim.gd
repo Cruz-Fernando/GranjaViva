@@ -10,6 +10,12 @@ extends RefCounted
 ## "clima_manana" para el pronóstico, y se elige igual: la más específica y, entre
 ## empatadas, al azar según "peso". En los textos van {producto}, {precio}, {dia}
 ## y {temporada}. Si falta el archivo o un tipo, se usa una frase de respaldo.
+##
+## Para no repetir siempre lo mismo, recuerda qué día se oyó cada línea
+## (escuchadas) y entre las que cumplen elige la que hace más tiempo no suena;
+## solo entre esas gana la más específica y después decide el peso. Así una
+## noticia nueva (con su bandera) sale primero y después todas van rotando.
+## La emisión de un día se arma una vez y se repite igual el resto del día.
 
 const ARCHIVO := "res://data/radio/radio.json"
 const ORDEN: Array[String] = ["saludo", "pronostico", "precios", "noticia", "cierre"]
@@ -30,7 +36,14 @@ const RESPALDO_PRONOSTICO := {
 ## Id con que se guardan las líneas en Dialogos (se reusa su forma de elegir).
 const _ID := &"radio"
 
+## Cuándo sonó por última vez cada línea: id -> Fecha.dia_total(). Se guarda
+## con la partida (Gente.guardar).
+var escuchadas := {}
+
 var _lineas := Dialogos.new()
+## La emisión ya armada de un día, para que sea la misma todo el día.
+var _dia_emision := -1
+var _emision: Array[String] = []
 
 
 ## Lee radio.json. Devuelve false si no existe o está mal escrito (se usará el respaldo).
@@ -62,7 +75,9 @@ func tiene_tipo(tipo: String, ctx: Dictionary) -> bool:
 ## (con "clima_manana"). [param precios] son los de elegir_precios() con el precio ya
 ## en texto: [{"producto": "Fríjol", "precio": "15 Dz"}]. [param marcas] trae
 ## "dia" y "temporada" para los textos.
-func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator) -> Array[String]:
+## Con [param dia] (Fecha.dia_total()) usa la rotación: elige lo que hace más
+## tiempo no suena y anota lo dicho en escuchadas. Sin él (-1) no recuerda nada.
+func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator, dia := -1) -> Array[String]:
 	var dichas: Array = []
 	var lineas: Array[String] = []
 	for tipo in ORDEN:
@@ -70,10 +85,33 @@ func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: Rand
 			for precio: Dictionary in precios:
 				var con_precio := marcas.duplicate()
 				con_precio.merge(precio, true)
-				lineas.append(_decir(tipo, ctx, con_precio, dichas, azar))
+				lineas.append(_decir(tipo, ctx, con_precio, dichas, azar, dia))
 		else:
-			lineas.append(_decir(tipo, ctx, marcas, dichas, azar))
+			lineas.append(_decir(tipo, ctx, marcas, dichas, azar, dia))
 	return lineas
+
+
+## La emisión del día [param dia]: la primera vez la arma con transmision() y
+## las siguientes devuelve la misma, aunque cambie algo en el día.
+func emision_del_dia(dia: int, ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator) -> Array[String]:
+	if dia != _dia_emision:
+		_emision = transmision(ctx, precios, marcas, azar, dia)
+		_dia_emision = dia
+	return _emision.duplicate()
+
+
+## Para el guardado: solo tipos de JSON.
+func guardar() -> Dictionary:
+	return {"escuchadas": escuchadas.duplicate()}
+
+
+func cargar(datos: Dictionary) -> void:
+	escuchadas.clear()
+	var guardadas: Variant = datos.get("escuchadas", {})
+	if guardadas is Dictionary:
+		for id in guardadas:
+			escuchadas[String(id)] = int(guardadas[id])
+	_dia_emision = -1
 
 
 ## De 2 a 3 productos al azar con su precio_venta: lo que paga el mercado.
@@ -98,15 +136,39 @@ static func preparar(texto: String, marcas: Dictionary) -> String:
 	return texto
 
 
-func _decir(tipo: String, ctx: Dictionary, marcas: Dictionary, dichas: Array, azar: RandomNumberGenerator) -> String:
-	var linea := _lineas.elegir_linea(_ID, tipo, ctx, dichas, azar)
+func _decir(tipo: String, ctx: Dictionary, marcas: Dictionary, dichas: Array, azar: RandomNumberGenerator, dia: int) -> String:
+	var linea := elegir(tipo, ctx, dichas, azar)
 	var texto: String
 	if linea.is_empty():
 		texto = _respaldo(tipo, ctx)
 	else:
 		texto = String(linea.get("texto", ""))
 		dichas.append(linea.get("id"))
+		if dia >= 0:
+			escuchadas[String(linea.get("id"))] = dia
 	return preparar(texto, marcas)
+
+
+## La línea de ese tipo que toca: de las que cumplen y no se han dicho en esta
+## emisión ([param dichas]), las que hace más tiempo no suenan (nunca = primero);
+## entre ellas la más específica y, si empatan, el peso. {} si no hay ninguna.
+func elegir(tipo: String, ctx: Dictionary, dichas: Array, azar: RandomNumberGenerator) -> Dictionary:
+	var candidatas := _lineas.lineas_que_cumplen(_ID, tipo, ctx)
+	var sin_repetir := candidatas.filter(func(l: Dictionary) -> bool: return not l.get("id") in dichas)
+	if not sin_repetir.is_empty():
+		candidatas = sin_repetir
+	if candidatas.is_empty():
+		return {}
+	var mas_vieja := INF
+	for linea: Dictionary in candidatas:
+		mas_vieja = minf(mas_vieja, _ultima_vez(linea))
+	candidatas = candidatas.filter(func(l: Dictionary) -> bool: return _ultima_vez(l) == mas_vieja)
+	return Dialogos.al_azar_por_peso(Dialogos.mas_especificas(candidatas), azar)
+
+
+## El día en que sonó por última vez (-1 si nunca).
+func _ultima_vez(linea: Dictionary) -> float:
+	return float(escuchadas.get(String(linea.get("id", "")), -1))
 
 
 func _respaldo(tipo: String, ctx: Dictionary) -> String:

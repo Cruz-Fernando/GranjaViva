@@ -39,7 +39,7 @@ Habla poco y lo que dice lo piensa. Tiene un humor seco que muy pocos le conocen
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Café tostado de la finca* (negro, sin azúcar), *arepa con queso*, *anzuelo bueno* | Maíz, *papa*, huevos, *queso campesino* | *Arequipe*, cosas dulces | *Lata vieja* (basura del río: "¿Me está devolviendo lo que saqué?") |
+| *Café tostado de la finca* (negro, sin azúcar), *arepa con queso*, *anzuelo bueno* | Maíz, *papa*, huevos, *queso campesino*, cuajada | *Arequipe*, cosas dulces | *Lata vieja* (basura del río: "¿Me está devolviendo lo que saqué?") |
 
 ## Qué le pide a Diana
 

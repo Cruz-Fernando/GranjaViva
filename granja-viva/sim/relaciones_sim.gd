@@ -33,6 +33,10 @@ class Relacion:
 	var amable_hoy := false
 	## Regalos de esta temporada: id del objeto -> veces que se lo ha dado.
 	var regalos_temporada := {}
+	## Lo que Diana ya sabe de sus gustos porque se lo regaló: id del objeto ->
+	## categoría ("ama", "gusta", "neutro", "disgusta", "odia"). No se borra con
+	## la temporada: es lo que muestra la libreta de campo.
+	var descubiertos := {}
 	## Las últimas líneas que dijo, para no repetirlas.
 	var ultimas_lineas: Array[String] = []
 	var escenas_vistas := {}
@@ -102,6 +106,7 @@ func regalar(id: StringName, objeto: StringName, categoria: String, es_cumpleano
 	r.regalo_hoy = true
 	var veces: int = r.regalos_temporada.get(objeto, 0)
 	r.regalos_temporada[objeto] = veces + 1
+	r.descubiertos[objeto] = categoria
 	var cambio_carino := float(POR_REGALO[categoria]) / pow(2, veces)
 	if es_cumpleanos:
 		cambio_carino *= 2
@@ -115,7 +120,9 @@ func regalar(id: StringName, objeto: StringName, categoria: String, es_cumpleano
 
 
 ## Aplica los efectos de una escena. Devuelve lo que el juego tiene que hacer aparte
-## ("da_objeto", "abre_mision", "da_animal"), porque eso no lo maneja la relación.
+## ("da_objeto" con su "cantidad", "abre_mision", "da_animal"), porque eso no lo
+## maneja la relación. "carino_a" ({"rosalba": 3}) da cariño a otros vecinos: los
+## ids que no existen se ignoran.
 func aplicar_efectos(id: StringName, efectos: Dictionary) -> Dictionary:
 	var r := relacion(id)
 	var aparte := {}
@@ -133,6 +140,13 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> Dictionary:
 				r.romance = valor
 			"bandera":
 				banderas[valor] = true
+			"carino_a":
+				if valor is Dictionary:
+					for otro in valor:
+						var r_otro := relacion(StringName(otro))
+						if r_otro:
+							_sumar_carino(r_otro, int(valor[otro]))
+							cambio.emit(StringName(otro))
 			"reconcilia":
 				if valor:
 					r.carino = maxi(r.carino, 0)
@@ -167,6 +181,25 @@ func nueva_temporada() -> void:
 		_relaciones[id].regalos_temporada.clear()
 
 
+## Los regalos que Diana ya probó con ese vecino, agrupados por categoría y en
+## orden de id: {"ama": [&"hierbabuena"], "gusta": [], "neutro": [], ...}.
+## Siempre trae las cinco categorías.
+func descubiertos(id: StringName) -> Dictionary:
+	var grupos := {}
+	for categoria in POR_REGALO:
+		grupos[categoria] = []
+	var r := relacion(id)
+	if r == null:
+		return grupos
+	var objetos := r.descubiertos.keys()
+	objetos.sort()
+	for objeto in objetos:
+		var categoria: String = r.descubiertos[objeto]
+		if grupos.has(categoria):
+			grupos[categoria].append(objeto)
+	return grupos
+
+
 func _sumar_carino(r: Relacion, puntos: int) -> void:
 	r.carino = clampi(r.carino + puntos, CARINO_MIN, CARINO_MAX)
 
@@ -182,6 +215,7 @@ func guardar() -> Dictionary:
 			"hablo_hoy": r.hablo_hoy, "regalo_hoy": r.regalo_hoy,
 			"escena_hoy": r.escena_hoy, "amable_hoy": r.amable_hoy,
 			"regalos_temporada": _con_claves_texto(r.regalos_temporada),
+			"descubiertos": _con_claves_texto(r.descubiertos),
 			"ultimas_lineas": Array(r.ultimas_lineas),
 			"escenas_vistas": _con_claves_texto(r.escenas_vistas),
 		}
@@ -210,6 +244,11 @@ func cargar(datos: Dictionary) -> void:
 		r.regalos_temporada.clear()
 		for objeto in d["regalos_temporada"]:
 			r.regalos_temporada[StringName(objeto)] = int(d["regalos_temporada"][objeto])
+		# Los regalos descubiertos llegaron después: las partidas viejas empiezan sin ninguno.
+		r.descubiertos.clear()
+		var descubiertos_guardados: Dictionary = d.get("descubiertos", {})
+		for objeto in descubiertos_guardados:
+			r.descubiertos[StringName(objeto)] = String(descubiertos_guardados[objeto])
 		r.ultimas_lineas.assign(d["ultimas_lineas"])
 		r.escenas_vistas = d["escenas_vistas"].duplicate()
 		cambio.emit(StringName(id_texto))

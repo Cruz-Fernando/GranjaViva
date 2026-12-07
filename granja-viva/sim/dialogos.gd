@@ -64,22 +64,32 @@ static func cumple(cond: Dictionary, ctx: Dictionary) -> bool:
 
 ## La línea de ese tipo que mejor encaja, o un diccionario vacío si no hay.
 func elegir_linea(id: StringName, tipo: String, ctx: Dictionary, ultimas: Array = [], azar: RandomNumberGenerator = null) -> Dictionary:
-	if not tiene(id):
-		return {}
-	var candidatas: Array = []
-	for linea: Dictionary in _datos[id].get("lineas", []):
-		if linea.get("tipo") == tipo and cumple(linea.get("cond", {}), ctx):
-			candidatas.append(linea)
+	var candidatas := lineas_que_cumplen(id, tipo, ctx)
 	if candidatas.is_empty():
 		return {}
 	var sin_repetir := candidatas.filter(func(l: Dictionary) -> bool: return not l.get("id") in ultimas)
 	if not sin_repetir.is_empty():
 		candidatas = sin_repetir
+	return al_azar_por_peso(mas_especificas(candidatas), azar)
+
+
+## Todas las líneas de ese tipo que cumplen sus condiciones, en el orden del archivo.
+func lineas_que_cumplen(id: StringName, tipo: String, ctx: Dictionary) -> Array:
+	if not tiene(id):
+		return []
+	var candidatas: Array = []
+	for linea: Dictionary in _datos[id].get("lineas", []):
+		if linea.get("tipo") == tipo and cumple(linea.get("cond", {}), ctx):
+			candidatas.append(linea)
+	return candidatas
+
+
+## Las que tienen más condiciones (las más específicas) de [param lineas].
+static func mas_especificas(lineas: Array) -> Array:
 	var mas_especifica := 0
-	for linea in candidatas:
+	for linea: Dictionary in lineas:
 		mas_especifica = maxi(mas_especifica, linea.get("cond", {}).size())
-	candidatas = candidatas.filter(func(l: Dictionary) -> bool: return l.get("cond", {}).size() == mas_especifica)
-	return _al_azar_por_peso(candidatas, azar)
+	return lineas.filter(func(l: Dictionary) -> bool: return l.get("cond", {}).size() == mas_especifica)
 
 
 ## La primera escena que se abre sola (tiene condiciones), las cumple y no se ha visto.
@@ -101,7 +111,8 @@ func escena(id: StringName, escena_id: String) -> Dictionary:
 	return {}
 
 
-static func _al_azar_por_peso(lineas: Array, azar: RandomNumberGenerator) -> Dictionary:
+## Una de [param lineas] al azar según su "peso" (1 si no lo trae).
+static func al_azar_por_peso(lineas: Array, azar: RandomNumberGenerator) -> Dictionary:
 	var total := 0.0
 	for linea in lineas:
 		total += float(linea.get("peso", 1))

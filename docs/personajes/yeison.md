@@ -40,7 +40,7 @@ Su tío, Don Chepe Arenas, manejó La Consentida treinta años. Ahora es la voz 
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Tamal*, *arepa con queso*, *trucha frita* | Casi cualquier comida, *durazno*, *café tostado de la finca* | *Flores silvestres* | *Leche* ("A mí la leche me cae como una patada") |
+| *Tamal*, *arepa con queso*, *trucha frita* | Casi cualquier comida, *durazno*, *café tostado de la finca*, cuajada, plátano | *Flores silvestres* | *Leche* ("A mí la leche me cae como una patada") |
 
 ## Qué le pide a Diana
 

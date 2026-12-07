@@ -38,7 +38,7 @@ Es organizada, entusiasta y un poco mandona: habla con todo el mundo como si est
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Flores silvestres*, *guayabas*, *pluma de barranquero* | Huevos, *miel*, *durazno*, frutas | *Gaseosa* ("¡Eso les daña los dientes a los niños!") | *Plántula de pino* |
+| *Flores silvestres*, *guayabas*, *pluma de barranquero* | Huevos, *miel*, *durazno*, frutas, plátano | *Gaseosa* ("¡Eso les daña los dientes a los niños!") | *Plántula de pino* |
 
 ## Qué le pide a Diana
 
