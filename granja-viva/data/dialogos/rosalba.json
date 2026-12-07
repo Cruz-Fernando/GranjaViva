@@ -30,7 +30,7 @@
     { "id": "rosalba_charla_huevo_sucio", "tipo": "charla", "texto": "Un consejo: el huevo sucio límpielo en seco, no lo lave. Mi mamá decía que lavado se daña más rápido.", "cond": { "bandera": "gallinas_llegaron" } },
     { "id": "rosalba_charla_lucero", "tipo": "charla", "texto": "¡Ya supe lo de Lucero! Me lo contó Ruperta, que se lo contó Yeison. Mejor dicho, ya lo sabe todo el mundo.", "cond": { "bandera": "lucero_regalada" } },
     { "id": "rosalba_charla_leche", "tipo": "charla", "texto": "Cuando le sobre leche de Lucero, véndame un poquito para el pan de leche. Le pago bien, mi amor, palabra.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "rosalba_charla_aurora", "tipo": "charla", "texto": "¡Nació la ternera! Medio pueblo ya lo sabe y el otro medio lo sabe esta tarde. Aurora… ¡qué nombre tan lindo!", "cond": { "bandera": "lucero_parida" } },
+    { "id": "rosalba_charla_aurora", "tipo": "charla", "texto": "¡Nació la ternera! Medio pueblo ya lo sabe y el otro medio lo sabe esta tarde. Aurora… ¡qué nombre tan lindo!", "cond": { "bandera": "primer_parto" } },
     { "id": "rosalba_charla_saldana", "tipo": "charla", "texto": "El ingeniero de los pinos duerme arriba. Pide el tinto sin azúcar, ¿usted cree? Algo raro tiene ese señor.", "cond": { "bandera": "altamira_llego" } },
     { "id": "rosalba_charla_fernando", "tipo": "charla", "texto": "¿Ya vio al muchacho de la antena? Bien buen mozo, ¿no? Yo no digo nada. Pero bien buen mozo.", "cond": { "bandera": "fernando_llego" } },
     { "id": "rosalba_charla_secreto", "tipo": "charla", "texto": "Lo de Yuli queda entre las dos, mi amor. Primera vez en la vida que le pido a alguien que no cuente nada.", "cond": { "bandera": "rosalba_secreto_contado" } },

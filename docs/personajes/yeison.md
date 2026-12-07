@@ -104,4 +104,4 @@ Escenas escritas en `data/dialogos/yeison.json`: `yeison_chiva` (presentación, 
 - Su tío lo sacó del colegio en quinto porque se enfermó y no había nadie más que le ayudara con la chiva.
 - El +2 de cariño a Marleny cuando empieza las clases no se puede poner desde su archivo: queda para el código (bandera `yeison_va_a_clases`).
 - Banderas que ponen sus escenas: `yeison_conocido`, `yeison_trae_encargos` (abre los encargos de afuera), `yeison_tio_visto`, `yeison_secreto_contado` y `yeison_va_a_clases`.
-- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada` y `lucero_parida`.
+- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada` y `primer_parto`.

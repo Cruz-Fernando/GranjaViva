@@ -163,7 +163,7 @@ condición corporal provisional da 3,5 con nutrición 1.
   notas en `data/libreta/notas_abuela.json`. Desde el prólogo: el agua de la quebrada,
   por qué rotar, la compostera y el nido de las gallinas. Con bandera: vaca preñada
   (`lucero_regalada`), la mata del bisabuelo (`colinos_regalados`), cuajada
-  (`receta_cuajada`) y las Chorritas (`lucero_parida`, el dibujo del Acto 1, paso 5: al
+  (`receta_cuajada`) y las Chorritas (`primer_parto`, el dibujo del Acto 1, paso 5: al
   artista le toca el dibujito de la Chorrita para esa página). **Para validar con Diana**
   lo de secar la vaca y el calostro.
 - **Fernando** (Fase 2): "Ayuda a Diana a pasar su libreta a datos". La libreta es lo

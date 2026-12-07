@@ -57,6 +57,7 @@ Es directa, seca y con un humor que no todos entienden. Trabaja demasiado y casi
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 2 | 25 | `camila_primer_caso` | Le pregunta a Diana qué estudió y la pone a prueba con su primer caso |
+| — | — | `camila_parto` | Con la bandera `primer_parto`: revisa calostro, ombligo con yodo y placenta (si no sale a las 12 horas, no se jala). Si Diana lo anotó todo, la felicita a su manera (`camila_parto_elogio`) |
 | 4 | 40 | `camila_vaca_no_come` | Abre la misión "La vaca que no come" |
 | 6 | 50 | `camila_almuerzo` | Diana la obliga a almorzar. Camila cuenta por qué se quedó en Chitaga |
 | 8 | 60 | `camila_oferta` | El secreto |

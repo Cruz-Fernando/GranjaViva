@@ -26,7 +26,7 @@
     { "id": "camila_charla_colega", "tipo": "charla", "texto": "Cuando se gradúe, colega, me ayuda. Esta vereda necesita dos como nosotras.", "cond": { "corazones_min": 6 } },
     { "id": "camila_charla_fernando", "tipo": "charla", "texto": "Fernando vino a preguntarme si las gallinas muerden. Le dije que sí. Para que se cuide.", "cond": { "corazones_min": 4, "bandera": "fernando_llego" } },
     { "id": "camila_charla_finca_bien", "tipo": "charla", "texto": "Revisé sus registros. Animales sanos, pesos al día. Así se hace.", "cond": { "bandera": "finca_sana_temporada" }, "peso": 3 },
-    { "id": "camila_charla_aurora", "tipo": "charla", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "camila_charla_aurora", "tipo": "charla", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "primer_parto" } },
     { "id": "camila_charla_resentida", "tipo": "resentido", "texto": "Si viene por un animal, la atiendo. Si viene a conversar, tengo trabajo.", "cond": { "corazones_max": -1 } },
 
     { "id": "camila_regalo_ama_miel", "tipo": "regalo_ama", "texto": "Miel. Para la garganta de tanto gritarle a la gente que vacune. Gracias, de verdad." },
@@ -51,6 +51,28 @@
     { "id": "camila_celos_vega", "tipo": "celos", "texto": "¿Llevó la vaca al veterinario de Vega Caliente? Bueno. Cuando se la dañen, me llama.", "cond": { "bandera": "fue_veterinario_vega" } }
   ],
   "escenas": [
+    {
+      "id": "camila_parto",
+      "cond": { "bandera": "primer_parto" },
+      "pasos": [
+        { "habla": "camila", "texto": "Me dijeron que Lucero parió y que usted no me llamó. Eso puede ser muy bueno o muy malo. A ver." },
+        { "habla": "camila", "texto": "¿La ternera mamó calostro en las primeras horas? ¿Le desinfectó el ombligo con yodo?" },
+        { "habla": "camila", "texto": "¿Y la placenta? Si a las doce horas no ha salido, no se jala. Me llama y yo subo." },
+        { "habla": "diana", "texto": "Calostro, ombligo y placenta, doctora. Lo anoté todo en la libreta, con la hora." },
+        { "habla": "camila", "texto": "…Bien. Muy bien, de hecho. Pocos en esta vereda me dan la hora." },
+        { "habla": "camila", "texto": "Fíjese que la ternera esté seca, sin corrientes de aire y con la madre cerca. Lo demás lo hace Lucero." },
+        { "opciones": [
+          { "texto": "Gracias, doctora. Me alegra que me revise.", "efectos": { "confianza": 3 } },
+          { "texto": "¿Eso fue un elogio?", "efectos": { "carino": 2, "confianza": 2 }, "sigue": "camila_parto_elogio" }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_parto_elogio",
+      "pasos": [
+        { "habla": "camila", "texto": "No se acostumbre. …Felicitaciones, colega. Y no le diga a nadie que lo dije, que tengo una reputación." }
+      ]
+    },
     {
       "id": "camila_primer_caso",
       "cond": { "corazones_min": 2, "confianza_min": 25, "sin_bandera": "camila_primer_caso_visto" },

@@ -28,7 +28,7 @@
     { "id": "fernando_charla_noche", "tipo": "charla", "texto": "De noche apago todo y miro para arriba. Allá lo único que brillaba de noche era el celular.", "cond": { "hora": [19, 24] } },
     { "id": "fernando_charla_tus_gallinas", "tipo": "charla", "texto": "Ya supe que tiene gallinas. No es que me den miedo, ¿ah? Es respeto. Mucho respeto.", "cond": { "bandera": "primera_gallina" } },
     { "id": "fernando_charla_lucero", "tipo": "charla", "texto": "¿Una vaca entera? ¿Para usted sola? Eso es como cuarenta gallinas juntas. Qué valentía, vecina.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "fernando_charla_aurora", "tipo": "charla", "texto": "¿Usted misma atendió el parto? Yo me mareo cuando me ponen una vacuna. Usted es una berraca.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "fernando_charla_aurora", "tipo": "charla", "texto": "¿Usted misma atendió el parto? Yo me mareo cuando me ponen una vacuna. Usted es una berraca.", "cond": { "bandera": "primer_parto" } },
     { "id": "fernando_charla_libreta", "tipo": "charla", "texto": "Ya pasé sus notas a una tabla. Con datos así nadie le discute en una reunión. Ni Don Efraín.", "cond": { "bandera": "libreta_digital_abierta" } },
     { "id": "fernando_charla_cielo", "tipo": "charla", "texto": "Trabajé seis años haciendo aplicaciones que no usó nadie. Aquí por lo menos el cielo se mira.", "cond": { "corazones_min": 4 } },
     { "id": "fernando_charla_julian", "tipo": "charla", "texto": "Julián me mira como si la antena fuera a secar el río. Algún día le explico cómo funciona. O no.", "cond": { "corazones_min": 4 } },

@@ -52,8 +52,8 @@
     { "id": "radio_noticia_bienvenida", "tipo": "noticia", "texto": "Bienvenida a la nieta de doña Inés, que llegó a levantar la finca La Esperanza. Vecinos, a darle la mano.", "cond": { "sin_bandera": "corral_arreglado" } },
     { "id": "radio_noticia_tablero", "tipo": "noticia", "texto": "Don Efraín recuerda que el Tablero de la Junta está abierto. Cada aporte cuenta: huevos, tablas, plata o manos.", "cond": { "bandera": "tablero_junta_abierto" } },
     { "id": "radio_noticia_corral", "tipo": "noticia", "texto": "Dicen que en La Esperanza están parando otra vez el corral viejo. El que tenga fique de sobra, ya sabe.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" } },
-    { "id": "radio_noticia_lucero", "tipo": "noticia", "texto": "Doña Inés le regaló a su nieta a Lucero, una Blanco Orejinegro preñada. La vereda está pendiente del parto.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
-    { "id": "radio_noticia_aurora", "tipo": "noticia", "texto": "¡Nació Aurora! La ternera de Lucero llegó sana a La Esperanza. Dicen que la nieta de doña Inés atendió el parto.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "radio_noticia_lucero", "tipo": "noticia", "texto": "Doña Inés le regaló a su nieta a Lucero, una Blanco Orejinegro preñada. La vereda está pendiente del parto.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
+    { "id": "radio_noticia_aurora", "tipo": "noticia", "texto": "¡Nació Aurora! La ternera de Lucero llegó sana a La Esperanza. Dicen que la nieta de doña Inés atendió el parto.", "cond": { "bandera": "primer_parto" } },
     { "id": "radio_noticia_gallinas", "tipo": "noticia", "texto": "En La Esperanza volvieron a cantar gallinas. Doña Inés dice que ya era hora: ese gallinero llevaba años callado.", "cond": { "bandera": "primera_gallina" } },
     { "id": "radio_noticia_ingeniero", "tipo": "noticia", "texto": "Llegó el ingeniero Fernando, el del internet comunitario. Si lo ven perdido, indíquenle el camino. Con paciencia.", "cond": { "bandera": "fernando_llego" } },
     { "id": "radio_noticia_secretaria", "tipo": "noticia", "texto": "La Junta tiene secretaria nueva: la nieta de doña Inés. Don Efraín dice que por fin alguien entiende las actas.", "cond": { "bandera": "diana_secretaria_junta" } },
@@ -71,8 +71,9 @@
     { "id": "radio_noticia_regar", "tipo": "noticia", "texto": "Con este sol, rieguen temprano o al caer la tarde. Al mediodía el agua se la toma el sol antes que la mata.", "cond": { "temporada": "verano_grande" } },
     { "id": "radio_noticia_alumna", "tipo": "noticia", "texto": "Doña Ruperta cuenta que tiene alumna nueva en la quesera. Que aprende rápido, dice. Viniendo de ella, es un milagro.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "radio_noticia_cuajo", "tipo": "noticia", "texto": "Don Aurelio avisa que ya tiene cuajo en la tienda. Del bueno, dice él. Los reclamos, a doña Ruperta.", "cond": { "bandera": "receta_cuajada" } },
-    { "id": "radio_noticia_aurora_camina", "tipo": "noticia", "texto": "Dicen que la ternera Aurora ya anda detrás de Lucero por todo el corral. Desde la cabina, saludos a La Esperanza.", "cond": { "bandera": "lucero_parida" } },
-    { "id": "radio_noticia_calostro", "tipo": "noticia", "texto": "Dice la doctora Camila: el ternero recién nacido tiene que mamar calostro en las primeras horas. Es su primera defensa.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "radio_noticia_aurora_camina", "tipo": "noticia", "texto": "Dicen que la ternera Aurora ya anda detrás de Lucero por todo el corral. Desde la cabina, saludos a La Esperanza.", "cond": { "bandera": "primer_parto" } },
+    { "id": "radio_noticia_calostro", "tipo": "noticia", "texto": "Dice la doctora Camila: el ternero recién nacido tiene que mamar calostro en las primeras horas. Es su primera defensa.", "cond": { "bandera": "primer_parto" } },
+    { "id": "radio_noticia_parto_ines", "tipo": "noticia", "texto": "Doña Inés manda decir que la ternera de Lucero está sana. Que no suban todos a verla, que la cría se asusta.", "cond": { "bandera": "primer_parto" } },
 
     { "id": "radio_cierre_general", "tipo": "cierre", "texto": "Esto fue Radio Los Chorros. Cuiden el agua, cuiden los animales y cuídense ustedes. Hasta mañana.", "peso": 2 },
     { "id": "radio_cierre_chepe", "tipo": "cierre", "texto": "Hasta aquí llegamos, vecinos. Chepe Arenas se despide: a trabajar, que el día no espera." },
@@ -80,7 +81,7 @@
     { "id": "radio_cierre_domingo", "tipo": "cierre", "texto": "Feliz domingo, vecinos. Nos oímos mañana, si Dios quiere y la antena aguanta.", "cond": { "dia_semana": "domingo" } },
     { "id": "radio_cierre_lluvia", "tipo": "cierre", "texto": "Nos vamos. Guarden la leña seca, que mañana llueve. Radio Los Chorros, la voz de la vereda.", "cond": { "clima_manana": "lluvia" } },
     { "id": "radio_cierre_verano", "tipo": "cierre", "texto": "Hasta mañana. Y recuerden: en verano grande, ni una chispa cerca del monte seco.", "cond": { "temporada": "verano_grande" } },
-    { "id": "radio_cierre_aurora", "tipo": "cierre", "texto": "Hasta mañana, vecinos. Y que la ternera Aurora crezca sana, que esa también es de la vereda.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "radio_cierre_aurora", "tipo": "cierre", "texto": "Hasta mañana, vecinos. Y que la ternera Aurora crezca sana, que esa también es de la vereda.", "cond": { "bandera": "primer_parto" } },
     { "id": "radio_cierre_ingeniero", "tipo": "cierre", "texto": "Hasta mañana. Si se cae la señal, échenle la culpa al ingeniero. Él dice que es el viento.", "cond": { "bandera": "fernando_llego" } }
   ]
 }

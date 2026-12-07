@@ -28,8 +28,8 @@
     { "id": "ines_charla_ramon", "tipo": "charla", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" } },
     { "id": "ines_charla_rodillas", "tipo": "charla", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba." },
     { "id": "ines_charla_cerca", "tipo": "charla", "texto": "¿Y la cerca del corral? Amárrela con fique bien templado. Así la amarraba su abuelo y aguantaba años.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" }, "peso": 2 },
-    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
-    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
+    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "primer_parto" } },
     { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
     { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
     { "id": "ines_charla_rotacion", "tipo": "charla", "texto": "La tierra se cansa como uno, mija. Después del maíz siémbrele fríjol, que el fríjol le devuelve lo que el maíz se lleva." },
@@ -99,6 +99,31 @@
       "pasos": [
         { "habla": "ines", "texto": "Para eso estudió, mija. Y lo que no le enseñaron en la universidad, aquí está su abuela para contárselo." },
         { "habla": "ines", "texto": "Y si se complica, se llama a la doctora Camila. Entre todas, esa cría nace bien. Ya verá." }
+      ]
+    },
+    {
+      "id": "ines_parto",
+      "cond": { "bandera": "primer_parto" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡Ave María purísima, mija! Me contó Yeison que Lucero parió anoche. ¡Y yo aquí, sin saber nada!" },
+        { "habla": "ines", "texto": "Venga, déjeme mirarla. ¿Durmió algo? ¿Comió? Con un parto encima uno no se acuerda ni de cómo se llama." },
+        { "habla": "diana", "texto": "Es una ternera, abuela. Lucero hizo casi todo sola; yo estuve pendiente y la ayudé a respirar." },
+        { "habla": "diana", "texto": "Le puse Aurora. Cuando aclaró ya estaba de pie, toda temblorosa, buscando la ubre." },
+        { "habla": "ines", "texto": "Aurora… Ay, mija, qué nombre. Su abuelo decía que el primer ternero de una finca trae la suerte de los que vienen." },
+        { "habla": "ines", "texto": "Hace como veinte años que no nacía nada en ese corral. Ni un pollito. Y mire: volvió a nacer La Esperanza." },
+        { "habla": "ines", "texto": "Anote en la libreta la fecha, cómo nació y a qué hora botó la placenta. Así anotaba Ramón, con lápiz de carpintero." },
+        { "habla": "ines", "texto": "Y si a las doce horas la placenta no ha salido, no me la jale, ¿oyó? Eso no es cosa de remedio: llame a la doctora." },
+        { "opciones": [
+          { "texto": "El miércoles, cuando suba donde Ruperta, se la muestro.", "efectos": { "carino": 3 } },
+          { "texto": "Me dio mucho miedo, abuela. Pero lo hice.", "efectos": { "carino": 3, "confianza": 3 }, "sigue": "ines_parto_miedo" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_parto_miedo",
+      "pasos": [
+        { "habla": "ines", "texto": "Así es, mija. El miedo no se quita: se trabaja con él. Su abuelo temblaba en cada parto y nunca perdió un ternero." },
+        { "habla": "ines", "texto": "Ahora coma algo. Le mando con Yeison una olla de mazamorra, que la que atiende un parto también tiene que reponerse." }
       ]
     },
     {

@@ -28,7 +28,7 @@
     { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3 } },
     { "id": "efrain_charla_corral", "tipo": "charla", "texto": "Ese corral viejo lo paró su abuelo Ramón con mi papá. Cerca bien templada dura más que uno.", "cond": { "bandera": "mision_cerca_corral_abierta" } },
     { "id": "efrain_charla_lucero", "tipo": "charla", "texto": "Así que Inés le dio a Lucero. La Blanco Orejinegro es de aquí: aguanta loma, sol y garrapata. Buena vaca.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "primer_parto" } },
     { "id": "efrain_charla_gallinas", "tipo": "charla", "texto": "Gallinas criollas, ¿cierto? Esas se defienden solas de día. De noche enciérrelas, que el zorro no perdona.", "cond": { "bandera": "primera_gallina" } },
     { "id": "efrain_charla_altamira", "tipo": "charla", "texto": "Los de Altamira llegaron a mi puerta con carpeta y todo. Les ofrecí tinto. Nada más les ofrecí.", "cond": { "bandera": "altamira_llego" } },
     { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4 } },
