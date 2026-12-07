@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/tramo_cerca.tscn" id="15_tramo_cerca"]
 [ext_resource type="Script" path="res://scenes/world/objetos/cerca_corral.gd" id="16_cerca_corral"]
 [ext_resource type="PackedScene" path="res://scenes/animals/corral_animales.tscn" id="17_corral_animales"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/pila.tscn" id="18_pila"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sier5"]
 size = Vector2(16, 704)
@@ -100,6 +101,9 @@ numero = 4
 
 [node name="CorralAnimales" parent="Granja" instance=ExtResource("17_corral_animales")]
 position = Vector2(352, 400)
+
+[node name="Pila" parent="Granja" instance=ExtResource("18_pila")]
+position = Vector2(416, 208)
 
 [node name="Campo" parent="." unique_id=927312779 instance=ExtResource("4_36ck0")]
 

@@ -20,7 +20,7 @@ validar con Diana"**.
 | [Plátano](cultivos/platano.md) | 1 | definida | artista, gameplay |
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código** (falta la barra de agua en la ranura y el arte) | artista, funcionalidades |
-| [La pila de la abuela](instalaciones/pila.md) | 1 | definida | artista, mapas |
+| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código** (en la finca, con sprite temporal) | artista |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
 | [Nidal](mejoras/nidal.md) | 1 | definida | gameplay, artista |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
@@ -97,7 +97,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 ### Mapas
 
-Poner la pila en `finca.tscn` (cerca de la casilla 24, 12), el punto del nidal en el
+~~Poner la pila en `finca.tscn`~~ (hecho: `Granja/Pila`, casillas 25 y 26 de las filas 11 y 12), el punto del nidal en el
 gallinero y la manguera hasta los bebederos.
 
 ## Preguntas para el usuario

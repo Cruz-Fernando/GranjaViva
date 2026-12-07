@@ -98,6 +98,22 @@ func _ready() -> void:
 	_ok(Partida.regaderas.cargas(lata) == 9, "gastó las 3 cargas que faltaban (%d)" % Partida.regaderas.cargas(lata))
 	_ok(Partida.energia.actual == energia - 1, "y 1 de energía")
 
+	# --- La pila de la abuela, junto al patio: también la llena
+	var pila: Node2D = finca.get_node("Granja/Pila")
+	_ok(pila.has_method("da_agua"), "la pila está en la finca")
+	Partida.regaderas.gastar(lata, 9)
+	await _pararse(Vector2i(25, 13), Vector2.UP)
+	await _pulsar("usar_herramienta")
+	_ok(Partida.regaderas.cargas(lata) == 12, "la pila la llena usándola de frente (%d)" % Partida.regaderas.cargas(lata))
+	_ok(not Partida.cultivos.esta_arada(Vector2i(25, 12)), "no ara debajo de la pila")
+	Partida.regaderas.gastar(lata, 4)
+	await _pararse(Vector2i(27, 12), Vector2.LEFT)
+	_ok(pila.get_node("Aviso").visible and pila.get_node("Aviso").text == "E: llenar la regadera", "la pila dice E: llenar la regadera")
+	await _pulsar("interactuar")
+	_ok(Partida.regaderas.cargas(lata) == 12, "y con E (%d)" % Partida.regaderas.cargas(lata))
+	_ok(Partida.energia.actual == energia - 1, "llenarla en la pila no gasta energía")
+	Partida.regaderas.gastar(lata, 3)
+
 	# --- Se guarda
 	var datos: Dictionary = Partida.guardar()
 	Partida.regaderas.llenar(lata)

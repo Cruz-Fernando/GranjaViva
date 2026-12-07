@@ -121,7 +121,7 @@ Cultivos de ahora: fríjol, maíz, pasto de corte, papa y fresa.
 
 ### Regadera: el agua en cargas
 
-Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la de lata de la abuela, 24 la de zinc que vende Aurelio por 500 Dz; 0 = nunca se acaba). Regar una casilla gasta 1 carga y 1 de energía; llenar un bebedero gasta lo que le falte (una carga es una unidad de agua del bebedero) y 1 de energía. Con la regadera vacía no se moja nada, no se cobra energía y sale `Partida.MENSAJE_SIN_AGUA`. Se llena gratis y hasta el tope usándola de frente al agua: los tiles con el custom data **`agua`** del TileSet (la quebrada de la finca, `MapaFinca.es_agua(celda)`) o un nodo con el método `da_agua()` (la pila). El bebedero **no** llena la regadera.
+Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la de lata de la abuela, 24 la de zinc que vende Aurelio por 500 Dz; 0 = nunca se acaba). Regar una casilla gasta 1 carga y 1 de energía; llenar un bebedero gasta lo que le falte (una carga es una unidad de agua del bebedero) y 1 de energía. Con la regadera vacía no se moja nada, no se cobra energía y sale `Partida.MENSAJE_SIN_AGUA`. Se llena gratis y hasta el tope usándola de frente al agua: los tiles con el custom data **`agua`** del TileSet (la quebrada de la finca, `MapaFinca.es_agua(celda)`) o un nodo con el método `da_agua()`: la **pila de la abuela** (`scenes/world/objetos/pila.tscn`, clase `Pila`), puesta en la finca en `Granja/Pila`, junto al camino del patio (casillas 25 y 26, filas 11 y 12; choca en la de abajo). La pila también llena con E teniendo la regadera en la mano y su agua no se acaba en la Fase 1. El bebedero **no** llena la regadera.
 
 | Miembro | Para qué |
 | --- | --- |
