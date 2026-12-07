@@ -31,6 +31,8 @@
     { "id": "aurelio_charla_tolva", "tipo": "charla", "texto": "Con comedero de tolva las gallinas comen solas y usted duerme hasta las seis. Eso sí: llénelo de maíz, no de promesas.", "cond": { "bandera": "gallinas_llegaron" } },
     { "id": "aurelio_charla_cuajo", "tipo": "charla", "texto": "Doña Ruperta me mandó razón: que tenga cuajo del bueno para la nieta de Inés. Ahí lo tiene, el sobre a cinco.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "aurelio_charla_cuajada_ruperta", "tipo": "charla", "texto": "Si me trae cuajada, se la recibo. Y si tiene la mano de doña Ruperta, se la pago bien. Esa señora no falla.", "cond": { "bandera": "receta_cuajada" } },
+    { "id": "aurelio_charla_miel", "tipo": "charla", "texto": "Si me trae miel de monte, se la recibo. Limpia y en frasco de vidrio, patrona: en botella de gaseosa nadie la compra.", "cond": { "bandera": "receta_ahumador" } },
+    { "id": "aurelio_charla_avispero", "tipo": "charla", "texto": "Lo del avispero no fue nada, mi señora. Con un ojo cerrado también se sacan cuentas. Hasta mejor: no me distraigo.", "cond": { "temporada": "verano_grande" } },
     { "id": "aurelio_charla_resentido", "tipo": "resentido", "texto": "Le vendo, porque vender es mi oficio. Pero no me pida rebaja.", "cond": { "corazones_max": -1 } },
 
     { "id": "aurelio_tienda_resentido", "tipo": "tienda", "texto": "Eso le sale caro, sí. Los precios subieron. Para usted, por lo menos.", "cond": { "corazones_max": -1 } },
@@ -88,6 +90,27 @@
       "id": "aurelio_primera_regateo",
       "pasos": [
         { "habla": "aurelio", "texto": "¡Ja! Igualita a su abuelo. Él también regateaba hasta los fósforos. Me cae bien, patrona." }
+      ]
+    },
+    {
+      "id": "aurelio_miel",
+      "cond": { "bandera": "receta_ahumador", "lugar": "tienda_aurelio" },
+      "pasos": [
+        { "habla": "aurelio", "texto": "Patrona, me contaron que don Efraín le enseñó el ahumador. Eso quiere decir una sola cosa: miel de monte." },
+        { "habla": "aurelio", "texto": "La miel de monte aquí se vende sola. Para la tos, para endulzar el tinto, para las almojábanas de Rosalba." },
+        { "habla": "aurelio", "texto": "Yo se la compro. Pero limpia: colada, sin cera, sin abejas ahogadas y en frasco de vidrio bien tapado." },
+        { "habla": "aurelio", "texto": "Y sin rebajarla con agua de panela, que eso se nota. Hay uno en Vega Caliente que lo hace. No digo nombres." },
+        { "habla": "aurelio", "texto": "Cuentas claras: miel buena, buen precio. Y si la doctora se entera de que tengo, me la compra toda pa' la garganta." },
+        { "opciones": [
+          { "texto": "Trato hecho, don Aurelio. La primera es suya.", "efectos": { "carino": 2, "confianza": 2 } },
+          { "texto": "¿Y Lucía no se va a poner brava?", "efectos": { "carino": 1 }, "sigue": "aurelio_miel_lucia" }
+        ] }
+      ]
+    },
+    {
+      "id": "aurelio_miel_lucia",
+      "pasos": [
+        { "habla": "aurelio", "texto": "¿Lucía? Ella vende la de sus cajones y yo la de monte. Hay tos para todos, patrona. Hay tos para todos." }
       ]
     },
     {

@@ -25,15 +25,18 @@
     { "id": "ruperta_charla_segundas", "tipo": "charla", "texto": "Con estas lluvias se me hinchan las rodillas. Las vacas no saben de rodillas: igual hay que ordeñar a las cinco.", "cond": { "temporada": "segundas_lluvias" } },
     { "id": "ruperta_charla_lucero_hora", "tipo": "charla", "texto": "Lucero es mansa pero delicada de ubre. Ordéñela a la misma hora todos los días, que la vaca es de costumbres.", "cond": { "bandera": "lucero_regalada" } },
     { "id": "ruperta_charla_lucero_raza", "tipo": "charla", "texto": "La Orejinegro no es de mucha leche, niña, pero la que da es buena. Mejor poquita y limpia que mucha y sucia.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "ruperta_charla_lucero_secar", "tipo": "charla", "texto": "Cuando a Lucero le falten unos dos meses para parir, me la seca. Esa ubre tiene que descansar para el calostro.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
-    { "id": "ruperta_charla_calostro", "tipo": "charla", "texto": "Los primeros días esa leche es calostro y es de la ternera. Nada de venderla ni de hacer queso con ella.", "cond": { "bandera": "lucero_parida" } },
-    { "id": "ruperta_charla_aurora", "tipo": "charla", "texto": "Déjele un cuarto de la ubre a Aurora cuando ordeñe. Ternera bien criada es vaca buena mañana.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ruperta_charla_lucero_secar", "tipo": "charla", "texto": "Cuando a Lucero le falten unos dos meses para parir, me la seca. Esa ubre tiene que descansar para el calostro.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
+    { "id": "ruperta_charla_calostro", "tipo": "charla", "texto": "Los primeros días esa leche es calostro y es de la ternera. Nada de venderla ni de hacer queso con ella.", "cond": { "bandera": "primer_parto" } },
+    { "id": "ruperta_charla_aurora", "tipo": "charla", "texto": "Déjele un cuarto de la ubre a Aurora cuando ordeñe. Ternera bien criada es vaca buena mañana.", "cond": { "bandera": "primer_parto" } },
     { "id": "ruperta_charla_gallinas_ceniza", "tipo": "charla", "texto": "¿Ya tiene gallinas? Écheles ceniza y tierra seca en un rincón para que se bañen. Así se espantan el piojillo.", "cond": { "bandera": "gallinas_llegaron" } },
     { "id": "ruperta_charla_gallinas_cascara", "tipo": "charla", "texto": "La cáscara de huevo no la bote: tuéstela, muélala y désela a las gallinas. Así ponen huevo de cáscara dura.", "cond": { "bandera": "gallinas_llegaron" } },
     { "id": "ruperta_charla_mision_queso", "tipo": "charla", "texto": "¿Y mi leche de tres días? No me venga con dos. Tres, niña. Tres seguidos.", "cond": { "bandera": "mision_queso_ruperta_abierta" } },
     { "id": "ruperta_charla_arequipe", "tipo": "charla", "texto": "¿Ya practicó el arequipe? Revuelva sin parar, que si se pega en la paila, todo sabe a quemado.", "cond": { "bandera": "receta_arequipe_ruperta" } },
     { "id": "ruperta_charla_cuajada", "tipo": "charla", "texto": "¿Le quedó aguada la cuajada? O calentó mucho la leche o la cortó antes de tiempo. Paciencia, niña, paciencia.", "cond": { "bandera": "receta_cuajada" } },
     { "id": "ruperta_charla_secreto", "tipo": "charla", "texto": "Lo que le conté de Ramón queda entre usted, yo y la Virgen. Y la Virgen no habla, niña.", "cond": { "bandera": "ruperta_secreto_contado" } },
+    { "id": "ruperta_charla_ratas", "tipo": "charla", "texto": "¿Se le pierden huevos y el maíz amanece regado? Son ratas, niña. Tape la caneca del grano y recoja los huevos a diario.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "ruperta_charla_veneno", "tipo": "charla", "texto": "Veneno de ratas en el gallinero, ni se le ocurra: la gallina picotea lo que sea. Mejor un gato. Le regalo uno mío.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "ruperta_charla_lena", "tipo": "charla", "texto": "La leña apilada es casa de culebra y de alacrán. Antes de cargarla, muévala con el pie. ¡Virgen santa, lo que he visto!", "cond": { "corazones_min": 0 } },
     { "id": "ruperta_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Ay, niña, no me endulce tanto que me sube el azúcar. …Gracias." },
     { "id": "ruperta_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ve, al menos usted salió educada. Eso no lo sacó de esa, lo sacó de Ramón." },
     { "id": "ruperta_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Hmm. Bueno. Por eso le guardo el queso, ¿sabe?" },
@@ -80,6 +83,29 @@
       "id": "ruperta_visita_alumna",
       "pasos": [
         { "habla": "ruperta", "texto": "Ve, la entrometida quiere aprender. Primero tráigame leche buena, niña. Con leche mala no hay maestra que valga." }
+      ]
+    },
+    {
+      "id": "ruperta_calostro",
+      "cond": { "bandera": "primer_parto" },
+      "pasos": [
+        { "habla": "ruperta", "texto": "¡Niña! Ya me llegó el chisme: Lucero parió. ¿Y usted aquí parada? ¿Ya le dio el calostro a esa ternera?" },
+        { "habla": "ruperta", "texto": "La primera leche, la amarilla y espesa, es la que trae las defensas. Sin eso la cría queda pelada contra todo." },
+        { "habla": "ruperta", "texto": "Arrímela a Lucero y que mame hoy mismo. Si está flojita y no se prende, ordeñe y désela en tetero, pero hoy." },
+        { "habla": "ruperta", "texto": "Mañana ya no le sirve igual, niña. La barriga de un recién nacido solo deja pasar las defensas el primer día." },
+        { "habla": "ruperta", "texto": "Y esa leche de los primeros días no se vende ni se hace queso con ella. Es de Aurora y punto." },
+        { "habla": "ruperta", "texto": "Cuando vuelva a salir blanca y delgadita, ahí sí me la trae. Y le digo si sirve, que yo no recibo cualquier cosa." },
+        { "opciones": [
+          { "texto": "Ya mamó, doña Ruperta. Apenas se paró.", "efectos": { "carino": 3, "confianza": 3 } },
+          { "texto": "¿Y cómo sé si tomó suficiente?", "efectos": { "carino": 2, "confianza": 2 }, "sigue": "ruperta_calostro_cuanto" }
+        ] }
+      ]
+    },
+    {
+      "id": "ruperta_calostro_cuanto",
+      "pasos": [
+        { "habla": "ruperta", "texto": "Ternera llena se echa tranquila con la barriga redondita. La que berrea toda la noche detrás de la madre, tiene hambre." },
+        { "habla": "ruperta", "texto": "La doctora le sabe decir los litros. Yo no sé de litros, niña. Yo sé mirar." }
       ]
     },
     {

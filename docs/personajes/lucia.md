@@ -91,3 +91,7 @@ Es tranquila, cálida y muy terca con todo lo que tenga que ver con la naturalez
 - Habla de las abejas como personas: "Hoy están bravas, no las moleste".
 - Le dice "Diana" siempre, y "vecina" cuando bromea.
 - Cuando algo de la naturaleza la indigna, habla claro y fuerte, y se sorprende de sí misma.
+
+## En el juego
+
+- Charlas nuevas de abejas de monte: no quemar ni fumigar los panales, no manotear y meterse a la quebrada si persiguen, los enjambres de verano grande y de veranillo (se pueden pasar a una colmena), las avispas (pican y vuelven) y sacar solo la miel de la orilla (`receta_ahumador`). **Para validar con Diana.**

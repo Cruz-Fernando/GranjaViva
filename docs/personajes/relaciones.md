@@ -260,7 +260,7 @@ Cada personaje tiene un archivo `granja-viva/data/dialogos/<id>.json`. Cada lín
 | `hora` | `[6, 12]` | Desde y hasta qué hora |
 | `lugar` | `"panaderia_mogolla"` | Dónde está (ids de [mapas](../mapas.md)) |
 | `dia_semana` | `"domingo"` | Día de la semana, en minúscula y sin tilde: `lunes` … `miercoles` … `sabado`, `domingo` |
-| `bandera`, `sin_bandera` | `"lucero_parida"` | Si pasó o no pasó algo en la historia |
+| `bandera`, `sin_bandera` | `"primer_parto"` | Si pasó o no pasó algo en la historia |
 
 **Cómo se elige una línea:**
 

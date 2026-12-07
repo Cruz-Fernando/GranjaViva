@@ -92,3 +92,7 @@ Los sábados del Veranillo guía turistas en el páramo y no aparece de 5:00 a 1
 - Con confianza, frases completas y sorprendentemente bonitas, que dice mirando el río.
 - Le dice "Diana" y, en pareja, nada distinto. El cariño se nota en que habla más.
 - Nunca pregunta "¿Cómo está?": pregunta "¿Comió?".
+
+## En el juego
+
+- Charlas nuevas, cortas como él: abejas (al agua; verano grande), culebra en el rastrojo (primeras lluvias) y el zorro que baja por la orilla (`primera_gallina`).

@@ -54,6 +54,7 @@ Su hijo Wilmer se fue a la ciudad a los dieciocho y casi no llama. Desde entonce
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 1 | — | `efrain_junta` | Acto 1: Diana se presenta a la Junta. Le muestra el Tablero "a ver cuánto le dura" |
+| 1 | — | `efrain_ahumador` | Después de `efrain_junta`: le pide como presidente no quemar los panales de monte (quedó en el acta) y le enseña el **ahumador**: lata con huecos, asa de alambre, fique o boñiga seca con pasto verde encima, humo blanco y frío. Pone la bandera `receta_ahumador`. Si Diana pregunta si él saca miel, se acuerda de Amparo (`efrain_ahumador_miel`) |
 | 2 | 20 | `efrain_conteo` | Cuentan juntos el ganado de la loma. Diana ve una novilla que cojea; él cuenta que en la loma quedan cuatro familias de nueve |
 | 3 | 25 | `efrain_nacimiento` | Acto 2: suben juntos al nacimiento de la quebrada y encuentran el monte talado |
 | 5 | 45 | `efrain_wilmer` | Cuenta de su hijo. Por primera vez dice "usted no es como los otros" |
@@ -94,3 +95,8 @@ Si Diana habla con Saldaña **tres días seguidos**, le da celos 1: "¿Y ahora u
 - "Mija" solo cuando ya la quiere. Antes, "señorita".
 - Frases de campo y de trabajo: "Eso no se arregla hablando, se arregla con pala".
 - Cuando lo conmueven, carraspea y cambia de tema hacia el ganado.
+
+## En el juego
+
+- `efrain_ahumador` pone `receta_ahumador`: el código la usa para dar la receta del ahumador. Lo que dice del humo (blanco y frío, nunca llama), de dejar la cría y de correr a la quebrada si las abejas persiguen es **para validar con Diana**.
+- Charlas nuevas: culebras en el rastrojo (las dos temporadas de lluvias), el zorro que escarba bajo la malla (`primera_gallina`), el avispero (verano grande) y el ahumador (`receta_ahumador`).

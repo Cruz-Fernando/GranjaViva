@@ -57,6 +57,7 @@ Es hablador, negociante y desconfiado con la plata, pero generoso con la gente q
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 0 | — | `aurelio_primera_compra` | Primera visita: le vende semillas "con precio de bienvenida" y le enseña el tablero de encargos |
+| — | — | `aurelio_miel` | Con la bandera `receta_ahumador`, en la tienda: le ofrece comprarle la miel de monte, limpia, colada y en frasco de vidrio. Si Diana pregunta por Lucía, sigue `aurelio_miel_lucia` |
 | 3 | 30 | `aurelio_cuaderno_rojo` | Le muestra el cuaderno del fiado: ahí está la deuda del abuelo Ramón, perdonada hace años |
 | 5 | 45 | `aurelio_tienda_sola` | Le pide cuidarle la tienda. Abre el favor de ayudas |
 | 7 | 60 | `aurelio_deuda` | El secreto |
@@ -102,3 +103,4 @@ La tienda abre de 7:00 a 19:00 y cierra en los festivales. Con lluvia no cambia 
 
 - Líneas de vender lo nuevo de la Fase 1 en `data/dialogos/aurelio.json`: regadera de zinc y kit de flotador (charla con `lugar: tienda_aurelio`), colino (`colinos_regalados`, la pone `ines_colinos`), comedero de tolva (`gallinas_llegaron`), cuajo y cuajada (`receta_cuajada`, la pone `ruperta_cuajada`). Tres líneas de tipo `tienda` con peso 0,5 para que salgan de vez en cuando al abrir la tienda sin tapar las del precio según el cariño.
 - Banderas de otros que lee: `colinos_regalados`, `receta_cuajada` y `gallinas_llegaron` (todavía nadie la pone; otros diálogos usan `primera_gallina` para lo mismo: hay que unificarlas o poner las dos cuando llega la primera gallina).
+- `aurelio_miel` (bandera `receta_ahumador`, en `tienda_aurelio`) dice que compra la miel de monte; el precio lo pone el objeto `miel`. Charlas nuevas: la miel (`receta_ahumador`) y su ojo hinchado por tumbar un avispero (verano grande, lo cuentan también Rosalba y la radio).

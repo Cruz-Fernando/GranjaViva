@@ -148,7 +148,7 @@ temporada); lo más viejo se borra.
 | Fertilidad por casilla | **No:** depende del [suelo vivo](../cultivos/suelo_vivo.md) |
 | Corazones y horario de cada vecino | **Sí:** `Gente.relaciones.corazones(id)`, `Gente.lugar_actual(id)` |
 | Regalos descubiertos | **Sí:** `Relacion.descubiertos` y `RelacionesSim.descubiertos(id)`, guardados |
-| Notas de la abuela | **Sí:** la pestaña lee `data/libreta/notas_abuela.json` (`{"notas": [{id, titulo, texto, requiere_bandera}]}`, 8 notas en el orden del índice); `requiere_bandera` vacío es desde el prólogo. Títulos de 30 letras y textos de 300 como máximo (lo revisa `revisar_dialogos.py`) |
+| Notas de la abuela | **Sí:** la pestaña lee `data/libreta/notas_abuela.json` (`{"notas": [{id, titulo, texto, requiere_bandera}]}`, 11 notas en el orden del índice); `requiere_bandera` vacío es desde el prólogo. Títulos de 30 letras y textos de 300 como máximo (lo revisa `revisar_dialogos.py`) |
 | Tecla L | **Sí:** acción `libreta` |
 | Pantalla | **Sí:** `scenes/ui/libreta.gd` en `HUD/Libreta`, con las cuentas en `sim/libreta_sim.gd` |
 
@@ -163,9 +163,12 @@ condición corporal provisional da 3,5 con nutrición 1.
   notas en `data/libreta/notas_abuela.json`. Desde el prólogo: el agua de la quebrada,
   por qué rotar, la compostera y el nido de las gallinas. Con bandera: vaca preñada
   (`lucero_regalada`), la mata del bisabuelo (`colinos_regalados`), cuajada
-  (`receta_cuajada`) y las Chorritas (`lucero_parida`, el dibujo del Acto 1, paso 5: al
+  (`receta_cuajada`) y las Chorritas (`primer_parto`, el dibujo del Acto 1, paso 5: al
   artista le toca el dibujito de la Chorrita para esa página). **Para validar con Diana**
   lo de secar la vaca y el calostro.
+  Nuevas (07/12/2026): la ternera (`primer_parto`: calostro, yodo en el ombligo, la
+  placenta a las 12 horas), las abejas de monte y picaduras y mordeduras (desde el
+  prólogo). **Para validar con Diana** los primeros auxilios y la placenta.
 - **Fernando** (Fase 2): "Ayuda a Diana a pasar su libreta a datos". La libreta es lo
   que él digitaliza.
 - **Acto 3:** la reunión con Altamira usa el registro de leche y salud. Conviene que

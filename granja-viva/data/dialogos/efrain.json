@@ -28,13 +28,18 @@
     { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3 } },
     { "id": "efrain_charla_corral", "tipo": "charla", "texto": "Ese corral viejo lo paró su abuelo Ramón con mi papá. Cerca bien templada dura más que uno.", "cond": { "bandera": "mision_cerca_corral_abierta" } },
     { "id": "efrain_charla_lucero", "tipo": "charla", "texto": "Así que Inés le dio a Lucero. La Blanco Orejinegro es de aquí: aguanta loma, sol y garrapata. Buena vaca.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "primer_parto" } },
     { "id": "efrain_charla_gallinas", "tipo": "charla", "texto": "Gallinas criollas, ¿cierto? Esas se defienden solas de día. De noche enciérrelas, que el zorro no perdona.", "cond": { "bandera": "primera_gallina" } },
     { "id": "efrain_charla_altamira", "tipo": "charla", "texto": "Los de Altamira llegaron a mi puerta con carpeta y todo. Les ofrecí tinto. Nada más les ofrecí.", "cond": { "bandera": "altamira_llego" } },
     { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4 } },
     { "id": "efrain_charla_mateo", "tipo": "charla", "texto": "Mateo es mi ahijado. Anda con la cabeza en la ciudad. Yo ya perdí a uno así; a ese no lo pierdo.", "cond": { "corazones_min": 4 } },
     { "id": "efrain_charla_acta", "tipo": "charla", "texto": "Usted escribe derecho. El acta de la última reunión la hice yo y ni yo la entiendo.", "cond": { "corazones_min": 6 } },
     { "id": "efrain_charla_cansado", "tipo": "charla", "texto": "A veces me pregunto para qué sigo. Después veo a la gente llegar al convite con la pala al hombro y se me pasa.", "cond": { "corazones_min": 8 } },
+    { "id": "efrain_charla_culebra", "tipo": "charla", "texto": "Con las lluvias salen las culebras al rastrojo. Botas, y un palo para tantear antes de meter la mano. Se lo digo yo.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "efrain_charla_culebra_pasto", "tipo": "charla", "texto": "En el pasto alto pise duro, que la culebra siente el golpe y se aparta. La que uno pisa sin avisar es la que muerde.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "efrain_charla_zorro", "tipo": "charla", "texto": "El zorro entra por donde le cabe la cabeza, y escarba. Revise la malla del gallinero por abajo. Hágame caso.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "efrain_charla_avispero", "tipo": "charla", "texto": "Un avispero lejos de la casa se deja quieto. Si está en el camino, se rodea. Lo digo por experiencia. No pregunte.", "cond": { "temporada": "verano_grande" } },
+    { "id": "efrain_charla_ahumador", "tipo": "charla", "texto": "¿Ya armó el ahumador? Humo blanco y despacio. Si le sale llama, échele pasto verde encima.", "cond": { "bandera": "receta_ahumador" } },
     { "id": "efrain_resentido", "tipo": "resentido", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1 } },
 
     { "id": "efrain_regalo_ama", "tipo": "regalo_ama", "texto": "Ejem. Esto sí es un regalo de verdad. Gracias, mija." },
@@ -88,6 +93,31 @@
       "id": "efrain_junta_porque",
       "pasos": [
         { "habla": "efrain", "texto": "Porque nadie más se le mide. Y porque alguien tiene que acordarse de para qué sirve una Junta." }
+      ]
+    },
+    {
+      "id": "efrain_ahumador",
+      "cond": { "bandera": "efrain_junta_vista", "corazones_min": 1 },
+      "pasos": [
+        { "habla": "efrain", "texto": "Señorita, venga un momento. Por los lados de su finca hay panales de abejas de monte. Le pido una cosa como presidente." },
+        { "habla": "efrain", "texto": "No me los queme ni me los fumigue. Eso quedó escrito en el acta: en Los Chorros, panal de monte no se mata." },
+        { "habla": "efrain", "texto": "Esas abejas cargan la flor del durazno, de la mora y del tomate de árbol. Sin ellas, la vereda come menos." },
+        { "habla": "efrain", "texto": "Si quiere miel, se saca como los viejos: con humo. Le enseño el ahumador, que eso no se arregla hablando." },
+        { "habla": "efrain", "texto": "Una lata vieja con huequitos abajo, un asa de alambre pa' no quemarse y una tapa con pico por donde sale el humo." },
+        { "habla": "efrain", "texto": "Adentro, fique seco o boñiga seca, y encima pasto verde. El humo tiene que salir blanco y frío. Llama no.", "efectos": { "bandera": "receta_ahumador" } },
+        { "habla": "efrain", "texto": "Humo despacio por la entrada, un ratico y ahí sí. Saque los panales de la orilla: el centro es la cría y no se toca." },
+        { "habla": "efrain", "texto": "Y si se le alborotan, no manotee. Tápese la cara y se va rapidito. Si la siguen, a la quebrada, que ahí la pierden." },
+        { "opciones": [
+          { "texto": "Gracias, don Efraín. No les voy a hacer daño.", "efectos": { "carino": 3, "confianza": 3 } },
+          { "texto": "¿Usted también saca miel?", "efectos": { "carino": 2, "confianza": 2 }, "sigue": "efrain_ahumador_miel" }
+        ] }
+      ]
+    },
+    {
+      "id": "efrain_ahumador_miel",
+      "pasos": [
+        { "habla": "efrain", "texto": "Sacaba. Amparo hacía un dulce de miel con cuajada que… Ejem." },
+        { "habla": "efrain", "texto": "Bueno. Las vacas de la loma no se cuentan solas. Vaya, señorita, y cuidado con esas abejas." }
       ]
     },
     {

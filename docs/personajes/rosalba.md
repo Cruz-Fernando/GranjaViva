@@ -94,4 +94,5 @@ Escenas escritas en `data/dialogos/rosalba.json`: `rosalba_bienvenida` (presenta
 - `rosalba_aviso` todavía no nombra a Altamira: habla de la quebrada que baja y de "dos señores de camioneta" que preguntan por fincas, para que sirva antes del acto 2.
 - `rosalba_horno` deja la bandera `receta_mogollas` (para cuando haya cocina). `rosalba_yuli_decide` abre la misión `hablar_con_yuli`.
 - Banderas que ponen sus escenas: `rosalba_conocida`, `rosalba_aviso_visto`, `receta_mogollas` y `rosalba_secreto_contado`.
-- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada`, `lucero_parida`, `altamira_llego` y `fernando_llego`.
+- Banderas de otros que lee: `prologo_visto`, `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada`, `primer_parto`, `altamira_llego` y `fernando_llego`.
+- Charlas nuevas: el avispero de Don Aurelio (verano grande) y el zorro de doña Fanny (`primera_gallina`).

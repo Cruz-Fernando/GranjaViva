@@ -57,6 +57,8 @@ Es directa, seca y con un humor que no todos entienden. Trabaja demasiado y casi
 | Corazones | Confianza | Escena | Qué pasa |
 | --- | --- | --- | --- |
 | 2 | 25 | `camila_primer_caso` | Le pregunta a Diana qué estudió y la pone a prueba con su primer caso |
+| — | — | `camila_parto` | Con la bandera `primer_parto`: revisa calostro, ombligo con yodo y placenta (si no sale a las 12 horas, no se jala). Si Diana lo anotó todo, la felicita a su manera (`camila_parto_elogio`) |
+| — | — | `camila_desmayo` | Con la bandera `diana_se_desmayo` (la pone el juego cuando Diana se desmaya): la regaña con cariño ("Usted también es un animal. Mamífero"), le explica que le cobró 50 Dz por la visita y que el agua de panela con sal de la abuela sí sirve. Si Diana pide rebaja, sigue `camila_desmayo_precio` |
 | 4 | 40 | `camila_vaca_no_come` | Abre la misión "La vaca que no come" |
 | 6 | 50 | `camila_almuerzo` | Diana la obliga a almorzar. Camila cuenta por qué se quedó en Chitaga |
 | 8 | 60 | `camila_oferta` | El secreto |
@@ -96,3 +98,9 @@ En la ronda de fincas de los martes pasa por la `finca` entre las 14:00 y las 15
 - Humor seco: "Sobrevivió. El ternero, digo. Usted no sé".
 - No usa diminutivos ni "mija". Le dice "colega" a Diana cuando la respeta.
 - Cuando algo la conmueve, cambia de tema rápido.
+
+## En el juego
+
+- `camila_parto` y `camila_desmayo` van primero en sus escenas: salen apenas Diana la visita después del parto o del desmayo. Las dos se ven una sola vez aunque la bandera quede puesta.
+- El cobro de 50 Dz por el desmayo lo hace el juego (vida y enemigos); la escena solo lo explica.
+- Charlas nuevas de primeros auxilios: mordedura de culebra (quieta, sin torniquete, sin chupar ni cortar, al hospital por el suero; lluvias), picadura de abeja (raspar el aguijón, frío; si se hincha la boca o cuesta respirar, al hospital; veranillo) y ratas en el gallinero (salmonela y leptospira, sin veneno al alcance; `primera_gallina`). **Para validar con Diana.**

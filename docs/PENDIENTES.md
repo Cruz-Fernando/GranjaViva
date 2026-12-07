@@ -59,6 +59,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 
 - [x] ~~[Fase 1] Guardar los animales~~: hecho, formato versión 2 · 05/12/2026
 - [Fase 1] Para la vaca: nutrientes del pasto de corte y del fríjol en sus `.tres`, y fibra requerida en la raza · 30/11/2026
+- [Fase 1] Banderas nuevas de los diálogos para el código: `receta_ahumador` (la pone la escena `efrain_ahumador`; que desbloquee la receta del ahumador con `requiere_bandera`) y `diana_se_desmayo` (debe ponerla el juego al desmayarse; la leen `camila_desmayo`, `ines_desmayo` y la radio). Sería bueno que el desmayo ponga a Inés **preocupada** · 07/12/2026
 - [x] ~~[Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo~~: hecho con la fórmula provisional, para validar con Diana · 06/12/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
@@ -67,7 +68,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Para decidir] La cerca del corral ya arreglada se puede desarmar con el hacha como cualquier cerca construida y queda un hueco aunque `corral_arreglado` siga puesta. ¿La del corral no se tala, o Lucero se sale por el hueco? · 30/11/2026
 - [x] ~~[Para decidir] Precio del huevo frente al encargo de Rosalba~~: el encargo queda en una docena por 150 Dz (`docs/historia.md`) · 06/12/2026
 - [x] ~~[Fase 1] Parto de Lucero (la ternera Aurora, `docs/historia.md` Acto 1)~~: nace Aurora al cumplir la gestación, calostro el primer día, lactancia y sitio en el corral; se guarda · 06/12/2026
-- [Fase 1] Escena o líneas del parto de Lucero con la bandera `primer_parto` (guionistas), sprite de la ternera (artista; hoy es la vaca a escala) y números de la cría para validar con Diana (lactancia 56 días, 1 L al día, salud −0,75 sin calostro) · 06/12/2026
+- [Fase 1] ~~Escena o líneas del parto de Lucero con la bandera `primer_parto` (guionistas)~~ (hechas el 07/12/2026: `ines_parto`, `ruperta_calostro`, `camila_parto` y la radio; las líneas que leían `lucero_parida`, que nadie ponía, ahora leen `primer_parto`), sprite de la ternera (artista; hoy es la vaca a escala) y números de la cría para validar con Diana (lactancia 56 días, 1 L al día, salud −0,75 sin calostro) · 06/12/2026
 - [Para decidir] Unificar `gallinas_llegaron` y `primera_gallina` en los diálogos; hoy se ponen las dos · 06/12/2026
 - [Para decidir] Secado y curva de lactancia: en la vida real la vaca se deja de ordeñar unas semanas antes del parto y la leche cambia a lo largo de la lactancia. Hoy Lucero da leche parejo hasta el final de la preñez. Decidir con Diana si se modela y con qué números · 30/11/2026
 - [Fase 2] Mastitis por ordeño sin higiene (el diseño) y su tratamiento con la Dra. Camila; hoy solo sale por no ordeñar y se cura con cuidado · 30/11/2026

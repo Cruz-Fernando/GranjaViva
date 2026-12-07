@@ -10,6 +10,7 @@
     { "id": "ines_saludo_domingo", "tipo": "saludo", "texto": "Domingo de mercado. ¿Me acompaña a escoger las papas? Usted tiene buen ojo.", "cond": { "dia_semana": "domingo", "hora": [7, 11] } },
     { "id": "ines_saludo_preocupada", "tipo": "saludo", "texto": "¿Otra vez trasnochando? Usted salió igualita a su mamá.", "cond": { "animo": "preocupada" }, "peso": 2 },
     { "id": "ines_saludo_preocupada_animal", "tipo": "saludo", "texto": "Me dijeron que tiene un animalito enfermo. ¿Ya lo vio la doctora o le preparo algo?", "cond": { "animo": "preocupada", "bandera": "animal_enfermo" }, "peso": 3 },
+    { "id": "ines_saludo_preocupada_desmayo", "tipo": "saludo", "texto": "Mija, venga le miro esa cara. ¿Sí está comiendo a sus horas? Desde lo del desmayo no duermo tranquila.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 3 },
     { "id": "ines_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenos días. Ahí sabrá usted lo que hace.", "cond": { "animo": "molestia" }, "peso": 2 },
     { "id": "ines_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi niña! Todavía estoy contenta por lo de ayer. Dios me la bendiga.", "cond": { "animo": "gratitud" }, "peso": 2 },
 
@@ -28,8 +29,8 @@
     { "id": "ines_charla_ramon", "tipo": "charla", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" } },
     { "id": "ines_charla_rodillas", "tipo": "charla", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba." },
     { "id": "ines_charla_cerca", "tipo": "charla", "texto": "¿Y la cerca del corral? Amárrela con fique bien templado. Así la amarraba su abuelo y aguantaba años.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" }, "peso": 2 },
-    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "lucero_parida" } },
-    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "lucero_parida" } },
+    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
+    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "primer_parto" } },
     { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
     { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
     { "id": "ines_charla_rotacion", "tipo": "charla", "texto": "La tierra se cansa como uno, mija. Después del maíz siémbrele fríjol, que el fríjol le devuelve lo que el maíz se lleva." },
@@ -39,7 +40,10 @@
     { "id": "ines_charla_compostera_fresca", "tipo": "charla", "texto": "La boñiga fresca no se le echa a la huerta, que quema las matas. Primero a la compostera, con maleza y hojas secas." },
     { "id": "ines_charla_compostera_voltear", "tipo": "charla", "texto": "Al compost hay que voltearlo cada semana. Si no le entra aire se pudre y huele a diablo. Bien hecho, huele a monte.", "cond": { "bandera": "compostera_hecha" } },
     { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
+    { "id": "ines_charla_desmayo", "tipo": "charla", "texto": "Usted trabaja como su abuelo: hasta que el cuerpo dice basta. Y el cuerpo no avisa dos veces, mija.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 2 },
     { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
+    { "id": "ines_charla_miel_ramon", "tipo": "charla", "texto": "Su abuelo sacaba miel con humo de boñiga seca y nunca mató una abeja. Decía: abeja muerta, durazno sin flor.", "cond": { "bandera": "receta_ahumador" } },
+    { "id": "ines_charla_picadura", "tipo": "charla", "texto": "Pa' la picadura de abeja, raspar el aguijón y un trapo con agua fría. Mi mamá ponía barro… la doctora dirá que no.", "cond": { "temporada": "veranillo" } },
 
     { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar." },
     { "id": "ines_regalo_ama", "tipo": "regalo_ama", "texto": "¡Esto sí es un regalo! Usted sí sabe lo que le gusta a esta vieja." },
@@ -99,6 +103,52 @@
       "pasos": [
         { "habla": "ines", "texto": "Para eso estudió, mija. Y lo que no le enseñaron en la universidad, aquí está su abuela para contárselo." },
         { "habla": "ines", "texto": "Y si se complica, se llama a la doctora Camila. Entre todas, esa cría nace bien. Ya verá." }
+      ]
+    },
+    {
+      "id": "ines_parto",
+      "cond": { "bandera": "primer_parto" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡Ave María purísima, mija! Me contó Yeison que Lucero parió anoche. ¡Y yo aquí, sin saber nada!" },
+        { "habla": "ines", "texto": "Venga, déjeme mirarla. ¿Durmió algo? ¿Comió? Con un parto encima uno no se acuerda ni de cómo se llama." },
+        { "habla": "diana", "texto": "Es una ternera, abuela. Lucero hizo casi todo sola; yo estuve pendiente y la ayudé a respirar." },
+        { "habla": "diana", "texto": "Le puse Aurora. Cuando aclaró ya estaba de pie, toda temblorosa, buscando la ubre." },
+        { "habla": "ines", "texto": "Aurora… Ay, mija, qué nombre. Su abuelo decía que el primer ternero de una finca trae la suerte de los que vienen." },
+        { "habla": "ines", "texto": "Hace como veinte años que no nacía nada en ese corral. Ni un pollito. Y mire: volvió a nacer La Esperanza." },
+        { "habla": "ines", "texto": "Anote en la libreta la fecha, cómo nació y a qué hora botó la placenta. Así anotaba Ramón, con lápiz de carpintero." },
+        { "habla": "ines", "texto": "Y si a las doce horas la placenta no ha salido, no me la jale, ¿oyó? Eso no es cosa de remedio: llame a la doctora." },
+        { "opciones": [
+          { "texto": "El miércoles, cuando suba donde Ruperta, se la muestro.", "efectos": { "carino": 3 } },
+          { "texto": "Me dio mucho miedo, abuela. Pero lo hice.", "efectos": { "carino": 3, "confianza": 3 }, "sigue": "ines_parto_miedo" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_parto_miedo",
+      "pasos": [
+        { "habla": "ines", "texto": "Así es, mija. El miedo no se quita: se trabaja con él. Su abuelo temblaba en cada parto y nunca perdió un ternero." },
+        { "habla": "ines", "texto": "Ahora coma algo. Le mando con Yeison una olla de mazamorra, que la que atiende un parto también tiene que reponerse." }
+      ]
+    },
+    {
+      "id": "ines_desmayo",
+      "cond": { "bandera": "diana_se_desmayo" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡Mija! ¿Cómo así que se me desmayó? Me lo vino a contar Rosalba, como si fuera chisme de novela." },
+        { "habla": "ines", "texto": "¿Qué comió ayer? ¿Y antier? ¿A qué horas se acostó? No me mire así, que le estoy preguntando, no regañando." },
+        { "habla": "ines", "texto": "Su abuelo se me cayó una vez en el potrero por no almorzar. Llegó encima de la mula, blanco como una vela." },
+        { "habla": "ines", "texto": "Yo esa noche no dormí. Y anoche tampoco, mija. Una ya no está para esos sustos." },
+        { "habla": "ines", "texto": "Tome, le empaqué arepa, huevo cocido y un termo de agua de panela. Y se lo come usted, no me lo regale a los perros." },
+        { "opciones": [
+          { "texto": "Perdóneme el susto, abuela. No vuelve a pasar.", "efectos": { "carino": 2 } },
+          { "texto": "Ya estoy bien, abuela. Fue solo el cansancio.", "efectos": { "carino": 1 }, "sigue": "ines_desmayo_cansancio" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_desmayo_cansancio",
+      "pasos": [
+        { "habla": "ines", "texto": "Cansancio es hambre con otro nombre, mija. Siéntese y coma, que la finca no se va a ir a ninguna parte." }
       ]
     },
     {
