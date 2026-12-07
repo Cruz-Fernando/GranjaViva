@@ -101,6 +101,6 @@ La tienda abre de 7:00 a 19:00 y cierra en los festivales. Con lluvia no cambia 
 
 ## En el juego
 
-- Líneas de vender lo nuevo de la Fase 1 en `data/dialogos/aurelio.json`: regadera de zinc y kit de flotador (charla con `lugar: tienda_aurelio`), colino (`colinos_regalados`, la pone `ines_colinos`), comedero de tolva (`gallinas_llegaron`), cuajo y cuajada (`receta_cuajada`, la pone `ruperta_cuajada`). Tres líneas de tipo `tienda` con peso 0,5 para que salgan de vez en cuando al abrir la tienda sin tapar las del precio según el cariño.
-- Banderas de otros que lee: `colinos_regalados`, `receta_cuajada` y `gallinas_llegaron` (todavía nadie la pone; otros diálogos usan `primera_gallina` para lo mismo: hay que unificarlas o poner las dos cuando llega la primera gallina).
+- Líneas de vender lo nuevo de la Fase 1 en `data/dialogos/aurelio.json`: regadera de zinc y kit de flotador (charla con `lugar: tienda_aurelio`), colino (`colinos_regalados`, la pone `ines_colinos`), comedero de tolva (`primera_gallina`), cuajo y cuajada (`receta_cuajada`, la pone `ruperta_cuajada`). Tres líneas de tipo `tienda` con peso 0,5 para que salgan de vez en cuando al abrir la tienda sin tapar las del precio según el cariño.
+- Banderas de otros que lee: `colinos_regalados`, `receta_cuajada` y `primera_gallina`.
 - `aurelio_miel` (bandera `receta_ahumador`, en `tienda_aurelio`) dice que compra la miel de monte; el precio lo pone el objeto `miel`. Charlas nuevas: la miel (`receta_ahumador`) y su ojo hinchado por tumbar un avispero (verano grande, lo cuentan también Rosalba y la radio).

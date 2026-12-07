@@ -81,3 +81,35 @@ func test_todos_los_vecinos_tienen_lo_basico() -> void:
 		assert_true(dialogos.tiene(id), "%s no tiene diálogos" % id)
 		for tipo in tipos:
 			assert_false(dialogos.elegir_linea(id, tipo, _ctx({"corazones": 2}), [], azar).is_empty(), "%s no tiene %s" % [id, tipo])
+
+
+func test_condicion_tiene_objeto() -> void:
+	var con_leche := _ctx({"objetos": {"leche_buena": 3}})
+	assert_true(Dialogos.cumple({"tiene_objeto": "leche_buena", "cantidad": 3}, con_leche))
+	assert_true(Dialogos.cumple({"tiene_objeto": "leche_buena", "cantidad": 3.0}, con_leche), "el JSON trae decimales")
+	assert_false(Dialogos.cumple({"tiene_objeto": "leche_buena", "cantidad": 4}, con_leche))
+	assert_true(Dialogos.cumple({"tiene_objeto": "leche_buena"}, con_leche), "sin cantidad basta uno")
+	assert_false(Dialogos.cumple({"tiene_objeto": "cuajo"}, con_leche))
+	assert_false(Dialogos.cumple({"tiene_objeto": "leche_buena"}, _ctx()), "sin objetos en el contexto no se cumple")
+	assert_false(Dialogos.cumple({"cantidad": 1}, con_leche), "cantidad sola no es una condición")
+
+
+func test_ruperta_ensena_la_cuajada_cuando_le_llevan_tres_litros() -> void:
+	var ctx := _ctx({"corazones": 3, "banderas": {"ruperta_lucero_vista": true}, "objetos": {"leche_buena": 2}})
+	assert_ne(dialogos.escena_para(&"ruperta", ctx).get("id"), "ruperta_cuajada", "con 2 litros todavía no")
+	ctx["objetos"] = {"leche_buena": 3}
+	var escena := dialogos.escena_para(&"ruperta", ctx)
+	assert_eq(escena.get("id"), "ruperta_cuajada")
+	var quita: Dictionary = escena["pasos"][0].get("efectos", {})
+	assert_eq(quita.get("quita_objeto"), "leche_buena", "se queda con la leche")
+	assert_eq(Dialogos.cantidad_de(quita), 3)
+
+
+func test_quitar_objetos_con_una_escena() -> void:
+	var antes := Partida.inventario.guardar()
+	Partida.inventario.agregar(&"leche_buena", 5)
+	var tenia := Partida.inventario.cantidad(&"leche_buena")
+	assert_eq(int(Gente.contexto_general()["objetos"].get("leche_buena", 0)), tenia, "el contexto sabe qué lleva Diana")
+	Gente.aplicar_efectos(&"ruperta", {"quita_objeto": "leche_buena", "cantidad": 3.0})
+	assert_eq(Partida.inventario.cantidad(&"leche_buena"), tenia - 3)
+	Partida.inventario.cargar(antes)

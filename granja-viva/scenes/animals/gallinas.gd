@@ -3,9 +3,19 @@ extends Node2D
 ## Partida.animales.gallinero: una escena Gallina por ficha y un Huevo por cada
 ## huevo por recoger. Se redibuja con la señal Partida.animales.cambio.
 ## También cambia el aviso del gallinero: ya no dice "vacío" si hay gallinas.
+## Con el nidal puesto se ve el nidal (nidal.png, 2 cuadros de 32x16: vacío y con
+## huevos) sobre los nidos, y los huevos quedan adentro: no se dibujan sueltos,
+## pero siguen ahí para recogerlos con E.
 
 const ESCENA_GALLINA := preload("res://scenes/animals/gallina.tscn")
 const ESCENA_HUEVO := preload("res://scenes/world/objetos/huevo.tscn")
+const TEXTURA_NIDAL := preload("res://assets/sprites/temporal/nidal.png")
+## Hasta qué hora de la mañana cacarea la gallina que puso en el nidal (minuto del día).
+const CACAREO_HASTA := 10 * 60
+
+## Último día (Fecha.dia_total) en que cacareó, para que sea una vez al día
+## aunque Diana entre y salga de la finca.
+static var _dia_cacareo := -1
 
 ## Corralito donde caminan las gallinas, relativo a este nodo.
 @export var zona := Rect2(-8, 8, 36, 36)
@@ -16,11 +26,40 @@ const ESCENA_HUEVO := preload("res://scenes/world/objetos/huevo.tscn")
 @export var puerta := Vector2(-11, 8)
 ## El gallinero (edificio) cuyo aviso dice si está vacío.
 @export var gallinero: Node2D
+## Dónde va el nidal, relativo a este nodo: el centro de su base (cubre los nidos).
+@export var posicion_nidal := Vector2(4, 13)
+
+var _nidal: Sprite2D
 
 
 func _ready() -> void:
+	_nidal = Sprite2D.new()
+	_nidal.name = "Nidal"
+	_nidal.texture = TEXTURA_NIDAL
+	_nidal.hframes = 2
+	_nidal.offset = Vector2(0, -TEXTURA_NIDAL.get_height() / 2.0)
+	_nidal.position = posicion_nidal
+	_nidal.visible = false
+	add_child(_nidal)
 	Partida.animales.cambio.connect(_actualizar)
+	TimeManager.dia_empezado.connect(_cacarear_si_toca.unbind(1))
 	_actualizar(true)
+	_cacarear_si_toca.call_deferred()
+
+
+## En la mañana, la gallina que puso en el nidal lo anuncia (una vez al día).
+static func toca_cacareo(gallinero: GallineroSim, hoy: int, minuto_del_dia: int, ultimo_dia: int) -> bool:
+	return gallinero.tiene(&"nidal") and gallinero.huevos > 0 and minuto_del_dia < CACAREO_HASTA and ultimo_dia != hoy
+
+
+func _cacarear_si_toca() -> void:
+	var hoy := TimeManager.fecha.dia_total()
+	if not is_inside_tree() or not toca_cacareo(Partida.animales.gallinero, hoy, TimeManager.minuto_del_dia, _dia_cacareo):
+		return
+	_dia_cacareo = hoy
+	var lista := gallinas().values()
+	var donde: Vector2 = lista.pick_random().global_position if not lista.is_empty() else _nidal.global_position
+	Sonido.tocar_en(&"cacareo_huevo", donde)
 
 
 ## Gallinas que hay en el mapa, por id.
@@ -71,6 +110,13 @@ func _actualizar(al_cargar := false) -> void:
 		huevo.position = _nido_libre(puestos)
 		add_child(huevo)
 		puestos.append(huevo)
+
+	# Con el nidal los huevos se ven en el nidal y no sueltos.
+	var con_nidal := sim.tiene(&"nidal")
+	_nidal.visible = con_nidal
+	_nidal.frame = 1 if sim.huevos > 0 else 0
+	for huevo in puestos:
+		huevo.get_node("Sprite2D").visible = not con_nidal
 
 	_actualizar_aviso()
 

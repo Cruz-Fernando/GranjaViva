@@ -28,8 +28,8 @@
     { "id": "ruperta_charla_lucero_secar", "tipo": "charla", "texto": "Cuando a Lucero le falten unos dos meses para parir, me la seca. Esa ubre tiene que descansar para el calostro.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
     { "id": "ruperta_charla_calostro", "tipo": "charla", "texto": "Los primeros días esa leche es calostro y es de la ternera. Nada de venderla ni de hacer queso con ella.", "cond": { "bandera": "primer_parto" } },
     { "id": "ruperta_charla_aurora", "tipo": "charla", "texto": "Déjele un cuarto de la ubre a Aurora cuando ordeñe. Ternera bien criada es vaca buena mañana.", "cond": { "bandera": "primer_parto" } },
-    { "id": "ruperta_charla_gallinas_ceniza", "tipo": "charla", "texto": "¿Ya tiene gallinas? Écheles ceniza y tierra seca en un rincón para que se bañen. Así se espantan el piojillo.", "cond": { "bandera": "gallinas_llegaron" } },
-    { "id": "ruperta_charla_gallinas_cascara", "tipo": "charla", "texto": "La cáscara de huevo no la bote: tuéstela, muélala y désela a las gallinas. Así ponen huevo de cáscara dura.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "ruperta_charla_gallinas_ceniza", "tipo": "charla", "texto": "¿Ya tiene gallinas? Écheles ceniza y tierra seca en un rincón para que se bañen. Así se espantan el piojillo.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "ruperta_charla_gallinas_cascara", "tipo": "charla", "texto": "La cáscara de huevo no la bote: tuéstela, muélala y désela a las gallinas. Así ponen huevo de cáscara dura.", "cond": { "bandera": "primera_gallina" } },
     { "id": "ruperta_charla_mision_queso", "tipo": "charla", "texto": "¿Y mi leche de tres días? No me venga con dos. Tres, niña. Tres seguidos.", "cond": { "bandera": "mision_queso_ruperta_abierta" } },
     { "id": "ruperta_charla_arequipe", "tipo": "charla", "texto": "¿Ya practicó el arequipe? Revuelva sin parar, que si se pega en la paila, todo sabe a quemado.", "cond": { "bandera": "receta_arequipe_ruperta" } },
     { "id": "ruperta_charla_cuajada", "tipo": "charla", "texto": "¿Le quedó aguada la cuajada? O calentó mucho la leche o la cortó antes de tiempo. Paciencia, niña, paciencia.", "cond": { "bandera": "receta_cuajada" } },
@@ -132,9 +132,9 @@
     },
     {
       "id": "ruperta_cuajada",
-      "cond": { "corazones_min": 3, "bandera": "ruperta_lucero_vista", "sin_bandera": "receta_cuajada" },
+      "cond": { "corazones_min": 3, "bandera": "ruperta_lucero_vista", "sin_bandera": "receta_cuajada", "tiene_objeto": "leche_buena", "cantidad": 3 },
       "pasos": [
-        { "habla": "ruperta", "texto": "A ver esa leche, niña. …Limpia y con cuerpo. Venga a la quesera, que hoy le enseño la cuajada." },
+        { "habla": "ruperta", "texto": "A ver esa leche, niña. …Limpia y con cuerpo. Venga a la quesera, que hoy le enseño la cuajada.", "efectos": { "quita_objeto": "leche_buena", "cantidad": 3 } },
         { "habla": "ruperta", "texto": "Es lo primero que una aprende con la leche. A mí me enseñó mi mamá a los siete años, trepada en un banquito." },
         { "habla": "ruperta", "texto": "La leche se calienta apenas tibia, como sale de la vaca. Meta el dedo: si le quema, se pasó y el cuajo no agarra." },
         { "habla": "ruperta", "texto": "El cuajo, lo que diga el sobre, disuelto en un poquito de agua. Se revuelve y se deja quieta. Quieta, niña." },

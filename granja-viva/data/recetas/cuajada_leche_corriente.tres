@@ -8,3 +8,4 @@ resultado = &"cuajada"
 cantidad = 1
 ingredientes = {&"leche_corriente": 4, &"cuajo": 1}
 requiere_bandera = "receta_cuajada"
+sonido = &"chapoteo"

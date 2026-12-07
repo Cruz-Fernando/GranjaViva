@@ -261,6 +261,7 @@ Cada personaje tiene un archivo `granja-viva/data/dialogos/<id>.json`. Cada lín
 | `lugar` | `"panaderia_mogolla"` | Dónde está (ids de [mapas](../mapas.md)) |
 | `dia_semana` | `"domingo"` | Día de la semana, en minúscula y sin tilde: `lunes` … `miercoles` … `sabado`, `domingo` |
 | `bandera`, `sin_bandera` | `"primer_parto"` | Si pasó o no pasó algo en la historia |
+| `tiene_objeto` (con `cantidad` al lado) | `"leche_buena"`, `3` | Diana lleva en la mochila al menos esa cantidad de ese objeto (sin `cantidad`, uno). Lo usa `ruperta_cuajada` |
 
 **Cómo se elige una línea:**
 
@@ -296,7 +297,7 @@ Las escenas son conversaciones de varios pasos con opciones. Se usan para evento
 - Las opciones van siempre en el último paso. Cada opción puede llevar `efectos` y `sigue`, el id de otra escena del mismo archivo que continúa la conversación.
 - Los estados de romance se escriben `amigos`, `interes`, `saliendo`, `novios`, `casados`, `ex`, `libre` y `con_pareja`.
 
-**Efectos posibles:** `carino` (en puntos, no en corazones), `confianza`, `animo` (por ejemplo `{"molestia": 1}`; en una escena el ánimo queda fijo en ese número, así `{"molestia": 0}` la borra), `romance`, `bandera`, `abre_mision`, `da_objeto` (con `cantidad` al lado para dar varios: `{"da_objeto": "colino_platano", "cantidad": 2}`; sin ella da uno), `carino_a` (cariño para otros vecinos, en puntos: `{"rosalba": 3}`), `da_animal` (por ejemplo `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`: el animal llega a la finca) y `reconcilia` (con `true`: deja el cariño en 0 corazones si estaba en negativo y borra la molestia; es el final de cada gesto de reconciliación).
+**Efectos posibles:** `carino` (en puntos, no en corazones), `confianza`, `animo` (por ejemplo `{"molestia": 1}`; en una escena el ánimo queda fijo en ese número, así `{"molestia": 0}` la borra), `romance`, `bandera`, `abre_mision`, `da_objeto` (con `cantidad` al lado para dar varios: `{"da_objeto": "colino_platano", "cantidad": 2}`; sin ella da uno), `quita_objeto` (igual, pero se lo quita de la mochila: `{"quita_objeto": "leche_buena", "cantidad": 3}`; va en un paso distinto de `da_objeto` porque comparten `cantidad`), `carino_a` (cariño para otros vecinos, en puntos: `{"rosalba": 3}`), `da_animal` (por ejemplo `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`: el animal llega a la finca) y `reconcilia` (con `true`: deja el cariño en 0 corazones si estaba en negativo y borra la molestia; es el final de cada gesto de reconciliación).
 
 **Revisar los archivos:** `python3 herramientas/revisar_dialogos.py` comprueba todas estas reglas y el largo de cada texto antes de probar en el juego.
 

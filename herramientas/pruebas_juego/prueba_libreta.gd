@@ -3,6 +3,9 @@ extends Node
 ## muestran los animales (con su registro), la huerta, los vecinos conocidos y
 ## las notas; L o Esc la cierran. Con la mochila abierta, L no hace nada.
 
+## Cuadros de física que se espera a que termine la animación de cerrar (0,18 s).
+const CERRAR := 20
+
 var fallos := 0
 var main: Node
 var hud: Node
@@ -101,10 +104,25 @@ func _ready() -> void:
 	_ok(libreta.pestana == 3, "Q va hacia atrás")
 
 	await _pulsar("libreta")
-	_ok(not libreta.visible and not get_tree().paused, "L la cierra y el juego sigue")
+	_ok(not get_tree().paused, "L la cierra y el juego sigue de una vez")
+	_ok(libreta.visible, "mientras se cierra todavía se ve la animación")
+	await _esperar(CERRAR)
+	_ok(not libreta.visible, "después de la animación ya no se ve")
 	await _pulsar("libreta")
+	_ok(libreta.visible and get_tree().paused, "L la vuelve a abrir")
 	await _pulsar("pausa")
+	await _esperar(CERRAR)
 	_ok(not libreta.visible and not get_tree().paused, "Esc también la cierra")
+
+	# Mientras se cierra, L la vuelve a abrir.
+	await _pulsar("libreta")
+	await _pulsar("libreta")
+	await _pulsar("libreta")
+	_ok(libreta.visible and get_tree().paused, "L durante el cierre la abre otra vez")
+	await _esperar(CERRAR)
+	_ok(libreta._libro.visible and libreta._derecha.is_visible_in_tree(), "al terminar de abrir se ven el libro y las páginas")
+	await _pulsar("libreta")
+	await _esperar(CERRAR)
 
 	var mochila: Control = hud.get_node("Mochila")
 	await _pulsar("inventario")

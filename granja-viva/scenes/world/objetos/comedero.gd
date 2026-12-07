@@ -7,11 +7,20 @@ extends StaticBody2D
 ## Con una mejora en la mano (el comedero de tolva, el nidal), E la pone: ver
 ## poner_mejora_en_mano(), que usa también el bebedero.
 ## Lo que hay adentro lo guarda la instalación de Partida.animales, no este nodo.
+## Con la tolva puesta cambia de dibujo: comedero_tolva.png, 3 cuadros de 16x32
+## (vacío, a medias, lleno).
+
+const TEXTURA_TOLVA := preload("res://assets/sprites/temporal/comedero_tolva.png")
+const OFFSET_TOLVA := Vector2(0, -16)
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
 @export var instalacion: StringName = &"gallinero"
 
 var _jugador: Jugador
+# El dibujo de la escena, para el comedero sin tolva.
+var _textura_normal: Texture2D
+var _offset_normal: Vector2
+var _cuadros_normal: int
 
 @onready var _sprite: Sprite2D = $Sprite2D
 @onready var _alcance: Area2D = $Alcance
@@ -23,6 +32,9 @@ func _ready() -> void:
 	_aviso.hide()
 	_alcance.body_entered.connect(_al_entrar_cuerpo)
 	_alcance.body_exited.connect(_al_salir_cuerpo)
+	_textura_normal = _sprite.texture
+	_offset_normal = _sprite.offset
+	_cuadros_normal = _sprite.hframes
 	Partida.animales.cambio.connect(_actualizar)
 	_actualizar()
 
@@ -70,6 +82,8 @@ func echar(alimento: ItemData) -> bool:
 	if not Partida.inventario.quitar(alimento.id):
 		return false
 	lugar.echar_alimento(alimento)
+	if instalacion == &"gallinero":
+		Sonido.tocar_en(&"grano", global_position)
 	EventBus.mensaje.emit("−1 %s. %s" % [alimento.nombre, estado()])
 	return true
 
@@ -91,7 +105,24 @@ func _alimento_en_mano() -> ItemData:
 
 
 func _actualizar() -> void:
-	_sprite.frame = 1 if sim().alimento > 0.0 else 0
+	var lugar := sim()
+	if lugar.tiene(&"comedero_tolva"):
+		_sprite.texture = TEXTURA_TOLVA
+		_sprite.hframes = 3
+		_sprite.offset = OFFSET_TOLVA
+		_sprite.frame = cuadro_tolva(lugar.alimento, lugar.capacidad_comedero())
+	else:
+		_sprite.texture = _textura_normal
+		_sprite.hframes = _cuadros_normal
+		_sprite.offset = _offset_normal
+		_sprite.frame = 1 if lugar.alimento > 0.0 else 0
+
+
+## Cuadro del comedero de tolva: 0 vacío, 1 con menos de la mitad, 2 con la mitad o más.
+static func cuadro_tolva(alimento: float, capacidad: float) -> int:
+	if alimento <= 0.0:
+		return 0
+	return 1 if alimento < capacidad / 2.0 else 2
 
 
 ## El objeto con mejora que Diana tiene en la mano, si se pone en [param donde]

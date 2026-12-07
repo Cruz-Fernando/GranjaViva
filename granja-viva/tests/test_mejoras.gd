@@ -185,3 +185,76 @@ func test_una_partida_vieja_carga_sin_mejoras() -> void:
 	assert_eq(otro.huevos, 4)
 	otro.nuevo_dia()
 	assert_eq(otro.huevos_perdidos, 4)
+
+
+# --- Lo que se ve ---
+
+func test_el_comedero_de_tolva_tiene_tres_cuadros() -> void:
+	assert_eq(Comedero.cuadro_tolva(0.0, 20.0), 0, "vacío")
+	assert_eq(Comedero.cuadro_tolva(5.0, 20.0), 1, "menos de la mitad")
+	assert_eq(Comedero.cuadro_tolva(10.0, 20.0), 2, "la mitad o más")
+
+
+func test_el_comedero_y_el_bebedero_cambian_de_dibujo_con_la_mejora() -> void:
+	var real := Partida.animales.gallinero
+	var antes := real.mejoras.duplicate()
+	var alimento := real.alimento
+	real.mejoras.clear()
+	var comedero: Comedero = load("res://scenes/world/objetos/comedero.tscn").instantiate()
+	var bebedero: Node2D = load("res://scenes/world/objetos/bebedero.tscn").instantiate()
+	add_child_autofree(comedero)
+	add_child_autofree(bebedero)
+	var sprite_comedero: Sprite2D = comedero.get_node("Sprite2D")
+	var sprite_bebedero: Sprite2D = bebedero.get_node("Sprite2D")
+	var normal := sprite_comedero.texture
+	real.mejoras.append(&"comedero_tolva")
+	real.mejoras.append(&"kit_flotador")
+	real.alimento = 15.0
+	Partida.animales.cambio.emit()
+	assert_eq(sprite_comedero.texture.resource_path, "res://assets/sprites/temporal/comedero_tolva.png")
+	assert_eq(sprite_comedero.hframes, 3)
+	assert_eq(sprite_comedero.offset, Vector2(0, -16))
+	assert_eq(sprite_comedero.frame, 2)
+	assert_eq(sprite_bebedero.texture.resource_path, "res://assets/sprites/temporal/bebedero_flotador.png")
+	real.mejoras.assign(antes)
+	real.alimento = alimento
+	Partida.animales.cambio.emit()
+	if not antes.has(&"comedero_tolva"):
+		assert_eq(sprite_comedero.texture, normal, "sin tolva vuelve al de siempre")
+		assert_eq(sprite_comedero.hframes, 2)
+
+
+func test_el_nidal_se_ve_en_el_gallinero() -> void:
+	var real := Partida.animales.gallinero
+	var antes := real.mejoras.duplicate()
+	var gallinas: Node2D = load("res://scenes/animals/gallinas.tscn").instantiate()
+	add_child_autofree(gallinas)
+	var nidal: Sprite2D = gallinas.get_node("Nidal")
+	real.mejoras.clear()
+	Partida.animales.cambio.emit()
+	assert_false(nidal.visible)
+	real.mejoras.append(&"nidal")
+	Partida.animales.cambio.emit()
+	assert_true(nidal.visible)
+	assert_eq(nidal.frame, 1 if real.huevos > 0 else 0)
+	real.mejoras.assign(antes)
+	Partida.animales.cambio.emit()
+
+
+func test_la_gallina_cacarea_en_la_manana_si_puso_en_el_nidal() -> void:
+	var gallinas_script := load("res://scenes/animals/gallinas.gd")
+	gallinero.huevos = 2
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1), "sin nidal no")
+	gallinero.poner_mejora(_mejora(&"nidal"))
+	assert_true(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1))
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, 5), "una vez al día")
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 15 * 60, -1), "en la tarde no")
+	gallinero.huevos = 0
+	assert_false(gallinas_script.toca_cacareo(gallinero, 5, 7 * 60, -1), "sin huevos no")
+
+
+func test_la_cuajada_chapotea() -> void:
+	for calidad in ["buena", "corriente", "excelente"]:
+		var receta: RecetaData = load("res://data/recetas/cuajada_leche_%s.tres" % calidad)
+		assert_eq(receta.sonido, &"chapoteo")
+		assert_true(FileAccess.file_exists("res://assets/audio/chapoteo.wav") or ResourceLoader.exists("res://assets/audio/chapoteo.wav"))

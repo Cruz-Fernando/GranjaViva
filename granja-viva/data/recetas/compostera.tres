@@ -7,3 +7,4 @@ script = ExtResource("1_script")
 resultado = &"compostera"
 cantidad = 1
 ingredientes = {&"lena": 8, &"piedra": 2}
+requiere_bandera = "receta_compostera"

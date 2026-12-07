@@ -29,3 +29,11 @@ func test_con_la_primera_gallina_queda_puesta() -> void:
 
 func test_el_nombre_es_el_que_usan_los_dialogos() -> void:
 	assert_eq(gente.BANDERA_PRIMERA_GALLINA, "primera_gallina")
+
+
+func test_los_dialogos_ya_solo_usan_primera_gallina() -> void:
+	for archivo in ResourceLoader.list_directory("res://data/dialogos/"):
+		if archivo.ends_with(".json"):
+			var texto := FileAccess.get_file_as_string("res://data/dialogos/" + archivo)
+			assert_false(texto.contains("gallinas_llegaron"), "%s usa el nombre viejo" % archivo)
+	assert_false(FileAccess.get_file_as_string("res://data/radio/radio.json").contains("gallinas_llegaron"), "la radio tampoco")

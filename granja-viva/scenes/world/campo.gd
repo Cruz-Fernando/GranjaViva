@@ -4,8 +4,14 @@ extends Node2D
 ## cuando MapaFinca se lo pide, ara, riega, siembra, cosecha o desara.
 ## También muestra el cursor sobre la casilla que Diana tiene enfrente.
 
+# Tiles de la capa Labranza (atlas de la finca, fuente 0): la tierra arada de
+# siempre para la fertilidad normal y los de la fila 6 para la rica y la cansada.
 const ARADA := Vector2i(5, 0)
 const MOJADA := Vector2i(6, 0)
+const RICA := Vector2i(4, 6)
+const RICA_MOJADA := Vector2i(5, 6)
+const CANSADA := Vector2i(6, 6)
+const CANSADA_MOJADA := Vector2i(7, 6)
 const TAMANO_TILE := 16
 
 var _plantas := {}  # Vector2i -> Sprite2D
@@ -14,6 +20,17 @@ var _plantas := {}  # Vector2i -> Sprite2D
 @onready var _labranza: TileMapLayer = $Labranza
 @onready var _nodo_plantas: Node2D = $Plantas
 @onready var _cursor: Sprite2D = $Cursor
+
+
+## El tile de una casilla arada según su banda de fertilidad (suelo vivo) y si
+## está regada. La agotada se ve como la cansada.
+static func tile_de(banda: SueloData.Banda, mojada: bool) -> Vector2i:
+	match banda:
+		SueloData.Banda.RICA:
+			return RICA_MOJADA if mojada else RICA
+		SueloData.Banda.CANSADA, SueloData.Banda.AGOTADA:
+			return CANSADA_MOJADA if mojada else CANSADA
+	return MOJADA if mojada else ARADA
 
 
 func _ready() -> void:
@@ -90,7 +107,7 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 				if tierra.abonar(celda, item.abono):
 					Partida.inventario.quitar(item.id)
 					Sonido.tocar(&"echar_compost")
-					return _con_jugo(true, celda, &"terrones")
+					return _con_jugo(true, celda, &"compost")
 				EventBus.mensaje.emit("Esta tierra ya está rica: no le cabe más compost.")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:
@@ -142,7 +159,7 @@ func _dibujar_celda(celda: Vector2i) -> void:
 	if parcela == null:
 		_labranza.erase_cell(celda)
 	else:
-		_labranza.set_cell(celda, 0, MOJADA if parcela.mojada else ARADA)
+		_labranza.set_cell(celda, 0, tile_de(Partida.cultivos.banda(celda), parcela.mojada))
 
 	var sprite: Sprite2D = _plantas.get(celda)
 	if parcela == null or parcela.cultivo == null:

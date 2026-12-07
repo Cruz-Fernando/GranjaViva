@@ -7,12 +7,17 @@
 atlas = ExtResource("2_iconos")
 region = Rect2(48, 48, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_vacia"]
+atlas = ExtResource("2_iconos")
+region = Rect2(64, 48, 16, 16)
+
 [resource]
 script = ExtResource("1_script")
 id = &"regadera_zinc"
 nombre = "Regadera de zinc"
 tipo = 0
 icono = SubResource("AtlasTexture_icono")
+icono_vacia = SubResource("AtlasTexture_vacia")
 precio_venta = 0
 precio_compra = 500
 herramienta = 2

@@ -18,15 +18,15 @@ validar con Diana"**.
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | en código (cajón al 80 %, precios nuevos y desgranar) | gameplay |
 | [Plátano](cultivos/platano.md) | 1 | **en código**, dibujada (falta conectar el arte) | gameplay |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada (falta mostrar la tierra rica y cansada) | gameplay |
-| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada (falta la barra de agua en la ranura) | funcionalidades |
-| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
-| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
-| [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada (falta conectar el sprite) | gameplay |
-| [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada (falta conectar el sprite) | gameplay |
-| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | **en código**, dibujada (falta conectar el sprite y la manguera) | gameplay, mapas |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
+| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada y conectada (barra de agua e ícono de vacía, 07/12/2026) | — |
+| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada y conectada (brillo y gota, 07/12/2026) | — |
+| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta llega con la tierra cansada o 3 boñigas, 07/12/2026) | — |
+| [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
+| [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
+| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | **en código**, dibujada y conectada (falta la manguera, 07/12/2026) | mapas |
 | [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | **en código**, dibujada | — |
-| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada (falta conectar el arte) | funcionalidades, artista |
+| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
 **Nota (06/12/2026):** ya están en `data/` los `.tres` de las mejoras y de la cuajada; los íconos apuntan a la fila 4 de `iconos.png` del artista.
@@ -75,8 +75,8 @@ Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 4. **Compostera y boñiga:** `CompostaSim`, la escena de 2 casillas, las boñigas del
    corral y los `.tres` de compost, boñiga y la receta.
 5. ~~**Mejoras de animales:** `MejoraData`, `InstalacionSim.mejoras`, y los efectos de
-   nidal, flotador y tolva.~~ Hecho el 06/12/2026 (íconos temporales: huevo, comedero
-   y bebedero).
+   nidal, flotador y tolva.~~ Hecho el 06/12/2026. Los sprites del nidal, la tolva y
+   el flotador se ven desde el 07/12/2026.
 6. ~~**Cuajada:** `RecetaData.requiere_bandera` e `ItemData.requiere_bandera`, las tres
    recetas y el cuajo en la tienda.~~ Hecho el 06/12/2026.
 
@@ -87,8 +87,8 @@ Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 2. **Guardado** de todo lo nuevo: agua de la regadera, fertilidad, composteras,
    boñigas, mejoras y registros. Con valores por defecto para cargar partidas viejas.
 3. ~~**Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
-   acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026), con arte
-   temporal. Falta la fertilidad en el mapa de la huerta.
+   acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026); con el arte
+   del artista desde el 07/12/2026. ~~Falta la fertilidad en el mapa de la huerta.~~ Hecha (07/12/2026).
 4. ~~**Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.~~ Hecho.
 5. ~~**Pesca**: energía por lance y límite de peces por pozo (ver
    [economía](economia.md#problemas-que-encontré-para-decidir)).~~ Hecho por gameplay

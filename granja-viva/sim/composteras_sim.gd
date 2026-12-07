@@ -14,6 +14,22 @@ var datos: CompostaData
 var _composteras := {}  # Vector2i -> CompostaSim
 
 
+## Bandera que abre la receta de la compostera en la mochila: la abuela la enseña
+## cuando la tierra se cansa o después de recoger 3 boñigas.
+const BANDERA_RECETA := "receta_compostera"
+## Boñigas recogidas con las que se aprende.
+const BONIGAS_PARA_APRENDER := 3
+
+
+## Si con lo que ha pasado ya se aprendió la compostera: la tierra se cansó, ya
+## se había construido una (partidas viejas) o se recogieron 3 boñigas.
+static func receta_aprendida(banderas: Dictionary, bonigas_recogidas: int) -> bool:
+	for bandera in [BANDERA_RECETA, "tierra_cansada", "compostera_hecha"]:
+		if bool(banderas.get(bandera, false)):
+			return true
+	return bonigas_recogidas >= BONIGAS_PARA_APRENDER
+
+
 func _init(datos_composta: CompostaData = null) -> void:
 	datos = datos_composta if datos_composta else CompostaData.new()
 

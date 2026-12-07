@@ -149,7 +149,7 @@ func _actualizar_espacios() -> void:
 		var item := Partida.item(Partida.inventario.id_en(i))
 		var icono: TextureRect = caja.get_node("Icono")
 		var cantidad: Label = caja.get_node("Cantidad")
-		icono.texture = item.icono if item else null
+		icono.texture = Partida.icono_de(item)
 		cantidad.text = str(Partida.inventario.cantidad_en(i)) if item and item.tipo != ItemData.Tipo.HERRAMIENTA else ""
 		caja.tooltip_text = item.nombre if item else ""
 		caja.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if item or _agarrado >= 0 else Control.CURSOR_ARROW
@@ -183,6 +183,8 @@ func _fabricar(receta: RecetaData) -> void:
 		EventBus.mensaje.emit("La mochila está llena.")
 		return
 	if Partida.fabricar(receta):
+		if receta.sonido != &"":
+			Sonido.tocar(receta.sonido)
 		EventBus.mensaje.emit("+%d %s" % [receta.cantidad, Partida.item(receta.resultado).nombre])
 	_actualizar()
 

@@ -104,5 +104,5 @@ Escenas escritas en `data/dialogos/ruperta.json`: `ruperta_visita` (presentació
 - `ruperta_cuajada` enseña la cuajada: leche tibia como sale de la vaca, el cuajo que diga el sobre, media hora quieta, cortar cuando el cuchillo sale limpio, desuerar y salar; 3 L de leche buena por libra (4 de leche flaca) y el suero no va a la quebrada. **Para validar con Diana.** Como el juego no sabe si Diana trae leche, la escena sale el día después de `ruperta_lucero` (ver `docs/diseno/objetos/cuajada.md`).
 - `ruperta_queso` abre la misión `queso_ruperta` ("El queso de Ruperta" de la historia). `ruperta_arequipe` deja la bandera `receta_arequipe_ruperta`.
 - Banderas que ponen sus escenas: `ruperta_conocida`, `ruperta_lucero_vista`, `receta_cuajada`, `receta_arequipe_ruperta` y `ruperta_secreto_contado`.
-- Banderas de otros que lee: `prologo_visto`, `lucero_regalada`, `primer_parto` y `gallinas_llegaron` (todavía nadie la pone).
+- Banderas de otros que lee: `prologo_visto`, `lucero_regalada`, `primer_parto` y `primera_gallina`.
 - Charlas nuevas: ratas en el gallinero (tapar el grano, recoger huevos a diario, gato y no veneno; `primera_gallina`) y la culebra en la leña apilada.

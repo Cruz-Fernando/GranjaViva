@@ -100,5 +100,5 @@ Escenas escritas en `data/dialogos/saldana.json`: `saldana_llegada` (presentaci�
 - `saldana_perdido` abre la misión `ingeniero_perdido`: sube solo al nacimiento a medir el caudal.
 - Sus charlas de pinos ("los números no mienten", "progreso") solo salen hasta los 3 corazones; después habla de dudas, de su hija que quiere ser veterinaria y de la libreta de Diana.
 - Banderas que ponen sus escenas: `saldana_conocido`, `saldana_cifras_vista`, `saldana_finca_vista` y `saldana_secreto_contado`.
-- Banderas de otros que lee: `altamira_llego` (la pone el acto 2), `gallinas_llegaron` (todavía nadie la pone), `lucero_regalada` y `primer_parto`.
+- Banderas de otros que lee: `altamira_llego` (la pone el acto 2), `primera_gallina`, `lucero_regalada` y `primer_parto`.
 - Charlas nuevas: la abeja que le picó la mano de la tableta y, desde 4 corazones, que debajo de un pinar no florece nada para las abejas (lo aprendió de Lucía).

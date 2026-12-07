@@ -126,34 +126,39 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 
 Cultivos de ahora: fríjol, maíz, pasto de corte, papa, fresa y **plátano** (perenne: 14 días al primer racimo de 4 y después cada 7; se siembra con `colino_platano`, que Aurelio vende a 60 Dz).
 
-**Suelo vivo.** Cada casilla tiene `fertilidad` de 0 a 100 y `ultimo_cultivo` (en `CultivosSim.Parcela`). Empieza en 65 al ararla por primera vez; cada cosecha suma `CultivoData.efecto_suelo` (maíz y papa −15, fríjol +10, pasto −4, fresa −3, plátano −4); sembrar lo mismo que se cosechó la última vez resta 10 (no en los que rebrotan); la tierra arada vacía o desarada sube 1 por noche hasta 65; el compost (`ItemData.abono = 25`) la sube hasta 100 sin gastar energía. La cosecha se multiplica por la banda: agotada (0 a 19) × 0,5, cansada (20 a 44) × 0,75, normal (45 a 74) × 1 y rica (75 a 100) × 1,25; lo que sobra de la parte entera es probabilidad y nunca da menos de 1. El tiempo de crecimiento no cambia. La fertilidad se recuerda aunque la casilla se desare. Los números están en `data/suelo/suelo.tres` (clase `SueloData`, para validar con Diana). Con E sobre una casilla arada vacía Diana dice cómo está la tierra (`SueloData.texto(banda)`). Falta el dibujo de la tierra rica y cansada (artista).
+**Suelo vivo.** Cada casilla tiene `fertilidad` de 0 a 100 y `ultimo_cultivo` (en `CultivosSim.Parcela`). Empieza en 65 al ararla por primera vez; cada cosecha suma `CultivoData.efecto_suelo` (maíz y papa −15, fríjol +10, pasto −4, fresa −3, plátano −4); sembrar lo mismo que se cosechó la última vez resta 10 (no en los que rebrotan); la tierra arada vacía o desarada sube 1 por noche hasta 65; el compost (`ItemData.abono = 25`) la sube hasta 100 sin gastar energía. La cosecha se multiplica por la banda: agotada (0 a 19) × 0,5, cansada (20 a 44) × 0,75, normal (45 a 74) × 1 y rica (75 a 100) × 1,25; lo que sobra de la parte entera es probabilidad y nunca da menos de 1. El tiempo de crecimiento no cambia. La fertilidad se recuerda aunque la casilla se desare. Los números están en `data/suelo/suelo.tres` (clase `SueloData`, para validar con Diana). Con E sobre una casilla arada vacía Diana dice cómo está la tierra (`SueloData.texto(banda)`). **Se ve en el campo:** `Campo.tile_de(banda, mojada)` elige el tile de la capa `Labranza`: rica `Vector2i(4, 6)` (mojada `(5, 6)`), normal la tierra arada de siempre `(5, 0)`/`(6, 0)` y cansada o agotada `(6, 6)` (mojada `(7, 6)`). La casilla se redibuja con `cultivos.cambio`, que sale en cada cosecha, siembra, abono y noche.
 
 **Matas de otro tamaño.** `CultivoData.tamano_cuadro` (16x32 por defecto) dice el tamaño de cada cuadro de la hoja de etapas; el `Campo` pone el pie de la mata centrado abajo de su casilla, así una de 32x48 (`assets/sprites/temporal/platano.png`, 5 cuadros en una fila) se sale 8 px a cada lado y se ordena por y con Diana. Las matas no tienen colisión.
 
 ### Regadera: el agua en cargas
 
-Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la de lata de la abuela, 24 la de zinc que vende Aurelio por 500 Dz; 0 = nunca se acaba). Regar una casilla gasta 1 carga y 1 de energía; llenar un bebedero gasta lo que le falte (una carga es una unidad de agua del bebedero) y 1 de energía. Con la regadera vacía no se moja nada, no se cobra energía y sale `Partida.MENSAJE_SIN_AGUA`. Se llena gratis y hasta el tope usándola de frente al agua: los tiles con el custom data **`agua`** del TileSet (la quebrada de la finca, `MapaFinca.es_agua(celda)`) o un nodo con el método `da_agua()`: la **pila de la abuela** (`scenes/world/objetos/pila.tscn`, clase `Pila`), puesta en la finca en `Granja/Pila`, junto al camino del patio (casillas 25 y 26, filas 11 y 12; choca en la de abajo). La pila también llena con E teniendo la regadera en la mano y su agua no se acaba en la Fase 1. El bebedero **no** llena la regadera.
+Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la de lata de la abuela, 24 la de zinc que vende Aurelio por 500 Dz; 0 = nunca se acaba). Regar una casilla gasta 1 carga y 1 de energía; llenar un bebedero gasta lo que le falte (una carga es una unidad de agua del bebedero) y 1 de energía. Con la regadera vacía no se moja nada, no se cobra energía y sale `Partida.MENSAJE_SIN_AGUA`. Se llena gratis y hasta el tope usándola de frente al agua: los tiles con el custom data **`agua`** del TileSet (la quebrada de la finca, `MapaFinca.es_agua(celda)`) o un nodo con el método `da_agua()`: la **pila de la abuela** (`scenes/world/objetos/pila.tscn`, clase `Pila`), puesta en la finca en `Granja/Pila`, junto al camino del patio (casillas 25 y 26, filas 11 y 12; choca en la de abajo). La pila también llena con E teniendo la regadera en la mano y su agua no se acaba en la Fase 1. Se mueve sola: el brillo (`pila.png`) cambia cada 0,8 s y cada 2 s cae una gota de la llave (nodo `Gota`, `pila_gota.png`, 3 cuadros de 0,12 s; `Pila.cuadro_brillo(t)` y `Pila.cuadro_gota(t)`). El bebedero **no** llena la regadera.
 
 | Miembro | Para qué |
 | --- | --- |
 | `Partida.regaderas` (clase `RegaderasSim`, `sim/regaderas_sim.gd`) | el agua de cada regadera, por id. Una que nunca se ha usado está llena |
 | `regaderas.cargas(ficha)`, `disponibles(ficha)` (-1 si no se acaba), `alcanza(ficha, n)`, `esta_vacia()`, `esta_llena()` | leer |
 | `regaderas.gastar(ficha, n) -> bool`, `llenar(ficha) -> int` | cambiar (sin avisos) |
-| señal `regaderas.cambio(id, cargas, capacidad)` | para la barra de agua de la ranura |
+| señal `regaderas.cambio(id, cargas, capacidad)` | la escucha la barra de abajo (`scenes/ui/barra.gd`) para la barrita de agua |
+| `Partida.icono_de(ficha) -> Texture2D` | el ícono que se ve: la regadera sin agua muestra `ItemData.icono_vacia` (la barra y la mochila lo usan) |
 | `Partida.llenar_regadera(ficha) -> bool` | llena y avisa en el HUD ("ya está llena" o cuántas cargas tiene); suena `llenar_regadera` |
 | `Partida.gastar_agua(ficha, n) -> bool` | gasta; si no alcanza avisa que está vacía (suena `regadera_vacia`) y no gasta |
+
+**En la barra de abajo:** cada ranura con una regadera lleva debajo del ícono una barrita de 12x2 (`TextureProgressBar` en `Capa/Agua`, con `barra_agua_fondo.png` y `barra_agua.png`). Con menos de 3 cargas el relleno parpadea con `barra_agua_poca.png` cada 0,25 s. Se redibuja con `regaderas.cambio`, al cambiar la mochila o la ranura y al cargar la partida. Vacía, la regadera muestra su ícono sin agua (`icono_vacia` en `regadera.tres` y `regadera_zinc.tres`: columnas 2 y 4 de la fila 3 de `iconos.png`).
 
 Un mapa nuevo con agua donde se pueda llenar necesita el custom data `agua` en su TileSet (el de la finca lo tiene en las filas 2 y 3 del atlas; lo pone `herramientas/importar_arte_temporal.gd`) y que su script atienda la regadera como `MapaFinca`.
 
 ### Compostera, compost y boñiga
 
-La compostera se fabrica en la mochila (`data/recetas/compostera.tres`: 8 leña + 2 piedras) y se pone como el portón, pero ocupa **2 casillas** de ancho (`ItemData.ancho = 2`: `MapaFinca` pide todas libres hacia la derecha y centra la escena en ellas). Escena `scenes/world/objetos/compostera.tscn` (clase `Compostera`): E con fibra, pasto de corte o boñiga en la mano echa uno (`ItemData.cargas_compost`: 1, 1 y 2); E cuando está lista saca el compost; el azadón de frente la voltea (energía del azadón, una vez al día); el hacha la desarma si está vacía.
+La compostera se fabrica en la mochila (`data/recetas/compostera.tres`: 8 leña + 2 piedras) cuando la abuela la enseña: la receta pide la bandera `receta_compostera` (`ComposterasSim.BANDERA_RECETA`), que pone `Partida.anotar_receta_compostera()` la primera vez que la tierra se cansa o al recoger la tercera boñiga (`CorralSim.bonigas_recogidas`, se guarda con el corral), con el aviso "La abuela le enseñó a hacer una compostera". Al cargar, una partida vieja con `tierra_cansada` o `compostera_hecha` la recibe sin aviso (`ComposterasSim.receta_aprendida(banderas, recogidas)`). La compostera y se pone como el portón, pero ocupa **2 casillas** de ancho (`ItemData.ancho = 2`: `MapaFinca` pide todas libres hacia la derecha y centra la escena en ellas). Escena `scenes/world/objetos/compostera.tscn` (clase `Compostera`): E con fibra, pasto de corte o boñiga en la mano echa uno (`ItemData.cargas_compost`: 1, 1 y 2); E cuando está lista saca el compost; el azadón de frente la voltea (energía del azadón, una vez al día); el hacha la desarma si está vacía.
 
 | Miembro | Para qué |
 | --- | --- |
 | `Partida.composteras` (clase `ComposterasSim`) | una `CompostaSim` por casilla (la de la izquierda). `en(celda)`, `construir(celda)` (la crea si no hay), `quitar(celda)`, `celdas()`, `avisar(celda)` |
 | señales `composteras.cambio(celda)`, `construida(celda)` | redibujar; la primera vez Partida pone la bandera `compostera_hecha` |
 | `CompostaSim` | `cargas`, `tapada`, `puntos`, `ultimo_volteo`; `acepta(item)`, `echar(item)`, `puede_voltear(dia)`, `voltear(dia)`, `nuevo_dia(dia)`, `esta_lista()`, `compost_que_da()`, `sacar() -> int`, `estado()` (`VACIA`, `CON_MATERIAL`, `LISTA`: el cuadro del sprite) |
+
+**Cómo se ve:** el cuadro de `compostera.png` es `CompostaSim.estado()` (vacía, con material, lista). Con el lote tapado haciéndose, antes de las 10:00 sale vapor encima (nodo `Vapor`, `compostera_vapor.png`, 2 cuadros de 1 s; `Compostera.hay_vapor(composta, minuto_del_dia)`).
 
 Lote cerrado: la primera noche con algo adentro se tapa y ya no recibe más. Cada noche suma 1 punto, o 2 si se volteó en los últimos 3 días; con 14 está lista (14 noches sin voltear, 7 volteando cada 3 días) y da 1 compost por cada 2 cargas. Números en `data/compost/compostera.tres` (clase `CompostaData`), para validar con Diana. Partida les pasa la noche con el día de `Fecha.dia_total()`.
 
@@ -207,6 +212,12 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | Nidal (`nidal`) | gallinero | receta: 3 leña + 4 fibra, desde `primera_gallina` | los huevos aguantan 2 noches; +0,02 de bienestar cada noche bien cuidada; E en un huevo recoge todos los que quepan |
 | Comedero de tolva (`comedero_tolva`) | gallinero, en el comedero | Aurelio, 300 Dz, desde `primera_gallina` | el comedero pasa de 5 a 20 |
 | Kit de flotador (`kit_flotador`) | gallinero o corral, en el bebedero | Aurelio, 400 Dz | cada noche el bebedero se llena antes de que beban |
+
+**Cómo se ven** (arte del artista en `assets/sprites/temporal/`):
+
+- **Tolva:** el comedero del gallinero cambia a `comedero_tolva.png` (`hframes = 3`, `offset = Vector2(0, -16)`): cuadro 0 vacío, 1 con menos de la mitad y 2 con la mitad o más (`Comedero.cuadro_tolva(alimento, capacidad)`). Sin tolva vuelve al dibujo de la escena.
+- **Flotador:** los bebederos (`bebedero.tscn`, gallinero y corral) cambian a `bebedero_flotador.png`: cuadro 1 con la mitad o más del agua y 0 con menos.
+- **Nidal:** el nodo `Gallinas` crea un `Sprite2D` `Nidal` (`nidal.png`, 2 cuadros: vacío y con huevos) en `posicion_nidal` (centro de la base, `Vector2(4, 13)` desde el nodo, encima de los nidos). Con el nidal los huevos no se dibujan sueltos, pero siguen ahí para recogerlos con E. Falta la manguera (`Line2D`) de la pila a los bebederos con flotador (mapas).
 
 Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
 
@@ -277,6 +288,20 @@ Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos ll
 - `Partida.energia`: `actual`, `maximo`, `gastar(n) -> bool`, señal `cambio(actual, maximo)`.
 - `Partida.finca` (clase `FincaSim`): lo talado, quitado, construido y desbloqueado en la finca.
 
+### Sonidos y efectos de la granja
+
+Lo que suena y salta en el mundo (los sonidos en `res://assets/audio/`, los efectos de `Efectos`):
+
+| Cuándo | Sonido | Efecto |
+| --- | --- | --- |
+| Llenar la regadera en la quebrada (`MapaFinca`) o en la pila | `llenar_regadera` (lo pone `Partida.llenar_regadera`) | `&"llenar"`, en la casilla de agua o sobre la pila |
+| Echar compost en una casilla | `echar_compost` | `&"compost"` |
+| Echar alimento en el comedero del gallinero (con o sin tolva) | `grano` (`Sonido.tocar_en`) | |
+| Recoger los huevos del nidal | `recoger_huevos` (en vez de `cosechar`) | `&"brillo"` |
+| En la mañana (antes de las 10), con el nidal y huevos, al cargar la finca o al amanecer | `cacareo_huevo`, una vez al día, donde está una gallina (`gallinas.gd`, `toca_cacareo()`) | |
+| En la mañana, con el flotador, al acercarse Diana al bebedero | `chorrito`, una vez al día por bebedero | |
+| Fabricar la cuajada | `chapoteo`: `RecetaData.sonido` (vacío en las demás recetas) | |
+
 ## Clima: sol, nublado o lluvia
 
 El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.gd`) dice el clima de hoy y el de mañana. Cada amanecer el pronóstico de ayer se cumple (`hoy = manana`) y se sortea uno nuevo para mañana con las probabilidades de la temporada de mañana. Así la radio nunca falla el pronóstico. La partida nueva empieza con sol.
@@ -321,7 +346,11 @@ La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronósti
 
 ## Libreta de campo
 
-Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas. El arte es temporal (cajas de color dibujadas en código); el marco, las pestañas y los íconos los hace el artista según la [ficha](diseno/objetos/libreta_de_campo.md).
+Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas.
+
+**Arte** (del artista, [entregas](arte/ENTREGAS_RONDA2.md#libreta-de-campo)): el libro es `libreta_abierta.png` en (104, 36); las pestañas, `libreta_pestanas.png` (fila 1 la elegida); los íconos de estado, los corazones, la gota y la espiga, `libreta_iconos.png` (enum `Icono` de `libreta.gd`, en el orden de la hoja); la ayuda de las teclas va en un papelito con `libreta.png` en 9 partes (`NinePatchRect`, márgenes 12). Los retratos de 16x16 (`retratos/<nombre>.png`) salen en las listas de animales y vecinos y a escala 2 en las fichas: `LibretaSim.retrato_animal(animal)` da el pelaje de la gallina (el mismo color que en el mapa) o `lucero` para la vaca y su cría, y `LibretaSim.ruta_retrato(nombre)` la ruta o "" si no existe (un vecino sin retrato usa su cara de la hoja de caminar). Las barras y la gráfica se pintan en código con los colores de la ficha.
+
+**Animaciones y sonidos:** abrir pasa los 3 cuadros de `libreta_abrir.png` (60 ms cada uno) con `abrir_libreta`; cerrar, los mismos al revés: el juego sigue de una vez y la libreta se esconde al terminar (L durante el cierre la abre otra vez). Cambiar de pestaña pasa los 4 cuadros de `libreta_pagina.png` (40 ms) con `pasar_pagina`. La primera vez que se lee una nota de la abuela suena `lapiz` y queda la bandera `nota_leida_<id>` (`LibretaSim.leer(nota, banderas)`, `es_nueva()`); las que faltan por leer dicen "(nueva)" en la lista.
 
 Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático, con pruebas): `estado(animal, raza)` (`"bien"`, `"atencion"`, `"enferma"`), `atencion(animales, buscar_raza)`, `nivel_racion(hay, requerida)` y `texto_racion(instalacion, raza)` ("falta" por debajo del 90 % de lo que pide la raza, "sobra" por encima del 125 %, **para validar con Diana**), `texto_produccion`, `resumen(registro)`, `por_noche(animales, hoy, noches)` (huevos del gallinero por noche), `sembrado(cultivos)`, `vecinos_conocidos(relaciones, ids)` (le han hablado, tuvo una escena o recibió un regalo) y `decimal(valor)` ("2,6").
 
@@ -335,7 +364,9 @@ Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático
 
 Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el orden del archivo.
 
-**Falta:** el mapa de la huerta pinta cada casilla por su estado (seca, regada, lista) y no por fertilidad, porque el suelo vivo no existe todavía; el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
+**Mapa de la huerta:** cada casilla es un cuadrito del color de su fertilidad (verde rica, café buena, claro cansada, blanco agotada) con un punto en el medio por lo de hoy (amarillo lista, azul regada, oscuro sembrada). Debajo, el conteo por banda: `LibretaSim.fertilidad_huerta(cultivos)` (`[agotada, cansada, normal, rica]`) y `texto_fertilidad(cuantas)` ("Tierra: 3 rica · 5 buena").
+
+**Falta:** el día en que llegó cada animal; los favores abiertos de cada vecino.
 
 ## SaveManager: guardado
 
@@ -360,16 +391,18 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
 - **Efecto `da_animal`** en las escenas de `data/dialogos/<id>.json`: `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`. `Gente.aplicar_efectos` emite `EventBus.animal_llega(&"vaca", datos)` con todo lo demás en `datos` (`raza`, `nombre`, `dias_prenez`, `edad_dias`); los números enteros llegan como `int`. Lo usa la escena `ines_regala_lucero`. `herramientas/revisar_dialogos.py` revisa sus claves.
 - **Efecto `da_objeto` con `cantidad`:** `{"da_objeto": "colino_platano", "cantidad": 2}` pone 2 en la mochila con `Partida.dar` y avisa "+2 Colino...". Sin `cantidad` da uno (`Gente.cantidad_de(efectos)`, que convierte el decimal del JSON y nunca da menos de 1). Si el objeto todavía no existe en `data/items/`, queda la bandera `tiene_<id>` como antes. `RelacionesSim.aplicar_efectos` devuelve `cantidad` en lo de "aparte" junto a `da_objeto`.
+- **Condición `tiene_objeto` con `cantidad`:** `{"tiene_objeto": "leche_buena", "cantidad": 3}` se cumple si Diana lleva al menos 3 en la mochila (sin `cantidad`, uno). El contexto de los diálogos trae `"objetos"` (id → cuántos, `Partida.inventario.totales()`) en `Gente.contexto_general()`. `Dialogos.cantidad_de(datos)` lee la `cantidad` (decimal del JSON, nunca menos de 1). La usa la escena `ruperta_cuajada`.
+- **Efecto `quita_objeto` con `cantidad`:** `{"quita_objeto": "leche_buena", "cantidad": 3}` se los quita de la mochila con `inventario.quitar` y avisa "−3 Leche buena"; si no alcanzan no quita nada. No va en el mismo paso que `da_objeto` (comparten `cantidad`; el revisor lo marca). Ruperta se queda con los 3 litros en el primer paso de `ruperta_cuajada`. `revisar_dialogos.py` revisa que el objeto exista en `data/items/`.
 - **Efecto `carino_a`:** `{"carino_a": {"rosalba": 3, "efrain": -2}}` da (o quita) cariño en puntos a otros vecinos desde la escena de uno; respeta los topes de cariño y los ids que no existen se ignoran. `revisar_dialogos.py` revisa que los vecinos estén en `personajes.json`, que los puntos sean enteros y que `cantidad` vaya junto a `da_objeto`.
 - **Bandera `corral_arreglado`** en `Gente.relaciones.banderas` (se guarda con los vecinos): queda puesta cuando Diana arregla los 4 tramos de la cerca del corral viejo, y en ese momento se emite `EventBus.mision_cumplida(&"cerca_corral")` una sola vez. Las reglas están en `CercaCorral` (`sim/cerca_corral.gd`): una bandera por tramo (`cerca_corral_tramo_1` a `_4`) y `lucero_regalada` cuando la abuela ya dio la vaca.
 - **Bandera `primer_parto`** (`Gente.BANDERA_PRIMER_PARTO`): queda puesta el amanecer después del primer parto en la finca (Lucero pare a Aurora). Sirve para la escena o las líneas del primer hito del Acto 1.
-- **Bandera `primera_gallina`** en `Gente.relaciones.banderas` (constante `Gente.BANDERA_PRIMERA_GALLINA`): queda puesta cuando llega la primera gallina al gallinero (comprada o regalada; Gente escucha `EventBus.animal_llega` después de Partida). `Gente.anotar_animales(Partida.animales)` la pone si el gallinero tiene alguna; el SaveManager la llama al cargar, así una partida vieja con gallinas también la tiene. La usan diálogos de Lucía, Fernando, Marleny, Julián y Efraín, y una noticia de la radio. Al mismo tiempo se pone `gallinas_llegaron` (`Gente.BANDERA_GALLINAS_LLEGARON`), el nombre que usan diálogos de Rosalba, Yeison, Saldaña y Aurelio, hasta que se unifiquen.
+- **Bandera `primera_gallina`** en `Gente.relaciones.banderas` (constante `Gente.BANDERA_PRIMERA_GALLINA`): queda puesta cuando llega la primera gallina al gallinero (comprada o regalada; Gente escucha `EventBus.animal_llega` después de Partida). `Gente.anotar_animales(Partida.animales)` la pone si el gallinero tiene alguna; el SaveManager la llama al cargar, así una partida vieja con gallinas también la tiene. Es la única que usan los diálogos y la radio (desde el 07/12/2026 ya no hay `gallinas_llegaron` en los JSON; una prueba lo vigila). El código sigue poniendo también `gallinas_llegaron` (`Gente.BANDERA_GALLINAS_LLEGARON`) por compatibilidad con partidas viejas.
 
 ## Input Map
 

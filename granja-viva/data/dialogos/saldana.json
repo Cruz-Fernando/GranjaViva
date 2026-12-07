@@ -26,7 +26,7 @@
     { "id": "saldana_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias. En mi tabla esto es \"temporada productiva\". Aquí es barro hasta la rodilla.", "cond": { "temporada": "primeras_lluvias" } },
     { "id": "saldana_charla_veranillo", "tipo": "charla", "texto": "En veranillo la quebrada baja casi a nada. Lo tengo medido. No sé si ese dato me ayuda a mí o a ustedes.", "cond": { "temporada": "veranillo" } },
     { "id": "saldana_charla_segundas", "tipo": "charla", "texto": "Con estas lluvias la camioneta no pasa del puente. Me toca subir a pie. Bueno, a pie y a resbalones.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "saldana_charla_gallinas", "tipo": "charla", "texto": "Vi sus gallinas en el patio. ¿Cuántos huevos dan al día? Perdone, deformación profesional: todo lo cuento.", "cond": { "bandera": "gallinas_llegaron" } },
+    { "id": "saldana_charla_gallinas", "tipo": "charla", "texto": "Vi sus gallinas en el patio. ¿Cuántos huevos dan al día? Perdone, deformación profesional: todo lo cuento.", "cond": { "bandera": "primera_gallina" } },
     { "id": "saldana_charla_lucero", "tipo": "charla", "texto": "¿Cuántos litros da su vaca al día? Si los tiene anotados día por día, ese es un dato que vale oro.", "cond": { "bandera": "lucero_regalada" } },
     { "id": "saldana_charla_aurora", "tipo": "charla", "texto": "Me contaron que nació una ternera en su finca. En mi tableta no hay columna para eso. Debería haberla.", "cond": { "bandera": "primer_parto" } },
     { "id": "saldana_charla_secreto", "tipo": "charla", "texto": "Lo de mi vereda… gracias por guardarlo. Algún día lo cuento yo. Cuando tenga el valor.", "cond": { "bandera": "saldana_secreto_contado" } },

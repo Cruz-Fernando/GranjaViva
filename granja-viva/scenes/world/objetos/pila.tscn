@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/world/objetos/pila.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/pila.png" id="2_textura"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/pila_gota.png" id="3_gota"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
 size = Vector2(30, 14)
@@ -15,6 +16,12 @@ script = ExtResource("1_script")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_textura")
 hframes = 2
+offset = Vector2(0, -16)
+
+[node name="Gota" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_gota")
+hframes = 3
 offset = Vector2(0, -16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
