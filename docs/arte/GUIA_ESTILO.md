@@ -67,6 +67,7 @@ las fichas de diseño) la importan; `arte_mundo.py` agrega la suya. Valores en R
 | `HOJA` / `_OSC` / `_CLA` | #60a040 / #447a2e / #8ec65c | Cultivos, hojas al arrancar maleza |
 | `CONTORNO_PLANTA` | #1e3a1a | Contorno de los cultivos |
 | `BELLOTA` | #7a2a48 | La flor morada del plátano (brillo `TEJA_OSC`) |
+| `CREMA` | #efe2c3 | Las hojas de la libreta y la tienda (en `arte_objetos.py`; la cuadrícula y el café son mezclas suaves de `BLANCO_SOMBRA` y `MADERA_CLA` sobre él) |
 
 Diana usa además su paleta propia (`PALETA_DIANA`): sombrero `(232, 220, 176)` y
 `(200, 186, 140)`, pelo `(70, 42, 28)`, piel `(224, 168, 120)` y `(192, 132, 88)`,
@@ -114,6 +115,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `nidal.png` | 32x16 | 2 columnas (vacío, con huevos) | `arte_objetos.py` | el nidal del gallinero |
 | `comedero_tolva.png` | 16x32 | 3 columnas (vacío, a medias, lleno) | `arte_objetos.py` | `comedero.tscn` con la tolva |
 | `bebedero_flotador.png` | 16x16 | 2 columnas (poca agua, lleno) | `arte_objetos.py` | `bebedero.tscn` con el flotador |
+| `libreta*.png`, `retratos/*.png` | varios | Ver la libreta en [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | la libreta de campo |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada) | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
@@ -210,6 +212,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `echar_compost` | Echar compost en una casilla | por conectar |
 | `voltear_compost`, `recoger_boniga` | Voltear la compostera; recoger una boñiga | por conectar |
 | `chapoteo` | Al fabricar la cuajada | por conectar |
+| `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página; abrir una nota nueva | por conectar |
 | `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
 - Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
   andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.

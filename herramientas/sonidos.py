@@ -402,6 +402,35 @@ def chapoteo():
     return mezclar((agua, 0.8), *gotas)
 
 
+def abrir_libreta():
+    """La tapa de cuero que se abre y cae suave sobre la mesa."""
+    azar = random.Random(120)
+    roce = envolvente(barrido_bajo(paso_alto(ruido(0.12, azar), 400), 900, 2600), 0.02, 2)
+    golpe = con_retraso(envolvente(mezclar((tono(0.1, 150, 95), 1.0), (paso_bajo(ruido(0.1, azar), 500), 0.8)), 0.003, 3), 0.09)
+    return mezclar((roce, 0.5), (golpe, 0.9))
+
+
+def pasar_pagina():
+    """Roce de papel: la hoja que se levanta y se asienta."""
+    azar = random.Random(121)
+    papel = paso_alto(ruido(0.2, azar), 1500)
+    papel = barrido_bajo(papel, 3000, 7000)
+    vaiven = [0.5 + 0.5 * math.sin(math.pi * i / muestras(0.2)) ** 2 for i in range(muestras(0.2))]
+    return envolvente([p * v for p, v in zip(papel, vaiven)], 0.02, 1.5, sostener=0.3)
+
+
+def lapiz():
+    """Garabato de lápiz: tres trazos cortos que raspan el papel."""
+    azar = random.Random(122)
+    partes = []
+    for inicio, largo, hz in ((0.0, 0.09, 4200), (0.1, 0.07, 5200), (0.19, 0.1, 4600)):
+        trazo = paso_alto(ruido(largo, azar), 2500)
+        trazo = paso_bajo(trazo, hz)
+        rasp = [0.6 + 0.4 * math.sin(2 * math.pi * 38 * i / FRECUENCIA) for i in range(len(trazo))]
+        partes.append((con_retraso(envolvente([t * r for t, r in zip(trazo, rasp)], 0.008, 1.5, sostener=0.4), inicio), 0.8))
+    return mezclar(*partes)
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
@@ -410,7 +439,7 @@ SONIDOS = {
     "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
     "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
     "grano": grano, "cacareo_huevo": cacareo_huevo, "recoger_huevos": recoger_huevos, "chorrito": chorrito,
-    "chapoteo": chapoteo,
+    "chapoteo": chapoteo, "abrir_libreta": abrir_libreta, "pasar_pagina": pasar_pagina, "lapiz": lapiz,
 }
 
 

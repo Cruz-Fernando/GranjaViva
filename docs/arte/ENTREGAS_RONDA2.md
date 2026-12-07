@@ -114,3 +114,24 @@ Los dos íconos están en la tabla de `iconos.png` de arriba (fila 4, columnas 3
 | Archivo | Tamaño | Para |
 | --- | --- | --- |
 | `chapoteo.wav` | 0,3 s | Al fabricar la cuajada |
+
+## Libreta de campo ([ficha](../diseno/objetos/libreta_de_campo.md))
+
+| Archivo | Tamaño | Cuadros | Para |
+| --- | --- | --- | --- |
+| `libreta.png` | 48x48 | 1, en 9 partes | `NinePatchRect` con `patch_margin_*` = 12 (4 de cuero y 8 de papel). El centro, de 24x24, se puede repetir (`axis_stretch` = tile) y la cuadrícula de 8 px casa. La mancha de café está en la esquina de abajo a la derecha |
+| `libreta_abierta.png` | 432x280 | 1 | La libreta abierta entera, con las medidas de la ficha: tapa de 4 px, dos páginas de 208x272 y el lomo de 8 px en el centro. Ponerla en (104, 36) y listo; o usar `libreta.png` si se quiere estirar |
+| `libreta_abrir.png` | 1296x280 | 3 de 432x280: cerrada, a medio abrir, abierta | Abrir: 60 ms cada uno. Cerrar: al revés. El último es igual a `libreta_abierta.png` |
+| `libreta_pagina.png` | 1728x280 | 4 de 432x280: la hoja se dobla, se para en el lomo, cae a la izquierda y se asienta | Pasar página: 40 ms cada uno; después se muestra la página nueva sobre `libreta_abierta.png` |
+| `libreta_pestanas.png` | 80x96 | 4 columnas de 20x48 (animales `TEJA`, cultivos `PASTO`, vecinos `AZUL_PUERTA`, notas `AMARILLO`) x 2 filas | Fila 0 normal (16 px de cartulina y 4 transparentes a la derecha); fila 1 la elegida, que sobresale 4 px más. El borde izquierdo va pegado al borde derecho de la libreta, en y = 52, 104, 156 y 208. Región: `Rect2(i * 20, fila * 48, 20, 48)` |
+| `libreta_iconos.png` | 56x8 | 7 de 8x8: bien, atención, enferma, corazón lleno, corazón vacío, gota, espiga | Región `Rect2(i * 8, 0, 8, 8)` en ese orden |
+| `retratos/<nombre>.png` | 16x16 | 1 | Retratos: `gallina_colorada`, `gallina_negra`, `gallina_blanca`, `lucero` y los 13 vecinos por su id (`aurelio`, `camila`, `efrain`, `fernando`, `ines`, `julian`, `lucia`, `marleny`, `mateo`, `rosalba`, `ruperta`, `saldana`, `yeison`). El de 32x32 de la ficha del animal es el mismo con `scale = 2` |
+| `abrir_libreta.wav` | 0,2 s | | Al abrir y al cerrar la libreta |
+| `pasar_pagina.wav` | 0,2 s | | Al pasar página o cambiar de pestaña |
+| `lapiz.wav` | 0,3 s | | Al abrir una nota nueva de la abuela |
+
+Las barras de los cuatro factores y la gráfica de leche no llevan imagen: se pintan con
+los colores de la ficha (`PASTO` desde 0,8, `AMARILLO` de 0,5 a 0,8, `ROJO` debajo, fondo
+`BLANCO_SOMBRA`; leche corriente `BLANCO_SOMBRA`, buena `AGUA_CLA`, excelente
+`AMARILLO`). En Godot: `Color8(95, 154, 60)`, `Color8(240, 204, 70)`,
+`Color8(204, 62, 56)`, `Color8(214, 205, 184)` y `Color8(111, 168, 214)`.

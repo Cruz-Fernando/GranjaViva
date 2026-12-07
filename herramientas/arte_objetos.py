@@ -26,8 +26,8 @@ from arte_temporal import (
     MADERA, MADERA_OSC, MADERA_CLA,
     VERDE_PUERTA, VERDE_PUERTA_OSC, AZUL_PUERTA, AZUL_PUERTA_OSC,
     VIDRIO, VIDRIO_BRILLO, GUADUA, GUADUA_OSC, GUADUA_CLA, GUADUA_NUDO,
-    ROJO, AMARILLO, NARANJA, PARED_INT, PARED_INT_OSC, BELLOTA,
-    HUEVO, HUEVO_OSC, HUEVO_CLA,
+    ROJO, ROSADO, AMARILLO, NARANJA, PARED_INT, PARED_INT_OSC, BELLOTA,
+    HUEVO, HUEVO_OSC, HUEVO_CLA, FRESA_CLA,
     elipse_simple, linea, iconos, icono_regadera,
 )
 
@@ -654,6 +654,277 @@ def icono_cuajo(lz, ox, oy):
     lz.p(ox + 6, oy + 6, BLANCO)
 
 
+# ---------------------------------------------------------------- libreta de campo
+CREMA = (239, 226, 195)  # el de la tienda (tienda.gd) y las hojas de la libreta
+ANCHO_LIBRETA, ALTO_LIBRETA = 432, 280  # abierta; cada página de 208x272
+BORDE_TAPA = 4
+LOMO = 8
+PESTANA = (20, 48)
+
+
+def mezcla(a, b, t):
+    """El color que queda de poner b encima de a con opacidad t (0 a 1)."""
+    return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+
+CUADRICULA = mezcla(CREMA, BLANCO_SOMBRA, 0.45)
+SOMBRA_HOJA = mezcla(CREMA, PARED_INT_OSC, 0.5)
+CAFE = mezcla(CREMA, MADERA_CLA, 0.45)
+CAFE_SUAVE = mezcla(CREMA, MADERA_CLA, 0.18)
+
+
+def hoja_de_papel(lz, x0, y0, x1, y1, ox=0, oy=0):
+    """Papel crema con cuadrícula de 8 px. (ox, oy) es el origen de la cuadrícula."""
+    lz.rect(x0, y0, x1, y1, CREMA)
+    for x in range(x0, x1 + 1):
+        if (x - ox) % 8 == 0:
+            lz.rect(x, y0, x, y1, CUADRICULA)
+    for y in range(y0, y1 + 1):
+        if (y - oy) % 8 == 0:
+            lz.rect(x0, y, x1, y, CUADRICULA)
+
+
+def mancha_cafe(lz, cx, cy, r):
+    """El aro que deja un pocillo de café: más oscuro en el borde, irregular."""
+    for y in range(cy - r - 1, cy + r + 2):
+        for x in range(cx - r - 1, cx + r + 2):
+            d = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+            if r - 1.5 <= d <= r and lz.azar.random() < 0.85:
+                lz.p(x, y, CAFE)
+            elif d < r - 1.5 and lz.azar.random() < 0.5:
+                lz.p(x, y, CAFE_SUAVE)
+
+
+def borde_cuero(lz, x0, y0, x1, y1):
+    """Tapa de cuero de 4 px alrededor del rectángulo, con la costura punteada."""
+    for i, c in enumerate((CONTORNO, MADERA, MADERA_OSC, MADERA_OSC)):
+        lz.rect(x0 + i, y0 + i, x1 - i, y0 + i, c)
+        lz.rect(x0 + i, y1 - i, x1 - i, y1 - i, c)
+        lz.rect(x0 + i, y0 + i, x0 + i, y1 - i, c)
+        lz.rect(x1 - i, y0 + i, x1 - i, y1 - i, c)
+    lz.rect(x0 + 1, y0 + 1, x1 - 1, y0 + 1, MADERA_CLA)  # luz arriba a la izquierda
+    lz.rect(x0 + 1, y0 + 1, x0 + 1, y1 - 1, MADERA_CLA)
+    for x in range(x0 + 3, x1 - 2):
+        if (x - x0) % 4 < 2:
+            lz.p(x, y0 + 2, MADERA_CLA)
+            lz.p(x, y1 - 2, MADERA_CLA)
+    for y in range(y0 + 3, y1 - 2):
+        if (y - y0) % 4 < 2:
+            lz.p(x0 + 2, y, MADERA_CLA)
+            lz.p(x1 - 2, y, MADERA_CLA)
+
+
+def libreta_9():
+    """La libreta en 9 partes para un NinePatchRect: 48x48 con márgenes de 12 px
+    (4 de cuero y 8 de papel). El centro, de 24x24, se puede repetir (tile) y la
+    cuadrícula casa. La mancha de café va en la esquina de abajo a la derecha."""
+    lz = Lienzo(48, 48, 120)
+    hoja_de_papel(lz, 4, 4, 43, 43, 4, 4)
+    mancha_cafe(lz, 38, 38, 4)
+    borde_cuero(lz, 0, 0, 47, 47)
+    return lz
+
+
+def lomo(lz, x0, y0, y1):
+    """El pliegue del centro: las hojas se oscurecen hasta el cuero del lomo."""
+    for i, c in enumerate((SOMBRA_HOJA, PARED_INT_OSC, MADERA, MADERA_OSC, MADERA_OSC, MADERA, PARED_INT_OSC, SOMBRA_HOJA)):
+        lz.rect(x0 + i, y0, x0 + i, y1, c)
+    for y in range(y0 + 6, y1 - 4, 16):
+        lz.rect(x0 + 3, y, x0 + 4, y + 3, MADERA_CLA)  # el hilo de la costura
+
+
+def libreta_abierta():
+    """La libreta abierta completa, 432x280 (lo de la ficha): tapa de 4 px, dos
+    páginas de 208x272 y el lomo de 8 px en el centro."""
+    lz = Lienzo(ANCHO_LIBRETA, ALTO_LIBRETA, 121)
+    medio = BORDE_TAPA + 208
+    hoja_de_papel(lz, BORDE_TAPA, BORDE_TAPA, ANCHO_LIBRETA - 5, ALTO_LIBRETA - 5, BORDE_TAPA, BORDE_TAPA)
+    for i, c in enumerate((SOMBRA_HOJA, CUADRICULA)):  # sombra suave junto al lomo
+        lz.rect(medio - 1 - i, BORDE_TAPA, medio - 1 - i, ALTO_LIBRETA - 5, c)
+        lz.rect(medio + LOMO + i, BORDE_TAPA, medio + LOMO + i, ALTO_LIBRETA - 5, c)
+    lomo(lz, medio, BORDE_TAPA, ALTO_LIBRETA - 5)
+    mancha_cafe(lz, 396, 248, 11)
+    borde_cuero(lz, 0, 0, ANCHO_LIBRETA - 1, ALTO_LIBRETA - 1)
+    return lz
+
+
+def hoja_que_pasa(lz, x_lomo, x_punta, y_arriba, y_abajo, levanta):
+    """Una hoja en el aire: va del lomo a la punta (a la izquierda o a la derecha),
+    y en la punta sube [levanta] px por la perspectiva."""
+    paso = 1 if x_punta > x_lomo else -1
+    largo = abs(x_punta - x_lomo)
+    for i in range(largo + 1):
+        x = x_lomo + i * paso
+        t = i / max(largo, 1)
+        y0 = round(y_arriba - levanta * t)
+        y1 = round(y_abajo - levanta * t * 0.4)
+        c = SOMBRA_HOJA if i < 4 else CUADRICULA if i < 7 else BLANCO if largo - i < 3 else CREMA
+        lz.rect(x, y0, x, y1, c)
+        lz.p(x, y0, CONTORNO)
+        lz.p(x, y1, CONTORNO)
+    xf = x_punta
+    lz.rect(xf, round(y_arriba - levanta), xf, round(y_abajo - levanta * 0.4), CONTORNO)
+
+
+def libreta_pagina():
+    """Pasar página: 4 cuadros de 432x280 (40 ms cada uno). La hoja de la derecha
+    se levanta, se para en el lomo, cae a la izquierda y se asienta."""
+    base = libreta_abierta()
+    lz = Lienzo(4 * ANCHO_LIBRETA, ALTO_LIBRETA)
+    medio = BORDE_TAPA + 208 + LOMO // 2
+    arriba, abajo = BORDE_TAPA + 1, ALTO_LIBRETA - 6
+    for c, (punta, levanta) in enumerate(((medio + 180, 6), (medio + 40, 18), (medio - 90, 12), (medio - 190, 4))):
+        cuadro = Lienzo(ANCHO_LIBRETA, ALTO_LIBRETA)
+        cuadro.pegar(base, 0, 0)
+        if c == 0:  # la esquina de abajo se dobla
+            for i in range(22):
+                cuadro.rect(ANCHO_LIBRETA - 6 - i, abajo - 21 + i, ANCHO_LIBRETA - 6, abajo - 21 + i, SOMBRA_HOJA)
+                cuadro.p(ANCHO_LIBRETA - 6 - i, abajo - 21 + i, CONTORNO)
+        hoja_que_pasa(cuadro, medio, punta, arriba, abajo, levanta)
+        lz.pegar(cuadro, c * ANCHO_LIBRETA, 0)
+    return lz
+
+
+def tapa_cerrada(lz, x0, y0, x1, y1):
+    """La tapa de cuero por fuera, con el resorte que la cierra."""
+    lz.rect(x0, y0, x1, y1, MADERA)
+    for _ in range(60):
+        lz.p(lz.azar.randint(x0 + 6, x1 - 6), lz.azar.randint(y0 + 6, y1 - 6), MADERA_OSC)
+    borde_cuero(lz, x0, y0, x1, y1)
+    lz.rect(x0 + 5, y0 + 4, x0 + 5, y1 - 4, MADERA_CLA)
+    xr = x1 - 22
+    lz.rect(xr, y0, xr + 5, y1, MADERA_OSC)  # el resorte
+    lz.rect(xr, y0, xr, y1, CONTORNO)
+    lz.rect(xr + 5, y0, xr + 5, y1, CONTORNO)
+    cx, cy = (x0 + xr) // 2, y0 + 70
+    lz.rect(cx - 36, cy - 14, cx + 36, cy + 14, CREMA)  # la etiqueta
+    lz.rect(cx - 36, cy - 14, cx + 36, cy - 14, CONTORNO)
+    lz.rect(cx - 36, cy + 14, cx + 36, cy + 14, CONTORNO)
+    lz.rect(cx - 36, cy - 14, cx - 36, cy + 14, CONTORNO)
+    lz.rect(cx + 36, cy - 14, cx + 36, cy + 14, CONTORNO)
+    for y in (cy - 5, cy + 3):
+        lz.rect(cx - 28, y, cx + 28, y, CUADRICULA)
+
+
+def libreta_abrir():
+    """Abrir: 3 cuadros de 432x280 (60 ms cada uno): cerrada (la tapa sobre la
+    mitad derecha), a medio abrir (la tapa parada, en perspectiva) y abierta.
+    Para cerrar, los mismos al revés."""
+    lz = Lienzo(3 * ANCHO_LIBRETA, ALTO_LIBRETA, 122)
+    mitad = ANCHO_LIBRETA // 2
+    cerrada = Lienzo(ANCHO_LIBRETA, ALTO_LIBRETA, 123)
+    cerrada.rect(mitad + 2, 3, ANCHO_LIBRETA - 2, ALTO_LIBRETA - 2, BLANCO_SOMBRA)  # canto de las hojas
+    tapa_cerrada(cerrada, mitad - 4, 0, ANCHO_LIBRETA - 4, ALTO_LIBRETA - 4)
+    lz.pegar(cerrada, 0, 0)
+    media = Lienzo(ANCHO_LIBRETA, ALTO_LIBRETA, 124)
+    abierta = libreta_abierta()
+    media.img.paste(abierta.img.crop((mitad, 0, ANCHO_LIBRETA, ALTO_LIBRETA)), (mitad, 0))
+    media.px = media.img.load()
+    for i in range(110):  # la tapa por dentro, angosta por la perspectiva
+        x = mitad - 1 - i
+        t = i / 109
+        y0, y1 = round(4 - 10 * t), round(ALTO_LIBRETA - 4 + 6 * t)
+        media.rect(x, max(y0, 0), x, min(y1, ALTO_LIBRETA - 1), MADERA_OSC if t < 0.9 else MADERA)
+        media.p(x, max(y0, 0), CONTORNO)
+        media.p(x, min(y1, ALTO_LIBRETA - 1), CONTORNO)
+    media.rect(mitad - 110, 0, mitad - 110, ALTO_LIBRETA - 1, CONTORNO)
+    lz.pegar(media, ANCHO_LIBRETA, 0)
+    lz.pegar(abierta, 2 * ANCHO_LIBRETA, 0)
+    return lz
+
+
+# Glifos de 7x7 de las pestañas ("#" = dibujo, "." = sombra del dibujo)
+GLIFOS_PESTANA = {
+    "animales": ("..##...", ".####..", "######.", "######.", "######.", ".####..", "..##..."),
+    "cultivos": ("...#...", ".#.#.#.", "##.#.##", ".#.#.#.", "...#...", "...#...", "..###.."),
+    "vecinos": ("..##...", ".####..", ".####..", "..##...", ".####..", "######.", "######."),
+    "notas": (".....##", "....###", "...###.", "..###..", ".###...", "##.....", "#......"),
+}
+PESTANAS = (
+    ("animales", TEJA, TEJA_OSC, TEJA_CLA, CREMA),
+    ("cultivos", PASTO, PASTO_OSC, PASTO_CLA, CREMA),
+    ("vecinos", AZUL_PUERTA, AZUL_PUERTA_OSC, VIDRIO_BRILLO, CREMA),
+    ("notas", AMARILLO, (214, 170, 40), (250, 226, 130), MADERA_OSC),
+)
+
+
+def pestana(lz, ox, oy, colores, ancho):
+    """Una pestaña de cartulina que sale por la derecha de la libreta."""
+    nombre, base, osc, cla, tinta = colores
+    alto = PESTANA[1]
+    lz.rect(ox, oy, ox + ancho - 1, oy + alto - 1, base)
+    lz.rect(ox, oy + 1, ox + ancho - 2, oy + 1, cla)
+    lz.rect(ox + ancho - 2, oy + 2, ox + ancho - 2, oy + alto - 2, osc)
+    lz.rect(ox, oy + alto - 2, ox + ancho - 2, oy + alto - 2, osc)
+    lz.rect(ox, oy, ox + ancho - 2, oy, CONTORNO)
+    lz.rect(ox, oy + alto - 1, ox + ancho - 2, oy + alto - 1, CONTORNO)
+    lz.rect(ox + ancho - 1, oy + 1, ox + ancho - 1, oy + alto - 2, CONTORNO)
+    lz.p(ox + ancho - 1, oy, (0, 0, 0, 0))  # esquinas redondeadas
+    lz.p(ox + ancho - 1, oy + alto - 1, (0, 0, 0, 0))
+    glifo = GLIFOS_PESTANA[nombre]
+    gx, gy = ox + (ancho - 7) // 2, oy + (alto - 7) // 2
+    for y, fila in enumerate(glifo):
+        for x, ch in enumerate(fila):
+            if ch == "#":
+                lz.p(gx + x, gy + y, tinta)
+
+
+def libreta_pestanas():
+    """80x96: las 4 pestañas de 20x48 (animales, cultivos, vecinos, notas). Fila 0
+    normal (16 px de cartulina y 4 transparentes); fila 1 la elegida, que sobresale
+    los 4 px más. El borde izquierdo va pegado a la tapa."""
+    lz = Lienzo(4 * PESTANA[0], 2 * PESTANA[1])
+    for i, colores in enumerate(PESTANAS):
+        pestana(lz, i * PESTANA[0], 0, colores, PESTANA[0] - 4)
+        pestana(lz, i * PESTANA[0], PESTANA[1], colores, PESTANA[0])
+    return lz
+
+
+# Íconos de 8x8 ("#" color, "+" brillo, "-" sombra); el contorno se pone solo.
+ICONOS_LIBRETA = (
+    ("bien", PASTO, PASTO_CLA, PASTO_OSC, ("........", "..###...", ".#+###..", ".#####..", ".####-..", "..#--...", "........", "........")),
+    ("atencion", AMARILLO, (250, 226, 130), (214, 170, 40), ("........", "...##...", "...+#...", "...#-...", "........", "...##...", "........", "........")),
+    ("enferma", ROJO, FRESA_CLA, TEJA_OSC, ("........", "...##...", "...##...", ".#+####.", ".#####-.", "...#-...", "...#-...", "........")),
+    ("corazon_lleno", ROJO, FRESA_CLA, TEJA_OSC, ("........", ".##.##..", ".+####..", ".####-..", "..##-...", "...-....", "........", "........")),
+    ("corazon_vacio", BLANCO_SOMBRA, BLANCO, PARED_INT_OSC, ("........", ".##.##..", ".+####..", ".####-..", "..##-...", "...-....", "........", "........")),
+    ("gota", AGUA, AGUA_CLA, AGUA_OSC, ("........", "...#....", "..##....", ".#+##...", ".####...", "..#-....", "........", "........")),
+    ("espiga", AMARILLO, (250, 226, 130), (214, 170, 40), ("........", "....#+..", "...#+#..", "...+#-..", "..#+#...", "..-#....", ".-......", "........")),
+)
+
+
+def libreta_iconos():
+    """56x8: bien, atención, enferma, corazón lleno, corazón vacío, gota, espiga."""
+    lz = Lienzo(8 * len(ICONOS_LIBRETA), 8)
+    for i, (_nombre, base, luz, sombra, filas) in enumerate(ICONOS_LIBRETA):
+        sub = Lienzo(8, 8)
+        for y, fila in enumerate(filas):
+            for x, ch in enumerate(fila):
+                c = {"#": base, "+": luz, "-": sombra}.get(ch)
+                if c:
+                    sub.p(x, y, c)
+        sub.contorno()
+        lz.pegar(sub, i * 8, 0)
+    return lz
+
+
+VECINOS = ("aurelio", "camila", "efrain", "fernando", "ines", "julian", "lucia",
+           "marleny", "mateo", "rosalba", "ruperta", "saldana", "yeison")
+
+
+def retratos():
+    """Retratos de 16x16 para la libreta, cada uno en su archivo de retratos/:
+    las tres gallinas, Lucero y los vecinos (cabeza y hombros de su hoja)."""
+    from PIL import Image
+    hechos = {}
+    gallinas = Image.open(SPRITES / "gallinas.png")
+    for fila, color in enumerate(("colorada", "negra", "blanca")):
+        hechos[f"gallina_{color}"] = gallinas.crop((0, fila * T, T, fila * T + T))
+    hechos["lucero"] = Image.open(SPRITES / "vaca.png").crop((16, 3, 32, 19))
+    for vecino in VECINOS:
+        hechos[vecino] = Image.open(SPRITES / "personajes" / f"{vecino}.png").crop((0, 0, T, T))
+    return hechos
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -702,6 +973,15 @@ def main():
     nidal().img.save(SPRITES / "nidal.png")
     comedero_tolva().img.save(SPRITES / "comedero_tolva.png")
     bebedero_flotador().img.save(SPRITES / "bebedero_flotador.png")
+    libreta_9().img.save(SPRITES / "libreta.png")
+    libreta_abierta().img.save(SPRITES / "libreta_abierta.png")
+    libreta_abrir().img.save(SPRITES / "libreta_abrir.png")
+    libreta_pagina().img.save(SPRITES / "libreta_pagina.png")
+    libreta_pestanas().img.save(SPRITES / "libreta_pestanas.png")
+    libreta_iconos().img.save(SPRITES / "libreta_iconos.png")
+    (SPRITES / "retratos").mkdir(exist_ok=True)
+    for nombre, img in retratos().items():
+        img.save(SPRITES / "retratos" / f"{nombre}.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 
