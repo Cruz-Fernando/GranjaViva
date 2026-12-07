@@ -5,7 +5,7 @@
 | id | sistema `fertilidad` (sin objeto propio) |
 | Tipo | sistema de cultivos |
 | Fase | 1 (está en "Pendiente de la Fase 1") |
-| Estado | definida |
+| Estado | en código: `CultivosSim` (fertilidad, último cultivo, cosecha por banda, compost), números en `data/suelo/suelo.tres`. Falta el dibujo de la tierra rica y cansada |
 | Quién la tiene | gameplay (`CultivosSim`), funcionalidades (guardado y libreta), artista (tierra rica y cansada) |
 
 ## Para qué sirve

@@ -5,7 +5,7 @@
 | id | `regadera` (la de la abuela, ya existe) y `regadera_zinc` (nueva) |
 | Tipo | herramienta |
 | Fase | 1 |
-| Estado | definida |
+| Estado | en código (falta la barra de agua en la ranura y los íconos) |
 | Quién la tiene | gameplay (agua, fuentes, guardado), funcionalidades (barra en la ranura), artista (íconos y efecto de llenar) |
 
 ## Para qué sirve

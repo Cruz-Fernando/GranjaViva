@@ -22,11 +22,23 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 ## Solo herramientas: cuál es y cuánta energía gasta cada uso.
 @export var herramienta: Herramienta = Herramienta.NINGUNA
 @export var energia_por_uso: int = 0
+## Solo regaderas: cuántas cargas de agua le caben (1 carga riega una casilla o es
+## una unidad de agua del bebedero). 0: nunca se acaba.
+@export var capacidad_agua: int = 0
 ## Solo semillas: qué cultivo nace.
 @export var cultivo: CultivoData
+## Solo abonos (el compost): cuánto sube la fertilidad de una casilla arada al
+## echarle uno. 0: no es abono.
+@export var abono: int = 0
+## Cuántas cargas vale una unidad en la compostera (fibra y pasto 1, boñiga 2).
+## 0: no se composta. Para validar con Diana.
+@export var cargas_compost: int = 0
 ## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).
 @export var colocacion: Colocacion = Colocacion.NINGUNA
 @export var escena: PackedScene
+## Solo colocables de escena: cuántas casillas ocupa de ancho, hacia la derecha
+## de donde se pone (la compostera ocupa 2).
+@export_range(1, 4) var ancho: int = 1
 ## Solo animales: la raza del animal que llega al comprarlo.
 @export var raza: RazaData
 

@@ -11,6 +11,7 @@ dias_a_cosecha = 12
 rebrota_cada = 0
 producto = &"papa"
 cantidad_cosecha = 3
+efecto_suelo = -15
 etapas = ExtResource("2_etapas")
 fila_en_hoja = 3
 numero_de_etapas = 5

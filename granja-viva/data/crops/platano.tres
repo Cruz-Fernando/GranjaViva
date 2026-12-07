@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="CultivoData" format=3]
+
+[ext_resource type="Script" path="res://data/cultivo_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/platano.png" id="2_etapas"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"platano"
+nombre = "Plátano"
+dias_a_cosecha = 14
+rebrota_cada = 7
+producto = &"platano"
+cantidad_cosecha = 4
+efecto_suelo = -4
+etapas = ExtResource("2_etapas")
+fila_en_hoja = 0
+numero_de_etapas = 5
+tamano_cuadro = Vector2i(32, 48)
+separacion = 1
+golpes_hacha = 2
+al_tumbar = &"colino_platano"

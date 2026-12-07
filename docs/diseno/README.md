@@ -17,15 +17,15 @@ validar con Diana"**.
 | Ficha | Fase | Estado | Quién la tiene ahora |
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
-| [Plátano](cultivos/platano.md) | 1 | definida, dibujada | artista, gameplay |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida, dibujada | gameplay |
-| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida, dibujada | gameplay, artista |
-| [La pila de la abuela](instalaciones/pila.md) | 1 | definida, dibujada | artista, mapas |
-| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida, dibujada | gameplay, artista |
-| [Nidal](mejoras/nidal.md) | 1 | definida, dibujada | gameplay, artista |
-| [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida, dibujada | gameplay, artista |
-| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida, dibujada | gameplay, artista |
-| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida, dibujada | gameplay, guionistas |
+| [Plátano](cultivos/platano.md) | 1 | **en código**, dibujada (falta conectar el arte) | gameplay |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada (falta mostrar la tierra rica y cansada) | gameplay |
+| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada (falta la barra de agua en la ranura) | funcionalidades |
+| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
+| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
+| [Nidal](mejoras/nidal.md) | 1 | definida, dibujada | gameplay |
+| [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida, dibujada | gameplay |
+| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida, dibujada | gameplay |
+| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida, dibujada | gameplay |
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada (falta conectar el arte) | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
@@ -60,6 +60,8 @@ En orden. Cada bloque cierra algo que se puede jugar.
    y lápiz. **Dibujada.**
 
 ### Gameplay
+
+Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
 
 1. **Regadera con capacidad:** `ItemData.capacidad_agua`, el agua de la regadera en
    `Partida`, llenar en las casillas con custom data `agua` y en la pila,
@@ -103,7 +105,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 ### Mapas
 
-Poner la pila en `finca.tscn` (cerca de la casilla 24, 12), el punto del nidal en el
+~~Poner la pila en `finca.tscn`~~ (hecho: `Granja/Pila`, casillas 25 y 26 de las filas 11 y 12), el punto del nidal en el
 gallinero y la manguera hasta los bebederos.
 
 ## Preguntas para el usuario

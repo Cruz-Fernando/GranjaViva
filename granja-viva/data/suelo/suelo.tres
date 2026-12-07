@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SueloData" format=3]
+
+[ext_resource type="Script" path="res://data/suelo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+fertilidad_inicial = 65
+descanso_por_noche = 1
+descanso_hasta = 65
+castigo_por_repetir = 10
+desde_cansada = 20
+desde_normal = 45
+desde_rica = 75
+factor_cosecha = PackedFloat32Array(0.5, 0.75, 1, 1.25)
+notas = "Valores de juego de docs/diseno/cultivos/suelo_vivo.md, para validar con Diana (y con alguien de agronomía). El tiempo de crecimiento no cambia con la fertilidad: solo la cosecha."

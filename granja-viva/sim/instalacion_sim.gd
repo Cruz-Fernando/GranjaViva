@@ -101,13 +101,23 @@ func bebedero_lleno() -> bool:
 	return agua >= instalacion.capacidad_bebedero
 
 
-## Llena el bebedero hasta el borde. Devuelve false si ya estaba lleno.
-func llenar_bebedero() -> bool:
-	if bebedero_lleno():
-		return false
-	agua = instalacion.capacidad_bebedero
+## Cuántas cargas de regadera (unidades enteras) le faltan al bebedero.
+func agua_que_falta() -> int:
+	return maxi(0, ceili(instalacion.capacidad_bebedero - agua - 0.0001))
+
+
+## Echa hasta [param cargas] cargas de agua (las de la regadera), sin pasarse del
+## borde, y devuelve cuántas usó (0 si ya estaba lleno). Con -1 lo llena todo.
+## Una carga es una unidad de agua del bebedero (docs/diseno/objetos/regadera.md).
+func llenar_bebedero(cargas := -1) -> int:
+	var usadas := agua_que_falta()
+	if cargas >= 0:
+		usadas = mini(usadas, cargas)
+	if usadas <= 0:
+		return 0
+	agua = minf(instalacion.capacidad_bebedero, agua + usadas)
 	cambio.emit()
-	return true
+	return usadas
 
 
 ## Cuántos días alcanza lo del comedero para los animales de ahora (0 si no hay).

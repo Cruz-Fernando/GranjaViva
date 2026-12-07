@@ -12,10 +12,23 @@ extends Resource
 ## Producto que se recoge al cosechar (id de un ItemData).
 @export var producto: StringName
 @export var cantidad_cosecha: int = 1
-## Hoja con las etapas de crecimiento: cuadros de 16x32, la última es "lista".
+## Hoja con las etapas de crecimiento, una fila por cultivo y la última es "lista".
 @export var etapas: Texture2D
 @export var fila_en_hoja: int = 0
 @export var numero_de_etapas: int = 5
+## Tamaño de cada cuadro de la hoja. El pie de la mata va centrado abajo, sobre su
+## casilla: una mata de 32x48 (el plátano) se sale 8 px a cada lado.
+@export var tamano_cuadro := Vector2i(16, 32)
+## Casillas alrededor donde no puede haber otra mata del mismo cultivo (1: las 8
+## vecinas). 0: se siembra pegado. Otros cultivos sí pueden ir al lado.
+@export var separacion: int = 0
+## Cuánto cambia la fertilidad de la casilla en cada cosecha (suelo vivo): el maíz
+## y la papa la gastan, el fríjol (leguminosa) la devuelve. Para validar con Diana.
+@export_range(-50, 50) var efecto_suelo: int = 0
+## Golpes de hacha para tumbar la mata (0: el hacha no le hace nada).
+@export var golpes_hacha: int = 0
+## Lo que devuelve la mata tumbada (id de un ItemData; el colino del plátano).
+@export var al_tumbar: StringName = &""
 
 
 ## Etapa que se dibuja según los días que lleva creciendo.

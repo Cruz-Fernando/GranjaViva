@@ -5,7 +5,7 @@
 | id | `pila` |
 | Tipo | instalación fija del mapa (no se construye) |
 | Fase | 1 |
-| Estado | definida |
+| Estado | en código: `scenes/world/objetos/pila.tscn`, en `finca.tscn` como `Granja/Pila` en (416, 208), casillas 25 y 26 de las filas 11 y 12. Sprite temporal `assets/sprites/temporal/pila.png` de un cuadro (falta la animación) |
 | Quién la tiene | artista (sprite), mapas o gameplay (ponerla en la finca), gameplay (llenar la regadera) |
 
 ## Para qué sirve

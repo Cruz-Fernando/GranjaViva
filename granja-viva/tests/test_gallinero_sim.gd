@@ -101,9 +101,20 @@ func test_solo_entra_lo_que_es_alimento_y_cabe() -> void:
 
 
 func test_el_bebedero_se_llena_hasta_el_borde() -> void:
-	assert_true(gallinero.llenar_bebedero())
+	assert_eq(gallinero.llenar_bebedero(), 4)
 	assert_almost_eq(gallinero.agua, INSTALACION.capacidad_bebedero, 0.001)
-	assert_false(gallinero.llenar_bebedero(), "ya estaba lleno")
+	assert_eq(gallinero.llenar_bebedero(), 0, "ya estaba lleno")
+
+
+func test_el_bebedero_solo_gasta_lo_que_le_falta() -> void:
+	gallinero.agua = 2.5
+	assert_eq(gallinero.agua_que_falta(), 2, "1,5 que faltan son 2 cargas")
+	assert_eq(gallinero.llenar_bebedero(12), 2)
+	assert_almost_eq(gallinero.agua, INSTALACION.capacidad_bebedero, 0.001, "no se pasa del borde")
+	gallinero.agua = 0.0
+	assert_eq(gallinero.llenar_bebedero(1), 1, "con poca agua echa lo que hay")
+	assert_almost_eq(gallinero.agua, 1.0, 0.001)
+	assert_eq(gallinero.llenar_bebedero(0), 0)
 
 
 func test_comen_y_beben_lo_que_necesitan() -> void:

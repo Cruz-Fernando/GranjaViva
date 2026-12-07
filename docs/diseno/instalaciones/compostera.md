@@ -5,7 +5,7 @@
 | id | instalación `compostera`; objetos `compost` y `boniga` |
 | Tipo | instalación que construye Diana |
 | Fase | 1 (cierra el [suelo vivo](../cultivos/suelo_vivo.md)) |
-| Estado | definida |
+| Estado | en código: `CompostaSim`/`ComposterasSim`, escena `compostera.tscn`, boñigas en el corral, `.tres` de compost, boñiga, compostera y la receta. Arte temporal `compostera.png` y `boniga.png`. La receta está desde el día 1 (falta que espere a la abuela) y E echa de a uno (falta "Todo") |
 | Quién la tiene | gameplay (sim y escena), artista (sprite, íconos, boñiga en el corral) |
 
 ## Para qué sirve

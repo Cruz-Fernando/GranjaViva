@@ -12,3 +12,4 @@ notas = "Para validar con Diana: por ahora cabe 1 vaca, el pesebre guarda 9 unid
 capacidad = 1
 capacidad_comedero = 9.0
 capacidad_bebedero = 10.0
+max_bonigas = 3

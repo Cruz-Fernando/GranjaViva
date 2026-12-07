@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://data/item_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/iconos.png" id="2_iconos"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icono"]
+atlas = ExtResource("2_iconos")
+region = Rect2(96, 48, 16, 16)
+
+[resource]
+script = ExtResource("1_script")
+id = &"boniga"
+nombre = "Boñiga"
+tipo = 2
+icono = SubResource("AtlasTexture_icono")
+precio_venta = 0
+herramienta = 0
+energia_por_uso = 0
+cargas_compost = 2

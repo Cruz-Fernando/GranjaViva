@@ -11,6 +11,7 @@ dias_a_cosecha = 10
 rebrota_cada = 0
 producto = &"frijol"
 cantidad_cosecha = 3
+efecto_suelo = 10
 etapas = ExtResource("2_etapas")
 fila_en_hoja = 0
 numero_de_etapas = 5

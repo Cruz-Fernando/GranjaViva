@@ -14,6 +14,13 @@ signal envio_vendido(total: int, vendido: Dictionary)
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 const CARPETA_CULTIVOS := "res://data/crops/"
+const SUELO := "res://data/suelo/suelo.tres"
+const COMPOSTERA := "res://data/compost/compostera.tres"
+## Bandera que se pone al construir la primera compostera (la leen los diálogos).
+const BANDERA_COMPOSTERA_HECHA := "compostera_hecha"
+## Bandera (en Gente.relaciones.banderas) que se pone la primera vez que una casilla
+## queda cansada: la leen los diálogos de la abuela para enseñar la rotación.
+const BANDERA_TIERRA_CANSADA := "tierra_cansada"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -22,6 +29,8 @@ const REGALO_DE_LA_ABUELA := {
 	&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10, &"semilla_papa": 5, &"semilla_fresa": 5,
 }
 const DINERO_INICIAL := 500
+## Lo que dice el juego al querer regar o llenar un bebedero sin agua.
+const MENSAJE_SIN_AGUA := "La regadera está vacía. Hay agua en la quebrada o en la pila."
 
 var energia := Energia.new()
 var inventario := Inventario.new()
@@ -29,6 +38,10 @@ var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 var cajon := CajonEnvio.new()
 var animales := AnimalesSim.new()
+## El agua de cada regadera, en cargas (ver docs/diseno/objetos/regadera.md).
+var regaderas := RegaderasSim.new()
+## Las composteras que construyó Diana, por casilla (ver docs/diseno/instalaciones/compostera.md).
+var composteras := ComposterasSim.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -53,6 +66,10 @@ func _ready() -> void:
 		var ficha: CultivoData = load(CARPETA_CULTIVOS + archivo)
 		_cultivos[ficha.id] = ficha
 	inventario.pila_de = _pila_de
+	cultivos.suelo = load(SUELO)
+	cultivos.tierra_cansada.connect(_al_cansarse_la_tierra)
+	composteras.datos = load(COMPOSTERA)
+	composteras.construida.connect(_al_construir_compostera)
 	for id in HERRAMIENTAS_INICIALES:
 		inventario.agregar(id)
 	for id in REGALO_DE_LA_ABUELA:
@@ -208,6 +225,29 @@ func vender_cajon() -> Dictionary:
 	return venta
 
 
+## Llena la regadera en la quebrada o en la pila: 0 de energía, hasta el tope.
+## Avisa en el HUD. Devuelve false si no es una regadera o ya estaba llena.
+func llenar_regadera(ficha: ItemData) -> bool:
+	if ficha == null or ficha.herramienta != ItemData.Herramienta.REGADERA:
+		return false
+	if regaderas.llenar(ficha) == 0:
+		EventBus.mensaje.emit("La regadera ya está llena.")
+		return false
+	Sonido.tocar(&"llenar_regadera")
+	EventBus.mensaje.emit("%s llena: %d cargas de agua." % [ficha.nombre, regaderas.cargas(ficha)])
+	return true
+
+
+## Gasta [param cargas] de agua de la regadera. Si no alcanza avisa que está vacía
+## y devuelve false sin gastar nada (así no se cobra la energía).
+func gastar_agua(ficha: ItemData, cargas := 1) -> bool:
+	if regaderas.gastar(ficha, cargas):
+		return true
+	Sonido.tocar(&"regadera_vacia")
+	EventBus.mensaje.emit(MENSAJE_SIN_AGUA)
+	return false
+
+
 func puede_fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		if inventario.cantidad(id) < receta.ingredientes[id]:
@@ -236,6 +276,8 @@ func guardar() -> Dictionary:
 		"finca": finca.guardar(),
 		"cajon": cajon.guardar(),
 		"animales": animales.guardar(),
+		"regaderas": regaderas.guardar(),
+		"composteras": composteras.guardar(),
 	}
 
 
@@ -249,6 +291,8 @@ func cargar(datos: Dictionary) -> void:
 	finca.cargar(datos.get("finca", {}))
 	cajon.cargar(datos.get("cajon", {}))
 	animales.cargar(datos.get("animales", {}))
+	regaderas.cargar(datos.get("regaderas", {}))
+	composteras.cargar(datos.get("composteras", []))
 	_venta_de_anoche = 0
 	elegir_ranura(int(datos.get("ranura", 0)))
 
@@ -280,6 +324,14 @@ func _al_llegar_animal(especie: StringName, datos: Dictionary) -> void:
 		EventBus.mensaje.emit("%s llegó al %s." % [animal.nombre, "gallinero" if especie == &"gallina" else "corral"])
 
 
+func _al_cansarse_la_tierra(_celda: Vector2i) -> void:
+	Gente.relaciones.banderas[BANDERA_TIERRA_CANSADA] = true
+
+
+func _al_construir_compostera(_celda: Vector2i) -> void:
+	Gente.relaciones.banderas[BANDERA_COMPOSTERA_HECHA] = true
+
+
 ## Las herramientas van de a una por espacio; lo demás se apila.
 func _pila_de(id: StringName) -> int:
 	var ficha := item(id)
@@ -304,6 +356,7 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	animales.nuevo_dia()
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
+	composteras.nuevo_dia(fecha.dia_total() if fecha else 0)
 	_venta_de_anoche = vender_cajon()["total"]
 
 

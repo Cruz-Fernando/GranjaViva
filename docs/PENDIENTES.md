@@ -32,9 +32,9 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 ## Pendiente de la Fase 1
 
 - [x] Tienda de Don Aurelio para vender y comprar semillas (`precio_venta` y `precio_compra` en `data/items/`)
-- [ ] Plátano (perenne, 32x48, cosecha cada 7 días)
-- [ ] Regadera con capacidad que se llena en la quebrada
-- [ ] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost
+- [x] Plátano (perenne, 32x48, cosecha cada 7 días), con arte temporal
+- [x] Regadera con capacidad que se llena en la quebrada o en la pila (falta la barra de agua en la ranura)
+- [x] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost (falta el dibujo de la tierra rica y cansada)
 - [x] Clima: lluvia que riega sola, con la radio comunitaria (pronóstico y precios)
 - [ ] Temporadas por cultivo (por ahora todo crece en cualquier temporada)
 - [ ] Animación de Diana usando herramientas y sonidos
@@ -79,5 +79,9 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Para decidir] Tormenta: `revisar_dialogos.py` acepta el clima "tormenta", pero el juego solo tiene sol, nublado y lluvia. ¿Se agrega como cuarto clima o se quita del revisor? · 05/12/2026
 - [Para decidir] Los precios de la radio son los `precio_venta` fijos de `data/items/`. El diseño habla de precios por oferta (Market): que cambien por temporada o por lo que se vendió · 05/12/2026
 - [x] ~~[Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`~~: ya la pone `generar_mapas.py` (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`); regenerar no la borra · 06/12/2026
-- [Fase 1] Banderas que leen los diálogos y que el código todavía no pone: `gallinas_llegaron` y `primera_gallina` (son lo mismo: unificarlas o poner las dos con la primera gallina), `tierra_cansada` (primera casilla cansada del suelo vivo) y `compostera_hecha` (primera compostera armada) · 06/12/2026
+- [Fase 1] Banderas que leen los diálogos: `gallinas_llegaron` y `primera_gallina` son lo mismo (unificarlas o poner las dos con la primera gallina). `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 06/12/2026
 - [Fase 1] Los diálogos no pueden mirar la mochila: `ruperta_cuajada` debería salir cuando Diana le lleva 3 litros de leche buena. Una condición `tiene_objeto` (por ejemplo `{"tiene_objeto": "leche_buena", "cantidad": 3}`) lo resolvería · 06/12/2026
+- [Fase 1] La receta de la compostera está en la mochila desde el día 1; la ficha dice que aparece cuando la abuela la enseña (bandera `tierra_cansada` o 3 boñigas). Se puede hacer cuando exista `RecetaData.requiere_bandera` (gameplay B) · 06/12/2026
+- [Fase 1] El colino de plátano está en la tienda desde el día 1; la ficha dice que Aurelio lo vende después del regalo de la abuela (bandera `colinos_regalados`) · 06/12/2026
+- [Fase 1] Barra de agua de la regadera en la ranura: escuchar `Partida.regaderas.cambio(id, cargas, capacidad)`; el artista ya dibujó `barra_agua*.png` · 06/12/2026
+- [Fase 1] Tierra rica y cansada en el `Campo`: hoy la fertilidad no se ve, solo se dice con E. Los tiles ya están en el atlas (fila 6, x 4 a 7); falta elegirlos según `Partida.cultivos.banda(celda)` · 06/12/2026

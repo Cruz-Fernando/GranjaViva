@@ -60,7 +60,7 @@ func test_cabe_una_vaca_y_el_pesebre_acepta_pasto() -> void:
 	assert_false(corral.agregar(AnimalSim.new()), "por ahora cabe una sola")
 	assert_true(PASTO.es_alimento(), "el pasto de corte ya tiene nutrientes")
 	assert_eq(corral.echar_alimento(PASTO, 99), floori(INSTALACION.capacidad_comedero))
-	assert_true(corral.llenar_bebedero())
+	assert_eq(corral.llenar_bebedero(), 10, "una carga por unidad de agua")
 
 
 func test_el_pasto_de_corte_cubre_la_racion_de_la_vaca() -> void:
@@ -249,3 +249,37 @@ func test_cargar_vacio_deja_el_corral_sin_vaca() -> void:
 	assert_eq(corral.leche, 0)
 	corral.nuevo_dia()
 	assert_eq(corral.leche, 0, "sin vaca no hay leche")
+
+
+func test_llenar_el_bebedero_con_6_cargas_lo_deja_en_6() -> void:
+	corral.agua = 0.0
+	assert_eq(corral.llenar_bebedero(6), 6)
+	assert_almost_eq(corral.agua, 6.0, 0.001)
+	assert_eq(corral.agua_que_falta(), 4)
+
+
+func test_deja_una_boniga_por_noche_que_comio_y_no_mas_de_3() -> void:
+	assert_eq(INSTALACION.max_bonigas, 3)
+	corral.echar_alimento(PASTO, 1)
+	corral.llenar_bebedero()
+	corral.nuevo_dia()
+	assert_eq(corral.bonigas, 1)
+	corral.alimento = 0.0
+	corral.nuevo_dia()
+	assert_eq(corral.bonigas, 1, "sin comer no deja boñiga")
+	for noche in 5:
+		corral.echar_alimento(PASTO, 1)
+		corral.nuevo_dia()
+	assert_eq(corral.bonigas, 3, "como mucho 3 en el corral")
+
+
+func test_recoger_boniga_y_guardarla() -> void:
+	corral.bonigas = 2
+	assert_true(corral.recoger_boniga())
+	assert_eq(corral.bonigas, 1)
+	var otro := _nuevo_corral(ORE, 1)
+	otro.cargar(JSON.parse_string(JSON.stringify(corral.guardar())))
+	assert_eq(otro.bonigas, 1)
+	otro.cargar({})
+	assert_eq(otro.bonigas, 0, "partida vieja: sin boñigas")
+	assert_false(otro.recoger_boniga())
