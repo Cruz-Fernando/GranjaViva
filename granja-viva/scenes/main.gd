@@ -19,6 +19,9 @@ func _ready() -> void:
 	# instancian esta escena dentro de otra no lo tocan. Se carga antes del
 	# mapa para que la finca se arme como Diana la dejó.
 	var cargada := get_tree().current_scene == self and SaveManager.empezar()
+	# Los bichos (enjambres, culebras, ratas, zorro) solo en la partida de verdad.
+	if get_tree().current_scene == self:
+		Partida.activar_enemigos()
 	_cargar_mapa(mapa_inicial, llegada_inicial)
 	if cargada:
 		EventBus.mensaje.emit("Partida cargada: %s" % TimeManager.fecha.texto())
@@ -45,6 +48,12 @@ func _cargar_mapa(ruta: String, llegada: String) -> void:
 	gente.name = "Gente"
 	gente.ruta_mapa = ruta
 	mapa.add_child(gente)
+
+	# Los bichos de este mapa (solo con Partida.enemigos_activos)
+	var enemigos := EnemigosEnMapa.new()
+	enemigos.name = "Enemigos"
+	enemigos.ruta_mapa = ruta
+	mapa.add_child(enemigos)
 
 	var punto := mapa.get_node_or_null("Llegadas/" + llegada) as Marker2D
 	if punto:

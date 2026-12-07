@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemigoData" format=3]
+
+[ext_resource type="Script" path="res://data/enemigo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"culebra"
+nombre = "La culebra"
+notas = "Vive en el pasto alto y el monte. Se arrastra despacio; pica si Diana la pisa o se le acerca de frente. Un golpe de hacha la espanta (huye y desaparece por hoy); todavía no hay machete. Para validar: si debería ser venenosa (hoy solo quita 1 corazón)."
+velocidad = 30.0
+velocidad_huida = 45.0
+velocidad_ronda = 8.0
+radio_ronda = 24.0
+vuela = false
+agresivo = true
+radio_alerta = 22.0
+solo_de_frente = true
+radio_abandono = 40.0
+segundos_persecucion = 1.5
+al_perderla = 1
+se_va_con_agua = false
+segundos_huida = 2.5
+danio = 1
+radio_mordisco = 9.0
+segundos_entre_mordiscos = 1.5
+muerde_al_tocarla = true
+herramientas_que_ahuyentan = Array[int]([3])
+golpes_para_ahuyentar = 1
+se_espanta_con_humo = false
+sprite = "res://assets/sprites/enemigos/culebra.png"
+sprite_temporal = "res://assets/sprites/temporal/culebra_temp.png"
+cuadros = 4
+cuadros_caminar = 4
+cuadros_por_segundo = 5.0
+cuantos = 1
+sonido = &"culebra"
+sonido_mordisco = &"picadura"
+segundos_entre_sonidos = 2.0

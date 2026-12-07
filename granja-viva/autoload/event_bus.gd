@@ -53,3 +53,20 @@ signal mapa_cargado(ruta: String)
 ## Diana lee un letrero con el mapa. [param desde] es la escena del mapa donde está
 ## el letrero, para marcar "Usted está aquí".
 signal mapa_pedido(desde: String)
+
+## Cambiaron los corazones de Diana (un golpe, una cura o el día nuevo).
+## Lo emite Partida; el HUD dibuja los corazones con esto.
+signal vida_cambio(actual: int, maximo: int)
+
+## Un enemigo le quitó un corazón a Diana. [param origen] es dónde estaba quien la
+## golpeó (para el retroceso) y [param fuente] qué fue (&"abeja", &"culebra"...).
+## Solo se emite si el golpe le hizo daño (no en la invulnerabilidad).
+signal diana_golpeada(origen: Vector2, fuente: StringName)
+
+## Diana se quedó sin corazones y se desmayó. Enseguida pasa a la mañana siguiente
+## en la cama de la abuela (ver Partida). Los enemigos se van.
+signal diana_desmayada
+
+## Diana le dio un hachazo a un árbol (Arbol). [param talado]: con ese golpe cayó
+## (el nodo se borra al final del cuadro). Lo escuchan los panales y avisperos.
+signal arbol_golpeado(arbol: Node2D, talado: bool)

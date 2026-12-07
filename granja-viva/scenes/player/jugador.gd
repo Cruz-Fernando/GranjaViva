@@ -34,6 +34,12 @@ var mirando := Vector2.DOWN
 var _accion: StringName = &""
 ## Segundos que le faltan al golpe para soltar a Diana.
 var _frenada := 0.0
+## Velocidad del retroceso al recibir un golpe de un enemigo, y cuánto le queda.
+var _retroceso := Vector2.ZERO
+var _segundos_retroceso := 0.0
+## Desmayada no se mueve ni usa nada hasta que amanece.
+var desmayada := false
+var _parpadeo: Tween
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
 @onready var _zona: Area2D = $ZonaInteraccion
@@ -44,9 +50,14 @@ func _ready() -> void:
 	_mover_zona()
 	_sprite.animation_finished.connect(_al_terminar_animacion)
 	_sprite.frame_changed.connect(_al_cambiar_cuadro)
+	EventBus.diana_golpeada.connect(_al_ser_golpeada)
+	EventBus.diana_desmayada.connect(_al_desmayarse)
+	TimeManager.dia_empezado.connect(_al_despertar)
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if desmayada:
+		return
 	if event.is_action_pressed("usar_herramienta"):
 		get_viewport().set_input_as_handled()
 		var celda := celda_objetivo()
@@ -97,8 +108,15 @@ func _physics_process(delta: float) -> void:
 	if _frenada > 0.0:
 		_frenada -= delta
 		direccion = Vector2.ZERO
+	if desmayada:
+		direccion = Vector2.ZERO
 	velocity = direccion * velocidad
+	if _segundos_retroceso > 0.0:
+		_segundos_retroceso -= delta
+		velocity = _retroceso
 	move_and_slide()
+	if desmayada:
+		return
 	_animar(direccion)
 
 
@@ -169,6 +187,78 @@ func _al_terminar_animacion() -> void:
 		_accion = &""
 		_frenada = 0.0
 		_animar(Vector2.ZERO)
+
+
+## Un enemigo le quitó un corazón: retrocede un poco alejándose de él, parpadea
+## mientras es invulnerable y se queja. Usa la animación "herida" si el artista ya la hizo.
+func _al_ser_golpeada(origen: Vector2, _fuente: StringName) -> void:
+	var datos := Partida.vida.datos
+	var lejos := (global_position - origen).normalized()
+	if lejos == Vector2.ZERO:
+		lejos = -Vector2(frente())
+	if datos.segundos_retroceso > 0.0:
+		_retroceso = lejos * datos.retroceso / datos.segundos_retroceso
+		_segundos_retroceso = datos.segundos_retroceso
+	Sonido.tocar(&"golpe_diana")
+	_parpadear(datos.segundos_invulnerable)
+	var animacion := _animacion_que_exista(&"herida")
+	if animacion != &"":
+		_accion = &"herida"
+		_sprite.flip_h = _lado() == "lado" and mirando.x < 0
+		_sprite.play(animacion)
+
+
+## Se queda en el suelo (animación "desmayo" si existe; si no, acostada de lado y
+## más oscura) hasta que Partida la pasa a la mañana siguiente.
+func _al_desmayarse() -> void:
+	desmayada = true
+	_frenada = 0.0
+	_segundos_retroceso = 0.0
+	if _parpadeo:
+		_parpadeo.kill()
+	_sprite.modulate = Color.WHITE
+	var animacion := _animacion_que_exista(&"desmayo")
+	if animacion != &"":
+		_sprite.play(animacion)
+		return
+	_sprite.stop()
+	var tween := create_tween().set_parallel()
+	tween.tween_property(_sprite, "rotation", PI / 2.0, 0.25)
+	tween.tween_property(_sprite, "modulate", Color(0.75, 0.7, 0.7), 0.25)
+
+
+func _al_despertar(_fecha: Fecha) -> void:
+	if not desmayada:
+		return
+	desmayada = false
+	_accion = &""
+	_sprite.rotation = 0.0
+	_sprite.modulate = Color.WHITE
+	_sprite.play("quieta_" + _lado())
+
+
+## Parpadea (modulate) durante [param segundos]: el tiempo en que nada le hace daño.
+func _parpadear(segundos: float) -> void:
+	if _parpadeo:
+		_parpadeo.kill()
+	_parpadeo = create_tween()
+	var veces := maxi(1, roundi(segundos / 0.16))
+	for i in veces:
+		_parpadeo.tween_property(_sprite, "modulate:a", 0.35, 0.08)
+		_parpadeo.tween_property(_sprite, "modulate:a", 1.0, 0.08)
+
+
+## "herida_abajo" (o "herida" a secas) si está en diana_frames; si no, &"".
+func _animacion_que_exista(base: StringName) -> StringName:
+	var frames := _sprite.sprite_frames
+	if frames == null:
+		return &""
+	var con_lado := StringName(String(base) + "_" + _lado())
+	if frames.has_animation(con_lado):
+		return con_lado
+	if frames.has_animation(base):
+		return base
+	return &""
 
 
 ## La zona de interacción va siempre delante de los pies, hacia donde mira.

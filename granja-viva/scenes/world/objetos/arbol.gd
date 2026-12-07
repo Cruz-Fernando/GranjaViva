@@ -44,6 +44,7 @@ func acepta_golpe(item: ItemData) -> bool:
 
 func golpear() -> void:
 	if Partida.finca.golpear(clave(), GOLPES_PARA_TALAR):
+		EventBus.arbol_golpeado.emit(self, true)
 		Partida.finca.quitar(clave())
 		Partida.dar(&"lena", LENA_POR_ARBOL)
 		EventBus.mensaje.emit("+%d Leña" % LENA_POR_ARBOL)
@@ -52,6 +53,7 @@ func golpear() -> void:
 		Efectos.en(self, &"hojas", global_position + Vector2(6, -30))
 		queue_free()
 		return
+	EventBus.arbol_golpeado.emit(self, false)
 	# Se sacude con cada golpe
 	var sprite: Sprite2D = $Sprite2D
 	var tween := create_tween()
