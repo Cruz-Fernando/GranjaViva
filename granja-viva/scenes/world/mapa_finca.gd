@@ -6,6 +6,7 @@ extends Node2D
 ##
 ## Orden con que se atiende una acción sobre una casilla:
 ##   1. si hay algo listo para cosechar, se cosecha
+##   1b. con la regadera de frente al agua (quebrada o pila), se llena
 ##   2. si hay un objeto (árbol, piedra, maleza, cerca, portón), se trabaja sobre él
 ##   3. si lo que hay en la mano se construye, se construye
 ##   4. si no, la tierra: arar, regar, sembrar
@@ -19,6 +20,8 @@ const ROCA := Vector2i(7, 0)
 const CAMINO_PIEDRA := Vector2i(3, 6)
 const GOLPES_PARA_ROCA := 2
 const TAMANO_TILE := 16
+## Custom data del TileSet que marca el agua (ver es_agua()).
+const DATO_AGUA := "agua"
 const VECINOS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 
 @onready var suelo: TileMapLayer = $Suelo
@@ -35,6 +38,21 @@ func _ready() -> void:
 
 func contiene(celda: Vector2i) -> bool:
 	return suelo.get_used_rect().has_point(celda)
+
+
+## Agua donde se llena la regadera: tiles con el custom data "agua" (la quebrada).
+func es_agua(celda: Vector2i) -> bool:
+	for capa: TileMapLayer in [suelo, objetos]:
+		var datos := capa.get_cell_tile_data(celda)
+		if datos and datos.has_custom_data(DATO_AGUA) and datos.get_custom_data(DATO_AGUA):
+			return true
+	return false
+
+
+## La regadera se llena en la quebrada o en algo que dé agua (la pila: un nodo
+## con da_agua()). El bebedero no cuenta: se llena con ella, no al revés.
+func es_fuente_de_agua(celda: Vector2i) -> bool:
+	return es_agua(celda) or _nodo_con(celda, &"da_agua") != null
 
 
 ## Pasto o tierra donde se puede trabajar (no agua, no piso de la casa).
@@ -85,6 +103,9 @@ func _al_pedir_accion(celda: Vector2i, accion: StringName) -> void:
 		return
 	var item := Partida.item_en_mano()
 	if item == null:
+		return
+	if item.herramienta == ItemData.Herramienta.REGADERA and es_fuente_de_agua(celda):
+		Partida.llenar_regadera(item)
 		return
 	if item.tipo == ItemData.Tipo.HERRAMIENTA and _trabajar_objeto(celda, item):
 		return
@@ -222,6 +243,11 @@ func _pintar_cerca(celda: Vector2i) -> void:
 
 ## Árbol, portón u otro nodo que tenga acepta_golpe() y golpear().
 func _golpeable_en(celda: Vector2i) -> Node:
+	return _nodo_con(celda, &"acepta_golpe")
+
+
+## El primer cuerpo de la casilla que tenga el método [param metodo].
+func _nodo_con(celda: Vector2i, metodo: StringName) -> Node:
 	var forma := RectangleShape2D.new()
 	forma.size = Vector2(14, 14)
 	var consulta := PhysicsShapeQueryParameters2D.new()
@@ -229,7 +255,7 @@ func _golpeable_en(celda: Vector2i) -> Node:
 	consulta.transform = Transform2D(0, _centro(celda))
 	for choque in get_world_2d().direct_space_state.intersect_shape(consulta, 8):
 		var nodo: Object = choque.collider
-		if nodo and nodo.has_method("acepta_golpe"):
+		if nodo and nodo.has_method(metodo):
 			return nodo
 	return null
 

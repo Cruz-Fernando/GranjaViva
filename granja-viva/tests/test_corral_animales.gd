@@ -49,8 +49,13 @@ func test_pesebre_y_bebedero_son_del_corral() -> void:
 	assert_true(pesebre.echar(Partida.item(&"pasto_corte")))
 	assert_almost_eq(Partida.animales.corral.alimento, 1.0, 0.001)
 	assert_almost_eq(Partida.animales.gallinero.alimento, 0.0, 0.001, "el gallinero no se toca")
+	# El bebedero se llena con la regadera que Diana tiene en la mano (la de lata, llena).
+	Partida.elegir_ranura(Partida.inventario.buscar(&"regadera"))
+	Partida.regaderas.cargar({})
 	bebedero.golpear()
 	assert_true(Partida.animales.corral.bebedero_lleno())
+	assert_eq(Partida.regaderas.cargas(Partida.item(&"regadera")), 2, "10 cargas para el bebedero de Lucero")
+	Partida.regaderas.cargar({})
 
 
 func test_ordenar_pone_la_leche_en_la_mochila_una_vez() -> void:

@@ -119,6 +119,21 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 
 Cultivos de ahora: fríjol, maíz, pasto de corte, papa y fresa.
 
+### Regadera: el agua en cargas
+
+Cada regadera lleva agua contada en **cargas** (`ItemData.capacidad_agua`: 12 la de lata de la abuela, 24 la de zinc que vende Aurelio por 500 Dz; 0 = nunca se acaba). Regar una casilla gasta 1 carga y 1 de energía; llenar un bebedero gasta lo que le falte (una carga es una unidad de agua del bebedero) y 1 de energía. Con la regadera vacía no se moja nada, no se cobra energía y sale `Partida.MENSAJE_SIN_AGUA`. Se llena gratis y hasta el tope usándola de frente al agua: los tiles con el custom data **`agua`** del TileSet (la quebrada de la finca, `MapaFinca.es_agua(celda)`) o un nodo con el método `da_agua()` (la pila). El bebedero **no** llena la regadera.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.regaderas` (clase `RegaderasSim`, `sim/regaderas_sim.gd`) | el agua de cada regadera, por id. Una que nunca se ha usado está llena |
+| `regaderas.cargas(ficha)`, `disponibles(ficha)` (-1 si no se acaba), `alcanza(ficha, n)`, `esta_vacia()`, `esta_llena()` | leer |
+| `regaderas.gastar(ficha, n) -> bool`, `llenar(ficha) -> int` | cambiar (sin avisos) |
+| señal `regaderas.cambio(id, cargas, capacidad)` | para la barra de agua de la ranura |
+| `Partida.llenar_regadera(ficha) -> bool` | llena y avisa en el HUD ("ya está llena" o cuántas cargas tiene); suena `llenar_regadera` |
+| `Partida.gastar_agua(ficha, n) -> bool` | gasta; si no alcanza avisa que está vacía (suena `regadera_vacia`) y no gasta |
+
+Un mapa nuevo con agua donde se pueda llenar necesita el custom data `agua` en su TileSet (el de la finca lo tiene en las filas 2 y 3 del atlas; lo pone `herramientas/importar_arte_temporal.gd`) y que su script atienda la regadera como `MapaFinca`.
+
 ### Cajón de envío
 
 Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche se vende a `precio_venta` y el dinero se suma antes de guardar.
@@ -151,7 +166,7 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | --- | --- |
 | `animales: Array[AnimalSim]`, `buscar(id)`, `esta_vacio()`, `espacio_libre()` | los animales del sitio |
 | `echar_alimento(item, cuantos) -> int`, `alimento`, `energia`, `proteina`, `fibra`, `dias_de_alimento()` | el comedero: mezcla lo que se le eche |
-| `llenar_bebedero() -> bool`, `agua`, `bebedero_lleno()` | el bebedero (se llena con la regadera) |
+| `llenar_bebedero(cargas := -1) -> int`, `agua_que_falta() -> int`, `agua`, `bebedero_lleno()` | el bebedero: echa hasta `cargas` de la regadera sin pasarse del borde y devuelve cuántas usó (0 si estaba lleno; -1 lo llena todo) |
 | `instalacion: InstalacionData` | capacidades (`data/instalaciones/gallinero.tres`, `corral.tres`) y `alimento_sugerido` para el aviso |
 
 | `animales.gallinero` | Para qué |
@@ -250,7 +265,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efecto da_animal y bandera corral_arreglado
 

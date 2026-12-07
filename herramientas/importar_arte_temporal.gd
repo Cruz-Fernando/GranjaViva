@@ -38,6 +38,8 @@ const ARABLES: Array[Vector2i] = [
 ]
 ## Datos propios de cada tile que el código puede leer con get_custom_data().
 const DATO_ARABLE := "arable"
+## Agua donde se llena la regadera (la quebrada).
+const DATO_AGUA := "agua"
 
 ## Bits de la máscara del arte: N=1, E=2, S=4, O=8 (vecino del mismo terrain)
 const LADOS := {
@@ -75,6 +77,9 @@ func _crear_tileset() -> void:
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, DATO_ARABLE)
 	ts.set_custom_data_layer_type(0, TYPE_BOOL)
+	ts.add_custom_data_layer()
+	ts.set_custom_data_layer_name(1, DATO_AGUA)
+	ts.set_custom_data_layer_type(1, TYPE_BOOL)
 
 	var fuente := TileSetAtlasSource.new()
 	fuente.texture = load("res://assets/tiles/temporal/finca_temporal.png")
@@ -94,6 +99,7 @@ func _crear_tileset() -> void:
 				datos.add_collision_polygon(0)
 				datos.set_collision_polygon_points(0, 0, cuadro)
 			datos.set_custom_data(DATO_ARABLE, coords in ARABLES or es_camino)
+			datos.set_custom_data(DATO_AGUA, es_agua)
 			if es_agua or es_camino or es_cerca:
 				var terrain := TERRAIN_AGUA if es_agua else (TERRAIN_CAMINO if es_camino else TERRAIN_CERCA)
 				var mascara := x + (y - (FILA_AGUA if es_agua else (FILA_CAMINO if es_camino else FILA_CERCA))) * 8

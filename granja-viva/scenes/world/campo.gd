@@ -60,7 +60,13 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 					if _mapa.casilla_libre(celda) and _mapa.gastar_energia(item):
 						return _con_jugo(tierra.arar(celda), celda, &"tierra")
 				ItemData.Herramienta.REGADERA:
-					if parcela and not parcela.mojada and _mapa.gastar_energia(item):
+					if parcela == null or parcela.mojada:
+						return false
+					# Primero el agua: con la regadera vacía no se cobra la energía.
+					if Partida.regaderas.esta_vacia(item):
+						Partida.gastar_agua(item)  # no gasta nada: avisa que está vacía
+						return false
+					if _mapa.gastar_energia(item) and Partida.gastar_agua(item):
 						return _con_jugo(tierra.regar(celda), celda, &"gotas")
 		ItemData.Tipo.SEMILLA:
 			if parcela and parcela.cultivo == null:

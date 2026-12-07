@@ -60,7 +60,7 @@ func test_cabe_una_vaca_y_el_pesebre_acepta_pasto() -> void:
 	assert_false(corral.agregar(AnimalSim.new()), "por ahora cabe una sola")
 	assert_true(PASTO.es_alimento(), "el pasto de corte ya tiene nutrientes")
 	assert_eq(corral.echar_alimento(PASTO, 99), floori(INSTALACION.capacidad_comedero))
-	assert_true(corral.llenar_bebedero())
+	assert_eq(corral.llenar_bebedero(), 10, "una carga por unidad de agua")
 
 
 func test_el_pasto_de_corte_cubre_la_racion_de_la_vaca() -> void:
@@ -249,3 +249,10 @@ func test_cargar_vacio_deja_el_corral_sin_vaca() -> void:
 	assert_eq(corral.leche, 0)
 	corral.nuevo_dia()
 	assert_eq(corral.leche, 0, "sin vaca no hay leche")
+
+
+func test_llenar_el_bebedero_con_6_cargas_lo_deja_en_6() -> void:
+	corral.agua = 0.0
+	assert_eq(corral.llenar_bebedero(6), 6)
+	assert_almost_eq(corral.agua, 6.0, 0.001)
+	assert_eq(corral.agua_que_falta(), 4)

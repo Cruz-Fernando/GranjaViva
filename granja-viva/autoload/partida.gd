@@ -22,6 +22,8 @@ const REGALO_DE_LA_ABUELA := {
 	&"semilla_frijol": 15, &"semilla_maiz": 10, &"semilla_pasto": 10, &"semilla_papa": 5, &"semilla_fresa": 5,
 }
 const DINERO_INICIAL := 500
+## Lo que dice el juego al querer regar o llenar un bebedero sin agua.
+const MENSAJE_SIN_AGUA := "La regadera está vacía. Hay agua en la quebrada o en la pila."
 
 var energia := Energia.new()
 var inventario := Inventario.new()
@@ -29,6 +31,8 @@ var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 var cajon := CajonEnvio.new()
 var animales := AnimalesSim.new()
+## El agua de cada regadera, en cargas (ver docs/diseno/objetos/regadera.md).
+var regaderas := RegaderasSim.new()
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -208,6 +212,29 @@ func vender_cajon() -> Dictionary:
 	return venta
 
 
+## Llena la regadera en la quebrada o en la pila: 0 de energía, hasta el tope.
+## Avisa en el HUD. Devuelve false si no es una regadera o ya estaba llena.
+func llenar_regadera(ficha: ItemData) -> bool:
+	if ficha == null or ficha.herramienta != ItemData.Herramienta.REGADERA:
+		return false
+	if regaderas.llenar(ficha) == 0:
+		EventBus.mensaje.emit("La regadera ya está llena.")
+		return false
+	Sonido.tocar(&"llenar_regadera")
+	EventBus.mensaje.emit("%s llena: %d cargas de agua." % [ficha.nombre, regaderas.cargas(ficha)])
+	return true
+
+
+## Gasta [param cargas] de agua de la regadera. Si no alcanza avisa que está vacía
+## y devuelve false sin gastar nada (así no se cobra la energía).
+func gastar_agua(ficha: ItemData, cargas := 1) -> bool:
+	if regaderas.gastar(ficha, cargas):
+		return true
+	Sonido.tocar(&"regadera_vacia")
+	EventBus.mensaje.emit(MENSAJE_SIN_AGUA)
+	return false
+
+
 func puede_fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		if inventario.cantidad(id) < receta.ingredientes[id]:
@@ -236,6 +263,7 @@ func guardar() -> Dictionary:
 		"finca": finca.guardar(),
 		"cajon": cajon.guardar(),
 		"animales": animales.guardar(),
+		"regaderas": regaderas.guardar(),
 	}
 
 
@@ -249,6 +277,7 @@ func cargar(datos: Dictionary) -> void:
 	finca.cargar(datos.get("finca", {}))
 	cajon.cargar(datos.get("cajon", {}))
 	animales.cargar(datos.get("animales", {}))
+	regaderas.cargar(datos.get("regaderas", {}))
 	_venta_de_anoche = 0
 	elegir_ranura(int(datos.get("ranura", 0)))
 

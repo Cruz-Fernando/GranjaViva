@@ -22,6 +22,9 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 ## Solo herramientas: cuál es y cuánta energía gasta cada uso.
 @export var herramienta: Herramienta = Herramienta.NINGUNA
 @export var energia_por_uso: int = 0
+## Solo regaderas: cuántas cargas de agua le caben (1 carga riega una casilla o es
+## una unidad de agua del bebedero). 0: nunca se acaba.
+@export var capacidad_agua: int = 0
 ## Solo semillas: qué cultivo nace.
 @export var cultivo: CultivoData
 ## Solo colocables: cerca (se une con sus vecinas), piso (camino) o una escena (portón).

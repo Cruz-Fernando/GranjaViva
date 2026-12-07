@@ -1,7 +1,9 @@
 extends StaticBody2D
 ## Bebedero de una instalación (el gallinero o el corral). Se llena con la regadera:
 ## usándola de frente (C o clic, como al regar) o con E teniéndola en la mano.
-## Gasta la energía de un uso de la regadera. Sin la regadera, E dice cuánta agua queda.
+## Gasta la energía de un uso de la regadera y las cargas de agua que le falten al
+## bebedero, hasta las que tenga la regadera. Sin la regadera, E dice cuánta agua queda.
+## El bebedero no sirve para llenar la regadera: eso es en la quebrada o en la pila.
 ## El agua la guarda la instalación de Partida.animales, no este nodo.
 
 ## De qué instalación es (InstalacionData.id): &"gallinero" o &"corral".
@@ -41,25 +43,40 @@ func _unhandled_input(event: InputEvent) -> void:
 	var regadera := _regadera_en_mano()
 	if regadera == null:
 		EventBus.mensaje.emit(estado() + " Se llena con la regadera.")
+	elif sim().bebedero_lleno():
+		EventBus.mensaje.emit("El bebedero ya está lleno.")
 	elif acepta_golpe(regadera):
 		if Partida.energia.gastar(regadera.energia_por_uso):
 			golpear()
 		else:
 			EventBus.mensaje.emit("Diana está muy cansada. Mejor ir a dormir.")
-	else:
-		EventBus.mensaje.emit("El bebedero ya está lleno.")
 
 
-## Lo usa MapaFinca al usar una herramienta de frente: solo sirve la regadera y
-## solo si le falta agua (así no gasta energía en balde).
+## Lo usa MapaFinca al usar una herramienta de frente: solo sirve la regadera,
+## solo si le falta agua al bebedero y si la regadera tiene (así no gasta energía
+## en balde). Con la regadera vacía avisa dónde llenarla.
 func acepta_golpe(item: ItemData) -> bool:
-	return item.herramienta == ItemData.Herramienta.REGADERA and not sim().bebedero_lleno()
+	if item.herramienta != ItemData.Herramienta.REGADERA or sim().bebedero_lleno():
+		return false
+	if Partida.regaderas.esta_vacia(item):
+		Partida.gastar_agua(item)  # no gasta: solo avisa
+		return false
+	return true
 
 
-## Llena el bebedero (MapaFinca ya cobró la energía).
+## Echa el agua de la regadera que tiene en la mano (MapaFinca ya cobró la energía).
 func golpear() -> void:
-	if sim().llenar_bebedero():
+	var regadera := _regadera_en_mano()
+	if regadera == null:
+		return
+	var usadas := sim().llenar_bebedero(Partida.regaderas.disponibles(regadera))
+	if usadas <= 0:
+		return
+	Partida.gastar_agua(regadera, usadas)
+	if sim().bebedero_lleno():
 		EventBus.mensaje.emit("Agua fresca en el bebedero.")
+	else:
+		EventBus.mensaje.emit("Se acabó el agua de la regadera. " + estado())
 
 
 func estado() -> String:
