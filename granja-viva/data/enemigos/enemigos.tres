@@ -16,6 +16,7 @@ notas = "Ver docs/diseno/vida_y_enemigos.md. Decidido por el usuario el 07/12/20
 - Culebras: 35 % por zona y por día.
 - Ratas: 8 % por noche, 35 % si el comedero quedó con comida a las 6 p. m.; se comen 2 del comedero si nadie las ahuyenta.
 - Zorro: 5 % por noche mientras el gallinero no se pueda cerrar (no hay puerta todavía); baja 0,15 el bienestar de cada gallina si nadie lo espanta.
+- Otras zonas: 2 avisperos en árboles de la vereda (lejos de las colmenas de la loma) y una zona de culebras en la orilla del río.
 Todo para validar jugando y con Diana."
 abeja = ExtResource("2_abeja")
 avispa = ExtResource("3_avispa")
@@ -28,7 +29,8 @@ panales_iniciales = {
 }
 avisperos_iniciales = {
 "res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol22"),
-"res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla45")
+"res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla45"),
+"res://scenes/world/vereda.tscn": PackedStringArray("Arboles/Arbol70", "Arboles/Arbol61")
 }
 arboles_monte = {
 "res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol60", "Arboles/Arbol63", "Arboles/Arbol65", "Arboles/Arbol66", "Arboles/Arbol69", "Arboles/Arbol70", "Arboles/Arbol71", "Arboles/Arbol81", "Arboles/Arbol82", "Arboles/Arbol84", "Arboles/Arbol87", "Arboles/Arbol88", "Arboles/Arbol89", "Arboles/Arbol90", "Arboles/Arbol93", "Arboles/Arbol94", "Arboles/Arbol95", "Arboles/Arbol96", "Arboles/Arbol97", "Arboles/Arbol98", "Arboles/Arbol99", "Arboles/Arbol100", "Arboles/Arbol101", "Arboles/Arbol102", "Arboles/Arbol103"),
@@ -47,7 +49,8 @@ radio_humo = 40.0
 minutos_calmado = 120
 zonas_culebra = {
 "res://scenes/world/finca.tscn": [Rect2(96, 560, 160, 64), Rect2(380, 580, 120, 48)],
-"res://scenes/world/bosque_niebla.tscn": [Rect2(320, 420, 160, 100)]
+"res://scenes/world/bosque_niebla.tscn": [Rect2(320, 420, 160, 100)],
+"res://scenes/world/rio.tscn": [Rect2(240, 160, 80, 300)]
 }
 probabilidad_culebra = 0.35
 mapa_gallinero = "res://scenes/world/finca.tscn"

@@ -27,6 +27,8 @@ const ECONOMIA := "res://data/economia/economia.tres"
 const VIDA := "res://data/vida/vida.tres"
 ## Dónde y cuándo aparecen los bichos (panales, culebras, ratas, zorro).
 const ENEMIGOS := "res://data/enemigos/enemigos.tres"
+## La finca: el único mapa que recuerda lo talado (Partida.finca).
+const MAPA_FINCA := "res://scenes/world/finca.tscn"
 ## Al desmayarse, Diana despierta aquí, junto a la cama (Llegadas/Cama).
 const MAPA_DESMAYO := "res://scenes/world/casa_abuela.tscn"
 const LLEGADA_DESMAYO := "Cama"
@@ -143,7 +145,7 @@ func activar_enemigos() -> void:
 ## finca recuerda lo talado (Partida.finca).
 func arbol_talado(clave_panal: String) -> bool:
 	var partes := clave_panal.split("|", true, 1)
-	if partes.size() < 2 or not partes[1].begins_with("Arboles/"):
+	if partes.size() < 2 or partes[0] != MAPA_FINCA or not partes[1].begins_with("Arboles/"):
 		return false
 	return finca.esta_quitado("arbol:" + partes[1].trim_prefix("Arboles/"))
 

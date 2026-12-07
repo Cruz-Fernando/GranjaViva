@@ -53,6 +53,24 @@ func test_no_pone_panales_en_arboles_talados() -> void:
 	assert_true(bichos.tiene(EnemigosSim.clave(FINCA, "Arboles/Arbol84")))
 
 
+func test_avispas_en_la_vereda_y_culebras_en_el_rio() -> void:
+	bichos.iniciar(DATOS)
+	assert_eq(bichos.en_mapa("res://scenes/world/vereda.tscn").values().count(EnemigosSim.AVISPERO), 2)
+	assert_eq(DATOS.zonas_culebra.get("res://scenes/world/rio.tscn", []).size(), 1)
+
+
+func test_los_lugares_nuevos_de_los_datos_llegan_a_una_partida_vieja() -> void:
+	var viejos: EnemigosData = DATOS.duplicate()
+	viejos.avisperos_iniciales = {FINCA: PackedStringArray(["Arboles/Arbol22"])}
+	bichos.iniciar(viejos)
+	bichos.quitar(EnemigosSim.clave(FINCA, "Arboles/Arbol22"))
+	var otro := EnemigosSim.new()
+	otro.cargar(JSON.parse_string(JSON.stringify(bichos.guardar())))
+	otro.iniciar(DATOS)
+	assert_true(otro.tiene(EnemigosSim.clave("res://scenes/world/vereda.tscn", "Arboles/Arbol70")), "llegó el avispero nuevo")
+	assert_false(otro.tiene(EnemigosSim.clave(FINCA, "Arboles/Arbol22")), "el que se taló no vuelve")
+
+
 func test_el_humo_calma_un_rato() -> void:
 	bichos.iniciar(DATOS)
 	var c := EnemigosSim.clave(FINCA, "Arboles/Arbol97")

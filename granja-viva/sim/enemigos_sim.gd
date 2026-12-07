@@ -17,6 +17,9 @@ const MINUTOS_DIA := 1440
 var panales := {}
 ## Ya se pusieron los panales con que empieza la partida.
 var iniciado := false
+## Los lugares iniciales que ya se pusieron alguna vez (aunque después se talaran):
+## si los datos traen lugares nuevos, una partida vieja los recibe sin repetir los demás.
+var iniciales_puestos := {}
 ## Culebras (clave de su zona) que Diana espantó hoy: no vuelven hasta mañana.
 var espantados_hoy := {}
 ## Esta noche hay ratas o zorro en el gallinero (se sortea a minuto_noche).
@@ -36,17 +39,19 @@ static func minuto_total(dia_total: int, minuto_del_dia: int) -> int:
 	return dia_total * MINUTOS_DIA + minuto_del_dia
 
 
-## Pone los panales y avisperos con que empieza la partida (una sola vez).
-## [param talado] dice si un árbol ya no está: recibe "ruta|nodo" y devuelve bool.
+## Pone los panales y avisperos con que empieza la partida (cada lugar una sola
+## vez: uno que se taló no vuelve). [param talado] dice si un árbol ya no está:
+## recibe "ruta|nodo" y devuelve bool.
 func iniciar(datos: EnemigosData, talado := Callable()) -> void:
-	if iniciado:
-		return
 	iniciado = true
 	for tipo_y_lugares in [[PANAL, datos.panales_iniciales], [AVISPERO, datos.avisperos_iniciales]]:
 		var lugares: Dictionary = tipo_y_lugares[1]
 		for ruta in lugares:
 			for nodo in lugares[ruta]:
 				var c := clave(ruta, nodo)
+				if iniciales_puestos.has(c):
+					continue
+				iniciales_puestos[c] = true
 				if talado.is_valid() and talado.call(c):
 					continue
 				poner(c, tipo_y_lugares[0])
@@ -157,11 +162,19 @@ func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim) -> Array[String
 ## Para el guardado (solo tipos de JSON). Lo de la noche no se guarda: se guarda
 ## por la mañana, cuando ya pasó.
 func guardar() -> Dictionary:
-	return {"iniciado": iniciado, "panales": panales.duplicate(true), "espantados_hoy": espantados_hoy.keys()}
+	return {
+		"iniciado": iniciado,
+		"iniciales_puestos": iniciales_puestos.keys(),
+		"panales": panales.duplicate(true),
+		"espantados_hoy": espantados_hoy.keys(),
+	}
 
 
 func cargar(datos: Dictionary) -> void:
 	iniciado = bool(datos.get("iniciado", false))
+	iniciales_puestos.clear()
+	for c in datos.get("iniciales_puestos", []):
+		iniciales_puestos[String(c)] = true
 	panales.clear()
 	var guardados: Dictionary = datos.get("panales", {})
 	for c in guardados:

@@ -116,5 +116,15 @@ func _ready() -> void:
 	_ok(quedan.is_empty() or quedan[0].sim.estado == EnemigoSim.Estado.HUYE, "al amanecer el zorro se va")
 	_ok(not Partida.enemigos.hay_ratas() and not Partida.enemigos.hay_zorro(), "la noche nueva todavía no se ha sorteado")
 
+	# --- Otras zonas: avisperos en la vereda, culebras en la orilla del río
+	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/vereda.tscn", "SalidaCasaComunal")
+	await _esperar(4)
+	var avisperos := (_mapa(main).get_node("Enemigos") as EnemigosEnMapa).panales()
+	_ok(avisperos.size() == 2 and avisperos.all(func(p: Panal) -> bool: return p.tipo == EnemigosSim.AVISPERO), "en la vereda cuelgan 2 avisperos")
+	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/rio.tscn", "DesdePueblo")
+	await _esperar(4)
+	var en_rio := _bichos(main, &"culebra")
+	_ok(en_rio.size() == 1, "en la orilla del río hay una culebra")
+
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)
