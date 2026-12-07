@@ -80,7 +80,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 
 Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar código. Las semillas apuntan a su cultivo y el cultivo dice qué producto da.
 
-**Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz y concentrado de postura.
+**Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz (la mazorca), maíz desgranado y concentrado de postura. La receta `desgranar_maiz` vuelve 1 mazorca en 3 de maíz desgranado (venta 12, los mismos nutrientes), para que alimentar con maíz propio salga más barato que el concentrado.
 
 **Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla). La vaca **no** se vende: Lucero solo llega como regalo de la abuela.
 
@@ -121,14 +121,16 @@ Cultivos de ahora: fríjol, maíz, pasto de corte, papa y fresa.
 
 ### Cajón de envío
 
-Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche se vende a `precio_venta` y el dinero se suma antes de guardar.
+Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche la chiva de Yeison se lo lleva y paga **el 80 % de `precio_venta`** (`Partida.precio_cajon(id)`); el dinero se suma antes de guardar. Ese 80 % está en `data/economia/economia.tres` (`EconomiaData.pago_cajon`). La tienda de Aurelio paga entre el 90 y el 110 % según el cariño (`TiendaSim.PAGO_MINIMO` y `PAGO_MAXIMO`): siempre más que el cajón.
 
 | Miembro | Para qué |
 | --- | --- |
 | `enviar_espacio(indice) -> bool` | pasa al cajón la pila de un espacio (no herramientas) |
 | `sacar_del_cajon(id) -> bool` | la devuelve a la mochila si cabe |
 | `vender_cajon() -> Dictionary` | `{"total": Dz, "vendido": {id: cantidad}}`. La llama el fin del día |
-| `cajon.contenido()`, `cajon.total(Partida.precio_de)` | lo que hay y cuánto daría |
+| `precio_cajon(id) -> int` | lo que paga el cajón por una unidad (el 80 % de `precio_de(id)`, redondeado) |
+| `texto_pago_cajon() -> String` | "La chiva de Yeison paga el 80 %" (la ventana del cajón lo muestra) |
+| `cajon.contenido()`, `cajon.total(Partida.precio_cajon)` | lo que hay y cuánto daría |
 | señal `envio_vendido(total, vendido)` | en la noche, si se vendió algo |
 
 Para poner otro cajón en otro mapa basta con instanciar la escena: todos comparten el mismo contenido.

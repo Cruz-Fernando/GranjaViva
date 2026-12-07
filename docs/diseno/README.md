@@ -16,7 +16,7 @@ validar con Diana"**.
 
 | Ficha | Fase | Estado | Quién la tiene ahora |
 | --- | --- | --- | --- |
-| [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
+| [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | en código (cajón al 80 %, precios nuevos y desgranar) | gameplay |
 | [Plátano](cultivos/platano.md) | 1 | definida | artista, gameplay |
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida | gameplay, artista |
@@ -74,8 +74,8 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 ### Funcionalidades
 
-1. **Cajón de envío**, si el usuario escoge la opción B: pagar el 80 % y decirlo en la
-   ventana del cajón ("La chiva de Yeison paga el 80 %").
+1. ~~**Cajón de envío**: pagar el 80 % y decirlo en la ventana del cajón ("La chiva de
+   Yeison paga el 80 %").~~ Hecho por gameplay el 06/12/2026.
 2. **Guardado** de todo lo nuevo: agua de la regadera, fertilidad, composteras,
    boñigas, mejoras y registros. Con valores por defecto para cargar partidas viejas.
 3. **Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,

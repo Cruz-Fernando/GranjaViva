@@ -118,16 +118,16 @@ func _actualizar_cajon() -> void:
 		var boton := Button.new()
 		boton.text = "×%d" % contenido[id]
 		boton.icon = item.icono if item else null
-		boton.tooltip_text = "%s: %s c/u (clic: sacar)" % [item.nombre if item else String(id), Partida.formatear_dinero(Partida.precio_de(id))]
+		boton.tooltip_text = "%s: %s c/u (clic: sacar)" % [item.nombre if item else String(id), Partida.formatear_dinero(Partida.precio_cajon(id))]
 		boton.focus_mode = Control.FOCUS_NONE
 		boton.add_theme_font_size_override("font_size", 10)
 		_estilo_boton(boton)
 		boton.pressed.connect(_sacar_del_cajon.bind(id))
 		_lista_cajon.add_child(boton)
 	if contenido.is_empty():
-		_total_cajon.text = "Vacío. Lo que dejes aquí se vende esta noche."
+		_total_cajon.text = "Vacío. Lo que dejes aquí se vende esta noche.\n%s." % Partida.texto_pago_cajon()
 	else:
-		_total_cajon.text = "Esta noche se venderá por %s" % Partida.formatear_dinero(Partida.cajon.total(Partida.precio_de))
+		_total_cajon.text = "Esta noche se venderá por %s.\n%s." % [Partida.formatear_dinero(Partida.cajon.total(Partida.precio_cajon)), Partida.texto_pago_cajon()]
 
 
 func _sacar_del_cajon(id: StringName) -> void:

@@ -133,7 +133,8 @@ func test_vender_el_cajon_suma_duraznos() -> void:
 	var antes: int = partida.dinero
 	watch_signals(partida)
 	var venta: Dictionary = partida.vender_cajon()
-	var esperado: int = 2 * partida.item(&"frijol").precio_venta + partida.item(&"papa").precio_venta
+	# El cajón paga el 80 %: fríjol 35 → 28, papa 40 → 32.
+	var esperado: int = 2 * 28 + 32
 	assert_eq(venta["total"], esperado)
 	assert_eq(partida.dinero, antes + esperado)
 	assert_signal_emitted(partida, "envio_vendido")
@@ -208,6 +209,37 @@ func test_los_animales_no_se_venden_ni_se_envian() -> void:
 	assert_false(partida.se_vende(&"gallina"))
 	assert_false(Gente.le_compra(&"aurelio", partida.item(&"gallina")), "Aurelio no compra gallinas")
 	assert_true(partida.se_vende(&"huevo"), "los huevos sí")
+
+
+func test_el_cajon_paga_el_80_por_ciento() -> void:
+	assert_almost_eq(partida.economia.pago_cajon, 0.8, 0.001)
+	assert_eq(partida.precio_cajon(&"frijol"), 28)
+	assert_eq(partida.precio_cajon(&"maiz"), 40)
+	assert_eq(partida.texto_pago_cajon(), "La chiva de Yeison paga el 80 %")
+
+
+func test_precios_de_la_economia_de_la_fase_1() -> void:
+	assert_eq(partida.item(&"gallina").precio_compra, 180)
+	assert_eq(partida.item(&"concentrado").precio_compra, 20)
+	assert_eq(partida.item(&"semilla_papa").precio_compra, 25, "la papa de semilla se vuelve a comprar")
+	assert_eq(partida.item(&"semilla_fresa").precio_compra, 35, "la plántula de fresa se vuelve a comprar")
+
+
+func test_desgranar_una_mazorca_da_tres_de_maiz_con_los_mismos_nutrientes() -> void:
+	var receta: RecetaData = null
+	for r: RecetaData in partida.recetas:
+		if r.resultado == &"maiz_desgranado":
+			receta = r
+	assert_not_null(receta, "existe la receta de desgranar")
+	partida.inventario.agregar(&"maiz", 1)
+	assert_true(partida.fabricar(receta))
+	assert_eq(partida.inventario.cantidad(&"maiz_desgranado"), 3)
+	var grano: ItemData = partida.item(&"maiz_desgranado")
+	var mazorca: ItemData = partida.item(&"maiz")
+	assert_true(grano.es_alimento())
+	assert_almost_eq(grano.proteina, mazorca.proteina, 0.001)
+	assert_almost_eq(grano.energia, mazorca.energia, 0.001)
+	assert_eq(grano.precio_venta, 12)
 
 
 func test_el_maiz_y_el_concentrado_son_alimento() -> void:

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EconomiaData" format=3]
+
+[ext_resource type="Script" path="res://data/economia_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+notas = "Ver docs/diseno/economia.md.
+- El cajón paga el 80 % del precio de venta (decidido por el usuario el 05/12/2026). Aurelio paga entre el 90 y el 110 % según el cariño (TiendaSim)."
+pago_cajon = 0.8

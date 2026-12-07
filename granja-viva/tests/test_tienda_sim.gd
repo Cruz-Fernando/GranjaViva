@@ -24,8 +24,14 @@ func test_comprar_con_cariño_sale_mas_barato() -> void:
 func test_vender_con_cariño_paga_mas() -> void:
 	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(2)), 50)
 	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(1)), 45)
-	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(-2)), 38)
 	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(7)), 55)
+
+
+func test_aurelio_paga_entre_el_90_y_el_110_por_ciento() -> void:
+	# Resentido y molesto, igual paga el 90 %: más que el cajón (80 %).
+	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(-2)), 45)
+	assert_eq(TiendaSim.precio_venta(50, TiendaSim.factor(-2, 3.0)), 45)
+	assert_eq(TiendaSim.precio_venta(100, 0.5), 110, "nunca pasa del 110 %")
 
 
 func test_nada_cuesta_menos_de_un_durazno() -> void:

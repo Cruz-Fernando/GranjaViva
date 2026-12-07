@@ -14,6 +14,8 @@ signal envio_vendido(total: int, vendido: Dictionary)
 const CARPETA_ITEMS := "res://data/items/"
 const CARPETA_RECETAS := "res://data/recetas/"
 const CARPETA_CULTIVOS := "res://data/crops/"
+## Lo que paga el cajón y los límites de la pesca (ver EconomiaData).
+const ECONOMIA := "res://data/economia/economia.tres"
 
 ## Con lo que empieza Diana: las herramientas de la abuela en la barra...
 const HERRAMIENTAS_INICIALES: Array[StringName] = [&"azadon", &"regadera", &"hacha", &"pico"]
@@ -29,6 +31,7 @@ var cultivos := CultivosSim.new()
 var finca := FincaSim.new()
 var cajon := CajonEnvio.new()
 var animales := AnimalesSim.new()
+var economia: EconomiaData = load(ECONOMIA)
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -177,6 +180,17 @@ func precio_de(id: StringName) -> int:
 	return ficha.precio_venta if ficha else 0
 
 
+## Lo que paga el cajón de envío por una unidad: una parte del precio de venta
+## (EconomiaData.pago_cajon, el 80 %), porque la chiva de Yeison cobra el flete.
+func precio_cajon(id: StringName) -> int:
+	return roundi(precio_de(id) * economia.pago_cajon)
+
+
+## "La chiva de Yeison paga el 80 %", para la ventana del cajón.
+func texto_pago_cajon() -> String:
+	return "La chiva de Yeison paga el %d %%" % roundi(economia.pago_cajon * 100)
+
+
 ## Pasa al cajón de envío todo lo que hay en un espacio de la mochila.
 ## Devuelve false si está vacío o si eso no se vende.
 func enviar_espacio(indice: int) -> bool:
@@ -199,9 +213,9 @@ func sacar_del_cajon(id: StringName) -> bool:
 	return true
 
 
-## Vende lo del cajón y suma los Duraznos. La llama el fin del día.
+## Vende lo del cajón a precio_cajon() y suma los Duraznos. La llama el fin del día.
 func vender_cajon() -> Dictionary:
-	var venta := cajon.vender(precio_de)
+	var venta := cajon.vender(precio_cajon)
 	if venta["total"] > 0:
 		ganar_dinero(venta["total"])
 		envio_vendido.emit(venta["total"], venta["vendido"])
@@ -308,5 +322,5 @@ func _al_terminar_dia(_fecha: Fecha) -> void:
 func _al_empezar_dia(_fecha: Fecha) -> void:
 	energia.recuperar_al_dormir(TimeManager.trasnocho)
 	if _venta_de_anoche > 0:
-		EventBus.mensaje.emit("El carro de la cooperativa pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
+		EventBus.mensaje.emit("La chiva de Yeison pasó por el cajón: +%s" % formatear_dinero(_venta_de_anoche))
 		_venta_de_anoche = 0
