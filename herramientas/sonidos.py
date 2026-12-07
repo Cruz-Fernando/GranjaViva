@@ -335,13 +335,28 @@ def echar_compost():
     return mezclar((pff, 0.9), (granitos, 0.25))
 
 
+def voltear_compost():
+    """La pala entra en el montón húmedo y lo voltea: "chof" y tierra que cae."""
+    azar = random.Random(114)
+    entra = envolvente(mezclar((paso_bajo(ruido(0.12, azar), 900), 1.0), (tono(0.12, 110, 70), 0.6)), 0.004, 3)
+    cae = con_retraso(envolvente(barrido_bajo(ruido(0.18, azar), 1800, 500), 0.02, 2), 0.12)
+    return mezclar((entra, 0.9), (cae, 0.6))
+
+
+def recoger_boniga():
+    """Golpe blando y húmedo al levantar la boñiga con la pala."""
+    azar = random.Random(115)
+    plaf = envolvente(mezclar((tono(0.15, 140, 80), 1.0), (paso_bajo(ruido(0.15, azar), 700), 0.7)), 0.003, 3)
+    return plaf
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
     "monedas": monedas, "mochila_abrir": mochila_abrir, "mochila_cerrar": mochila_cerrar,
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
     "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
-    "echar_compost": echar_compost,
+    "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
 }
 
 

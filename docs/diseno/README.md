@@ -21,7 +21,7 @@ validar con Diana"**.
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida, dibujada | gameplay |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida, dibujada | gameplay, artista |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | definida, dibujada | artista, mapas |
-| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
+| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida, dibujada | gameplay, artista |
 | [Nidal](mejoras/nidal.md) | 1 | definida | gameplay, artista |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida | gameplay, artista |
@@ -50,7 +50,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
    y sonido de echar compost. **Dibujada** (sin máscaras: la tierra arada de hoy no
    las tiene).
 5. **Compostera** de 32x32 en 3 estados; íconos de compost, boñiga y compostera;
-   boñiga de 16x16 para el corral; sonidos de voltear y recoger.
+   boñiga de 16x16 para el corral; sonidos de voltear y recoger. **Dibujada.**
 6. **Mejoras:** nidal de 32x16 (2 cuadros), comedero con tolva (3 cuadros), bebederos con
    flotador (2 cuadros cada uno), íconos de los tres; sonidos de grano, cacareo y
    chorrito.

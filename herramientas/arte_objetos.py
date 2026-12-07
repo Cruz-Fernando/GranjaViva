@@ -31,6 +31,8 @@ from arte_temporal import (
     elipse_simple, linea, iconos, icono_regadera,
 )
 
+from arte_mundo import PIEDRA, PIEDRA_OSC, PIEDRA_CLA
+
 SPRITES = SALIDA / "sprites" / "temporal"
 
 
@@ -346,6 +348,124 @@ def pila_gota():
     return lz
 
 
+# ---------------------------------------------------------------- compostera
+def monton(lz, cx, base_y, ancho, alto, colores, motas, prob, semilla_extra=0):
+    """Un montón redondeado (media elipse) con ruido de colores y luz arriba a la izquierda."""
+    for y in range(base_y - alto, base_y + 1):
+        for x in range(round(cx - ancho), round(cx + ancho) + 1):
+            if ((x - cx) / ancho) ** 2 + ((y - base_y) / alto) ** 2 <= 1:
+                luz = (x - cx) / ancho + (y - base_y + alto) / alto
+                c = colores[0] if luz < 0.5 else colores[1] if luz < 1.3 else colores[2]
+                if lz.azar.random() < prob:
+                    c = lz.azar.choice(motas)
+                lz.p(x, y, c)
+
+
+def compostera_cuadro(estado):
+    """Cajón de tablas sobre piedras, 32x32: 0 vacía, 1 con material, 2 lista."""
+    lz = Lienzo(32, 32, 80 + estado)
+    # piedras debajo
+    for x in (3, 13, 23):
+        elipse_simple(lz, x + 3, 29, 3.4, 2.2, PIEDRA_OSC, PIEDRA)
+        lz.p(x + 2, 28, PIEDRA_CLA)
+    # pared de atrás y fondo
+    lz.rect(3, 8, 28, 13, MADERA)
+    for y in (8, 11):
+        lz.rect(3, y, 28, y, MADERA_CLA)
+    lz.rect(5, 14, 26, 19, ARADA_OSC if estado else MADERA_OSC)
+    # lo que tiene adentro
+    if estado == 1:
+        monton(lz, 15.5, 20, 11, 11, (GUADUA_OSC, PASTO_OSC, ARADA), (PASTO, GUADUA, ARADA_OSC), 0.3)
+        for x, y in ((9, 12), (13, 10), (19, 11), (22, 14)):
+            lz.p(x, y, GUADUA_CLA)  # tallitos de paja
+            lz.p(x + 1, y - 1, GUADUA)
+    elif estado == 2:
+        monton(lz, 15.5, 20, 11, 9, (ARADA_OSC, MOJADA, MOJADA_OSC), (MOJADA_CLA,), 0.14)
+    # postes de las esquinas y tablas del frente (con rendijas)
+    for x in (2, 28):
+        lz.rect(x, 6, x + 1, 27, MADERA)
+        lz.rect(x, 6, x, 27, MADERA_CLA)
+    for y in (20, 24):
+        lz.rect(4, y, 27, y + 2, MADERA)
+        lz.rect(4, y, 27, y, MADERA_CLA)
+        lz.rect(4, y + 2, 27, y + 2, MADERA_OSC)
+    for x, y in ((8, 21), (20, 25), (15, 21)):
+        lz.p(x, y, MADERA_OSC)  # vetas
+        lz.p(x + 1, y, MADERA_OSC)
+    lz.contorno()
+    return lz
+
+
+def compostera():
+    """96x32: 3 cuadros de 32x32 (vacía, con material, lista). Ocupa 2x2 casillas."""
+    lz = Lienzo(96, 32)
+    for estado in range(3):
+        lz.pegar(compostera_cuadro(estado), estado * 32, 0)
+    return lz
+
+
+def compostera_vapor():
+    """64x32: 2 cuadros de vapor tenue para poner encima de la compostera con
+    material en las mañanas frías (1 s cada uno)."""
+    lz = Lienzo(64, 32)
+    vapor = BLANCO_SOMBRA + (128,)
+    for c, puntos in enumerate((((10, 6), (11, 5), (11, 4), (10, 3), (19, 7), (20, 6), (20, 5), (21, 4)),
+                                ((11, 5), (10, 4), (10, 3), (11, 2), (20, 6), (19, 5), (19, 4), (20, 3)))):
+        for x, y in puntos:
+            lz.p(c * 32 + x, y, vapor)
+    return lz
+
+
+def boniga(lz, ox, oy, aplastada):
+    """Boñiga de vaca: plasta oscura con su vuelta encima."""
+    if aplastada:
+        elipse_simple(lz, ox + 7.5, oy + 12, 5.5, 2.4, ARADA_OSC, MADERA_OSC)
+        elipse_simple(lz, ox + 7, oy + 11, 3, 1.4, MADERA_OSC, MADERA)
+        lz.p(ox + 6, oy + 10, MADERA_CLA)
+    else:
+        elipse_simple(lz, ox + 7.5, oy + 11, 5.5, 3.2, ARADA_OSC, MADERA_OSC)
+        elipse_simple(lz, ox + 7, oy + 9, 3.6, 2, MADERA_OSC, MADERA)
+        elipse_simple(lz, ox + 7, oy + 7.5, 1.8, 1.1, MADERA_OSC, MADERA)
+        lz.p(ox + 6, oy + 7, MADERA_CLA)
+        lz.p(ox + 11, oy + 3, CONTORNO)  # la mosca
+        lz.p(ox + 12, oy + 2, BLANCO_SOMBRA)
+
+
+def boniga_suelo():
+    """La boñiga en el corral, 16x16, aplastada contra el pasto."""
+    lz = Lienzo(T, T, 85)
+    boniga(lz, 0, 0, True)
+    lz.contorno()
+    return lz
+
+
+def icono_compost(lz, ox, oy):
+    """Un puñado de compost oscuro y suelto."""
+    elipse_simple(lz, ox + 7.5, oy + 10, 6, 4, ARADA_OSC, ARADA_CLA)
+    for x, y in ((5, 9), (8, 8), (10, 10), (6, 11), (9, 12), (11, 8)):
+        lz.p(ox + x, oy + y, MOJADA_OSC)
+    lz.p(ox + 7, oy + 7, ARADA_CLA)
+    lz.p(ox + 4, oy + 8, PASTO_OSC)
+    for x, y in ((2, 14), (13, 13), (12, 15)):
+        lz.p(ox + x, oy + y, ARADA_OSC)
+
+
+def icono_boniga(lz, ox, oy):
+    boniga(lz, ox, oy, False)
+
+
+def icono_compostera(lz, ox, oy):
+    """La compostera en chiquito: cajón de tablas con el montón asomado."""
+    elipse_simple(lz, ox + 7.5, oy + 6, 5, 3, ARADA_OSC, ARADA)
+    lz.p(ox + 6, oy + 4, PASTO_OSC)
+    lz.p(ox + 9, oy + 5, GUADUA)
+    for y in (7, 10, 13):
+        lz.rect(ox + 2, oy + y, ox + 13, oy + y + 1, MADERA)
+        lz.rect(ox + 2, oy + y, ox + 13, oy + y, MADERA_CLA)
+    for x in (1, 14):
+        lz.rect(ox + x, oy + 5, ox + x, oy + 14, MADERA_OSC)
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -355,6 +475,9 @@ ICONOS_NUEVOS = [
     (2, 3, icono_regadera_vacia),
     (3, 3, icono_regadera_zinc),
     (4, 3, icono_regadera_zinc_vacia),
+    (5, 3, icono_compost),
+    (6, 3, icono_boniga),
+    (7, 3, icono_compostera),
 ]
 FILAS_ICONOS = 5
 
@@ -380,6 +503,9 @@ def main():
         lz.img.save(SPRITES / f"{nombre}.png")
     pila().img.save(SPRITES / "pila.png")
     pila_gota().img.save(SPRITES / "pila_gota.png")
+    compostera().img.save(SPRITES / "compostera.png")
+    compostera_vapor().img.save(SPRITES / "compostera_vapor.png")
+    boniga_suelo().img.save(SPRITES / "boniga.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 

@@ -23,6 +23,9 @@ columnas de izquierda a derecha.
 | Regadera de lata vacía | 2, 3 | `Rect2(32, 48, 16, 16)` | La regadera sin agua (cambiar el ícono cuando `agua == 0`) |
 | Regadera de zinc (llena) | 3, 3 | `Rect2(48, 48, 16, 16)` | `data/items/regadera_zinc.tres` |
 | Regadera de zinc vacía | 4, 3 | `Rect2(64, 48, 16, 16)` | La de zinc sin agua |
+| Compost (puñado oscuro) | 5, 3 | `Rect2(80, 48, 16, 16)` | `data/items/compost.tres` |
+| Boñiga (con su mosca) | 6, 3 | `Rect2(96, 48, 16, 16)` | `data/items/boniga.tres` |
+| Compostera | 7, 3 | `Rect2(112, 48, 16, 16)` | El ítem para construirla |
 
 La regadera de lata de siempre (`Rect2(16, 0, 16, 16)`) ahora tiene una gota de agua
 en la boca: es la "llena".
@@ -76,3 +79,13 @@ son tiles sueltos que casan con cualquier vecino (no tienen máscaras de unión)
 | --- | --- | --- |
 | `echar_compost.wav` | 0,2 s | Al echar compost en una casilla |
 | Efecto `compost` | 0,28 s, 5 granitos oscuros que caen | `Efectos.en_celda(mapa, celda, &"compost")` al echar compost |
+
+## Compostera, compost y boñiga ([ficha](../diseno/instalaciones/compostera.md))
+
+| Archivo | Tamaño | Cuadros | Para |
+| --- | --- | --- | --- |
+| `compostera.png` | 96x32 | 3 de 32x32: vacía, con material, lista | La escena de la compostera (2x2 casillas, base abajo; `hframes = 3`, `frame` = el estado) |
+| `compostera_vapor.png` | 64x32 | 2 de 32x32 de vapor tenue (semitransparente) | Opcional: encima de la compostera con material, mismo origen, en las mañanas frías; 1 s cada cuadro |
+| `boniga.png` | 16x16 | 1 | La boñiga en el corral, aplastada contra el pasto (base abajo) |
+| `voltear_compost.wav` | 0,3 s | | Al voltear el montón (con una sacudida por tween y `Efectos` `&"terrones"`) |
+| `recoger_boniga.wav` | 0,15 s | | Al recoger una boñiga del corral |
