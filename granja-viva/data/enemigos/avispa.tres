@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemigoData" format=3]
+
+[ext_resource type="Script" path="res://data/enemigo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"avispa"
+nombre = "Las avispas"
+notas = "Como las abejas pero más bravas: salen más rápido, corren más y persiguen más lejos. No dan miel. Se esquivan, se van con el agua y el humo las calma. Para validar jugando."
+velocidad = 64.0
+velocidad_huida = 70.0
+velocidad_ronda = 0.0
+radio_ronda = 0.0
+vuela = true
+agresivo = true
+radio_alerta = 0.0
+radio_abandono = 150.0
+segundos_persecucion = 35.0
+al_perderla = 0
+se_va_con_agua = true
+segundos_huida = 2.5
+danio = 1
+radio_mordisco = 10.0
+segundos_entre_mordiscos = 1.0
+muerde_al_tocarla = false
+herramientas_que_ahuyentan = Array[int]([])
+golpes_para_ahuyentar = 1
+se_espanta_con_humo = true
+sprite = "res://assets/sprites/enemigos/avispa.png"
+sprite_temporal = "res://assets/sprites/temporal/avispa_temp.png"
+cuadros = 2
+cuadros_caminar = 2
+cuadros_por_segundo = 14.0
+cuantos = 4
+sonido = &"zumbido"
+sonido_mordisco = &"picadura"
+segundos_entre_sonidos = 0.8

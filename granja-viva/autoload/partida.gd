@@ -118,6 +118,12 @@ func golpear_a_diana(origen: Vector2, danio := 1, fuente: StringName = &"") -> b
 	return true
 
 
+## Prende los bichos y sus eventos (lo llama main en la partida de verdad, después
+## de cargar el guardado).
+func activar_enemigos() -> void:
+	enemigos_activos = true
+
+
 ## Lo que cobra la Dra. Camila por atender un desmayo: lo de VidaData o lo que
 ## Diana tenga, sin quedar debiendo.
 func cobro_por_desmayo() -> int:

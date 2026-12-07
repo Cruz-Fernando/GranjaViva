@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemigoData" format=3]
+
+[ext_resource type="Script" path="res://data/enemigo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"zorro"
+nombre = "El zorro"
+notas = "Ronda el gallinero algunas noches. Si nadie lo espanta, las gallinas amanecen asustadas (baja el bienestar; no mueren, decisión del MVP). Muerde si Diana se le acerca (1 corazón). Se ahuyenta con dos golpes de azadón, hacha o pico. Para validar con Diana."
+velocidad = 55.0
+velocidad_huida = 90.0
+velocidad_ronda = 25.0
+radio_ronda = 40.0
+vuela = false
+agresivo = true
+radio_alerta = 36.0
+radio_abandono = 100.0
+segundos_persecucion = 4.0
+al_perderla = 1
+se_va_con_agua = false
+segundos_huida = 3.0
+danio = 1
+radio_mordisco = 12.0
+segundos_entre_mordiscos = 1.5
+muerde_al_tocarla = false
+herramientas_que_ahuyentan = Array[int]([1, 3, 4])
+golpes_para_ahuyentar = 2
+se_espanta_con_humo = false
+sprite = "res://assets/sprites/enemigos/zorro.png"
+sprite_temporal = "res://assets/sprites/temporal/zorro_temp.png"
+cuadros = 4
+cuadros_caminar = 2
+cuadros_por_segundo = 6.0
+cuantos = 1
+sonido = &"zorro"
+sonido_mordisco = &"zorro"
+segundos_entre_sonidos = 3.0
