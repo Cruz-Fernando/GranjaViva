@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="EnemigosData" format=3]
+
+[ext_resource type="Script" path="res://data/enemigos_data.gd" id="1_script"]
+[ext_resource type="Resource" path="res://data/enemigos/abeja.tres" id="2_abeja"]
+[ext_resource type="Resource" path="res://data/enemigos/avispa.tres" id="3_avispa"]
+[ext_resource type="Resource" path="res://data/enemigos/culebra.tres" id="4_culebra"]
+[ext_resource type="Resource" path="res://data/enemigos/rata.tres" id="5_rata"]
+[ext_resource type="Resource" path="res://data/enemigos/zorro.tres" id="6_zorro"]
+
+[resource]
+script = ExtResource("1_script")
+notas = "Ver docs/diseno/vida_y_enemigos.md. Decidido por el usuario el 07/12/2026: defensa mezcla (los insectos se esquivan, se van con el agua o el humo; a las plagas se les pega para que huyan; nadie muere).
+- Panales: 2 en el monte de la finca y 2 en el bosque de niebla; avisperos: 1 en cada uno. Cada amanecer, 15 % de que llegue un enjambre nuevo a un árbol del monte (máximo 4 por mapa).
+- El enjambre sale si Diana tala o golpea el árbol, o si se queda 6 s a menos de 36 px (el avispero: 3 s a 44 px).
+- Ahumador: el humo deja el panal tranquilo 120 minutos de juego; talar el árbol así da 3 frascos de miel.
+- Culebras: 35 % por zona y por día.
+- Ratas: 8 % por noche, 35 % si el comedero quedó con comida a las 6 p. m.; se comen 2 del comedero si nadie las ahuyenta.
+- Zorro: 5 % por noche mientras el gallinero no se pueda cerrar (no hay puerta todavía); baja 0,15 el bienestar de cada gallina si nadie lo espanta.
+Todo para validar jugando y con Diana."
+abeja = ExtResource("2_abeja")
+avispa = ExtResource("3_avispa")
+culebra = ExtResource("4_culebra")
+rata = ExtResource("5_rata")
+zorro = ExtResource("6_zorro")
+panales_iniciales = {
+"res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol97", "Arboles/Arbol84"),
+"res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla43", "Arboles/ArbolNiebla217")
+}
+avisperos_iniciales = {
+"res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol22"),
+"res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla45")
+}
+arboles_monte = {
+"res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol60", "Arboles/Arbol63", "Arboles/Arbol65", "Arboles/Arbol66", "Arboles/Arbol69", "Arboles/Arbol70", "Arboles/Arbol71", "Arboles/Arbol81", "Arboles/Arbol82", "Arboles/Arbol84", "Arboles/Arbol87", "Arboles/Arbol88", "Arboles/Arbol89", "Arboles/Arbol90", "Arboles/Arbol93", "Arboles/Arbol94", "Arboles/Arbol95", "Arboles/Arbol96", "Arboles/Arbol97", "Arboles/Arbol98", "Arboles/Arbol99", "Arboles/Arbol100", "Arboles/Arbol101", "Arboles/Arbol102", "Arboles/Arbol103"),
+"res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla41", "Arboles/ArbolNiebla42", "Arboles/ArbolNiebla43", "Arboles/ArbolNiebla47", "Arboles/ArbolNiebla228", "Arboles/ArbolNiebla49", "Arboles/ArbolNiebla230", "Arboles/ArbolNiebla231", "Arboles/ArbolNiebla219", "Arboles/ArbolNiebla34", "Arboles/ArbolNiebla221", "Arboles/ArbolNiebla37", "Arboles/ArbolNiebla217")
+}
+probabilidad_enjambre_nuevo = 0.15
+maximo_panales_por_mapa = 4
+radio_cerca_panal = 36.0
+segundos_cerca_panal = 6.0
+radio_cerca_avispero = 44.0
+segundos_cerca_avispero = 3.0
+segundos_reposo = 10.0
+miel_por_panal = 3
+id_ahumador = &"ahumador"
+radio_humo = 40.0
+minutos_calmado = 120
+zonas_culebra = {
+"res://scenes/world/finca.tscn": [Rect2(96, 560, 160, 64), Rect2(380, 580, 120, 48)],
+"res://scenes/world/bosque_niebla.tscn": [Rect2(320, 420, 160, 100)]
+}
+probabilidad_culebra = 0.35
+mapa_gallinero = "res://scenes/world/finca.tscn"
+nodo_comedero = "Granja/Comedero"
+nodo_puerta_gallinero = "Puntos/gallinero_puerta"
+minuto_noche = 1080
+probabilidad_ratas = 0.08
+probabilidad_ratas_con_comida = 0.35
+ratas_por_noche = 2
+comida_que_comen_ratas = 2.0
+probabilidad_zorro = 0.0
+probabilidad_zorro_sin_cerrar = 0.05
+bandera_gallinero_cerrado = "gallinero_cerrado"
+bienestar_que_quita_zorro = 0.15

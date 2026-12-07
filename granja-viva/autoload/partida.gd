@@ -25,6 +25,8 @@ const BANDERA_TIERRA_CANSADA := "tierra_cansada"
 const ECONOMIA := "res://data/economia/economia.tres"
 ## Los corazones de Diana y el desmayo (ver VidaData).
 const VIDA := "res://data/vida/vida.tres"
+## Dónde y cuándo aparecen los bichos (panales, culebras, ratas, zorro).
+const ENEMIGOS := "res://data/enemigos/enemigos.tres"
 ## Al desmayarse, Diana despierta aquí, junto a la cama (Llegadas/Cama).
 const MAPA_DESMAYO := "res://scenes/world/casa_abuela.tscn"
 const LLEGADA_DESMAYO := "Cama"
@@ -62,6 +64,9 @@ var vida := VidaSim.new(load(VIDA))
 ## main.gd lo prende solo en la partida de verdad: las pruebas que juegan solas
 ## instancian main dentro de otra escena y no se topan con nada.
 var enemigos_activos := false
+## Panales y avisperos de los árboles y los eventos de la noche en el gallinero.
+var enemigos := EnemigosSim.new()
+var datos_enemigos: EnemigosData = load(ENEMIGOS)
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
 ## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
@@ -78,6 +83,9 @@ var _venta_de_anoche := 0
 var _partos_de_anoche: Array = []
 ## Diana se desmayó: al amanecer despierta con media energía y paga a la Dra. Camila.
 var _desmayo_pendiente := false
+## Lo que pasó anoche con los bichos (ratas, zorro), para avisar al amanecer.
+var _avisos_enemigos: Array[String] = []
+var _azar_enemigos := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -104,6 +112,8 @@ func _ready() -> void:
 	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
 	vida.cambio.connect(func(actual: int, maximo: int) -> void: EventBus.vida_cambio.emit(actual, maximo))
 	vida.desmayada.connect(_al_desmayarse)
+	_azar_enemigos.randomize()
+	TimeManager.hora_cambiada.connect(_al_cambiar_hora)
 
 
 ## Los corazones se curan con el tiempo (no corre con el juego en pausa).
@@ -126,6 +136,24 @@ func golpear_a_diana(origen: Vector2, danio := 1, fuente: StringName = &"") -> b
 ## de cargar el guardado).
 func activar_enemigos() -> void:
 	enemigos_activos = true
+	enemigos.iniciar(datos_enemigos, arbol_talado)
+
+
+## Si el árbol de un panal ya no está ("ruta del mapa|Arboles/Nombre"). Solo la
+## finca recuerda lo talado (Partida.finca).
+func arbol_talado(clave_panal: String) -> bool:
+	var partes := clave_panal.split("|", true, 1)
+	if partes.size() < 2 or not partes[1].begins_with("Arboles/"):
+		return false
+	return finca.esta_quitado("arbol:" + partes[1].trim_prefix("Arboles/"))
+
+
+## A la hora de la noche se sortea si llegan ratas o el zorro al gallinero.
+func _al_cambiar_hora(minuto: int) -> void:
+	if not enemigos_activos or minuto < datos_enemigos.minuto_noche:
+		return
+	var cerrado := bool(Gente.relaciones.banderas.get(datos_enemigos.bandera_gallinero_cerrado, false))
+	enemigos.sortear_noche(datos_enemigos, _azar_enemigos, animales.gallinero.alimento > 0.0, cerrado)
 
 
 ## Lo que cobra la Dra. Camila por atender un desmayo: lo de VidaData o lo que
@@ -345,6 +373,7 @@ func guardar() -> Dictionary:
 		"regaderas": regaderas.guardar(),
 		"composteras": composteras.guardar(),
 		"pozos": pozos.guardar(),
+		"enemigos": enemigos.guardar(),
 	}
 
 
@@ -361,6 +390,10 @@ func cargar(datos: Dictionary) -> void:
 	regaderas.cargar(datos.get("regaderas", {}))
 	composteras.cargar(datos.get("composteras", []))
 	pozos.cargar(datos.get("pozos", {}))
+	enemigos.cargar(datos.get("enemigos", {}))
+	if enemigos_activos:
+		enemigos.iniciar(datos_enemigos, arbol_talado)
+	_avisos_enemigos.clear()
 	_venta_de_anoche = 0
 	_partos_de_anoche.clear()
 	_desmayo_pendiente = false
@@ -424,6 +457,9 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	# El clima de mañana ya se sabe (Clima cambia al amanecer, después de esto):
 	# si llueve, la lluvia de la madrugada riega y los cultivos amanecen mojados.
 	cultivos.nuevo_dia(Clima.llueve_manana())
+	# Las ratas comen del comedero antes que las gallinas; el zorro las asusta.
+	if enemigos_activos:
+		_avisos_enemigos = enemigos.pasar_noche(datos_enemigos, animales.gallinero)
 	animales.nuevo_dia()
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
@@ -444,8 +480,21 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
 		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
 	_partos_de_anoche.clear()
+	if enemigos_activos:
+		_amanecer_de_los_bichos()
 	if _desmayo_pendiente:
 		_despertar_del_desmayo()
+
+
+## Avisa lo de anoche (ratas, zorro) y a veces llega un enjambre nuevo al monte.
+func _amanecer_de_los_bichos() -> void:
+	var avisos := _avisos_enemigos.duplicate()
+	_avisos_enemigos.clear()
+	var nuevo := enemigos.nuevo_dia(datos_enemigos, _azar_enemigos, arbol_talado)
+	if nuevo != "":
+		avisos.append("Llegó un enjambre de abejas a un árbol del monte.")
+	if not avisos.is_empty():
+		EventBus.mensaje.emit(" ".join(avisos))
 
 
 ## Diana se quedó sin corazones: se ve un momento en el suelo y pasa a la mañana

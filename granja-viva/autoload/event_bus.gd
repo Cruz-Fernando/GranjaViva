@@ -66,3 +66,7 @@ signal diana_golpeada(origen: Vector2, fuente: StringName)
 ## Diana se quedó sin corazones y se desmayó. Enseguida pasa a la mañana siguiente
 ## en la cama de la abuela (ver Partida). Los enemigos se van.
 signal diana_desmayada
+
+## Diana le dio un hachazo a un árbol (Arbol). [param talado]: con ese golpe cayó
+## (el nodo se borra al final del cuadro). Lo escuchan los panales y avisperos.
+signal arbol_golpeado(arbol: Node2D, talado: bool)
