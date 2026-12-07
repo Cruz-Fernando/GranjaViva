@@ -138,3 +138,27 @@ func test_la_receta() -> void:
 	var item: ItemData = load("res://data/items/compostera.tres")
 	assert_eq(item.ancho, 2)
 	assert_eq(item.colocacion, ItemData.Colocacion.ESCENA)
+
+
+func test_echa_vapor_en_la_manana_con_el_lote_haciendose() -> void:
+	assert_false(Compostera.hay_vapor(composta, 7 * 60), "vacía no echa vapor")
+	_llenar(FIBRA, 3)
+	assert_false(Compostera.hay_vapor(composta, 7 * 60), "sin tapar todavía no")
+	composta.nuevo_dia(1)
+	assert_true(composta.tapada)
+	assert_true(Compostera.hay_vapor(composta, 7 * 60))
+	assert_false(Compostera.hay_vapor(composta, 14 * 60), "en la tarde no")
+
+
+func test_la_pila_brilla_y_gotea() -> void:
+	assert_eq(Pila.cuadro_brillo(0.0), 0)
+	assert_eq(Pila.cuadro_brillo(0.9), 1)
+	assert_eq(Pila.cuadro_brillo(1.7), 0)
+	assert_eq(Pila.cuadro_gota(0.5), -1, "casi toda la vuelta no se ve")
+	assert_eq(Pila.cuadro_gota(1.65), 0)
+	assert_eq(Pila.cuadro_gota(1.77), 1)
+	assert_eq(Pila.cuadro_gota(1.9), 2)
+	assert_eq(Pila.cuadro_gota(2.1), -1)
+	var pila: Pila = load("res://scenes/world/objetos/pila.tscn").instantiate()
+	add_child_autofree(pila)
+	assert_eq((pila.get_node("Gota") as Sprite2D).hframes, 3)

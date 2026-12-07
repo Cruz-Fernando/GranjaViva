@@ -20,7 +20,7 @@ validar con Diana"**.
 | [Plátano](cultivos/platano.md) | 1 | **en código**, dibujada (falta conectar el arte) | gameplay |
 | [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada y conectada (barra de agua e ícono de vacía, 07/12/2026) | — |
-| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
+| [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada y conectada (brillo y gota, 07/12/2026) | — |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
 | [Nidal](mejoras/nidal.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con `MejoraData`) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |

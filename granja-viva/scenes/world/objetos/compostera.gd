@@ -7,12 +7,21 @@ extends StaticBody2D
 ##   - Azadón de frente: la voltea (una vez al día cuenta; madura más rápido).
 ##   - Hacha de frente, vacía: se desarma y vuelve a la mochila.
 ## El origen es el centro del borde de abajo de las 2 casillas.
+## El dibujo (compostera.png, 3 cuadros) sigue el estado del lote: vacía, con
+## material o lista. Con el lote tapado haciéndose, en la mañana echa vapor
+## (compostera_vapor.png, 2 cuadros de 1 s, encima y con el mismo origen).
+
+## Hasta qué hora de la mañana se ve el vapor (minuto del día: las 10:00).
+const VAPOR_HASTA := 10 * 60
+const VAPOR_CUADRO := 1.0
 
 ## Casilla de la izquierda, donde la puso Diana (la pone MapaFinca).
 var celda := Vector2i.ZERO
 var _jugador: Jugador
+var _tiempo := 0.0
 
 @onready var _sprite: Sprite2D = $Sprite2D
+@onready var _vapor: Sprite2D = $Vapor
 @onready var _alcance: Area2D = $Alcance
 @onready var _aviso: Label = $Aviso
 
@@ -36,8 +45,13 @@ func sim() -> CompostaSim:
 	return Partida.composteras.en(celda)
 
 
-func _process(_delta: float) -> void:
-	if _jugador == null or sim() == null:
+func _process(delta: float) -> void:
+	_tiempo += delta
+	var composta := sim()
+	_vapor.visible = composta != null and hay_vapor(composta, TimeManager.minuto_del_dia)
+	if _vapor.visible:
+		_vapor.frame = int(_tiempo / VAPOR_CUADRO) % 2
+	if _jugador == null or composta == null:
 		return
 	var item := Partida.item_en_mano()
 	if sim().esta_lista():
@@ -146,6 +160,11 @@ func golpear() -> void:
 		Partida.dar(&"compostera")
 		EventBus.mensaje.emit("+1 %s" % Partida.item(&"compostera").nombre)
 		queue_free()
+
+
+## Echa vapor si el lote está tapado haciéndose y es de mañana.
+static func hay_vapor(composta: CompostaSim, minuto_del_dia: int) -> bool:
+	return composta.tapada and composta.estado() == CompostaSim.Estado.CON_MATERIAL and minuto_del_dia < VAPOR_HASTA
 
 
 func _hoy() -> int:
