@@ -148,7 +148,7 @@ temporada); lo más viejo se borra.
 | Fertilidad por casilla | **No:** depende del [suelo vivo](../cultivos/suelo_vivo.md) |
 | Corazones y horario de cada vecino | **Sí:** `Gente.relaciones.corazones(id)`, `Gente.lugar_actual(id)` |
 | Regalos descubiertos | **No.** `regalos_temporada` se borra cada temporada. Hace falta `RelacionesSim.descubiertos: {vecino: {objeto: categoría}}`, guardado |
-| Notas de la abuela | **No.** Propuesta: `data/libreta/notas.json` con `{id, titulo, texto, requiere_bandera}`; lo llenan los guionistas |
+| Notas de la abuela | **Los datos sí, la pantalla no.** Están en `data/libreta/notas_abuela.json`: `{"notas": [{id, titulo, texto, requiere_bandera}]}` en el orden del índice; `requiere_bandera` vacío es desde el prólogo. La nota se ve si `Gente.relaciones.banderas` tiene esa bandera. Títulos de 30 letras y textos de 300 como máximo (lo revisa `revisar_dialogos.py`) |
 | Tecla L | **No.** La acción `libreta` en el Input Map la agrega sistemas (`project.godot`) |
 | Pantalla | `scenes/ui/libreta.gd` y su nodo en el HUD, al estilo de `tienda.gd` |
 
@@ -159,8 +159,13 @@ condición corporal provisional da 3,5 con nutrición 1.
 
 - **Abuela Inés** en el prólogo: "Ahí está todo lo que sé. Lo que usted aprenda lo
   escribe debajo, con su letra".
-- Las **notas de la abuela**: 6 a 8 notas cortas para la Fase 1 (la Chorrita, la
-  rotación, la compostera, la cuajada, el nidal, el agua de la quebrada).
+- ~~Las **notas de la abuela**: 6 a 8 notas cortas para la Fase 1~~ **escritas:** 8
+  notas en `data/libreta/notas_abuela.json`. Desde el prólogo: el agua de la quebrada,
+  por qué rotar, la compostera y el nido de las gallinas. Con bandera: vaca preñada
+  (`lucero_regalada`), la mata del bisabuelo (`colinos_regalados`), cuajada
+  (`receta_cuajada`) y las Chorritas (`lucero_parida`, el dibujo del Acto 1, paso 5: al
+  artista le toca el dibujito de la Chorrita para esa página). **Para validar con Diana**
+  lo de secar la vaca y el calostro.
 - **Fernando** (Fase 2): "Ayuda a Diana a pasar su libreta a datos". La libreta es lo
   que él digitaliza.
 - **Acto 3:** la reunión con Altamira usa el registro de leche y salud. Conviene que
