@@ -434,6 +434,88 @@ def lapiz():
     return mezclar(*partes)
 
 
+# ---------------------------------------------------------------- ronda 3: vida y bichos
+def golpe_diana():
+    """A Diana le pegan o la pican: un "uf" grave y corto, con un golpecito sordo."""
+    azar = random.Random(130)
+    golpe = envolvente(tono(0.09, 170, 80), 0.002, 3)
+    voz = paso_bajo(mezclar((tono(0.16, 330, 230, "triangulo"), 1.0), (ruido(0.16, azar), 0.12)), 1600)
+    return mezclar((golpe, 0.7), (envolvente(voz, 0.006, 2.2), 0.6))
+
+
+def zumbido():
+    """Zumbido de abeja o avispa, en bucle: 0,5 s exactos con números enteros de
+    ondas (220 Hz y un vaivén de 8 Hz) para que el final empate con el principio."""
+    n = muestras(0.5)
+    salida = []
+    for i in range(n):
+        t = i / FRECUENCIA
+        vaiven = 1.0 + 0.04 * math.sin(2 * math.pi * 8 * t)
+        fase = (220 * t + 0.04 * 220 / (2 * math.pi * 8) * (1 - math.cos(2 * math.pi * 8 * t))) % 1.0
+        sierra = 2 * fase - 1
+        armonico = math.sin(2 * math.pi * 440 * t) * 0.3
+        salida.append((sierra * 0.6 + armonico) * (0.8 + 0.2 * math.sin(2 * math.pi * 16 * t)) * vaiven)
+    return paso_bajo(salida, 1800)
+
+
+def picadura():
+    """La picada: un "tsk" agudo y un pinchacito que sube."""
+    azar = random.Random(131)
+    pinchazo = envolvente(paso_alto(ruido(0.05, azar), 3500), 0.001, 4)
+    chillido = envolvente(tono(0.12, 1400, 2200, "triangulo"), 0.003, 2.5)
+    return mezclar((pinchazo, 0.7), (con_retraso(chillido, 0.02), 0.45))
+
+
+def culebra():
+    """Siseo de culebra: aire que sale entre los dientes, sube y se apaga."""
+    azar = random.Random(132)
+    siseo = paso_alto(ruido(0.55, azar), 3000)
+    siseo = barrido_bajo(siseo, 5000, 8000)
+    return envolvente(siseo, 0.06, 2.5, sostener=0.45)
+
+
+def rata():
+    """Chillidito de rata: dos "iic" agudos y rápidos."""
+    def iic(hz):
+        return envolvente(tono(0.06, hz, hz * 1.25, "triangulo", vibrato=0.04, vel_vibrato=40), 0.003, 2)
+    return seguidas(iic(2400), silencio(0.04), iic(2700))
+
+
+def zorro():
+    """El zorro: un ladrido corto y ronco, como un "ah-ah" agudo."""
+    azar = random.Random(133)
+    partes = []
+    for hz0, hz1 in ((700, 520), (760, 540)):
+        voz = mezclar((tono(0.09, hz0, hz1, "sierra"), 1.0), (ruido(0.09, azar), 0.25))
+        partes.append(envolvente(paso_bajo(paso_alto(voz, 300), 2400), 0.004, 2))
+        partes.append(silencio(0.07))
+    return seguidas(*partes)
+
+
+def desmayo():
+    """Diana se desmaya: tres notas que bajan y se deslizan, y un golpe suave al caer."""
+    notas = []
+    for hz0, hz1 in ((523, 494), (440, 392), (349, 262)):
+        notas.append(envolvente(mezclar((tono(0.22, hz0, hz1, "triangulo"), 1.0), (tono(0.22, hz0 * 2, hz1 * 2), 0.15)), 0.01, 1.5))
+    caida = con_retraso(envolvente(paso_bajo(tono(0.18, 110, 50), 400), 0.004, 2.5), 0.02)
+    return seguidas(*notas, caida)
+
+
+def curar_corazon():
+    """Un corazón se llena: dos notas que suben y un brillito."""
+    a = envolvente(tono(0.1, 659), 0.004, 2)
+    b = envolvente(tono(0.16, 988), 0.004, 2)
+    brillo = envolvente(tono(0.12, 1976, 2349), 0.004, 3)
+    return mezclar((seguidas(a, b), 0.8), (con_retraso(brillo, 0.1), 0.25))
+
+
+def humo():
+    """El ahumador: un fuelle que sopla humo, "fsss" suave dos veces."""
+    azar = random.Random(134)
+    soplo = lambda: envolvente(barrido_bajo(ruido(0.22, azar), 600, 1800), 0.03, 2, sostener=0.3)
+    return seguidas(soplo(), silencio(0.05), soplo())
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
@@ -443,12 +525,20 @@ SONIDOS = {
     "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
     "grano": grano, "cacareo_huevo": cacareo_huevo, "recoger_huevos": recoger_huevos, "chorrito": chorrito,
     "chapoteo": chapoteo, "abrir_libreta": abrir_libreta, "pasar_pagina": pasar_pagina, "lapiz": lapiz,
+    "golpe_diana": golpe_diana, "picadura": picadura, "culebra": culebra, "rata": rata, "zorro": zorro,
+    "desmayo": desmayo, "curar_corazon": curar_corazon, "humo": humo,
 }
+
+
+# Los que van en bucle: sin rampa en los bordes (empatan solos)
+EN_BUCLE = {"zumbido": zumbido}
 
 
 def main():
     for nombre, hacer in SONIDOS.items():
         guardar(nombre, hacer())
+    for nombre, hacer in EN_BUCLE.items():
+        guardar(nombre, hacer(), pico=0.35, suavizar=False)
     print(f"{len(SONIDOS)} sonidos en {SALIDA}")
 
 

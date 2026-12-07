@@ -114,7 +114,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
-| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py` | `iconos()` | `data/items/*.tres` |
+| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py`. Ronda 3: ahumador en (5, 4) = `Rect2(80, 64, 16, 16)` y miel en (6, 4) = `Rect2(96, 64, 16, 16)`; queda libre (7, 4) | `iconos()` | `data/items/*.tres` |
 | `leche.png` | 16x16 | 3 columnas (corriente, buena, excelente) | `iconos_leche()` | ítems de leche |
 | `huevo.png`, `cerca_rota.png`, `cursor.png` | 16x16 | 1 cuadro | `arte_temporal.py` | objetos del mundo |
 | `cama.png`, `letrero.png`, `cajon_envio.png`, `matera.png`, `porton_*.png` | 16x24 | 1 cuadro, base abajo | `arte_temporal.py` | objetos |
@@ -135,6 +135,13 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 10; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada). Fila 9 (ronda 3): pasto variado, se ara como el pasto: margaritas, botoncillos, trébol, piedritas, parche de sol, hojarasca, pasto alto y flores de monte | `arte_temporal.py` | `finca_temporal.tres`; la fila 9 la riegan `Mapa.variar_pasto()` de `generar_mapas.py` y `vida_escenas.py` (finca), al 13 % del pasto liso |
 | `sombras/<cual>.png` | `persona` 12x5, `gallina` 10x4, `vaca` 26x6, `objeto` 16x5, `edificio` 32x8 | 1 cuadro, semitransparente | `arte_vida.py` | Nodo `Sombra` de jugador, vecino, gallina, vaca, cajón, compostera y casa de la abuela (`vida_escenas.py`) y de los objetos y edificios del mundo (`generar_mapas.py`, estirada a lo ancho) |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
+| `ambiente/copeton.png`, `ambiente/periquito.png`, `ambiente/luciernaga.png` | 10x9, 8x6, 5x5 | 5 columnas (quieto, picotea, salta, vuela A, vuela B); 2 (alas arriba, abajo); 2 (prendida, bajita) | `arte_vida.py` | `copetones.tscn`, `bandada_pericos.tscn`, `luciernagas.tscn` |
+| `../enemigos/abeja.png`, `../enemigos/avispa.png` | 8x8 | 2 columnas (alas arriba, abajo). Miran a la derecha | `arte_vida.py` `bicho_volador()` | `data/enemigos/*.tres` (rama vida-enemigos) |
+| `../enemigos/panal.png`, `../enemigos/avispero.png` | 16x16 | 1 cuadro, cuelga de una rama en la fila 0 | `colmena()` | `scenes/enemigos/panal.gd` |
+| `../enemigos/culebra.png` | 32x16 | 4 columnas: se arrastra (la onda corre), lengua afuera en la 0 y la 2 | `culebra()` | `data/enemigos/culebra.tres` |
+| `../enemigos/rata.png` | 16x16 | 4 columnas: 0-1 corre, 2-3 quieta olfateando | `rata()` | `data/enemigos/rata.tres` |
+| `../enemigos/zorro.png` | 32x32 | 4 columnas: 0-1 trota, 2-3 quieto moviendo la cola | `zorro()` | `data/enemigos/zorro.tres` |
+| `../ui/corazones.png` | 16x16 | 4 columnas: lleno, vacío, curándose (medio lleno con brillito verde), golpe (blanco y partido) | `corazones()` | `scenes/ui/corazones.gd` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
 la usan (buscarlos con `grep -rn nombre.png granja-viva`). Las escenas de
@@ -256,6 +263,11 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `chapoteo` | Al fabricar la cuajada | por conectar |
 | `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página; abrir una nota nueva | por conectar |
 | `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
+| `golpe_diana`, `picadura` | A Diana le pegan; la pica una abeja o una avispa | ronda 3, por conectar (enemigos) |
+| `zumbido` | En bucle (0,5 s, `loop_mode` adelante en su `.import`) cerca de un enjambre | ronda 3, por conectar |
+| `culebra`, `rata`, `zorro` | El siseo, el chillido y el ladrido de cada bicho | ronda 3, por conectar |
+| `desmayo`, `curar_corazon` | Se acaban los corazones; se llena uno | ronda 3, por conectar |
+| `humo` | Usar el ahumador | ronda 3, por conectar |
 - Nada de música ni sonidos descargados.
 
 ### Música
