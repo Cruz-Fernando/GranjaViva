@@ -126,7 +126,7 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 
 Cultivos de ahora: fríjol, maíz, pasto de corte, papa, fresa y **plátano** (perenne: 14 días al primer racimo de 4 y después cada 7; se siembra con `colino_platano`, que Aurelio vende a 60 Dz).
 
-**Suelo vivo.** Cada casilla tiene `fertilidad` de 0 a 100 y `ultimo_cultivo` (en `CultivosSim.Parcela`). Empieza en 65 al ararla por primera vez; cada cosecha suma `CultivoData.efecto_suelo` (maíz y papa −15, fríjol +10, pasto −4, fresa −3, plátano −4); sembrar lo mismo que se cosechó la última vez resta 10 (no en los que rebrotan); la tierra arada vacía o desarada sube 1 por noche hasta 65; el compost (`ItemData.abono = 25`) la sube hasta 100 sin gastar energía. La cosecha se multiplica por la banda: agotada (0 a 19) × 0,5, cansada (20 a 44) × 0,75, normal (45 a 74) × 1 y rica (75 a 100) × 1,25; lo que sobra de la parte entera es probabilidad y nunca da menos de 1. El tiempo de crecimiento no cambia. La fertilidad se recuerda aunque la casilla se desare. Los números están en `data/suelo/suelo.tres` (clase `SueloData`, para validar con Diana). Con E sobre una casilla arada vacía Diana dice cómo está la tierra (`SueloData.texto(banda)`). Falta el dibujo de la tierra rica y cansada (artista).
+**Suelo vivo.** Cada casilla tiene `fertilidad` de 0 a 100 y `ultimo_cultivo` (en `CultivosSim.Parcela`). Empieza en 65 al ararla por primera vez; cada cosecha suma `CultivoData.efecto_suelo` (maíz y papa −15, fríjol +10, pasto −4, fresa −3, plátano −4); sembrar lo mismo que se cosechó la última vez resta 10 (no en los que rebrotan); la tierra arada vacía o desarada sube 1 por noche hasta 65; el compost (`ItemData.abono = 25`) la sube hasta 100 sin gastar energía. La cosecha se multiplica por la banda: agotada (0 a 19) × 0,5, cansada (20 a 44) × 0,75, normal (45 a 74) × 1 y rica (75 a 100) × 1,25; lo que sobra de la parte entera es probabilidad y nunca da menos de 1. El tiempo de crecimiento no cambia. La fertilidad se recuerda aunque la casilla se desare. Los números están en `data/suelo/suelo.tres` (clase `SueloData`, para validar con Diana). Con E sobre una casilla arada vacía Diana dice cómo está la tierra (`SueloData.texto(banda)`). **Se ve en el campo:** `Campo.tile_de(banda, mojada)` elige el tile de la capa `Labranza`: rica `Vector2i(4, 6)` (mojada `(5, 6)`), normal la tierra arada de siempre `(5, 0)`/`(6, 0)` y cansada o agotada `(6, 6)` (mojada `(7, 6)`). La casilla se redibuja con `cultivos.cambio`, que sale en cada cosecha, siembra, abono y noche.
 
 **Matas de otro tamaño.** `CultivoData.tamano_cuadro` (16x32 por defecto) dice el tamaño de cada cuadro de la hoja de etapas; el `Campo` pone el pie de la mata centrado abajo de su casilla, así una de 32x48 (`assets/sprites/temporal/platano.png`, 5 cuadros en una fila) se sale 8 px a cada lado y se ordena por y con Diana. Las matas no tienen colisión.
 
@@ -335,7 +335,9 @@ Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático
 
 Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el orden del archivo.
 
-**Falta:** el mapa de la huerta pinta cada casilla por su estado (seca, regada, lista) y no por fertilidad, porque el suelo vivo no existe todavía; el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
+**Mapa de la huerta:** cada casilla es un cuadrito del color de su fertilidad (verde rica, café buena, claro cansada, blanco agotada) con un punto en el medio por lo de hoy (amarillo lista, azul regada, oscuro sembrada). Debajo, el conteo por banda: `LibretaSim.fertilidad_huerta(cultivos)` (`[agotada, cansada, normal, rica]`) y `texto_fertilidad(cuantas)` ("Tierra: 3 rica · 5 buena").
+
+**Falta:** el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
 
 ## SaveManager: guardado
 

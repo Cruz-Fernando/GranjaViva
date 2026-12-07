@@ -34,7 +34,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] Tienda de Don Aurelio para vender y comprar semillas (`precio_venta` y `precio_compra` en `data/items/`)
 - [x] Plátano (perenne, 32x48, cosecha cada 7 días), con arte temporal
 - [x] Regadera con capacidad que se llena en la quebrada o en la pila (falta la barra de agua en la ranura)
-- [x] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost (falta el dibujo de la tierra rica y cansada)
+- [x] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost y la tierra rica y cansada se ve en el campo y en la libreta (07/12/2026)
 - [x] Clima: lluvia que riega sola, con la radio comunitaria (pronóstico y precios)
 - [ ] Temporadas por cultivo (por ahora todo crece en cualquier temporada)
 - [ ] Animación de Diana usando herramientas y sonidos
@@ -86,4 +86,4 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Fase 1] La receta de la compostera está en la mochila desde el día 1; la ficha dice que aparece cuando la abuela la enseña (bandera `tierra_cansada` o 3 boñigas). Se puede hacer cuando exista `RecetaData.requiere_bandera` (gameplay B) · 06/12/2026
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [Fase 1] Barra de agua de la regadera en la ranura: escuchar `Partida.regaderas.cambio(id, cargas, capacidad)`; el artista ya dibujó `barra_agua*.png` · 06/12/2026
-- [Fase 1] Tierra rica y cansada en el `Campo`: hoy la fertilidad no se ve, solo se dice con E. Los tiles ya están en el atlas (fila 6, x 4 a 7); falta elegirlos según `Partida.cultivos.banda(celda)` · 06/12/2026
+- [x] ~~[Fase 1] Tierra rica y cansada en el `Campo`~~: `Campo.tile_de(banda, mojada)` y el mapa de la huerta de la libreta por fertilidad · 07/12/2026

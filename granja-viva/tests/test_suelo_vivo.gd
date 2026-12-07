@@ -202,3 +202,15 @@ func test_partida_vieja_sin_fertilidad_carga_en_65() -> void:
 	otra.cargar([{"x": 1, "y": 2, "mojada": false, "cultivo": "", "dias": 0}], func(_id: StringName) -> CultivoData: return null)
 	assert_eq(otra.fertilidad(Vector2i(1, 2)), 65)
 	assert_eq(otra.parcela(Vector2i(1, 2)).ultimo_cultivo, &"")
+
+
+func test_el_campo_pinta_la_tierra_segun_la_banda() -> void:
+	assert_eq(Campo.tile_de(SueloData.Banda.NORMAL, false), Campo.ARADA)
+	assert_eq(Campo.tile_de(SueloData.Banda.NORMAL, true), Campo.MOJADA)
+	assert_eq(Campo.tile_de(SueloData.Banda.RICA, false), Vector2i(4, 6))
+	assert_eq(Campo.tile_de(SueloData.Banda.RICA, true), Vector2i(5, 6))
+	assert_eq(Campo.tile_de(SueloData.Banda.CANSADA, false), Vector2i(6, 6))
+	assert_eq(Campo.tile_de(SueloData.Banda.AGOTADA, true), Vector2i(7, 6))
+	var atlas := (preload("res://assets/tiles/temporal/finca_temporal.tres") as TileSet).get_source(0) as TileSetAtlasSource
+	for tile in [Campo.RICA, Campo.RICA_MOJADA, Campo.CANSADA, Campo.CANSADA_MOJADA]:
+		assert_true(atlas.has_tile(tile), "el tile %s está en el atlas" % tile)

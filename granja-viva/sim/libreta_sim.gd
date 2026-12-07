@@ -199,6 +199,26 @@ static func casillas_vacias(cultivos: CultivosSim) -> int:
 	return vacias
 
 
+## Cuántas casillas aradas hay en cada banda de fertilidad, en el orden de
+## SueloData.Banda: [agotada, cansada, normal, rica].
+static func fertilidad_huerta(cultivos: CultivosSim) -> Array[int]:
+	var cuantas: Array[int] = [0, 0, 0, 0]
+	for celda in cultivos.celdas():
+		cuantas[cultivos.banda(celda)] += 1
+	return cuantas
+
+
+## "Tierra: 3 rica · 5 buena · 2 cansada" (solo las bandas que tienen casillas,
+## de la mejor a la peor). Vacío si no hay tierra arada.
+static func texto_fertilidad(cuantas: Array[int]) -> String:
+	var nombres := ["agotada", "cansada", "buena", "rica"]
+	var partes: PackedStringArray = []
+	for banda in range(cuantas.size() - 1, -1, -1):
+		if cuantas[banda] > 0:
+			partes.append("%d %s" % [cuantas[banda], nombres[banda]])
+	return "Tierra: %s" % " · ".join(partes) if not partes.is_empty() else ""
+
+
 ## Lo que sabe Diana de un cultivo, en una o dos frases.
 static func saber_de(cultivo: CultivoData) -> String:
 	var texto := "%s: %d días regados hasta la cosecha, da %d." % [cultivo.nombre, cultivo.dias_a_cosecha, cultivo.cantidad_cosecha]

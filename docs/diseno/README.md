@@ -18,7 +18,7 @@ validar con Diana"**.
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | en código (cajón al 80 %, precios nuevos y desgranar) | gameplay |
 | [Plátano](cultivos/platano.md) | 1 | **en código**, dibujada (falta conectar el arte) | gameplay |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada (falta mostrar la tierra rica y cansada) | gameplay |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | **en código**, dibujada (falta la barra de agua en la ranura) | funcionalidades |
 | [La pila de la abuela](instalaciones/pila.md) | 1 | **en código**, dibujada (falta la gota animada) | gameplay |
 | [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | **en código**, dibujada (la receta todavía no espera a que la abuela la enseñe) | gameplay |
@@ -88,7 +88,7 @@ Bloques 1 a 4 en código (rama `ronda2/gameplay-a`, 06/12/2026).
    boñigas, mejoras y registros. Con valores por defecto para cargar partidas viejas.
 3. ~~**Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
    acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026), con arte
-   temporal. Falta la fertilidad en el mapa de la huerta.
+   temporal. ~~Falta la fertilidad en el mapa de la huerta.~~ Hecha (07/12/2026).
 4. ~~**Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.~~ Hecho.
 5. ~~**Pesca**: energía por lance y límite de peces por pozo (ver
    [economía](economia.md#problemas-que-encontré-para-decidir)).~~ Hecho por gameplay

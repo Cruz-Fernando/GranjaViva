@@ -28,6 +28,8 @@ const AGUA_CLA := Color8(111, 168, 214)
 const TEJA := Color8(181, 73, 47)
 const AZUL_PUERTA := Color8(59, 110, 165)
 const COLOR_PESTANA: Array[Color] = [TEJA, PASTO, AZUL_PUERTA, AMARILLO]
+## Fondo de cada casilla en el mapa de la huerta, por SueloData.Banda.
+const COLOR_BANDA: Array[Color] = [BLANCO_SOMBRA, MADERA_CLA, MADERA, PASTO]
 const COLOR_CALIDAD := {"corriente": BLANCO_SOMBRA, "buena": AGUA_CLA, "excelente": AMARILLO}
 
 # Medidas de la ficha de diseño (pantalla de 640x360).
@@ -237,22 +239,24 @@ func _registro(animal: AnimalSim, ficha: RazaData, lugar: InstalacionSim) -> voi
 
 func _pagina_cultivos() -> void:
 	_titulo(_izquierda, "Cultivos")
+	# Cada casilla: el fondo es la fertilidad y el punto del medio lo de hoy.
 	var mapa := _MapaHuerta.new()
 	for celda in Partida.cultivos.celdas():
 		var p := Partida.cultivos.parcela(celda)
-		var color := MADERA_CLA
+		var punto := Color(0, 0, 0, 0)
 		if p.cultivo and Partida.cultivos.esta_lista(celda):
-			color = AMARILLO
+			punto = AMARILLO
 		elif p.mojada:
-			color = AGUA
+			punto = AGUA
 		elif p.cultivo:
-			color = MADERA
-		mapa.celdas[celda] = color
+			punto = MADERA_OSC
+		mapa.celdas[celda] = [COLOR_BANDA[Partida.cultivos.banda(celda)], punto]
 	if mapa.celdas.is_empty():
 		_texto(_izquierda, "Todavía no hay tierra arada.", TINTA, true)
 	else:
 		_izquierda.add_child(mapa)
-		_texto(_izquierda, "Amarillo: lista · Azul: regada · Café: seca", MADERA_OSC, true, 8)
+		_texto(_izquierda, LibretaSim.texto_fertilidad(LibretaSim.fertilidad_huerta(Partida.cultivos)), TINTA, true, 8)
+		_texto(_izquierda, "Fondo verde: rica · café: buena · claro: cansada. Punto amarillo: lista · azul: regada · oscuro: sembrada", MADERA_OSC, true, 8)
 	var filas := LibretaSim.sembrado(Partida.cultivos)
 	_espacio(_izquierda)
 	for i in filas.size():
@@ -558,9 +562,10 @@ class _Grafica extends Control:
 			draw_rect(Rect2(i * 13, 40 - alto, 10, alto), MADERA_CLA, false)
 
 
-## Mapa de la huerta: cada casilla arada es un cuadrito de 3x3 (o 2x2 si no cabe).
+## Mapa de la huerta: cada casilla arada es un cuadrito de 3x3 (o 2x2 si no cabe)
+## del color de su fertilidad, con un punto en el medio por lo de hoy.
 class _MapaHuerta extends Control:
-	var celdas := {}  # Vector2i -> Color
+	var celdas := {}  # Vector2i -> [Color del fondo, Color del punto]
 
 	func _init() -> void:
 		custom_minimum_size = Vector2(192, 0)
@@ -584,8 +589,11 @@ class _MapaHuerta extends Control:
 		var medidas := _medidas()
 		var paso: int = medidas[2]
 		for celda: Vector2i in celdas:
-			var punto := Vector2((celda - medidas[0]) * paso)
-			draw_rect(Rect2(punto, Vector2(paso - 1, paso - 1)), celdas[celda])
+			var esquina := Vector2((celda - medidas[0]) * paso)
+			draw_rect(Rect2(esquina, Vector2(paso - 1, paso - 1)), celdas[celda][0])
+			var punto: Color = celdas[celda][1]
+			if punto.a > 0.0:
+				draw_rect(Rect2(esquina + Vector2.ONE * floorf((paso - 1) / 2.0), Vector2.ONE), punto)
 
 
 ## Ícono de estado de 8x8: punto verde (bien), "!" amarillo (atención) o cruz roja (enferma).
