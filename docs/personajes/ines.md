@@ -58,6 +58,7 @@ Sabe de remedios, cocina como nadie y cuenta los cuentos de las Chorritas, los e
 | 8 | — | `ines_llegada` | Prólogo: el termo de agua de panela en la plaza, las llaves y la libreta |
 | — | — | `ines_encargo_corral` | Misión de la historia (Acto 1): después del prólogo le encarga arreglar los 4 tramos caídos de la cerca del corral viejo. Abre la misión `cerca_corral` |
 | — | — | `ines_regala_lucero` | Con la bandera `corral_arreglado`, una sola vez: le regala a Lucero, Blanco Orejinegro preñada, que Ruperta le cuidaba (efecto `da_animal`) |
+| — | — | `ines_colinos` | Después de `ines_encargo_corral`, en la casa azul: le regala 2 colinos de plátano hartón de la mata del bisabuelo (`da_objeto: colino_platano` con `cantidad: 2`). Pone `colinos_regalados`; desde ahí Aurelio vende colinos |
 | 8 | 70 | `ines_receta_perdida` | Abre la misión "La receta perdida" (sancocho de cuatro temporadas) |
 | 9 | 70 | `ines_foto_ramon` | Le muestra a Diana la foto del abuelo Ramón con la primera vaca Blanco Orejinegro. Le regala el *sombrero del abuelo* |
 | 10 | 80 | `ines_ojos` | El secreto. Abre el favor de vida |

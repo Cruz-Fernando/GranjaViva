@@ -33,8 +33,8 @@ ROMANCE = {"amigos", "interes", "saliendo", "novios", "casados", "ex", "libre", 
 TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvias"}
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
-EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
-           "da_animal"}
+EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "cantidad",
+           "reconcilia", "da_animal"}
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
@@ -117,6 +117,14 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
             errores.append(f"{donde}: reconcilia solo puede ser true")
         elif clave == "da_animal":
             revisar_animal(valor, donde, errores)
+        elif clave == "da_objeto" and (not isinstance(valor, str) or not ID_VALIDO.match(valor)):
+            errores.append(f"{donde}: da_objeto debe ser el id de un objeto de data/items/")
+        elif clave == "cantidad":
+            # {"da_objeto": "colino_platano", "cantidad": 2}: cuántos da. Sin cantidad, da uno.
+            if not _es_entero(valor) or valor < 1:
+                errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
+            if "da_objeto" not in efectos:
+                errores.append(f"{donde}: cantidad solo sirve junto a da_objeto")
 
 
 def revisar_animal(valor, donde: str, errores: list) -> None:

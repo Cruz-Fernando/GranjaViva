@@ -86,7 +86,7 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 ### Guionistas
 
-1. Escena de Inés que regala los 2 colinos (necesita `da_objeto` con cantidad).
+1. ~~Escena de Inés que regala los 2 colinos (necesita `da_objeto` con cantidad).~~ Hecha: `ines_colinos`; el revisor ya acepta `cantidad`.
 2. ~~Escena `ruperta_cuajada` (pone la bandera `receta_cuajada`, +4 de cariño).~~ Hecha.
 3. Líneas de Aurelio para vender colino, regadera de zinc, tolva, flotador y cuajo, y
    de Inés para la rotación y la compostera.

@@ -104,8 +104,12 @@ hacha devuelva el colino.
 
 ## Para el guionista
 
-- **Abuela Inés** regala los colinos: "Es de la mata que sembró su bisabuelo. Siémbrela
-  lejos de las otras, que el plátano es como uno: necesita su espacio".
+- ~~**Abuela Inés** regala los colinos~~ **escrita:** escena `ines_colinos` en
+  `data/dialogos/ines.json`. Sale en la casa azul la primera visita después de que la
+  abuela encarga la cerca (no hay bandera de "primera siembra"; si gameplay la crea, se
+  cambia la condición). Da `{"da_objeto": "colino_platano", "cantidad": 2}` y pone la
+  bandera **`colinos_regalados`**: es la que debe pedir el colino de la tienda
+  (`ItemData.requiere_bandera`) para que Aurelio lo venda "desde ese día".
 - **Don Aurelio** vende colinos y presume: "Hartón del bueno, no esa cosa de la ciudad".
 - **Rosalba** puede pedir plátano para unos patacones (encargo) y Yeison lo lleva a
   Vega Caliente "donde sí sabe a plátano".

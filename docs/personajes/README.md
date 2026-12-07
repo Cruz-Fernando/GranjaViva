@@ -91,5 +91,5 @@ Decisiones al pasarlo al juego (se pueden cambiar):
 - **Lugares sin mapa.** La casa de Efraín, la de Ruperta y su quesera, la escuela, la cooperativa, los huertos y las casas de Marleny y Yeison todavía no tienen mapa: a esas horas el personaje no se ve. Por eso Ruperta solo aparece los domingos.
 - **Vecinos sin archivo de diálogo** (todos menos Inés, Camila y Aurelio) dicen frases genéricas hasta que tengan el suyo. Basta con crear `data/dialogos/<id>.json`.
 - **"abre_mision"** pone la bandera `mision_<id>_abierta` (así lo esperan las escenas de Camila) y avisa en pantalla; todavía no hay sistema de misiones.
-- **"da_objeto"** pone el objeto en la mochila si existe en `data/items/`; si no existe todavía (el sombrero del abuelo, el maletín), queda la bandera `tiene_<id>`.
+- **"da_objeto"** pone el objeto en la mochila si existe en `data/items/`; si no existe todavía (el sombrero del abuelo, el maletín), queda la bandera `tiene_<id>`. Con `"cantidad": 2` al lado da dos (lo programa funcionalidades; mientras tanto el juego da uno).
 - **Regalar:** se saca el objeto de la mochila con un clic (queda en la mano) y se habla con el vecino. Solo se regalan cosechas, frutas, pescados y otros productos.

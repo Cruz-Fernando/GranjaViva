@@ -116,6 +116,30 @@
       ]
     },
     {
+      "id": "ines_colinos",
+      "cond": { "bandera": "mision_cerca_corral_abierta", "lugar": "casa_ines", "sin_bandera": "colinos_regalados" },
+      "pasos": [
+        { "habla": "ines", "texto": "Mija, ya que está volviendo a sembrar esa tierra, venga al patio. Le tengo algo envuelto en un costal." },
+        { "habla": "ines", "texto": "Dos colinos de plátano hartón. Vienen de la mata que sembró su bisabuelo detrás de la casa de la finca." },
+        { "habla": "ines", "texto": "Cuando bajé al pueblo me traje uno en una lata de manteca. Aquí en el patio se dio, pero esa mata es de allá.", "efectos": { "da_objeto": "colino_platano", "cantidad": 2, "bandera": "colinos_regalados" } },
+        { "habla": "ines", "texto": "Siémbrelos lejos de las otras matas y lejos el uno del otro. El plátano es como uno: necesita su espacio." },
+        { "habla": "ines", "texto": "Hueco hondo, boñiga bien podrida en el fondo y agüita mientras pega. Fresca no, mija, que le quema la raíz." },
+        { "habla": "ines", "texto": "Se demora en dar el primer racimo, pero después da y da. Es la mata más agradecida que hay." },
+        { "habla": "ines", "texto": "Y si algún día la quiere cambiar de sitio, la tumba y del pie le sale un hijo. Así ha ido pasando en esta familia." },
+        { "opciones": [
+          { "texto": "Los siembro donde se vean desde la casa.", "efectos": { "carino": 2 } },
+          { "texto": "¿Y el patacón me lo enseña usted?", "efectos": { "carino": 2 }, "sigue": "ines_colinos_patacon" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_colinos_patacon",
+      "pasos": [
+        { "habla": "ines", "texto": "Cuando me traiga el primer racimo. Verde pa' patacón y maduro pa'l desayuno, con un pedazo de cuajada." },
+        { "habla": "ines", "texto": "Su mamá se comía cuatro patacones y decía que no tenía hambre. ¡Ave María, esa niña!" }
+      ]
+    },
+    {
       "id": "ines_receta_perdida",
       "cond": { "corazones_min": 8, "confianza_min": 70, "bandera": "prologo_visto", "sin_bandera": "mision_receta_abierta" },
       "pasos": [
