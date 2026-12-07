@@ -148,6 +148,21 @@ los colores de la ficha (`PASTO` desde 0,8, `AMARILLO` de 0,5 a 0,8, `ROJO` deba
 `lluvia.tscn` ya usa las tres texturas y `lluvia.gd` prende y apaga las tres capas
 juntas; no hay que hacer nada más.
 
+## Dibujo de la nota `nota_chorrita` (pedido del guionista)
+
+| Archivo | Tamaño | Para |
+| --- | --- | --- |
+| `nota_chorrita.png` | 64x48, sin fondo | El dibujo de la abuela en la nota `nota_chorrita` de la libreta: va sobre la hoja crema de la página derecha (por ejemplo arriba, centrado, a escala 1 o 2) |
+
+Qué se ve: a la izquierda, el primer chorro bajando entre tres piedras hasta un pocito;
+a la derecha, una Chorrita que se asoma y saluda con un bracito: una gota de agua con
+ojos y sonrisa, un brillo arriba a la izquierda y una hojita verde en la punta, con
+dos o tres chispitas alrededor. Está hecho como un dibujo a lápiz (trazos grises de
+`VIDRIO` y `VIDRIO_BRILLO`) con acuarela azul aguada (`AGUA_CLA` y `AGUA`
+semitransparentes) y la hojita en `PASTO`, para que parezca pintado en la libreta y no
+un sprite del juego. Es el primer dibujo de una Chorrita: si después se dibujan en el
+mundo, conviene seguir esta forma de gota con hojita.
+
 ## Música (ya conectada)
 
 | Archivo | Largo | Para |

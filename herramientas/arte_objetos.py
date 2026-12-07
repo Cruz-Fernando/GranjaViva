@@ -983,6 +983,76 @@ def radio():
     return lz
 
 
+# ---------------------------------------------------------------- notas de la abuela
+LAPIZ = VIDRIO + (220,)  # trazo de lápiz
+LAPIZ_SUAVE = VIDRIO_BRILLO + (170,)
+AGUADA = AGUA_CLA + (110,)  # acuarela aguada encima del lápiz
+AGUADA_FUERTE = AGUA + (130,)
+
+
+def nota_chorrita():
+    """El dibujo de la abuela para la nota de la Chorrita, 64x48 sin fondo (va
+    sobre la hoja crema): el primer chorro bajando entre piedras hasta un pocito
+    y, al lado, una Chorrita (espíritu del agua con forma de gota, una hojita en
+    la punta) que se asoma. Lápiz con un poco de acuarela azul."""
+    lz = Lienzo(64, 48, 140)
+    # pocito abajo
+    for x in range(5, 42):
+        t = (x - 23.5) / 18.5
+        y = round(41 + 3.5 * (1 - t * t) ** 0.5)
+        lz.p(x, y, LAPIZ)
+        for yy in range(39, y):
+            lz.p(x, yy, AGUADA)
+    linea(lz, 5, 40, 41, 40, LAPIZ_SUAVE)
+    # el chorro, con dos trazos que tiemblan un poco
+    for y in range(5, 39):
+        x0 = 14 + round(math.sin(y / 3.0) * 0.7)
+        x1 = 19 + round(math.sin(y / 2.5 + 1) * 0.7)
+        lz.p(x0, y, LAPIZ)
+        lz.p(x1, y, LAPIZ_SUAVE)
+        for x in range(x0 + 1, x1):
+            lz.p(x, y, AGUADA_FUERTE if (y + x) % 5 == 0 else AGUADA)
+    for x, y in ((11, 37), (12, 35), (21, 36), (22, 34), (10, 33), (23, 38)):
+        lz.p(x, y, LAPIZ_SUAVE)  # salpique
+    # piedras de donde sale el agua
+    for cx, cy, rx, ry in ((9, 7, 7, 4), (22, 6, 6, 3.5), (6, 16, 5, 5)):
+        for i in range(48):
+            a = math.pi * 2 * i / 48
+            x, y = round(cx + rx * math.cos(a)), round(cy + ry * math.sin(a))
+            if not (12 < x < 20 and y > 6):
+                lz.p(x, y, LAPIZ)
+    for x, y in ((6, 6), (8, 5), (20, 5), (4, 15)):
+        lz.p(x, y, LAPIZ_SUAVE)  # rayado de sombra
+        lz.p(x + 1, y + 1, LAPIZ_SUAVE)
+    # la Chorrita: una gota con cara, bracitos y una hojita en la punta
+    cx, base = 48, 38
+    for y in range(18, base + 1):
+        t = (y - 18) / (base - 18)
+        ancho = 7 * (t / 0.7) ** 0.7 if t < 0.7 else 7 * max(0.0, 1 - ((t - 0.7) / 0.34) ** 2) ** 0.5
+        x0, x1 = round(cx - ancho), round(cx + ancho)
+        lz.p(x0, y, LAPIZ)
+        lz.p(x1, y, LAPIZ)
+        for x in range(x0 + 1, x1):
+            lz.p(x, y, AGUADA)
+    linea(lz, cx - 4, base + 1, cx + 4, base + 1, LAPIZ)
+    for x, y in ((cx - 3, 26), (cx - 4, 27), (cx - 4, 28)):
+        lz.p(x, y, ESPUMA + (230,))  # brillo
+    lz.p(cx - 2, 31, CONTORNO)  # ojos
+    lz.p(cx + 2, 31, CONTORNO)
+    lz.p(cx - 1, 34, LAPIZ)  # sonrisa
+    lz.p(cx, 35, LAPIZ)
+    lz.p(cx + 1, 34, LAPIZ)
+    linea(lz, cx - 7, 32, cx - 10, 28, LAPIZ)  # bracito que saluda
+    linea(lz, cx + 7, 33, cx + 9, 36, LAPIZ)
+    linea(lz, cx, 18, cx + 3, 14, PASTO_OSC + (220,))  # la hojita
+    lz.p(cx + 2, 14, PASTO + (200,))
+    lz.p(cx + 3, 15, PASTO + (200,))
+    lz.p(cx + 4, 14, PASTO_CLA + (200,))
+    for x, y in ((57, 20), (58, 19), (59, 20), (58, 21), (38, 15), (55, 12)):
+        lz.p(x, y, LAPIZ_SUAVE)  # chispitas
+    return lz
+
+
 # ---------------------------------------------------------------- íconos
 # Filas que se agregan debajo de las 3 de arte_temporal.iconos(). Cada entrada es
 # (columna, fila, función). Ver la tabla de docs/arte/ENTREGAS_RONDA2.md.
@@ -1044,6 +1114,7 @@ def main():
     lluvia_gota_lejos().img.save(SPRITES / "lluvia_gota_lejos.png")
     lluvia_salpicadura().img.save(SPRITES / "lluvia_salpicadura.png")
     radio().img.save(SPRITES / "radio.png")
+    nota_chorrita().img.save(SPRITES / "nota_chorrita.png")
     iconos_completos().img.save(SPRITES / "iconos.png")
     print("Arte de los objetos nuevos generado en", SPRITES)
 
