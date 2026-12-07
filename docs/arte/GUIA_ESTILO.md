@@ -29,8 +29,8 @@ arriba a la izquierda y que en movimiento no "tiemble" (los pies no se corren).
 
 ## Paleta
 
-Está en `herramientas/arte_temporal.py`; `arte_mundo.py` la importa y agrega la
-suya. Valores en RGB.
+Está en `herramientas/arte_temporal.py`; `arte_mundo.py` y `arte_objetos.py` (lo de
+las fichas de diseño) la importan; `arte_mundo.py` agrega la suya. Valores en RGB.
 
 ### Base (arte_temporal.py)
 
@@ -66,6 +66,8 @@ suya. Valores en RGB.
 | `CUERNO` / `PEZUNA` / `UBRE` | #ded2b0 / #342c28 / #e2a8a0 | Vaca |
 | `HOJA` / `_OSC` / `_CLA` | #60a040 / #447a2e / #8ec65c | Cultivos, hojas al arrancar maleza |
 | `CONTORNO_PLANTA` | #1e3a1a | Contorno de los cultivos |
+| `BELLOTA` | #7a2a48 | La flor morada del plátano (brillo `TEJA_OSC`) |
+| `CREMA` | #efe2c3 | Las hojas de la libreta y la tienda (en `arte_objetos.py`; la cuadrícula y el café son mezclas suaves de `BLANCO_SOMBRA` y `MADERA_CLA` sobre él) |
 
 Diana usa además su paleta propia (`PALETA_DIANA`): sombrero `(232, 220, 176)` y
 `(200, 186, 140)`, pelo `(70, 42, 28)`, piel `(224, 168, 120)` y `(192, 132, 88)`,
@@ -99,14 +101,25 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
-| `iconos.png` | 16x16 | 8 x 3; ver el docstring de `iconos()` | `iconos()` | `data/items/*.tres` |
+| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py` | `iconos()` | `data/items/*.tres` |
 | `leche.png` | 16x16 | 3 columnas (corriente, buena, excelente) | `iconos_leche()` | ítems de leche |
 | `huevo.png`, `cerca_rota.png`, `cursor.png` | 16x16 | 1 cuadro | `arte_temporal.py` | objetos del mundo |
 | `cama.png`, `letrero.png`, `cajon_envio.png`, `matera.png`, `porton_*.png` | 16x24 | 1 cuadro, base abajo | `arte_temporal.py` | objetos |
 | `arbol_*.png` | 32x48 | 1 cuadro, tronco abajo al centro | `arbol()` | `arbol.tscn` |
 | `casa_abuela.png` | 112x96 | 1 cuadro | `casa_abuela()` | finca |
 | `mundo/*.png` | varios | Frutales y silvestres: 2 columnas (con fruta, sin fruta). Mariposas y abeja: 2 columnas (alas abiertas, cerradas). `cascadas.png`: 3 columnas | `arte_mundo.py` | `scenes/world/objetos/mundo/` |
-| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()` | `arte_temporal.py` | `finca_temporal.tres` |
+| `platano.png`, `platano_vaiven.png` | 32x48 | 5 columnas (colino, joven, grande, con bellota, con racimo); el vaivén corre las hojas 1 px | `arte_objetos.py` | el cultivo `platano` |
+| `pila.png`, `pila_gota.png` | 32x32 | 2 columnas (brillo del agua) y 3 columnas (gota) | `arte_objetos.py` | la pila de la finca |
+| `compostera.png` | 32x32 | 3 columnas (vacía, con material, lista); `compostera_vapor.png` 2 columnas | `arte_objetos.py` | la compostera |
+| `boniga.png` | 16x16 | 1 cuadro, base abajo | `arte_objetos.py` | las boñigas del corral |
+| `nidal.png` | 32x16 | 2 columnas (vacío, con huevos) | `arte_objetos.py` | el nidal del gallinero |
+| `comedero_tolva.png` | 16x32 | 3 columnas (vacío, a medias, lleno) | `arte_objetos.py` | `comedero.tscn` con la tolva |
+| `bebedero_flotador.png` | 16x16 | 2 columnas (poca agua, lleno) | `arte_objetos.py` | `bebedero.tscn` con el flotador |
+| `libreta*.png`, `retratos/*.png` | varios | Ver la libreta en [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | la libreta de campo |
+| `lluvia_gota.png`, `lluvia_gota_lejos.png`, `lluvia_salpicadura.png` | 2x7, 1x4, 5x3 | 1 cuadro, con transparencia | `arte_objetos.py` | `scenes/world/lluvia.tscn` (tres capas de `CPUParticles2D`) |
+| `radio.png` | 16x16 | 1 cuadro | `arte_objetos.py` | `radio.tscn` |
+| Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
+| `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 9; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada) | `arte_temporal.py` | `finca_temporal.tres` |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
@@ -164,6 +177,8 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `hojas` | Arrancar maleza, quitar un arbusto (`arbusto` = astillas + hojas), tumbar un árbol | `HOJA`, maleza |
 | `brillo` | Cosechar, recoger un huevo o una fruta silvestre, ordeñar (con `Efectos.recoger`, que además agacha a Diana) | `AMARILLO`, blanco cálido |
 | `pasos` | Al caminar, cuando un pie toca el suelo | `TIERRA_CLA`, `TIERRA` |
+| `llenar` | Llenar la regadera: burbujas que suben | `AGUA_CLA`, `ESPUMA`, `AGUA` |
+| `compost` | Echar compost en la tierra: granitos que caen | `ARADA_OSC`, `MOJADA_OSC`, `MOJADA_CLA` |
 
 ## Sonido
 
@@ -194,5 +209,22 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `dialogo` | Cada 4 letras mientras se escribe un diálogo | `dialogo.gd` |
 | `puerta` | Al cambiar de mapa | `Sonido` (señal `EventBus.cambio_de_mapa_pedido`) |
 | `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
-- Nada de música ni sonidos descargados. La música, cuando llegue, será de instrumentos
-  andinos y de cuerda (tiple, guitarra, flauta), sin copiar canciones.
+| `machete` | Cosechar el plátano y cada golpe al tumbarlo | por conectar (ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md)) |
+| `llenar_regadera`, `regadera_vacia` | Llenar la regadera; querer regar sin agua | por conectar |
+| `echar_compost` | Echar compost en una casilla | por conectar |
+| `voltear_compost`, `recoger_boniga` | Voltear la compostera; recoger una boñiga | por conectar |
+| `chapoteo` | Al fabricar la cuajada | por conectar |
+| `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página; abrir una nota nueva | por conectar |
+| `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
+- Nada de música ni sonidos descargados.
+
+### Música
+
+- Se sintetiza con `herramientas/musica.py` (solo librería estándar, determinista) en
+  `granja-viva/assets/audio/musica/`. Instrumentos andinos y de cuerda: el tiple y la
+  guitarra son cuerdas pulsadas (Karplus-Strong) y la flauta un seno con vibrato y
+  soplo. Ritmos de aquí (pasillo, bambuco), melodías propias: no se copian canciones.
+- Va en bucle: la cola que sobra se suma al principio y el `.import` lleva
+  `edit/loop_mode=2`. Pico en -7 dBFS y en el juego a -14 dB, por debajo de los efectos.
+- `finca_dia`: pasillo lento en mi menor, 16 compases de 3/4 a 88 por minuto (32,7 s).
+  Suena al aire libre; `Sonido` la funde al entrar y salir de los techos.

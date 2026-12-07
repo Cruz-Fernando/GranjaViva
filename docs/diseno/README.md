@@ -17,16 +17,16 @@ validar con Diana"**.
 | Ficha | Fase | Estado | Quién la tiene ahora |
 | --- | --- | --- | --- |
 | [Economía de la Fase 1](economia.md): precios, ganancia por actividad, cajón frente a tienda | 1 | definida, **el usuario decide el cajón** | usuario |
-| [Plátano](cultivos/platano.md) | 1 | definida | artista, gameplay |
-| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida | gameplay |
-| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida | gameplay, artista |
-| [La pila de la abuela](instalaciones/pila.md) | 1 | definida | artista, mapas |
-| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida | gameplay, artista |
-| [Nidal](mejoras/nidal.md) | 1 | definida | gameplay, artista |
-| [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
-| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida | gameplay, artista |
-| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida | gameplay, guionistas |
-| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código** (arte temporal) | artista, guionistas (notas) |
+| [Plátano](cultivos/platano.md) | 1 | definida, dibujada | artista, gameplay |
+| [Suelo vivo](cultivos/suelo_vivo.md): fertilidad por casilla | 1 | definida, dibujada | gameplay |
+| [Regadera con capacidad y regadera de zinc](objetos/regadera.md) | 1 | definida, dibujada | gameplay, artista |
+| [La pila de la abuela](instalaciones/pila.md) | 1 | definida, dibujada | artista, mapas |
+| [Compostera, compost y boñiga](instalaciones/compostera.md) | 1 | definida, dibujada | gameplay, artista |
+| [Nidal](mejoras/nidal.md) | 1 | definida, dibujada | gameplay, artista |
+| [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida, dibujada | gameplay, artista |
+| [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida, dibujada | gameplay, artista |
+| [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida, dibujada | gameplay, guionistas |
+| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada (falta conectar el arte) | funcionalidades, artista |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
 **No hay `.tres` nuevos.** Todo lo de estas fichas necesita código nuevo antes de
@@ -41,20 +41,23 @@ En orden. Cada bloque cierra algo que se puede jugar.
 
 1. **Plátano:** hoja `platano.png` de 5 cuadros de 32x48; íconos de plátano y colino;
    color nuevo `BELLOTA`; vaivén de 2 cuadros (opcional); sonido `machete.wav`.
+   **Dibujada** (ver [entregas](../arte/ENTREGAS_RONDA2.md)).
 2. **Regadera:** íconos de regadera vacía y de zinc; barra de agua de 12x2 en la ranura;
    partículas al llenar; sonidos `llenar_regadera.wav` y `regadera_vacia.wav`.
-3. **Pila** de 32x32 con brillo de agua (2 cuadros) y gota (3 cuadros).
+   **Dibujada.**
+3. **Pila** de 32x32 con brillo de agua (2 cuadros) y gota (3 cuadros). **Dibujada.**
 4. **Tierra arada rica y cansada**, seca y mojada, con las máscaras de unión; partículas
-   y sonido de echar compost.
+   y sonido de echar compost. **Dibujada** (sin máscaras: la tierra arada de hoy no
+   las tiene).
 5. **Compostera** de 32x32 en 3 estados; íconos de compost, boñiga y compostera;
-   boñiga de 16x16 para el corral; sonidos de voltear y recoger.
+   boñiga de 16x16 para el corral; sonidos de voltear y recoger. **Dibujada.**
 6. **Mejoras:** nidal de 32x16 (2 cuadros), comedero con tolva (3 cuadros), bebederos con
    flotador (2 cuadros cada uno), íconos de los tres; sonidos de grano, cacareo y
-   chorrito.
-7. **Cuajada y cuajo:** dos íconos de 16x16.
+   chorrito. **Dibujada.**
+7. **Cuajada y cuajo:** dos íconos de 16x16. **Dibujada** (y el chapoteo al fabricar).
 8. **Libreta:** marco en 9 partes, 4 pestañas, íconos de 8x8, retratos de 16x16,
    animaciones de abrir (3 cuadros) y pasar página (4 cuadros); sonidos de abrir, página
-   y lápiz.
+   y lápiz. **Dibujada.**
 
 ### Gameplay
 

@@ -66,6 +66,7 @@ LILA = (176, 132, 214)
 NARANJA = (240, 140, 40)
 PARED_INT = (214, 190, 150)
 PARED_INT_OSC = (190, 164, 124)
+BELLOTA = (122, 42, 72)  # flor morada del plátano (con brillo TEJA_OSC)
 
 
 class Lienzo:
@@ -224,6 +225,38 @@ def roca(lz, ox, oy):
     lz.pegar(sub, ox, oy)
 
 
+def arada_rica(lz, ox, oy, mojada):
+    """Tierra arada con mucho compost: más oscura, con raicillas y un brillo."""
+    base, surco = (MOJADA_OSC, MOJADA) if mojada else (ARADA_OSC, ARADA)
+    lz.ruido(ox, oy, ox + 15, oy + 15, base, (surco,), 0.1)
+    for fila in range(0, 16, 4):
+        lz.rect(ox, oy + fila, ox + 15, oy + fila, surco)
+    for _ in range(5):
+        x, y = ox + lz.azar.randint(0, 14), oy + lz.azar.randint(1, 15)
+        if (y - oy) % 4:
+            lz.p(x, y, PASTO_OSC)
+            if lz.azar.random() < 0.5:
+                lz.p(x + 1, y, PASTO_OSC)
+    for _ in range(2):
+        x, y = ox + lz.azar.randint(1, 14), oy + lz.azar.randint(0, 3) * 4
+        lz.p(x, y, MOJADA_CLA if mojada else ARADA_CLA)
+
+
+def arada_cansada(lz, ox, oy, mojada):
+    """Tierra arada gastada: clara y polvosa, con grietas finas."""
+    if mojada:
+        base, motas, surco, grieta = ORILLA, (ARADA_CLA,), TIERRA_OSC, ARADA_OSC
+    else:
+        base, motas, surco, grieta = TIERRA_OSC, (TIERRA,), TIERRA, ORILLA
+    lz.ruido(ox, oy, ox + 15, oy + 15, base, motas, 0.1)
+    for fila in range(0, 16, 4):
+        lz.rect(ox, oy + fila, ox + 15, oy + fila, surco)
+    for _ in range(3):
+        x, y = ox + lz.azar.randint(1, 11), oy + lz.azar.randint(1, 14)
+        for i in range(lz.azar.randint(3, 5)):
+            lz.p(x + i, y + (i % 2) - (i // 3), grieta)
+
+
 # Bits de vecinos iguales: N=1, E=2, S=4, O=8 (coinciden con los terrains de Godot)
 N, E, S, O = 1, 2, 4, 8
 
@@ -364,6 +397,12 @@ def atlas_tiles():
     # Cercas: transparentes, se dibujan en la capa de objetos encima del suelo
     for m in range(16):
         cerca_union(lz, (m % 8) * 16, 112 + (m // 8) * 16, m)
+    # Suelo vivo (fila 6, columnas 4 a 7): tierra rica y cansada, seca y mojada.
+    # Van al final para no cambiar el azar de los tiles de antes.
+    arada_rica(lz, 64, 96, False)
+    arada_rica(lz, 80, 96, True)
+    arada_cansada(lz, 96, 96, False)
+    arada_cansada(lz, 112, 96, True)
     return lz
 
 
@@ -923,7 +962,8 @@ def icono_azadon(lz, ox, oy):
     lz.rect(ox + 10, oy + 1, ox + 14, oy + 1, (220, 224, 230))
 
 
-def icono_regadera(lz, ox, oy):
+def icono_regadera(lz, ox, oy, llena=True):
+    """Regadera de lata. Llena, le brilla una gota de agua en la boca."""
     lz.rect(ox + 3, oy + 6, ox + 10, oy + 13, (70, 130, 176))
     lz.rect(ox + 3, oy + 6, ox + 10, oy + 7, (110, 168, 210))
     lz.rect(ox + 4, oy + 3, ox + 9, oy + 4, (52, 100, 140))
@@ -932,6 +972,9 @@ def icono_regadera(lz, ox, oy):
     for i in range(4):
         lz.p(ox + 11 + i, oy + 9 - i, (70, 130, 176))
     lz.rect(ox + 14, oy + 4, ox + 15, oy + 5, (52, 100, 140))
+    if llena:
+        lz.p(ox + 15, oy + 6, AGUA_CLA)
+        lz.p(ox + 15, oy + 7, ESPUMA)
 
 
 def icono_bolsa(lz, ox, oy, semilla):
@@ -1628,6 +1671,9 @@ def main():
     iconos_leche().img.save(sprites / "leche.png")
     cerca_rota().img.save(sprites / "cerca_rota.png")
     print("Arte temporal generado en", SALIDA)
+    # Lo nuevo de las fichas de diseño, y las filas de íconos que agrega a iconos.png
+    import arte_objetos
+    arte_objetos.main()
 
 
 if __name__ == "__main__":

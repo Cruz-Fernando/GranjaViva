@@ -147,8 +147,11 @@ def suavizar_bordes(senal, segundos=0.004):
     return salida
 
 
-def guardar(nombre, senal, pico=PICO_MAXIMO):
-    senal = suavizar_bordes(normalizar(senal, pico))
+def guardar(nombre, senal, pico=PICO_MAXIMO, suavizar=True):
+    """[suavizar] en False para lo que va en bucle (la música): sus bordes empatan."""
+    senal = normalizar(senal, pico)
+    if suavizar:
+        senal = suavizar_bordes(senal)
     SALIDA.mkdir(parents=True, exist_ok=True)
     with wave.open(str(SALIDA / f"{nombre}.wav"), "wb") as archivo:
         archivo.setnchannels(1)
@@ -287,11 +290,159 @@ def dormir():
     return mezclar(*notas)
 
 
+# ---------------------------------------------------------------- ronda 2 (fichas de docs/diseno/)
+def machete():
+    """Machetazo a la mata de plátano: silbido del aire y un corte seco y jugoso."""
+    azar = random.Random(111)
+    silbido = barrido_bajo(paso_alto(ruido(0.12, azar), 1500), 2500, 7000)
+    silbido = envolvente(silbido, 0.06, 1.2, sostener=0.3)
+    corte = envolvente(mezclar((paso_alto(ruido(0.14, azar), 1200), 1.0), (tono(0.14, 2300, 1900), 0.25)), 0.001, 6)
+    golpe = envolvente(mezclar((tono(0.14, 170, 90), 1.0), (paso_bajo(ruido(0.14, azar), 600), 0.5)), 0.002, 4)
+    return mezclar((silbido, 0.35), (con_retraso(corte, 0.11), 0.8), (con_retraso(golpe, 0.11), 0.7))
+
+
+def burbuja(segundos, hz0, hz1):
+    """Una burbujita: seno que sube rápido de tono y se apaga."""
+    return envolvente(tono(segundos, hz0, hz1), 0.002, 3)
+
+
+def llenar_regadera():
+    """Se llena la regadera: chorro que entra y gorgoteo que sube de tono a
+    medida que se llena (la lata "suena" más agudo con menos aire)."""
+    azar = random.Random(112)
+    largo = 0.4
+    chorro = barrido_bajo(paso_alto(ruido(largo, azar), 500), 900, 2600)
+    chorro = envolvente(chorro, 0.03, 1.5, sostener=0.6)
+    partes = [(chorro, 0.5)]
+    t = 0.02
+    while t < largo - 0.06:
+        sube = t / largo
+        hz = 380 + 700 * sube + azar.uniform(-40, 40)
+        partes.append((con_retraso(burbuja(0.04, hz, hz * 1.6), t), 0.5))
+        t += azar.uniform(0.025, 0.045)
+    return mezclar(*partes)
+
+
+def regadera_vacia():
+    """Ya no hay agua: una sola gota que cae."""
+    gota = burbuja(0.09, 700, 1500)
+    eco = con_retraso(envolvente(tono(0.06, 1100, 1500), 0.002, 4), 0.06)
+    return mezclar((gota, 0.8), (eco, 0.2), (silencio(0.15), 0.0))
+
+
+def echar_compost():
+    """Un puñado de compost cae en la tierra: "pff" suave de tierra suelta."""
+    azar = random.Random(113)
+    pff = envolvente(barrido_bajo(ruido(0.2, azar), 2200, 500), 0.01, 2)
+    granitos = con_retraso(envolvente(paso_bajo(ruido(0.1, azar), 3000), 0.004, 3), 0.05)
+    return mezclar((pff, 0.9), (granitos, 0.25))
+
+
+def voltear_compost():
+    """La pala entra en el montón húmedo y lo voltea: "chof" y tierra que cae."""
+    azar = random.Random(114)
+    entra = envolvente(mezclar((paso_bajo(ruido(0.12, azar), 900), 1.0), (tono(0.12, 110, 70), 0.6)), 0.004, 3)
+    cae = con_retraso(envolvente(barrido_bajo(ruido(0.18, azar), 1800, 500), 0.02, 2), 0.12)
+    return mezclar((entra, 0.9), (cae, 0.6))
+
+
+def recoger_boniga():
+    """Golpe blando y húmedo al levantar la boñiga con la pala."""
+    azar = random.Random(115)
+    plaf = envolvente(mezclar((tono(0.15, 140, 80), 1.0), (paso_bajo(ruido(0.15, azar), 700), 0.7)), 0.003, 3)
+    return plaf
+
+
+def grano():
+    """Maíz que cae en el comedero: muchos granitos que golpean la madera."""
+    azar = random.Random(116)
+    largo = 0.4
+    partes = [(envolvente(paso_alto(ruido(largo, azar), 2500), 0.03, 1.5, sostener=0.4), 0.15)]
+    t = 0.0
+    while t < largo - 0.03:
+        hz = azar.uniform(1800, 3200)
+        golpe = envolvente(mezclar((tono(0.025, hz), 0.6), (paso_alto(ruido(0.025, azar), 3000), 0.6)), 0.001, 4)
+        partes.append((con_retraso(golpe, t), azar.uniform(0.3, 0.7) * (1 - t / largo * 0.5)))
+        t += azar.uniform(0.008, 0.022)
+    return mezclar(*partes)
+
+
+def cacareo_huevo():
+    """La gallina avisa que puso: "co-co-co-cooo-ec", más largo y orgulloso."""
+    azar = random.Random(117)
+    partes = []
+    for dura, hz0, hz1, pausa in ((0.05, 600, 660, 0.04), (0.05, 610, 680, 0.04), (0.05, 620, 690, 0.05),
+                                  (0.2, 700, 1050, 0.0)):
+        voz = mezclar((tono(dura, hz0, hz1, "sierra"), 1.0), (ruido(dura, azar), 0.15))
+        voz = paso_bajo(paso_alto(voz, 400), 2600)
+        partes.append(envolvente(voz, 0.004, 1.6))
+        partes.append(silencio(pausa))
+    return seguidas(*partes)
+
+
+def recoger_huevos():
+    """Toc-toc suave: dos huevos que se tocan en la mano."""
+    def toc(hz):
+        return envolvente(mezclar((tono(0.06, hz), 1.0), (tono(0.06, hz * 2.7), 0.3)), 0.001, 5)
+    return mezclar((toc(1250), 0.8), (con_retraso(toc(1350), 0.09), 0.6))
+
+
+def chorrito():
+    """Chorrito de manguera que llena el bebedero y se corta cuando sube el flotador."""
+    azar = random.Random(118)
+    chorro = paso_bajo(paso_alto(ruido(0.5, azar), 700), 3500)
+    burbujas = [0.7 + 0.3 * math.sin(2 * math.pi * 11 * i / FRECUENCIA) for i in range(muestras(0.5))]
+    chorro = [c * b for c, b in zip(chorro, burbujas)]
+    chorro = barrido_bajo(chorro, 1400, 3200)
+    return envolvente(chorro, 0.04, 6, sostener=0.75)
+
+
+def chapoteo():
+    """Al cuajar la leche: la mano en la olla, un chapoteo corto."""
+    azar = random.Random(119)
+    agua = envolvente(barrido_bajo(paso_alto(ruido(0.3, azar), 300), 3000, 900), 0.005, 2.5)
+    gotas = [(con_retraso(burbuja(0.04, hz, hz * 1.5), t), 0.4) for t, hz in ((0.06, 600), (0.13, 820), (0.19, 700))]
+    return mezclar((agua, 0.8), *gotas)
+
+
+def abrir_libreta():
+    """La tapa de cuero que se abre y cae suave sobre la mesa."""
+    azar = random.Random(120)
+    roce = envolvente(barrido_bajo(paso_alto(ruido(0.12, azar), 400), 900, 2600), 0.02, 2)
+    golpe = con_retraso(envolvente(mezclar((tono(0.1, 150, 95), 1.0), (paso_bajo(ruido(0.1, azar), 500), 0.8)), 0.003, 3), 0.09)
+    return mezclar((roce, 0.5), (golpe, 0.9))
+
+
+def pasar_pagina():
+    """Roce de papel: la hoja que se levanta y se asienta."""
+    azar = random.Random(121)
+    papel = paso_alto(ruido(0.2, azar), 1500)
+    papel = barrido_bajo(papel, 3000, 7000)
+    vaiven = [0.5 + 0.5 * math.sin(math.pi * i / muestras(0.2)) ** 2 for i in range(muestras(0.2))]
+    return envolvente([p * v for p, v in zip(papel, vaiven)], 0.02, 1.5, sostener=0.3)
+
+
+def lapiz():
+    """Garabato de lápiz: tres trazos cortos que raspan el papel."""
+    azar = random.Random(122)
+    partes = []
+    for inicio, largo, hz in ((0.0, 0.09, 4200), (0.1, 0.07, 5200), (0.19, 0.1, 4600)):
+        trazo = paso_alto(ruido(largo, azar), 2500)
+        trazo = paso_bajo(trazo, hz)
+        rasp = [0.6 + 0.4 * math.sin(2 * math.pi * 38 * i / FRECUENCIA) for i in range(len(trazo))]
+        partes.append((con_retraso(envolvente([t * r for t, r in zip(trazo, rasp)], 0.008, 1.5, sostener=0.4), inicio), 0.8))
+    return mezclar(*partes)
+
+
 SONIDOS = {
     "pasos": pasos, "azadon": azadon, "hacha": hacha, "pico": pico, "regar": regar,
     "sembrar": sembrar, "cosechar": cosechar, "cacareo": cacareo, "mugido": mugido,
     "monedas": monedas, "mochila_abrir": mochila_abrir, "mochila_cerrar": mochila_cerrar,
     "dialogo": dialogo, "puerta": puerta, "dormir": dormir,
+    "machete": machete, "llenar_regadera": llenar_regadera, "regadera_vacia": regadera_vacia,
+    "echar_compost": echar_compost, "voltear_compost": voltear_compost, "recoger_boniga": recoger_boniga,
+    "grano": grano, "cacareo_huevo": cacareo_huevo, "recoger_huevos": recoger_huevos, "chorrito": chorrito,
+    "chapoteo": chapoteo, "abrir_libreta": abrir_libreta, "pasar_pagina": pasar_pagina, "lapiz": lapiz,
 }
 
 

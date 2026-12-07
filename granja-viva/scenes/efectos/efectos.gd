@@ -2,7 +2,8 @@ class_name Efectos
 extends RefCounted
 ## Partículas cortas para que el trabajo se sienta ("jugo"): tierra al arar,
 ## astillas al talar, polvo y chispas al picar, gotas al regar, hojas al
-## arrancar maleza, un brillo al recoger algo y polvito al caminar.
+## arrancar maleza, un brillo al recoger algo, polvito al caminar y burbujas al
+## llenar la regadera y puñaditos de compost.
 ##
 ## Son solo adorno: se llaman después de que la acción ya pasó y no cambian nada.
 ## Cada efecto es un CPUParticles2D de un solo disparo, sin textura (cuadritos de
@@ -24,6 +25,7 @@ const PIEDRA := [Color8(184, 180, 168), Color8(150, 146, 136), Color8(214, 205, 
 const CHISPAS := [Color8(240, 204, 70), Color8(240, 140, 40), Color8(250, 244, 230)]
 const HOJAS := [Color8(96, 160, 64), Color8(142, 198, 92), Color8(128, 146, 52), Color8(150, 160, 64)]
 const BRILLO := [Color8(240, 204, 70), Color8(255, 244, 180), Color8(250, 248, 242)]
+const COMPOST := [Color8(85, 55, 34), Color8(56, 37, 25), Color8(92, 64, 44)]
 const POLVO := [Color8(208, 163, 108), Color8(185, 138, 86)]
 
 ## Cada efecto: cuántas partículas, vida (s), colores, velocidad mínima y máxima,
@@ -38,6 +40,8 @@ const RECETAS := {
 	&"chispas": {"cantidad": 5, "vida": 0.25, "colores": CHISPAS, "vel": Vector2(50, 90), "abre": 75.0, "gravedad": 150.0, "tamano": 1.0, "ancho": 2.0},
 	&"hojas": {"cantidad": 8, "vida": 0.6, "colores": HOJAS, "vel": Vector2(25, 50), "abre": 80.0, "gravedad": 90.0, "freno": 20.0, "tamano": 2.0, "ancho": 5.0},
 	&"brillo": {"cantidad": 6, "vida": 0.6, "colores": BRILLO, "vel": Vector2(10, 22), "abre": 35.0, "gravedad": -10.0, "tamano": 1.0, "ancho": 5.0},
+	&"llenar": {"cantidad": 4, "vida": 0.28, "colores": AGUA, "vel": Vector2(10, 24), "abre": 30.0, "gravedad": -20.0, "tamano": 1.0, "ancho": 4.0},
+	&"compost": {"cantidad": 5, "vida": 0.28, "colores": COMPOST, "vel": Vector2(6, 16), "abre": 50.0, "gravedad": 240.0, "tamano": 2.0, "ancho": 4.0},
 	&"pasos": {"cantidad": 3, "vida": 0.3, "colores": POLVO, "vel": Vector2(6, 14), "abre": 70.0, "gravedad": 0.0, "freno": 20.0, "tamano": 2.0, "ancho": 3.0},
 }
 ## Efectos que son la suma de otros.
