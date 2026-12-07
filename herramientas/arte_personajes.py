@@ -165,12 +165,13 @@ def vecino(pid: str, v: dict) -> at.Lienzo:
                    "R": v["ropa"][0], "r": v["ropa"][1], "Y": v["ropa"][2],
                    "P": v["pantalon"][0], "p": v["pantalon"][1]})
     cabezas = CABEZAS[v["cabeza"]]
-    lz = at.Lienzo(4 * 16, 3 * 24)
+    # 6 columnas: 0-3 caminar, 4 respira (cuerpo 1 px abajo), 5 parpadeo
+    lz = at.Lienzo(6 * 16, 3 * 24)
     for fila, (cuerpo_base, piernas) in enumerate(zip(
             (at.CUERPO_ABAJO, at.CUERPO_ARRIBA, at.CUERPO_LADO),
-            (("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b"),
-             ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a"),
-             ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso")))):
+            (("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta", "frente_quieta"),
+             ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta", "frente_quieta"),
+             ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta", "lado_quieta")))):
         cuerpo = cambiar_cabeza(cuerpo_base, cabezas[fila])
         filas = cuerpo.split("\n")
         if not v.get("trenza"):
@@ -188,15 +189,21 @@ def vecino(pid: str, v: dict) -> at.Lienzo:
         pal["G"] = (40, 40, 48)
         for cuadro, nombre in enumerate(piernas):
             ox, oy = cuadro * 16, fila * 24
-            rebote = 1 if "paso" in nombre else 0
+            rebote = 1 if "paso" in nombre or cuadro == 4 else 0
+            lado = ("abajo", "arriba", "lado")[fila]
             at.dibujar_texto(lz, ox, oy + rebote, cuerpo, pal)
             at.dibujar_texto(lz, ox, oy + 18, at.PIERNAS[nombre], pal)
+            if cuadro in (1, 3):
+                at.mover_brazos(lz, ox, oy + rebote, lado, cuadro // 2, pal)
+            ojo = pal["s"] if cuadro == 5 else (40, 40, 48)
             if v.get("gafas") and fila == 0:
                 # Ojos dentro de las gafas
-                lz.p(ox + 5, oy + rebote + 9, (40, 40, 48))
-                lz.p(ox + 10, oy + rebote + 9, (40, 40, 48))
+                lz.p(ox + 5, oy + rebote + 9, ojo)
+                lz.p(ox + 10, oy + rebote + 9, ojo)
                 for x in (6, 9):
                     lz.p(ox + x, oy + rebote + 9, piel)
+            elif cuadro == 5:
+                at.cerrar_ojos(lz, ox, oy, lado, pal)
     return lz
 
 

@@ -105,9 +105,10 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 
 | Hoja | Tamaño del cuadro | Distribución | La genera | La usa |
 | --- | --- | --- | --- | --- |
-| `diana.png` | 16x24 | 5 columnas (quieta, paso A, quieta, paso B, respira) x 3 filas (abajo, arriba, lado) | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) y el retrato del diálogo |
+| `diana.png` | 16x24 | 6 columnas (quieta, paso A, quieta, paso B, respira, parpadeo) x 3 filas (abajo, arriba, lado). En los pasos las manos asoman por delante o por detrás de la ruana | `arte_temporal.py` `diana()` | `diana_frames.tres` (lo arma `importar_arte_temporal.gd`) y el retrato del diálogo |
+| `diana_herida.png` | 32x32 | 7 columnas: 0-2 herida (se encoge con chispitas de dolor, se dobla, se repone), 3-6 desmayo (se tambalea, de rodillas, se va de lado, tendida con el sombrero al lado). Diana como en `diana_acciones.png` | `diana_herida()` | `diana_frames.tres`: `herida` y `desmayo` (y las mismas con `_abajo`, `_arriba`, `_lado`), sin bucle |
 | `diana_acciones.png` | 32x32 | 4 columnas (cuadros) x 15 filas: de a tres (abajo, arriba, lado) para azadón, hacha, pico, regar y agacharse (3 cuadros). Diana va en x 8-23 con los pies en y 27, igual que en `diana.png` centrada | `diana_acciones()` | `diana_frames.tres`: animaciones `<accion>_<lado>` |
-| `personajes/<id>.png` | 16x24 | Igual que Diana | `arte_personajes.py` | `scenes/personajes/` |
+| `personajes/<id>.png` | 16x24 | Igual que Diana (6 columnas) | `arte_personajes.py` | `scenes/personajes/`; `vecino_respira.gd` pasa por las columnas 0, 4 y 5 |
 | `gallinas.png` | 16x16 | 6 columnas (quieta, paso, picotea, paso con patas juntas, picotea a medio bajar, echada dormida) x 3 filas (colorada, negra, blanca) | `gallinas()` (`POSES_GALLINA`) | `scenes/animals/gallina.tscn` (`hframes=6`, `vframes=3`) |
 | `vaca.png` | 32x32 | 10 columnas: quieta, paso, come pasto, paso (otra pata), quieta con la cola al lado, come mascando, echada, echada rumiando, come en el pesebre, come en el pesebre mascando | `vaca()` (`POSES_VACA`) | `scenes/animals/vaca.tscn` (`hframes=10`) |
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
@@ -151,8 +152,10 @@ amanecer rosado (6:00), blanco de 8:00 a 15:30, hora dorada (17:00), atardecer n
 | Qué | Cuadros | Velocidad | Notas |
 | --- | --- | --- | --- |
 | Caminar (personas) | 4 | 8 cuadros/s | El cuerpo baja 1 px en los pasos |
-| Quieta (respirar) | 2 | lento: ~1,5 s arriba, ~0,7 s abajo | Solo 1 px, que no parezca que salta |
-| Golpe con herramienta (azadón, hacha, pico) | 4 | 16 cuadros/s (0,25 s) | Cuadro 1 levantada, 2 golpe, 3 apoyo, 4 vuelve. La herramienta se ve |
+| Quieta (respirar y parpadear) | 0, 4, 0, 5, 0, 4 | lento: ~1,5 s arriba, ~0,7 s abajo; el parpadeo 0,15 s | Solo 1 px, que no parezca que salta. Los vecinos igual, con su propio ritmo (`vecino_respira.gd`) |
+| Herida | 3 (golpe, se dobla, se repone) | 10 cuadros/s | Para cuando algo pica o muerde a Diana |
+| Desmayo | 4 (tambalea, rodillas, cae, tendida) | 6 cuadros/s, se queda en el último | Para cuando se le acaban los corazones |
+| Golpe con herramienta (azadón, hacha, pico) | 4 | 16 cuadros/s (0,25 s en total) | Cuadro 1 levantada (anticipación, dura más), 2 golpe (rápido), 3 apoyo con el cuerpo abajo (remate), 4 vuelve. Duraciones 1,7 / 0,6 / 1,1 / 0,6. La herramienta se ve |
 | Regar | 4 | 16 cuadros/s (0,25 s) | Inclina la regadera; gotas desde el cuadro 2 |
 | Agacharse (sembrar, recoger) | 3 | 12 cuadros/s (0,25 s) | Baja 2 px y la mano toca el suelo |
 | Gallina caminando | 4 (paso, quieta, paso, quieta) | 8 cuadros/s | |

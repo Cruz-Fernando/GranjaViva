@@ -668,23 +668,55 @@ def dibujar_texto(lz, ox, oy, texto, paleta):
                 lz.p(ox + x, oy + y, paleta[ch])
 
 
+# Ojos de cada cuerpo (fila 9): al parpadear se pintan de piel en sombra
+OJOS = {"abajo": ((5, 9), (10, 9)), "arriba": (), "lado": ((9, 9),)}
+# Manos que se balancean al caminar: (cuadro de paso A, cuadro de paso B), cada uno
+# con los píxeles que pasan a ser mano (S) o ruana (R) respecto al cuerpo quieto.
+BRAZOS = {
+    "abajo": ({(2, 16): "S", (2, 15): "R", (13, 14): "S", (13, 15): "R"},
+              {(13, 16): "S", (13, 15): "R", (2, 14): "S", (2, 15): "R"}),
+    "arriba": ({}, {}),
+    "lado": ({(13, 15): "S", (11, 15): "R"}, {(10, 15): "S", (12, 15): "R"}),
+}
+
+
+def cerrar_ojos(lz, ox, oy, lado, paleta=None):
+    for x, y in OJOS[lado]:
+        lz.p(ox + x, oy + y, (paleta or PALETA_DIANA)["s"])
+
+
+def mover_brazos(lz, ox, oy, lado, paso, paleta=None):
+    """En los pasos las manos asoman por delante o por detrás de la ruana."""
+    pal = paleta or PALETA_DIANA
+    for (x, y), ch in BRAZOS[lado][paso].items():
+        lz.p(ox + x, oy + y, pal[ch])
+    for (x, y), ch in BRAZOS[lado][paso].items():
+        if ch == "S" and lz.get(ox + x, oy + y + 1)[3] == 0:
+            lz.p(ox + x, oy + y + 1, CONTORNO)
+
+
 def diana():
-    """Hoja de 5 columnas x 3 filas (abajo, arriba, lado) de 16x24. Columnas 0 a 3:
-    caminar (quieta, paso, quieta, paso). Columna 4: respirar (el cuerpo baja 1 px
-    con las piernas quietas); con la 0 hace la animación de quieta."""
-    lz = Lienzo(5 * 16, 3 * 24)
+    """Hoja de 6 columnas x 3 filas (abajo, arriba, lado) de 16x24. Columnas 0 a 3:
+    caminar (quieta, paso, quieta, paso), con las manos que se balancean. Columna 4:
+    respirar (el cuerpo baja 1 px con las piernas quietas); con la 0 hace la
+    animación de quieta. Columna 5: parpadeo (como la 0 con los ojos cerrados)."""
+    lz = Lienzo(6 * 16, 3 * 24)
     filas = (
-        (CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta")),
-        (CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta")),
-        (CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta")),
+        ("abajo", CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta", "frente_quieta")),
+        ("arriba", CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta", "frente_quieta")),
+        ("lado", CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta", "lado_quieta")),
     )
-    for fila, (cuerpo, piernas) in enumerate(filas):
+    for fila, (lado, cuerpo, piernas) in enumerate(filas):
         for cuadro, nombre in enumerate(piernas):
             ox, oy = cuadro * 16, fila * 24
             # En los pasos (y al respirar) el cuerpo baja 1 px: se ve el rebote
             rebote = 1 if "paso" in nombre or cuadro == 4 else 0
             dibujar_texto(lz, ox, oy + rebote, cuerpo, PALETA_DIANA)
             dibujar_texto(lz, ox, oy + 18, PIERNAS[nombre], PALETA_DIANA)
+            if cuadro in (1, 3):
+                mover_brazos(lz, ox, oy + rebote, lado, cuadro // 2)
+            if cuadro == 5:
+                cerrar_ojos(lz, ox, oy, lado)
     return lz
 
 
@@ -799,19 +831,19 @@ GOLPES = {
     "abajo": (
         (0, (15, 15), (15, 1), "abajo", False),
         (1, (15, 20), (15, 29), "abajo", True),
-        (0, (15, 20), (15, 29), "abajo", True),
+        (1, (15, 20), (15, 29), "abajo", True),
         (0, (12, 19), (6, 10), "atras", True),
     ),
     "arriba": (
         (0, (15, 16), (15, 0), "arriba", True),
         (1, (15, 14), (15, 3), "abajo", False),
-        (0, (15, 14), (15, 4), "abajo", False),
+        (1, (15, 14), (15, 4), "abajo", False),
         (0, (19, 16), (25, 7), "arriba", False),
     ),
     "lado": (
         (0, (15, 15), (8, 2), "atras", False),
         (1, (20, 19), (28, 26), "abajo", True),
-        (0, (20, 19), (28, 26), "abajo", True),
+        (1, (20, 19), (28, 26), "abajo", True),
         (0, (19, 17), (26, 9), "adelante", True),
     ),
 }
@@ -923,6 +955,80 @@ def diana_acciones():
                     agacharse(lz, ox, oy, lado, cuadro)
                 else:
                     golpe(lz, ox, oy, accion, lado, cuadro)
+    return lz
+
+
+# ---------------------------------------------------------------- Diana herida y desmayada
+def _diana_suelta(lado="abajo", baja=0, ojos_cerrados=False, sin_sombrero=False):
+    """Diana sola en un cuadro de 32x32 (igual que en diana_acciones.png)."""
+    sub = Lienzo(ACCION, ACCION)
+    cuerpo_diana(sub, 0, 0, lado, baja)
+    if ojos_cerrados:
+        cerrar_ojos(sub, DIANA_X, DIANA_Y + baja, lado)
+    if sin_sombrero:
+        # Se le cae el sombrero: queda el pelo
+        for y in range(0, 7):
+            for x in range(16):
+                if sub.get(DIANA_X + x, DIANA_Y + baja + y)[3]:
+                    sub.px[DIANA_X + x, DIANA_Y + baja + y] = (0, 0, 0, 0)
+        for x in range(4, 12):
+            sub.p(DIANA_X + x, DIANA_Y + baja + 6, PALETA_DIANA["H"])
+        for x in (3, 12):
+            sub.p(DIANA_X + x, DIANA_Y + baja + 6, CONTORNO)
+        sub.rect(DIANA_X + 4, DIANA_Y + baja + 5, DIANA_X + 11, DIANA_Y + baja + 5, CONTORNO)
+    return sub
+
+
+def _sombrero_caido(lz, x, y):
+    """El sombrero aguadeño tirado en el suelo, de lado."""
+    lz.rect(x, y + 2, x + 9, y + 3, PALETA_DIANA["W"])
+    lz.rect(x + 1, y + 3, x + 8, y + 3, PALETA_DIANA["w"])
+    lz.rect(x + 3, y, x + 6, y + 1, PALETA_DIANA["W"])
+    lz.rect(x + 3, y + 1, x + 6, y + 1, PALETA_DIANA["B"])
+    lz.contorno()
+
+
+def diana_herida():
+    """Hoja de 7 cuadros de 32x32 (Diana en el mismo sitio que en diana_acciones):
+    0-2 herida (se encoge con los ojos apretados, se dobla, se repone) y 3-6
+    desmayo (se tambalea, cae de rodillas, se va de lado y queda tendida con el
+    sombrero al lado). Mira hacia abajo."""
+    lz = Lienzo(7 * ACCION, ACCION)
+    # Herida: el golpe la echa 1 px atrás (arriba) con los ojos apretados...
+    a = _diana_suelta("abajo", 0, ojos_cerrados=True)
+    golpe_ = Lienzo(ACCION, ACCION)
+    golpe_.pegar(a, 0, -1)
+    lz.pegar(golpe_, 0, 0)
+    # ...se dobla (baja 2) y se repone (baja 1, ojos abiertos)
+    lz.pegar(_diana_suelta("abajo", 2, ojos_cerrados=True), ACCION, 0)
+    # Chispitas de dolor junto a la cabeza en los dos primeros cuadros
+    for cx, cy in ((4, 6), (26, 8), (ACCION + 5, 8), (ACCION + 26, 6)):
+        lz.p(cx, cy, BLANCO)
+        lz.p(cx - 1, cy + 1, AMARILLO)
+        lz.p(cx + 1, cy + 1, AMARILLO)
+        lz.p(cx, cy + 2, BLANCO)
+    lz.pegar(_diana_suelta("abajo", 1), 2 * ACCION, 0)
+    # Desmayo 0: se tambalea, la parte de arriba corrida a un lado
+    tambalea = _diana_suelta("abajo", 1, ojos_cerrados=True)
+    corrida = Lienzo(ACCION, ACCION)
+    corrida.img.paste(tambalea.img.crop((0, 0, ACCION, 18)), (-1, 0))
+    corrida.img.paste(tambalea.img.crop((0, 18, ACCION, ACCION)), (0, 18))
+    lz.pegar(corrida, 3 * ACCION, 0)
+    # Desmayo 1: de rodillas
+    lz.pegar(_diana_suelta("abajo", 3, ojos_cerrados=True), 4 * ACCION, 0)
+    # Desmayo 2: se va de lado (girada con los pies como eje)
+    from PIL import Image
+    rodillas = _diana_suelta("abajo", 3, ojos_cerrados=True, sin_sombrero=True).img
+    cae = rodillas.rotate(-50, resample=Image.NEAREST, center=(16, 27))
+    lz.img.alpha_composite(cae, (5 * ACCION, 0))
+    _sombrero_caido(sub_s := Lienzo(ACCION, ACCION), 20, 22)
+    lz.pegar(sub_s, 5 * ACCION, 0)
+    # Desmayo 3: tendida en el suelo, la cabeza a la izquierda
+    tendida = _diana_suelta("abajo", 0, ojos_cerrados=True, sin_sombrero=True).img
+    tendida = tendida.crop((DIANA_X, DIANA_Y + 5, DIANA_X + 16, DIANA_Y + 24)).rotate(90, expand=True, resample=Image.NEAREST)
+    lz.img.alpha_composite(tendida, (6 * ACCION + 3, 28 - tendida.height))
+    _sombrero_caido(sub_t := Lienzo(ACCION, ACCION), 21, 22)
+    lz.pegar(sub_t, 6 * ACCION, 0)
     return lz
 
 
@@ -1828,6 +1934,7 @@ def main():
     atlas_tiles().img.save(tiles / "finca_temporal.png")
     diana().img.save(sprites / "diana.png")
     diana_acciones().img.save(sprites / "diana_acciones.png")
+    diana_herida().img.save(sprites / "diana_herida.png")
     casa_abuela().img.save(sprites / "casa_abuela.png")
     for i, tipo in enumerate(("guayacan", "verde", "naranjo")):
         arbol(tipo, 20 + i).img.save(sprites / f"arbol_{tipo}.png")

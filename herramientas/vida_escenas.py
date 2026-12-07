@@ -82,6 +82,8 @@ VIDA = "res://scenes/efectos/vida/"
 # escena: [(nodo, padre, propiedad, tipo de recurso, ruta)]
 MATERIALES = {
     "scenes/world/objetos/arbol.tscn": [("Sprite2D", ".", "material", "Material", VIDA + "viento_arbol.tres")],
+    # No es un material, pero va igual: el script que hace respirar y parpadear a los vecinos
+    "scenes/personajes/vecino.tscn": [("Sprite2D", ".", "script", "Script", "res://scenes/personajes/vecino_respira.gd")],
     "scenes/world/campo.tscn": [
         ("Plantas", ".", "material", "Material", VIDA + "viento_mata.tres"),
         ("Plantas", ".", "script", "Script", VIDA + "hereda_material.gd"),

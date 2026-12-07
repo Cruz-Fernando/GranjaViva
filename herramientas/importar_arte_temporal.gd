@@ -16,6 +16,14 @@ const ACCIONES_DIANA: Array[String] = ["azadon", "hacha", "pico", "regar", "agac
 ## Cuadros por segundo y cuántos cuadros tiene cada acción (si no está, 16 y 4).
 const VELOCIDAD_ACCION := {"agacharse": 12.0}
 const CUADROS_ACCION := {"agacharse": 3}
+## Duración relativa de cada cuadro. Los golpes se toman su tiempo arriba
+## (anticipación), caen rápido y se quedan un momento abajo (remate); suman lo
+## mismo que antes (4 cuadros a 16 por segundo = 0,25 s).
+const DURACION_CUADROS := {
+	"azadon": [1.7, 0.6, 1.1, 0.6],
+	"hacha": [1.7, 0.6, 1.1, 0.6],
+	"pico": [1.7, 0.6, 1.1, 0.6],
+}
 
 ## Coordenadas en el atlas (ver atlas_tiles() en arte_temporal.py)
 const SOLIDOS: Array[Vector2i] = [
@@ -125,15 +133,22 @@ func _crear_animaciones_diana() -> void:
 		cuadros.add_animation(quieta)
 		cuadros.add_animation(caminar)
 		cuadros.set_animation_speed(caminar, 8.0)
-		# Respira: 1,5 s arriba y 0,75 s con el cuerpo 1 px abajo
+		# Quieta: respira (1,5 s arriba y 0,75 s con el cuerpo 1 px abajo) y de vez en
+		# cuando parpadea (columna 5, un instante).
 		cuadros.set_animation_speed(quieta, 2.0)
+		var quieta_0 := _recorte(hoja, Rect2(0, fila * 24, 16, 24))
+		var respira := _recorte(hoja, Rect2(4 * 16, fila * 24, 16, 24))
+		var parpadeo := _recorte(hoja, Rect2(5 * 16, fila * 24, 16, 24))
 		for col in 4:
-			var recorte := _recorte(hoja, Rect2(col * 16, fila * 24, 16, 24))
-			cuadros.add_frame(caminar, recorte)
-			if col == 0:
-				cuadros.add_frame(quieta, recorte, 3.0)
-		cuadros.add_frame(quieta, _recorte(hoja, Rect2(4 * 16, fila * 24, 16, 24)), 1.5)
+			cuadros.add_frame(caminar, _recorte(hoja, Rect2(col * 16, fila * 24, 16, 24)))
+		cuadros.add_frame(quieta, quieta_0, 3.0)
+		cuadros.add_frame(quieta, respira, 1.5)
+		cuadros.add_frame(quieta, quieta_0, 1.6)
+		cuadros.add_frame(quieta, parpadeo, 0.3)
+		cuadros.add_frame(quieta, quieta_0, 1.4)
+		cuadros.add_frame(quieta, respira, 1.5)
 	_crear_acciones_diana(cuadros)
+	_crear_herida_diana(cuadros)
 	ResourceSaver.save(cuadros, DIANA)
 
 
@@ -149,8 +164,27 @@ func _crear_acciones_diana(cuadros: SpriteFrames) -> void:
 			cuadros.add_animation(nombre)
 			cuadros.set_animation_loop(nombre, false)
 			cuadros.set_animation_speed(nombre, VELOCIDAD_ACCION.get(accion, 16.0))
+			var duraciones: Array = DURACION_CUADROS.get(accion, [1.0, 1.0, 1.0, 1.0])
 			for col in CUADROS_ACCION.get(accion, 4):
-				cuadros.add_frame(nombre, _recorte(hoja, Rect2(col * 32, (a * 3 + l) * 32, 32, 32)))
+				cuadros.add_frame(nombre, _recorte(hoja, Rect2(col * 32, (a * 3 + l) * 32, 32, 32)), duraciones[col])
+
+
+## Diana herida y desmayada (diana_herida.png, 7 cuadros de 32x32): "herida"
+## (cuadros 0 a 2) y "desmayo" (3 a 6, se queda en el último). No se repiten. Las
+## dos miran hacia abajo; también están con sufijo de lado (_abajo, _arriba,
+## _lado) por si el código las pide así.
+func _crear_herida_diana(cuadros: SpriteFrames) -> void:
+	var hoja: Texture2D = load("res://assets/sprites/temporal/diana_herida.png")
+	var partes := {"herida": [[0, 1.0], [1, 1.4], [2, 1.0]], "desmayo": [[3, 1.4], [4, 1.2], [5, 0.7], [6, 1.0]]}
+	var velocidad := {"herida": 10.0, "desmayo": 6.0}
+	for base: String in partes:
+		for sufijo: String in ["", "_abajo", "_arriba", "_lado"]:
+			var nombre := base + sufijo
+			cuadros.add_animation(nombre)
+			cuadros.set_animation_loop(nombre, false)
+			cuadros.set_animation_speed(nombre, velocidad[base])
+			for parte: Array in partes[base]:
+				cuadros.add_frame(nombre, _recorte(hoja, Rect2(int(parte[0]) * 32, 0, 32, 32)), float(parte[1]))
 
 
 func _recorte(hoja: Texture2D, region: Rect2) -> AtlasTexture:

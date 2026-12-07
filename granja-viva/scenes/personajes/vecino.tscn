@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/personajes/vecino.gd" id="1_vecino"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/persona.png" id="r3_persona"]
+[ext_resource type="Script" path="res://scenes/personajes/vecino_respira.gd" id="r3_vecino_respira"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pies"]
 size = Vector2(12, 8)
@@ -20,6 +21,7 @@ texture = ExtResource("r3_persona")
 region_enabled = true
 region_rect = Rect2(0, 0, 16, 24)
 offset = Vector2(0, -12)
+script = ExtResource("r3_vecino_respira")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
