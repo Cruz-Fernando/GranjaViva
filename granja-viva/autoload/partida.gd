@@ -357,6 +357,23 @@ func _al_llegar_animal(especie: StringName, datos: Dictionary) -> void:
 
 func _al_cansarse_la_tierra(_celda: Vector2i) -> void:
 	Gente.relaciones.banderas[BANDERA_TIERRA_CANSADA] = true
+	anotar_receta_compostera()
+
+
+## Pone la bandera receta_compostera si ya toca (ComposterasSim.receta_aprendida)
+## y avisa la primera vez. La llaman la tierra cansada, cada boñiga recogida y el
+## SaveManager al cargar (así una partida vieja que ya la tenía no la pierde).
+## Devuelve true si se aprendió ahora.
+func anotar_receta_compostera(avisar := true) -> bool:
+	var banderas := Gente.relaciones.banderas
+	if banderas.has(ComposterasSim.BANDERA_RECETA):
+		return false
+	if not ComposterasSim.receta_aprendida(banderas, animales.corral.bonigas_recogidas):
+		return false
+	banderas[ComposterasSim.BANDERA_RECETA] = true
+	if avisar:
+		EventBus.mensaje.emit("La abuela le enseñó a hacer una compostera: ya está en la mochila.")
+	return true
 
 
 func _al_construir_compostera(_celda: Vector2i) -> void:

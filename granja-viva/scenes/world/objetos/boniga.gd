@@ -45,6 +45,7 @@ func recoger() -> bool:
 	Partida.dar(&"boniga")
 	Sonido.tocar(&"recoger_boniga")
 	EventBus.mensaje.emit("+1 %s" % Partida.item(&"boniga").nombre)
+	Partida.anotar_receta_compostera()
 	Efectos.agachar(self)
 	queue_free()
 	return true

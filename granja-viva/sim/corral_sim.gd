@@ -37,6 +37,8 @@ var mastitis_anoche: bool = false
 ## Boñigas en el suelo del corral por recoger (para la compostera). Sale una por
 ## noche que la vaca comió, hasta InstalacionData.max_bonigas.
 var bonigas: int = 0
+## Boñigas que Diana ha recogido desde el principio (con 3 aprende la compostera).
+var bonigas_recogidas: int = 0
 ## La leche de hoy es calostro: es para la cría que nació anoche, no para la mochila.
 var calostro: bool = false
 ## Si anoche una cría se quedó sin calostro (para avisar).
@@ -149,6 +151,7 @@ func recoger_boniga() -> bool:
 	if bonigas <= 0:
 		return false
 	bonigas -= 1
+	bonigas_recogidas += 1
 	cambio.emit()
 	return true
 
@@ -161,6 +164,7 @@ func guardar() -> Dictionary:
 	datos["noches_sin_ordenar"] = noches_sin_ordenar
 	datos["ordenada_hoy"] = ordenada_hoy
 	datos["bonigas"] = bonigas
+	datos["bonigas_recogidas"] = bonigas_recogidas
 	datos["calostro"] = calostro
 	return datos
 
@@ -172,6 +176,7 @@ func cargar(datos: Dictionary) -> void:
 	noches_sin_ordenar = int(datos.get("noches_sin_ordenar", 0))
 	ordenada_hoy = bool(datos.get("ordenada_hoy", false))
 	bonigas = int(datos.get("bonigas", 0))
+	bonigas_recogidas = int(datos.get("bonigas_recogidas", 0))
 	calostro = bool(datos.get("calostro", false))
 	cria_sin_calostro_anoche = false
 	leche_perdida = 0

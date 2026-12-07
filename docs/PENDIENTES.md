@@ -84,7 +84,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`~~: ya la pone `generar_mapas.py` (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`); regenerar no la borra · 06/12/2026
 - [Fase 1] Banderas que leen los diálogos: `gallinas_llegaron` y `primera_gallina` son lo mismo (unificarlas o poner las dos con la primera gallina). `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 06/12/2026
 - [Fase 1] Los diálogos no pueden mirar la mochila: `ruperta_cuajada` debería salir cuando Diana le lleva 3 litros de leche buena. Una condición `tiene_objeto` (por ejemplo `{"tiene_objeto": "leche_buena", "cantidad": 3}`) lo resolvería · 06/12/2026
-- [Fase 1] La receta de la compostera está en la mochila desde el día 1; la ficha dice que aparece cuando la abuela la enseña (bandera `tierra_cansada` o 3 boñigas). Se puede hacer cuando exista `RecetaData.requiere_bandera` (gameplay B) · 06/12/2026
+- [x] ~~[Fase 1] La receta de la compostera está en la mochila desde el día 1~~: pide la bandera `receta_compostera`, que llega con `tierra_cansada` o con la tercera boñiga recogida · 07/12/2026
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [x] ~~[Fase 1] Barra de agua de la regadera en la ranura~~: hecha, con el parpadeo y el ícono de vacía · 07/12/2026
 - [x] ~~[Fase 1] Tierra rica y cansada en el `Campo`~~: `Campo.tile_de(banda, mojada)` y el mapa de la huerta de la libreta por fertilidad · 07/12/2026

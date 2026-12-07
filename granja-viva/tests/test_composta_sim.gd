@@ -135,6 +135,8 @@ func test_la_receta() -> void:
 	var receta: RecetaData = load("res://data/recetas/compostera.tres")
 	assert_eq(receta.resultado, &"compostera")
 	assert_eq(receta.ingredientes, {&"lena": 8, &"piedra": 2})
+	assert_eq(receta.requiere_bandera, ComposterasSim.BANDERA_RECETA, "la enseña la abuela")
+	assert_false(receta.disponible({}), "no está desde el día 1")
 	var item: ItemData = load("res://data/items/compostera.tres")
 	assert_eq(item.ancho, 2)
 	assert_eq(item.colocacion, ItemData.Colocacion.ESCENA)
@@ -162,3 +164,42 @@ func test_la_pila_brilla_y_gotea() -> void:
 	var pila: Pila = load("res://scenes/world/objetos/pila.tscn").instantiate()
 	add_child_autofree(pila)
 	assert_eq((pila.get_node("Gota") as Sprite2D).hframes, 3)
+
+
+func test_la_compostera_se_aprende_con_tierra_cansada_o_tres_bonigas() -> void:
+	assert_false(ComposterasSim.receta_aprendida({}, 0))
+	assert_false(ComposterasSim.receta_aprendida({}, 2))
+	assert_true(ComposterasSim.receta_aprendida({}, 3), "3 boñigas recogidas")
+	assert_true(ComposterasSim.receta_aprendida({"tierra_cansada": true}, 0))
+	assert_true(ComposterasSim.receta_aprendida({"compostera_hecha": true}, 0), "partida vieja que ya la construyó")
+
+
+func test_el_corral_cuenta_las_bonigas_recogidas_y_las_guarda() -> void:
+	var corral := CorralSim.new(preload("res://data/instalaciones/corral.tres"))
+	corral.bonigas = 2
+	assert_true(corral.recoger_boniga())
+	assert_true(corral.recoger_boniga())
+	assert_false(corral.recoger_boniga())
+	assert_eq(corral.bonigas_recogidas, 2)
+	var otro := CorralSim.new(preload("res://data/instalaciones/corral.tres"))
+	otro.cargar(JSON.parse_string(JSON.stringify(corral.guardar())))
+	assert_eq(otro.bonigas_recogidas, 2)
+	otro.cargar({})
+	assert_eq(otro.bonigas_recogidas, 0, "partida vieja: ninguna")
+
+
+func test_partida_pone_la_bandera_de_la_receta() -> void:
+	var banderas := Gente.relaciones.banderas
+	var antes := banderas.duplicate()
+	var recogidas := Partida.animales.corral.bonigas_recogidas
+	for b in [ComposterasSim.BANDERA_RECETA, "tierra_cansada", "compostera_hecha"]:
+		banderas.erase(b)
+	Partida.animales.corral.bonigas_recogidas = 2
+	assert_false(Partida.anotar_receta_compostera(false))
+	Partida.animales.corral.bonigas_recogidas = 3
+	assert_true(Partida.anotar_receta_compostera(false))
+	assert_true(banderas.has(ComposterasSim.BANDERA_RECETA))
+	assert_false(Partida.anotar_receta_compostera(false), "solo una vez")
+	Partida.animales.corral.bonigas_recogidas = recogidas
+	banderas.clear()
+	banderas.merge(antes)
