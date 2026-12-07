@@ -130,3 +130,26 @@ func test_cantidad_de_un_da_objeto() -> void:
 	assert_eq(gente.cantidad_de({"da_objeto": "colino_platano"}), 1, "sin cantidad es 1")
 	assert_eq(gente.cantidad_de({"cantidad": 0}), 1)
 	assert_eq(gente.cantidad_de({"cantidad": "dos"}), 1)
+
+
+# --- Gustos de personajes.json con los ids de los objetos ---
+
+func _gustos(id: String) -> Dictionary:
+	var datos: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/personajes/personajes.json"))
+	return datos[id]["regalos"]
+
+
+func test_los_gustos_usan_los_ids_de_los_objetos() -> void:
+	assert_eq(RelacionesSim.categoria_de(_gustos("ines"), &"huevo"), "gusta", "huevos -> huevo")
+	for leche in [&"leche_corriente", &"leche_buena", &"leche_excelente"]:
+		assert_eq(RelacionesSim.categoria_de(_gustos("ines"), leche), "gusta", "la leche son tres calidades")
+		assert_eq(RelacionesSim.categoria_de(_gustos("yeison"), leche), "odia")
+	assert_eq(RelacionesSim.categoria_de(_gustos("ruperta"), &"leche_excelente"), "ama")
+	assert_eq(RelacionesSim.categoria_de(_gustos("saldana"), &"compost"), "odia")
+	assert_eq(RelacionesSim.categoria_de(_gustos("ruperta"), &"cuajada"), "gusta")
+	assert_eq(RelacionesSim.categoria_de(_gustos("lucia"), &"platano"), "gusta")
+	var datos: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/personajes/personajes.json"))
+	for id in datos:
+		for categoria in datos[id]["regalos"]:
+			for viejo in ["huevos", "leche", "abono_o_compost"]:
+				assert_false(viejo in datos[id]["regalos"][categoria], "%s todavía tiene '%s'" % [id, viejo])

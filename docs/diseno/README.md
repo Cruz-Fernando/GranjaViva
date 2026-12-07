@@ -92,9 +92,11 @@ En orden. Cada bloque cierra algo que se puede jugar.
 3. Líneas de Aurelio para vender colino, regadera de zinc, tolva, flotador y cuajo, y
    de Inés para la rotación y la compostera.
 4. Las notas de la abuela para la libreta (6 a 8, cortas).
-5. Alinear los gustos de `personajes.json` con los ids de los objetos (`huevos` →
+5. ~~Alinear los gustos de `personajes.json` con los ids de los objetos (`huevos` →
    `huevo`, `leche` → las tres calidades, `abono_o_compost` → `compost`) y sumar
-   `platano` y `cuajada` donde tenga sentido.
+   `platano` y `cuajada` donde tenga sentido.~~ Hecho por funcionalidades (06/12/2026):
+   la conversión está en `herramientas/datos_personajes.py` (`VARIOS`) y el plátano y la
+   cuajada se sumaron a los gustos en las fichas de `docs/personajes/`.
 
 ### Mapas
 

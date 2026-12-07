@@ -21,6 +21,14 @@ SALIDA = RAIZ / "granja-viva" / "data" / "personajes" / "personajes.json"
 TEMPORADAS = {"Verano grande": "verano_grande", "Primeras lluvias": "primeras_lluvias",
               "Veranillo": "veranillo", "Segundas lluvias": "segundas_lluvias"}
 PERDON = {"lento": 0.5, "normal": 1.0, "rápido": 2.0}
+# Gustos que en el juego son otro objeto o varios: la leche viene en tres calidades.
+VARIOS = {
+    "leche": ["leche_corriente", "leche_buena", "leche_excelente"],
+    "leche_de_calidad_excelente": ["leche_excelente"],
+    "abono_o_compost": ["compost"],
+}
+# Objetos que crean otros chats y quizá todavía no tienen su .tres en esta rama.
+OBJETOS_NUEVOS = {"platano", "cuajada", "compost"}
 
 
 def id_de(texto: str) -> str:
@@ -87,10 +95,10 @@ def main() -> None:
                 lista = []
                 for parte in re.split(r",|\by\b", re.sub(r"\(.*?\)", "", celda)):
                     if parte.strip(" *."):
-                        oid = objeto(parte)
-                        lista.append(oid)
-                        if oid not in items:
-                            faltan.add(oid)
+                        for oid in VARIOS.get(objeto(parte), [objeto(parte)]):
+                            lista.append(oid)
+                            if oid not in items and oid not in OBJETOS_NUEVOS:
+                                faltan.add(oid)
                 gustos[categoria] = lista
         personajes[pid] = {
             "nombre": nombre,

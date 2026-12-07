@@ -41,7 +41,7 @@ Es hablador, negociante y desconfiado con la plata, pero generoso con la gente q
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Mermelada de durazno*, *durazno* de calidad excelente, *almojábanas* | Huevos, maíz, fríjol, *panela*, cosechas de calidad buena | Cosechas de calidad corriente ("¿Y esto quién me lo compra?"), *flores silvestres* | *Trucha* (no soporta el olor a pescado) |
+| *Mermelada de durazno*, *durazno* de calidad excelente, *almojábanas* | Huevos, maíz, fríjol, *panela*, cosechas de calidad buena, plátano | Cosechas de calidad corriente ("¿Y esto quién me lo compra?"), *flores silvestres* | *Trucha* (no soporta el olor a pescado) |
 
 ## Qué le pide a Diana
 

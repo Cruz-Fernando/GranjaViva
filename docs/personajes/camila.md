@@ -41,7 +41,7 @@ Es directa, seca y con un humor que no todos entienden. Trabaja demasiado y casi
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Miel* (para la garganta), *orquídea*, *café tostado de la finca* | Huevos, *queso campesino*, *durazno*, frutas | *Remedio casero* ("¿Penca de sábila para la mastitis?") | *Aguardiente* |
+| *Miel* (para la garganta), *orquídea*, *café tostado de la finca* | Huevos, *queso campesino*, *durazno*, frutas, plátano | *Remedio casero* ("¿Penca de sábila para la mastitis?") | *Aguardiente* |
 
 ## Qué le pide a Diana
 

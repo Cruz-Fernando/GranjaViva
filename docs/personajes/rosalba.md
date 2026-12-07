@@ -38,7 +38,7 @@ Es alegre, generosa, curiosa y la mejor informada del pueblo, aunque Don Aurelio
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| Huevos de calidad excelente, *durazno*, *arequipe* | *Leche*, maíz, *miel*, *flores silvestres* | *Pan de Vega Caliente* | *Mineral* de la cueva ("¿Y esto se come?") |
+| Huevos de calidad excelente, *durazno*, *arequipe* | *Leche*, maíz, *miel*, *flores silvestres*, cuajada | *Pan de Vega Caliente* | *Mineral* de la cueva ("¿Y esto se come?") |
 
 ## Qué le pide a Diana
 

@@ -40,7 +40,7 @@ Sabe de remedios, cocina como nadie y cuenta los cuentos de las Chorritas, los e
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Café tostado de la finca*, *almojábanas*, *hierbabuena* | Huevos, *leche*, *queso campesino*, *durazno*, *panela*, maíz, fríjol | *Gaseosa*, *paquete de galletas* ("cosas de paquete") | *Plántula de pino* |
+| *Café tostado de la finca*, *almojábanas*, *hierbabuena* | Huevos, *leche*, *queso campesino*, *durazno*, *panela*, maíz, fríjol, cuajada, plátano | *Gaseosa*, *paquete de galletas* ("cosas de paquete") | *Plántula de pino* |
 
 ## Qué le pide a Diana
 

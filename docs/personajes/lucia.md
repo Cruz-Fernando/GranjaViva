@@ -39,7 +39,7 @@ Es tranquila, cálida y muy terca con todo lo que tenga que ver con la naturalez
 
 | Ama | Le gusta | Le disgusta | Odia |
 | --- | --- | --- | --- |
-| *Flores silvestres*, *orquídea*, *plántula nativa* | *Durazno*, frutas, huevos, *café tostado de la finca* | *Panela* ("¿Panela, a la que tiene miel?") | *Veneno para plagas*, *plántula de pino* |
+| *Flores silvestres*, *orquídea*, *plántula nativa* | *Durazno*, frutas, huevos, *café tostado de la finca*, plátano | *Panela* ("¿Panela, a la que tiene miel?") | *Veneno para plagas*, *plántula de pino* |
 
 ## Qué le pide a Diana
 
