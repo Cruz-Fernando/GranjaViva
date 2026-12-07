@@ -296,7 +296,7 @@ Las escenas son conversaciones de varios pasos con opciones. Se usan para evento
 - Las opciones van siempre en el último paso. Cada opción puede llevar `efectos` y `sigue`, el id de otra escena del mismo archivo que continúa la conversación.
 - Los estados de romance se escriben `amigos`, `interes`, `saliendo`, `novios`, `casados`, `ex`, `libre` y `con_pareja`.
 
-**Efectos posibles:** `carino` (en puntos, no en corazones), `confianza`, `animo` (por ejemplo `{"molestia": 1}`; en una escena el ánimo queda fijo en ese número, así `{"molestia": 0}` la borra), `romance`, `bandera`, `abre_mision`, `da_objeto`, `da_animal` (por ejemplo `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`: el animal llega a la finca) y `reconcilia` (con `true`: deja el cariño en 0 corazones si estaba en negativo y borra la molestia; es el final de cada gesto de reconciliación).
+**Efectos posibles:** `carino` (en puntos, no en corazones), `confianza`, `animo` (por ejemplo `{"molestia": 1}`; en una escena el ánimo queda fijo en ese número, así `{"molestia": 0}` la borra), `romance`, `bandera`, `abre_mision`, `da_objeto` (con `cantidad` al lado para dar varios: `{"da_objeto": "colino_platano", "cantidad": 2}`; sin ella da uno), `carino_a` (cariño para otros vecinos, en puntos: `{"rosalba": 3}`), `da_animal` (por ejemplo `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`: el animal llega a la finca) y `reconcilia` (con `true`: deja el cariño en 0 corazones si estaba en negativo y borra la molestia; es el final de cada gesto de reconciliación).
 
 **Revisar los archivos:** `python3 herramientas/revisar_dialogos.py` comprueba todas estas reglas y el largo de cada texto antes de probar en el juego.
 

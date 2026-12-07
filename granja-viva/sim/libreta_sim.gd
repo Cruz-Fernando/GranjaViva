@@ -9,7 +9,7 @@ extends RefCounted
 
 ## Notas de la abuela: {"notas": [{"id", "titulo", "texto", "requiere_bandera"}]}.
 ## Las escriben los guionistas; si el archivo no existe, la pestaña sale vacía.
-const ARCHIVO_NOTAS := "res://data/libreta/notas.json"
+const ARCHIVO_NOTAS := "res://data/libreta/notas_abuela.json"
 
 ## Los estados de un animal en la lista (el ícono de 8x8 que dibuja el artista).
 const BIEN := "bien"
@@ -208,7 +208,7 @@ static func saber_de(cultivo: CultivoData) -> String:
 
 
 ## Las notas de la abuela que ya se abrieron con las banderas de la historia,
-## en el orden del archivo. [param notas] es la lista "notas" de notas.json.
+## en el orden del archivo. [param notas] es la lista "notas" de notas_abuela.json.
 static func notas_visibles(notas: Array, banderas: Dictionary) -> Array:
 	return notas.filter(func(nota: Variant) -> bool:
 		if not nota is Dictionary:

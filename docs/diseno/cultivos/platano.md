@@ -95,9 +95,9 @@ Datos que hay que crear cuando exista el dibujo: `data/crops/platano.tres`,
 tienda; por eso **no lo dejé creado**: saldría a la venta antes de poder dibujarse.
 
 El regalo de la abuela va por el efecto de diálogo `da_objeto` (`Gente.aplicar_efectos`),
-no en `Partida.REGALO_DE_LA_ABUELA`, para no cambiar el comienzo de la partida. Hoy
-`da_objeto` da **uno solo**: para los 2 colinos hace falta aceptar una cantidad
-(`{"da_objeto": "colino_platano", "cantidad": 2}`) y que `revisar_dialogos.py` la conozca.
+no en `Partida.REGALO_DE_LA_ABUELA`, para no cambiar el comienzo de la partida. Ya
+acepta la cantidad (`{"da_objeto": "colino_platano", "cantidad": 2}`) y
+`revisar_dialogos.py` la conoce (06/12/2026).
 
 Pruebas: que rebrote a los 7 días, que no se siembre al lado de otro plátano y que el
 hacha devuelva el colino.

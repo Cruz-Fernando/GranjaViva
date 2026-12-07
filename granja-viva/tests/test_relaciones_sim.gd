@@ -103,3 +103,30 @@ func test_responder_amable_suma_una_vez_al_dia() -> void:
 	assert_eq(rel.relacion(&"julian").carino, 1)
 	rel.nuevo_dia()
 	assert_true(rel.responder_amable(&"julian"), "al otro día vuelve a contar")
+
+
+# --- Efectos nuevos de las escenas ---
+
+func test_carino_a_da_carino_a_otro_vecino() -> void:
+	var antes := rel.relacion(&"ines").carino
+	rel.aplicar_efectos(&"ines", {"carino_a": {"julian": 3}})
+	assert_eq(rel.relacion(&"julian").carino, 3)
+	assert_eq(rel.relacion(&"ines").carino, antes, "al que habla no le cambia")
+
+
+func test_carino_a_ignora_vecinos_que_no_existen_y_respeta_el_tope() -> void:
+	rel.aplicar_efectos(&"ines", {"carino_a": {"nadie": 5, "ines": 500}})
+	assert_eq(rel.relacion(&"ines").carino, RelacionesSim.CARINO_MAX)
+
+
+func test_la_cantidad_del_objeto_queda_aparte() -> void:
+	var aparte := rel.aplicar_efectos(&"ines", {"da_objeto": "colino_platano", "cantidad": 2, "carino": 4})
+	assert_eq(aparte, {"da_objeto": "colino_platano", "cantidad": 2})
+
+
+func test_cantidad_de_un_da_objeto() -> void:
+	var gente := preload("res://autoload/gente.gd")
+	assert_eq(gente.cantidad_de({"da_objeto": "colino_platano", "cantidad": 2.0}), 2, "del JSON llega decimal")
+	assert_eq(gente.cantidad_de({"da_objeto": "colino_platano"}), 1, "sin cantidad es 1")
+	assert_eq(gente.cantidad_de({"cantidad": 0}), 1)
+	assert_eq(gente.cantidad_de({"cantidad": "dos"}), 1)

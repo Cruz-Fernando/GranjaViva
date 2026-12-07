@@ -248,7 +248,7 @@ Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático
 
 **Regalos descubiertos:** cada regalo aceptado queda en `Relacion.descubiertos` (id del objeto → categoría) y no se borra con la temporada, a diferencia de `regalos_temporada`. `Gente.relaciones.descubiertos(id)` los devuelve agrupados: `{"ama": [&"hierbabuena"], "gusta": [], "neutro": [], "disgusta": [], "odia": []}` (siempre las cinco, en orden de id). Se guardan con los vecinos; una partida vieja carga sin ninguno.
 
-**Notas de la abuela:** `data/libreta/notas.json`, lo escriben los guionistas. Si no existe, la pestaña dice que las páginas están en blanco.
+**Notas de la abuela:** `data/libreta/notas_abuela.json`, lo escriben los guionistas. Si no existe, la pestaña dice que las páginas están en blanco.
 
 ```json
 {"notas": [{"id": "chorrita", "titulo": "La Chorrita", "texto": "...", "requiere_bandera": "chorritas_vistas"}]}
@@ -283,9 +283,11 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
-## Historia: efecto da_animal y bandera corral_arreglado
+## Historia: efectos de las escenas y bandera corral_arreglado
 
 - **Efecto `da_animal`** en las escenas de `data/dialogos/<id>.json`: `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`. `Gente.aplicar_efectos` emite `EventBus.animal_llega(&"vaca", datos)` con todo lo demás en `datos` (`raza`, `nombre`, `dias_prenez`, `edad_dias`); los números enteros llegan como `int`. Lo usa la escena `ines_regala_lucero`. `herramientas/revisar_dialogos.py` revisa sus claves.
+- **Efecto `da_objeto` con `cantidad`:** `{"da_objeto": "colino_platano", "cantidad": 2}` pone 2 en la mochila con `Partida.dar` y avisa "+2 Colino...". Sin `cantidad` da uno (`Gente.cantidad_de(efectos)`, que convierte el decimal del JSON y nunca da menos de 1). Si el objeto todavía no existe en `data/items/`, queda la bandera `tiene_<id>` como antes. `RelacionesSim.aplicar_efectos` devuelve `cantidad` en lo de "aparte" junto a `da_objeto`.
+- **Efecto `carino_a`:** `{"carino_a": {"rosalba": 3, "efrain": -2}}` da (o quita) cariño en puntos a otros vecinos desde la escena de uno; respeta los topes de cariño y los ids que no existen se ignoran. `revisar_dialogos.py` revisa que los vecinos estén en `personajes.json`, que los puntos sean enteros y que `cantidad` vaya junto a `da_objeto`.
 - **Bandera `corral_arreglado`** en `Gente.relaciones.banderas` (se guarda con los vecinos): queda puesta cuando Diana arregla los 4 tramos de la cerca del corral viejo, y en ese momento se emite `EventBus.mision_cumplida(&"cerca_corral")` una sola vez. Las reglas están en `CercaCorral` (`sim/cerca_corral.gd`): una bandera por tramo (`cerca_corral_tramo_1` a `_4`) y `lucero_regalada` cuando la abuela ya dio la vaca.
 
 ## Input Map

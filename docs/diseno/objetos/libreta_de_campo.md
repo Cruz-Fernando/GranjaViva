@@ -148,7 +148,7 @@ temporada); lo más viejo se borra.
 | Fertilidad por casilla | **No:** depende del [suelo vivo](../cultivos/suelo_vivo.md) |
 | Corazones y horario de cada vecino | **Sí:** `Gente.relaciones.corazones(id)`, `Gente.lugar_actual(id)` |
 | Regalos descubiertos | **Sí:** `Relacion.descubiertos` y `RelacionesSim.descubiertos(id)`, guardados |
-| Notas de la abuela | **Sí, falta el texto:** la pestaña lee `data/libreta/notas.json` (`{"notas": [{id, titulo, texto, requiere_bandera}]}`); lo llenan los guionistas |
+| Notas de la abuela | **Sí, falta el texto:** la pestaña lee `data/libreta/notas_abuela.json` (`{"notas": [{id, titulo, texto, requiere_bandera}]}`); lo llenan los guionistas |
 | Tecla L | **Sí:** acción `libreta` |
 | Pantalla | **Sí:** `scenes/ui/libreta.gd` en `HUD/Libreta`, con las cuentas en `sim/libreta_sim.gd` |
 

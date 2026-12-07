@@ -143,9 +143,10 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	var aparte := relaciones.aplicar_efectos(id, efectos)
 	if aparte.has("da_objeto"):
 		var objeto := StringName(aparte["da_objeto"])
+		var cuantos := cantidad_de(aparte)
 		if Partida.item(objeto):
-			Partida.dar(objeto)
-			EventBus.mensaje.emit("+1 %s" % Partida.item(objeto).nombre)
+			Partida.dar(objeto, cuantos)
+			EventBus.mensaje.emit("+%d %s" % [cuantos, Partida.item(objeto).nombre])
 		else:
 			relaciones.banderas["tiene_" + String(objeto)] = true
 	if aparte.has("abre_mision"):
@@ -153,6 +154,15 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	if aparte.has("da_animal"):
 		var animal := datos_de_animal(aparte["da_animal"])
 		EventBus.animal_llega.emit(StringName(animal.get("especie", "")), animal.get("datos", {}))
+
+
+## Cuántos da el efecto "da_objeto": el "cantidad" que va al lado
+## ({"da_objeto": "colino_platano", "cantidad": 2}), o 1 si no lo trae o no sirve.
+static func cantidad_de(efectos: Dictionary) -> int:
+	var cantidad: Variant = efectos.get("cantidad", 1)
+	if not (cantidad is int or cantidad is float):
+		return 1
+	return maxi(1, roundi(cantidad))
 
 
 ## Separa el efecto "da_animal" de una escena ({"especie": "vaca", "raza": ...,
