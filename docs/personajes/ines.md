@@ -60,6 +60,7 @@ Sabe de remedios, cocina como nadie y cuenta los cuentos de las Chorritas, los e
 | — | — | `ines_regala_lucero` | Con la bandera `corral_arreglado`, una sola vez: le regala a Lucero, Blanco Orejinegro preñada, que Ruperta le cuidaba (efecto `da_animal`) |
 | — | — | `ines_colinos` | Después de `ines_encargo_corral`, en la casa azul: le regala 2 colinos de plátano hartón de la mata del bisabuelo (`da_objeto: colino_platano` con `cantidad: 2`). Pone `colinos_regalados`; desde ahí Aurelio vende colinos |
 | — | — | `ines_parto` | Con la bandera `primer_parto` (la pone el juego el amanecer después de que nace Aurora): Inés se emociona, le pide anotar el parto en la libreta y no jalar la placenta (a las 12 horas, llamar a la doctora). Si Diana confiesa que le dio miedo, sigue `ines_parto_miedo` |
+| — | — | `ines_desmayo` | Con la bandera `diana_se_desmayo`: preocupada, pregunta en vez de regañar, cuenta cuando Ramón se cayó en el potrero y le empaca comida. Sigue `ines_desmayo_cansancio` si Diana dice que fue el cansancio |
 | 8 | 70 | `ines_receta_perdida` | Abre la misión "La receta perdida" (sancocho de cuatro temporadas) |
 | 9 | 70 | `ines_foto_ramon` | Le muestra a Diana la foto del abuelo Ramón con la primera vaca Blanco Orejinegro. Le regala el *sombrero del abuelo* |
 | 10 | 80 | `ines_ojos` | El secreto. Abre el favor de vida |
@@ -109,3 +110,4 @@ Se acuesta a las 21:00. Si Diana toca la puerta después, abre en bata y la rega
 - Líneas de charla sobre la rotación (fríjol después del maíz) y la compostera (boñiga compostada, nunca fresca; voltear cada semana). **Para validar con Diana.**
 - Banderas nuevas que lee y que todavía nadie pone: `tierra_cansada` (cuando una casilla queda cansada, suelo vivo) y `compostera_hecha` (cuando Diana arma su primera compostera). Mientras no existan, esas dos líneas no salen y quedan las generales.
 - `ines_parto` (bandera `primer_parto`, que pone el juego): la placenta se anota en la libreta y, si a las 12 horas no ha salido, no se jala y se llama a la doctora. Lo mismo dicen `camila_parto` (más el yodo en el ombligo) y `ruperta_calostro` (calostro el primer día, en tetero si la cría no se prende). **Para validar con Diana.** Las líneas que antes leían `lucero_parida` (nadie la ponía) ahora leen `primer_parto`.
+- Después del desmayo (`diana_se_desmayo`) tiene un saludo y una charla que solo salen si además está **preocupada**; así no se repiten para siempre. Sería bueno que el juego la ponga preocupada el día que Diana se desmaya.

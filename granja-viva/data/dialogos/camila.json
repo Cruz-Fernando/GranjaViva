@@ -52,6 +52,28 @@
   ],
   "escenas": [
     {
+      "id": "camila_desmayo",
+      "cond": { "bandera": "diana_se_desmayo" },
+      "pasos": [
+        { "habla": "camila", "texto": "Siéntese. No, no me diga que está bien. La encontraron tirada y la que la atendió fui yo." },
+        { "habla": "camila", "texto": "Soy veterinaria, Diana. La revisé como reviso una novilla: pulso, mucosas, hidratación. La novilla colabora más." },
+        { "habla": "camila", "texto": "Estaba deshidratada, sin comer y reventada de cansancio. Un animal así se cae. Usted también es un animal. Mamífero." },
+        { "habla": "camila", "texto": "La visita le costó cincuenta Duraznos. Ya se los cobré. No es castigo: es lo que vale subir y el suero que le puse." },
+        { "habla": "camila", "texto": "Agua cada rato, almuerzo a la hora y a la cama temprano. Si la pica o la muerde algo, deja de trabajar y me busca." },
+        { "habla": "camila", "texto": "Y si su abuela le da agua de panela con limón y una pizca de sal, tómesela. Eso sí sirve. No le diga que yo dije." },
+        { "opciones": [
+          { "texto": "Tiene razón, doctora. Me voy a cuidar más.", "efectos": { "carino": 2, "confianza": 2 } },
+          { "texto": "¿Cincuenta? ¿No me hace precio de colega?", "efectos": { "carino": 1 }, "sigue": "camila_desmayo_precio" }
+        ] }
+      ]
+    },
+    {
+      "id": "camila_desmayo_precio",
+      "pasos": [
+        { "habla": "camila", "texto": "Ese ya es precio de colega. A los que no me hacen caso les cobro el doble. Piénselo antes de la próxima." }
+      ]
+    },
+    {
       "id": "camila_parto",
       "cond": { "bandera": "primer_parto" },
       "pasos": [

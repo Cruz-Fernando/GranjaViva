@@ -10,6 +10,7 @@
     { "id": "ines_saludo_domingo", "tipo": "saludo", "texto": "Domingo de mercado. ¿Me acompaña a escoger las papas? Usted tiene buen ojo.", "cond": { "dia_semana": "domingo", "hora": [7, 11] } },
     { "id": "ines_saludo_preocupada", "tipo": "saludo", "texto": "¿Otra vez trasnochando? Usted salió igualita a su mamá.", "cond": { "animo": "preocupada" }, "peso": 2 },
     { "id": "ines_saludo_preocupada_animal", "tipo": "saludo", "texto": "Me dijeron que tiene un animalito enfermo. ¿Ya lo vio la doctora o le preparo algo?", "cond": { "animo": "preocupada", "bandera": "animal_enfermo" }, "peso": 3 },
+    { "id": "ines_saludo_preocupada_desmayo", "tipo": "saludo", "texto": "Mija, venga le miro esa cara. ¿Sí está comiendo a sus horas? Desde lo del desmayo no duermo tranquila.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 3 },
     { "id": "ines_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenos días. Ahí sabrá usted lo que hace.", "cond": { "animo": "molestia" }, "peso": 2 },
     { "id": "ines_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi niña! Todavía estoy contenta por lo de ayer. Dios me la bendiga.", "cond": { "animo": "gratitud" }, "peso": 2 },
 
@@ -39,6 +40,7 @@
     { "id": "ines_charla_compostera_fresca", "tipo": "charla", "texto": "La boñiga fresca no se le echa a la huerta, que quema las matas. Primero a la compostera, con maleza y hojas secas." },
     { "id": "ines_charla_compostera_voltear", "tipo": "charla", "texto": "Al compost hay que voltearlo cada semana. Si no le entra aire se pudre y huele a diablo. Bien hecho, huele a monte.", "cond": { "bandera": "compostera_hecha" } },
     { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
+    { "id": "ines_charla_desmayo", "tipo": "charla", "texto": "Usted trabaja como su abuelo: hasta que el cuerpo dice basta. Y el cuerpo no avisa dos veces, mija.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 2 },
     { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
 
     { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar." },
@@ -124,6 +126,27 @@
       "pasos": [
         { "habla": "ines", "texto": "Así es, mija. El miedo no se quita: se trabaja con él. Su abuelo temblaba en cada parto y nunca perdió un ternero." },
         { "habla": "ines", "texto": "Ahora coma algo. Le mando con Yeison una olla de mazamorra, que la que atiende un parto también tiene que reponerse." }
+      ]
+    },
+    {
+      "id": "ines_desmayo",
+      "cond": { "bandera": "diana_se_desmayo" },
+      "pasos": [
+        { "habla": "ines", "texto": "¡Mija! ¿Cómo así que se me desmayó? Me lo vino a contar Rosalba, como si fuera chisme de novela." },
+        { "habla": "ines", "texto": "¿Qué comió ayer? ¿Y antier? ¿A qué horas se acostó? No me mire así, que le estoy preguntando, no regañando." },
+        { "habla": "ines", "texto": "Su abuelo se me cayó una vez en el potrero por no almorzar. Llegó encima de la mula, blanco como una vela." },
+        { "habla": "ines", "texto": "Yo esa noche no dormí. Y anoche tampoco, mija. Una ya no está para esos sustos." },
+        { "habla": "ines", "texto": "Tome, le empaqué arepa, huevo cocido y un termo de agua de panela. Y se lo come usted, no me lo regale a los perros." },
+        { "opciones": [
+          { "texto": "Perdóneme el susto, abuela. No vuelve a pasar.", "efectos": { "carino": 2 } },
+          { "texto": "Ya estoy bien, abuela. Fue solo el cansancio.", "efectos": { "carino": 1 }, "sigue": "ines_desmayo_cansancio" }
+        ] }
+      ]
+    },
+    {
+      "id": "ines_desmayo_cansancio",
+      "pasos": [
+        { "habla": "ines", "texto": "Cansancio es hambre con otro nombre, mija. Siéntese y coma, que la finca no se va a ir a ninguna parte." }
       ]
     },
     {
