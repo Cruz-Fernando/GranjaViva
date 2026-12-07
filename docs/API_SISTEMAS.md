@@ -167,9 +167,19 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 | `objeto_leche() -> StringName` | el objeto que va a la mochila: `leche_corriente`, `leche_buena` o `leche_excelente` |
 | `leche_perdida`, `noches_sin_ordenar`, `mastitis_anoche` | para avisar lo que pasó anoche por no ordeñar |
 
-Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`, `registro`, `por_temporada`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
 
 **La leche de Lucero.** Cada noche come del pesebre (pasto de corte: energía, proteína y fibra) y bebe; la leche que da queda para ordeñar al día siguiente. La calidad sale de nutrición × salud × bienestar con los umbrales de `blanco_orejinegro.tres`. Si no se ordeña, en la noche se pierde, la salud baja un poco y hay riesgo de mastitis (20 % por cada noche seguida sin ordeñar, para validar con Diana). Con mastitis no da leche y se cura con cuidado.
+
+**Registro por noche (libreta de campo).** Cada noche, después de `animales.nuevo_dia()`, Partida llama `animales.anotar_noche(fecha.dia_total())` y cada animal guarda en `registro` una entrada `{"dia", "produjo", "calidad", "comio", "bebio", "enfermo"}` (`calidad` es la de la leche de Lucero; vacía en las gallinas). Se guardan las últimas **28 noches** (`AnimalSim.NOCHES_REGISTRO`); lo más viejo se borra. Aparte, `por_temporada` suma lo producido en cada temporada desde el inicio (clave: índice de la temporada en texto, `"0"` es la primera), para la reunión del Acto 3. Las dos cosas entran en `guardar()`/`cargar()`; un animal de una partida vieja carga con el registro vacío.
+
+| Miembro | Para qué |
+| --- | --- |
+| `animal.anotar_noche(dia, calidad = "")` | anota la noche (lo usa `AnimalesSim.anotar_noche`) |
+| `animal.ultimas_noches(n) -> Array[Dictionary]` | las `n` más nuevas |
+| `animal.condicion_corporal() -> float` | de 1 a 5 en pasos de 0,25. **Provisional:** `1 + 2,5 × nutrición` hasta que Diana dé el modelo |
+| `animales.todos() -> Array[AnimalSim]` | Lucero primero y después las gallinas |
+| `animales.instalacion_del_animal(animal)` | su gallinero o su corral |
 
 **Preñez.** `dias_prenez` es -1 si no está preñada. Sube cada noche hasta `RazaData.dias_gestacion` (28 para la vaca: una temporada, como dice el diseño) y ahí se queda: el parto todavía no está en el juego.
 
@@ -227,6 +237,24 @@ La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronósti
 - Si el archivo no existe, está mal escrito o le falta un tipo, ese tipo dice una frase de respaldo (`RadioSim.RESPALDO`, y para el pronóstico `RESPALDO_PRONOSTICO` según el clima de mañana). Nunca falla.
 - Las pruebas cargan el JSON desde texto: `RadioSim.new().cargar_texto(texto)`.
 
+## Libreta de campo
+
+Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `libreta`) si no hay otra ventana abierta y pausa el árbol, como la tienda. Pestañas Animales, Cultivos, Vecinos y Notas de la abuela; Q/E o ←/→ cambian de pestaña, ↑/↓ eligen, L o Esc la cierran. Con la libreta abierta ninguna otra ventana recibe teclas. El arte es temporal (cajas de color dibujadas en código); el marco, las pestañas y los íconos los hace el artista según la [ficha](diseno/objetos/libreta_de_campo.md).
+
+Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático, con pruebas): `estado(animal, raza)` (`"bien"`, `"atencion"`, `"enferma"`), `atencion(animales, buscar_raza)`, `nivel_racion(hay, requerida)` y `texto_racion(instalacion, raza)` ("falta" por debajo del 90 % de lo que pide la raza, "sobra" por encima del 125 %, **para validar con Diana**), `texto_produccion`, `resumen(registro)`, `por_noche(animales, hoy, noches)` (huevos del gallinero por noche), `sembrado(cultivos)`, `vecinos_conocidos(relaciones, ids)` (le han hablado, tuvo una escena o recibió un regalo) y `decimal(valor)` ("2,6").
+
+**Regalos descubiertos:** cada regalo aceptado queda en `Relacion.descubiertos` (id del objeto → categoría) y no se borra con la temporada, a diferencia de `regalos_temporada`. `Gente.relaciones.descubiertos(id)` los devuelve agrupados: `{"ama": [&"hierbabuena"], "gusta": [], "neutro": [], "disgusta": [], "odia": []}` (siempre las cinco, en orden de id). Se guardan con los vecinos; una partida vieja carga sin ninguno.
+
+**Notas de la abuela:** `data/libreta/notas.json`, lo escriben los guionistas. Si no existe, la pestaña dice que las páginas están en blanco.
+
+```json
+{"notas": [{"id": "chorrita", "titulo": "La Chorrita", "texto": "...", "requiere_bandera": "chorritas_vistas"}]}
+```
+
+Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el orden del archivo.
+
+**Falta:** el mapa de la huerta pinta cada casilla por su estado (seca, regada, lista) y no por fertilidad, porque el suelo vivo no existe todavía; el día en que llegó cada animal; los retratos de los animales; los favores abiertos de cada vecino.
+
 ## SaveManager: guardado
 
 Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas: `SaveManager.migrar(guardado)` lo lleva paso a paso a la versión de hoy antes de cargarlo.
@@ -250,7 +278,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger), los vecinos (cariño, confianza, ánimos, regalos de la temporada, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, la tierra, los cambios de la finca, el cajón, los animales (gallinas, Lucero, comederos, bebederos, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efecto da_animal y bandera corral_arreglado
 
@@ -266,6 +294,7 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `interactuar` | E | clic derecho |
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
+| `libreta` | L | |
 | `ranura_1` … `ranura_12` | 1 a 0, - e = | |
 | `barra_siguiente`, `barra_anterior` | | rueda |
 

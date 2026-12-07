@@ -26,7 +26,7 @@ validar con Diana"**.
 | [Comedero de tolva](mejoras/comedero_tolva.md) (con la propuesta de `MejoraData`) | 1 | definida | gameplay, artista |
 | [Bebedero con flotador](mejoras/bebedero_flotador.md) | 1 | definida | gameplay, artista |
 | [Cuajada y cuajo](objetos/cuajada.md) (queso campesino al final, Fase 2) | 1 | definida | gameplay, guionistas |
-| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | definida | funcionalidades, artista |
+| [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código** (arte temporal) | artista, guionistas (notas) |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 
 **No hay `.tres` nuevos.** Todo lo de estas fichas necesita código nuevo antes de
@@ -78,9 +78,10 @@ En orden. Cada bloque cierra algo que se puede jugar.
    ventana del cajón ("La chiva de Yeison paga el 80 %").
 2. **Guardado** de todo lo nuevo: agua de la regadera, fertilidad, composteras,
    boñigas, mejoras y registros. Con valores por defecto para cargar partidas viejas.
-3. **Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
-   acción `libreta` en la tecla L, pausa del reloj.
-4. **Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.
+3. ~~**Registro por noche** de cada animal (28 noches) y **la libreta**: pantalla,
+   acción `libreta` en la tecla L, pausa del reloj.~~ Hecho (06/12/2026), con arte
+   temporal. Falta la fertilidad en el mapa de la huerta (cuando exista el suelo vivo).
+4. ~~**Regalos descubiertos** en `RelacionesSim`, para la página de vecinos.~~ Hecho.
 5. **Pesca**, si el usuario lo aprueba: energía por lance y límite de peces por pozo
    (ver [economía](economia.md#problemas-que-encontré-para-decidir)).
 

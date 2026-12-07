@@ -118,6 +118,33 @@ func nuevo_dia() -> void:
 	corral.nuevo_dia()
 
 
+## Anota la noche [param dia] (Fecha.dia_total()) en el registro de cada animal,
+## para la libreta de campo. Partida la llama después de nuevo_dia(). La vaca
+## anota la calidad de su leche; las gallinas no tienen calidad todavía.
+func anotar_noche(dia: int) -> void:
+	for gallina in gallinero.animales:
+		gallina.anotar_noche(dia)
+	for vaca in corral.animales:
+		vaca.anotar_noche(dia, String(corral.calidad) if vaca.produjo > 0 else "")
+
+
+## Todos los animales de la finca: primero los del corral (Lucero) y después las
+## gallinas, como los lista la libreta.
+func todos() -> Array[AnimalSim]:
+	var lista: Array[AnimalSim] = []
+	lista.append_array(corral.animales)
+	lista.append_array(gallinero.animales)
+	return lista
+
+
+## La instalación donde vive ese animal (o null si no está en la finca).
+func instalacion_del_animal(animal: AnimalSim) -> InstalacionSim:
+	for lugar: InstalacionSim in [corral, gallinero]:
+		if animal in lugar.animales:
+			return lugar
+	return null
+
+
 ## Para el guardado: solo tipos de JSON.
 func guardar() -> Dictionary:
 	return {"siguiente_id": _siguiente_id, "gallinero": gallinero.guardar(), "corral": corral.guardar()}

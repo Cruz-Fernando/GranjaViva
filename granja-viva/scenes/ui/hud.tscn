@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scenes/ui/tienda.gd" id="5_tienda"]
 [ext_resource type="Script" path="res://scenes/ui/mapa_mundo.gd" id="6_mapa"]
 [ext_resource type="Script" path="res://scenes/ui/radio.gd" id="7_radio"]
+[ext_resource type="Script" path="res://scenes/ui/libreta.gd" id="8_libreta"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
 content_margin_left = 8.0
@@ -166,6 +167,9 @@ script = ExtResource("6_mapa")
 
 [node name="Radio" type="PanelContainer" parent="."]
 script = ExtResource("7_radio")
+
+[node name="Libreta" type="Control" parent="."]
+script = ExtResource("8_libreta")
 
 [node name="Fundido" type="ColorRect" parent="."]
 unique_name_in_owner = true
