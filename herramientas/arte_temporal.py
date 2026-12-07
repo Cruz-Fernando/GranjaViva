@@ -986,6 +986,16 @@ def casa_abuela():
                 c = TEJA
             lz.p(x, y, c)
     lz.rect(10, 0, 101, 1, (110, 40, 28))  # caballete
+    # Chimenea de ladrillo del fogón de leña (de ahí sale el humo)
+    lz.rect(83, 0, 91, 15, CONTORNO)
+    lz.rect(84, 2, 90, 14, (164, 92, 60))
+    lz.rect(84, 2, 85, 14, (190, 116, 74))
+    lz.rect(89, 2, 90, 14, (128, 70, 48))
+    for y in range(4, 14, 3):
+        lz.rect(84, y, 90, y, (128, 70, 48))
+        lz.p(87 if y % 2 else 86, y + 1, (128, 70, 48))
+    lz.rect(83, 0, 91, 1, (106, 60, 42))
+    lz.rect(85, 0, 89, 0, (30, 22, 20))  # la boca, tiznada
     lz.rect(0, 36, 111, 37, CONTORNO)  # borde del alero
     # Macetas de geranios colgadas del alero
     for mx in (14, 36, 72, 94):

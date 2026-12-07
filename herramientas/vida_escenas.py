@@ -61,6 +61,116 @@ def tiene_nodo(texto, nombre, padre="."):
     return re.search(r'^\[node name="%s"[^\n]*parent="%s"' % (re.escape(nombre), re.escape(padre)), texto, re.M) is not None
 
 
+def poner_propiedad(texto, nombre, padre, propiedad, valor):
+    """Agrega 'propiedad = valor' al nodo (si no la tiene ya)."""
+    patron = r'^\[node name="%s"[^\n]*\]$' % re.escape(nombre)
+    if padre is not None:
+        patron = r'^\[node name="%s"[^\n]*parent="%s"[^\n]*\]$' % (re.escape(nombre), re.escape(padre))
+    m = re.search(patron, texto, re.M)
+    if m is None:
+        raise ValueError(f"no encontré el nodo {nombre}")
+    fin = texto.find("\n[", m.end())
+    fin = len(texto) if fin == -1 else fin
+    bloque = texto[m.end():fin]
+    if re.search(r"^%s = " % re.escape(propiedad), bloque, re.M):
+        return texto
+    return texto[:m.end()] + bloque.rstrip("\n") + f"\n{propiedad} = {valor}\n" + texto[fin:]
+
+
+# ---------------------------------------------------------------- viento y suelo vivo
+VIDA = "res://scenes/efectos/vida/"
+# escena: [(nodo, padre, propiedad, tipo de recurso, ruta)]
+MATERIALES = {
+    "scenes/world/objetos/arbol.tscn": [("Sprite2D", ".", "material", "Material", VIDA + "viento_arbol.tres")],
+    "scenes/world/campo.tscn": [
+        ("Plantas", ".", "material", "Material", VIDA + "viento_mata.tres"),
+        ("Plantas", ".", "script", "Script", VIDA + "hereda_material.gd"),
+    ],
+    "scenes/world/finca.tscn": [
+        ("Suelo", ".", "material", "Material", VIDA + "suelo_vivo.tres"),
+        ("Objetos", ".", "material", "Material", VIDA + "suelo_vivo.tres"),
+    ],
+}
+
+
+def poner_materiales():
+    for ruta, cambios in MATERIALES.items():
+        archivo = RAIZ / ruta
+        texto = archivo.read_text()
+        antes = texto
+        for nodo, padre, propiedad, tipo, recurso in cambios:
+            texto, ident = agregar_recurso(texto, tipo, recurso)
+            texto = poner_propiedad(texto, nodo, padre, propiedad, f'ExtResource("{ident}")')
+        if texto != antes:
+            archivo.write_text(texto)
+            print("Viento / suelo vivo en", ruta)
+
+
+# ---------------------------------------------------------------- humo y ambiente
+HUMO = """[sub_resource type="Gradient" id="r3_humo_rampa"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(0.85, 0.84, 0.82, 0, 0.92, 0.91, 0.89, 0.7, 0.95, 0.95, 0.94, 0)
+"""
+
+NODO_HUMO = """[node name="Humo" type="CPUParticles2D" parent="."]
+position = Vector2(31, -97)
+amount = 7
+lifetime = 2.8
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(6, -2)
+initial_velocity_min = 5.0
+initial_velocity_max = 9.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("r3_humo_rampa")
+"""
+
+
+def poner_humo_casa():
+    """Humo del fogón de leña saliendo de la chimenea de la casa de la abuela."""
+    archivo = RAIZ / "scenes/world/objetos/casa_abuela_exterior.tscn"
+    texto = archivo.read_text()
+    if tiene_nodo(texto, "Humo"):
+        return False
+    primer_nodo = texto.index("\n[node ") + 1
+    texto = texto[:primer_nodo] + HUMO + "\n" + texto[primer_nodo:]
+    texto = texto.rstrip("\n") + "\n\n" + NODO_HUMO
+    archivo.write_text(texto)
+    return True
+
+
+OBJ = "res://scenes/world/objetos/"
+# Bichos de ambiente de la finca: (nombre, escena, posición)
+AMBIENTE_FINCA = (
+    ("MariposasJardin", OBJ + "mundo/mariposas_amarillas.tscn", (300, 196)),
+    ("MariposasCampo", OBJ + "mundo/mariposas_blancas.tscn", (400, 116)),
+    ("CopetonesCasa", OBJ + "copetones.tscn", (176, 250)),
+    ("CopetonesCorral", OBJ + "copetones.tscn", (560, 250)),
+    ("LuciernagasQuebrada", OBJ + "luciernagas.tscn", (150, 280)),
+    ("LuciernagasMonte", OBJ + "luciernagas.tscn", (520, 330)),
+    ("Pericos", OBJ + "bandada_pericos.tscn", (0, 0)),
+)
+
+
+def poner_ambiente_finca():
+    """Mariposas, copetones, luciérnagas y la bandada de pericos en la finca, en
+    un nodo Ambiente (sin colisiones: no estorban a Diana)."""
+    archivo = RAIZ / FINCA
+    texto = archivo.read_text()
+    if tiene_nodo(texto, "Ambiente"):
+        return False
+    bloques = ['[node name="Ambiente" type="Node2D" parent="."]\ny_sort_enabled = true\n']
+    for nombre, escena, (x, y) in AMBIENTE_FINCA:
+        texto, ident = agregar_recurso(texto, "PackedScene", escena)
+        bloques.append(f'[node name="{nombre}" parent="Ambiente" instance=ExtResource("{ident}")]\n'
+                       f"position = Vector2({x}, {y})\n")
+    ancla = texto.index('[node name="Terrenos"')
+    texto = texto[:ancla] + "\n".join(bloques) + "\n" + texto[ancla:]
+    archivo.write_text(texto)
+    return True
+
+
 # ---------------------------------------------------------------- sombras
 # escena: (sombra, posición, escala)
 SOMBRAS_ESCENAS = {
@@ -136,6 +246,11 @@ def main():
             print("Sombra en", ruta)
     if variar_pasto_finca():
         print("Pasto variado en la finca")
+    poner_materiales()
+    if poner_humo_casa():
+        print("Humo en la chimenea de la casa de la abuela")
+    if poner_ambiente_finca():
+        print("Bichos de ambiente en la finca")
 
 
 if __name__ == "__main__":

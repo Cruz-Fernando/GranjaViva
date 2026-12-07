@@ -157,6 +157,19 @@ def tam_png(nombre):
 
 
 SOMBRAS = "res://assets/sprites/temporal/sombras/"
+VIDA = "res://scenes/efectos/vida/"
+# Lo que se mece con el viento (shader viento.gdshader) y con qué material.
+VIENTO = {
+    "arbol_durazno": "viento_arbol", "arbol_guayabo": "viento_arbol", "arbol_tomate_arbol": "viento_arbol",
+    "arbol_niebla": "viento_arbol", "arbol_niebla_2": "viento_arbol", "ceiba": "viento_ceiba",
+    "arbusto_mora": "viento_mata", "arbusto_uchuva": "viento_mata", "helecho": "viento_mata",
+    "silvestre_guascas": "viento_mata", "silvestre_hierbabuena": "viento_mata", "silvestre_berros": "viento_mata",
+}
+
+
+def material_viento(e, nombre, sprite):
+    if nombre in VIENTO:
+        sprite["material"] = e.recurso("Material", f"{VIDA}{VIENTO[nombre]}.tres")
 # Los que ya traen la sombra dibujada en su PNG o no la necesitan.
 SIN_SOMBRA = {"gallinero"}
 
@@ -203,6 +216,7 @@ def escena_objeto(nombre, base=None, base_y=None, textura=None, cuadros=1, scrip
         sprite["hframes"] = cuadros
     if fps:
         sprite["cuadros_por_segundo"] = float(fps)
+    material_viento(e, nombre, sprite)
     if base:
         poner_sombra(e, nombre, ruta_png, ancho)
     e.nodo("Sprite2D", "Sprite2D", **sprite)
@@ -287,8 +301,10 @@ def escena_recolectable(nombre, textura, item, nombre_item, minimo, maximo, dias
                          cantidad_maxima=maximo, dias_para_volver=dias, desaparece=desaparece, verbo=verbo)
     if temporadas:
         e.nodos[0][5]["temporadas"] = Crudo("Array[int]([%s])" % ", ".join(str(t) for t in temporadas))
-    e.nodo("Sprite2D", "Sprite2D", texture=e.recurso("Texture2D", textura), centered=False,
-           offset=(-ancho / 2, -float(alto)), hframes=2)
+    sprite = dict(texture=e.recurso("Texture2D", textura), centered=False,
+                  offset=(-ancho / 2, -float(alto)), hframes=2)
+    material_viento(e, nombre, sprite)
+    e.nodo("Sprite2D", "Sprite2D", **sprite)
     if base:
         e.nodo("CollisionShape2D", "CollisionShape2D", position=(0.0, -base[1] / 2), shape=e.rect(*base))
     e.nodo("Alcance", "Area2D")
@@ -642,6 +658,13 @@ class Mapa:
                        position=(x + w / 2, y + h / 2), mapa_destino=destino, punto_llegada=llegada)
                 e.nodo("CollisionShape2D", None, padre=f"Salidas/{nombre}", indice=0, shape=e.rect(w, h))
 
+        # El suelo vivo (agua que brilla, maleza y pasto alto que se mecen) va al
+        # final de los recursos para no cambiar los números de los que ya había.
+        if not self.interior:
+            vivo = e.recurso("Material", f"{VIDA}suelo_vivo.tres")
+            for nodo in e.nodos:
+                if nodo[0] in ("Suelo", "Objetos") and nodo[2] == ".":
+                    nodo[5]["material"] = vivo
         ancho, alto = self.ancho * T, self.alto * T
         e.nodo("Limites", "StaticBody2D")
         bordes = (((-8, alto / 2), (16, alto + 32)), ((ancho + 8, alto / 2), (16, alto + 32)),

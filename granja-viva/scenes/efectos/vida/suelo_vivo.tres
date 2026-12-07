@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/efectos/vida/suelo_vivo.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/paso_atlas = 18.0
+shader_parameter/borde_atlas = 1.0
+shader_parameter/matas = Vector4(2, 6, 6, 9)
+shader_parameter/fuerza = 1.4
+shader_parameter/brillo_agua = 1.0

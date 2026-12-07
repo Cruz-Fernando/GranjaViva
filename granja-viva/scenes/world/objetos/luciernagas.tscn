@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/objetos/fauna.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/ambiente/luciernaga.png" id="2"]
+
+[node name="Luciernagas" type="Node2D"]
+modulate = Color(2.6, 2.5, 1.5, 1)
+z_index = 3
+script = ExtResource("1")
+textura = ExtResource("2")
+cantidad = 6
+radio = 56.0
+velocidad = 6.0
+aleteo = 1.3
+horario = 1

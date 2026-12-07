@@ -162,6 +162,24 @@ amanecer rosado (6:00), blanco de 8:00 a 15:30, hora dorada (17:00), atardecer n
 | Vaca quieta, pastando, en el pesebre o echada | 2: normal y "gesto" (cola al lado o bocado) | El gesto dura 0,35 s cada 1,2-3,5 s | Se echa siempre desde las 7 p. m. y a ratos de día; va al pesebre si tiene pasto |
 | Agua, bichos | 2-3 | 6-8 cuadros/s | `Animado` y `Fauna` |
 
+### Mundo vivo (ronda 3)
+
+Todo en `scenes/efectos/vida/` y `scenes/world/objetos/`; lo ponen `vida_escenas.py`
+(escenas hechas a mano) y `generar_mapas.py` (mapas del mundo).
+
+| Qué | Cómo | Dónde |
+| --- | --- | --- |
+| Cultivos y matas que se mecen | Shader `viento.gdshader` (corre filas de píxeles enteros, más arriba más; cada mata con su fase). Material `viento_mata.tres` | `Plantas` de `campo.tscn` (con `hereda_material.gd`, que pone `use_parent_material` a las matas que crea `campo.gd`); arbustos y silvestres del mundo |
+| Copas que respiran | El mismo shader con `firme` alto (el tronco no se mueve) y `respira`: la copa sube y baja 1 px. `viento_arbol.tres`, `viento_ceiba.tres` | `arbol.tscn` y los árboles de `generar_mapas.py` (`VIENTO`) |
+| Agua que brilla, maleza y pasto alto que se mecen | Shader `suelo_vivo.gdshader` en las capas `Suelo` y `Objetos`: reconoce el agua por el color (ondas claras que corren y chispitas) y mece las casillas de maleza (2, 6) y pasto alto (6, 9). Ojo: Godot dibuja las casillas con 1 px de relleno, por eso el paso del atlas es 18 | `finca.tscn` y todos los mapas del mundo (no los interiores) |
+| Humo de la chimenea | `CPUParticles2D` `Humo` (7 cuadritos grises que suben y se desvanecen) | `casa_abuela_exterior.tscn` (la chimenea está dibujada en `casa_abuela.png`) |
+| Mariposas | `Fauna` (ya existía) | `Ambiente` de la finca: amarillas en el jardín, blancas sobre el campo |
+| Copetones | `copetones.gd`: picotean y dan saltitos; si Diana se acerca a menos de 40 px salen volando y vuelven al rato. `ambiente/copeton.png`, 5 cuadros de 10x9 | `Ambiente` de la finca (dos grupos) |
+| Bandada de pericos | `bandada.gd`: cada 25-55 s cruza la pantalla una bandada de 3 a 6 por encima de todo. `ambiente/periquito.png`, 2 cuadros de 8x6 | `Ambiente` de la finca |
+| Luciérnagas | `Fauna` de noche con `modulate` mayor que 1 (2,6) para que brillen aunque la noche oscurezca todo. `ambiente/luciernaga.png`, 2 cuadros de 5x5 | `Ambiente` de la finca (quebrada y monte) |
+
+Nada de esto tiene colisión ni cambia la lógica; los bichos se esconden fuera de su hora.
+
 Reglas:
 
 - **Lo visual no cambia la lógica.** El efecto de una herramienta, una cosecha o un

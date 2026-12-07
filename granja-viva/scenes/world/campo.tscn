@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scenes/world/campo.gd" id="1_campo"]
 [ext_resource type="TileSet" path="res://assets/tiles/temporal/finca_temporal.tres" id="2_tiles"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/cursor.png" id="3_cursor"]
+[ext_resource type="Material" path="res://scenes/efectos/vida/viento_mata.tres" id="r3_viento_mata"]
+[ext_resource type="Script" path="res://scenes/efectos/vida/hereda_material.gd" id="r3_hereda_material"]
 
 [node name="Campo" type="Node2D"]
 y_sort_enabled = true
@@ -14,6 +16,8 @@ tile_set = ExtResource("2_tiles")
 
 [node name="Plantas" type="Node2D" parent="."]
 y_sort_enabled = true
+material = ExtResource("r3_viento_mata")
+script = ExtResource("r3_hereda_material")
 
 [node name="Cursor" type="Sprite2D" parent="."]
 visible = false

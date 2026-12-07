@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/world/objetos/arbol.gd" id="1_arbol"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/arbol_verde.png" id="2_textura"]
+[ext_resource type="Material" path="res://scenes/efectos/vida/viento_arbol.tres" id="r3_viento_arbol"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tronco"]
 size = Vector2(10, 6)
@@ -13,6 +14,7 @@ script = ExtResource("1_arbol")
 texture = ExtResource("2_textura")
 centered = false
 offset = Vector2(-16, -48)
+material = ExtResource("r3_viento_arbol")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -3)
