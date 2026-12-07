@@ -99,7 +99,8 @@ func contexto(id: StringName) -> Dictionary:
 
 
 ## Lo del momento que no depende de ningún vecino: temporada, clima de hoy y de
-## mañana, hora, día de la semana y banderas de la historia. Lo usa también la radio.
+## mañana, hora, día de la semana, banderas de la historia y lo que lleva Diana en
+## la mochila ("objetos"). Lo usa también la radio.
 func contexto_general() -> Dictionary:
 	return {
 		"temporada": _temporada(),
@@ -108,6 +109,7 @@ func contexto_general() -> Dictionary:
 		"hora": _hora(),
 		"dia_semana": _dia(),
 		"banderas": relaciones.banderas,
+		"objetos": Partida.inventario.totales(),
 	}
 
 
@@ -151,9 +153,15 @@ func regalar(id: StringName, item: ItemData) -> String:
 
 
 ## Efectos de una escena: los de la relación los guarda RelacionesSim; los objetos
-## que da los pone en la mochila.
+## que da los pone en la mochila y los que quita ("quita_objeto" con su
+## "cantidad") los saca de ella.
 func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	var aparte := relaciones.aplicar_efectos(id, efectos)
+	if aparte.has("quita_objeto"):
+		var quitado := StringName(aparte["quita_objeto"])
+		var cuantos_quita := cantidad_de(aparte)
+		if Partida.inventario.quitar(quitado, cuantos_quita) and Partida.item(quitado):
+			EventBus.mensaje.emit("−%d %s" % [cuantos_quita, Partida.item(quitado).nombre])
 	if aparte.has("da_objeto"):
 		var objeto := StringName(aparte["da_objeto"])
 		var cuantos := cantidad_de(aparte)
@@ -169,13 +177,10 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 		EventBus.animal_llega.emit(StringName(animal.get("especie", "")), animal.get("datos", {}))
 
 
-## Cuántos da el efecto "da_objeto": el "cantidad" que va al lado
-## ({"da_objeto": "colino_platano", "cantidad": 2}), o 1 si no lo trae o no sirve.
+## Cuántos da el efecto "da_objeto" o quita "quita_objeto": el "cantidad" que va
+## al lado ({"da_objeto": "colino_platano", "cantidad": 2}), o 1 si no lo trae o no sirve.
 static func cantidad_de(efectos: Dictionary) -> int:
-	var cantidad: Variant = efectos.get("cantidad", 1)
-	if not (cantidad is int or cantidad is float):
-		return 1
-	return maxi(1, roundi(cantidad))
+	return Dialogos.cantidad_de(efectos)
 
 
 ## Separa el efecto "da_animal" de una escena ({"especie": "vaca", "raza": ...,

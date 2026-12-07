@@ -39,9 +39,11 @@ TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvia
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
 EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
-           "da_animal", "cantidad", "carino_a"}
+           "da_animal", "cantidad", "carino_a", "quita_objeto"}
 # Vecinos que pueden recibir cariño con "carino_a" (los de personajes.json).
 PERSONAJES = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "personajes" / "personajes.json"
+# Objetos que puede pedir "tiene_objeto" o quitar "quita_objeto".
+ITEMS = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "items"
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
@@ -86,12 +88,27 @@ def revisar_cond(cond, donde: str, errores: list) -> None:
         elif clave in ("lugar", "bandera", "sin_bandera"):
             if not isinstance(valor, str) or not ID_VALIDO.match(valor):
                 errores.append(f"{donde}: {clave} debe ser un id en minúscula")
+        elif clave == "tiene_objeto":
+            revisar_objeto(valor, clave, donde, errores)
+        elif clave == "cantidad":
+            if "tiene_objeto" not in cond:
+                errores.append(f"{donde}: en 'cond', 'cantidad' va junto a 'tiene_objeto'")
+            elif not _es_entero(valor) or valor < 1:
+                errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
         else:
             errores.append(f"{donde}: condición desconocida '{clave}'")
     for rango in ("corazones", "confianza"):
         minimo, maximo = cond.get(f"{rango}_min"), cond.get(f"{rango}_max")
         if _es_entero(minimo) and _es_entero(maximo) and minimo > maximo:
             errores.append(f"{donde}: {rango}_min es mayor que {rango}_max")
+
+
+def revisar_objeto(valor, clave: str, donde: str, errores: list) -> None:
+    """tiene_objeto y quita_objeto: el id de un objeto que exista en data/items/."""
+    if not isinstance(valor, str) or not ID_VALIDO.match(valor):
+        errores.append(f"{donde}: {clave} debe ser el id de un objeto de data/items/")
+    elif not (ITEMS / f"{valor}.tres").exists():
+        errores.append(f"{donde}: {clave} '{valor}' no existe en data/items/")
 
 
 def revisar_texto(texto, donde: str, errores: list) -> None:
@@ -126,9 +143,13 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
             revisar_animal(valor, donde, errores)
         elif clave == "da_objeto" and (not isinstance(valor, str) or not ID_VALIDO.match(valor)):
             errores.append(f"{donde}: da_objeto debe ser el id de un objeto de data/items/")
+        elif clave == "quita_objeto":
+            revisar_objeto(valor, clave, donde, errores)
+            if "da_objeto" in efectos:
+                errores.append(f"{donde}: da_objeto y quita_objeto van en pasos distintos (comparten 'cantidad')")
         elif clave == "cantidad":
-            if "da_objeto" not in efectos:
-                errores.append(f"{donde}: 'cantidad' va junto a 'da_objeto'")
+            if "da_objeto" not in efectos and "quita_objeto" not in efectos:
+                errores.append(f"{donde}: 'cantidad' va junto a 'da_objeto' o 'quita_objeto'")
             elif not _es_entero(valor) or valor < 1:
                 errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
         elif clave == "carino_a":

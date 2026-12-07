@@ -126,3 +126,11 @@ func test_guardar_y_cargar_deja_todo_en_su_espacio() -> void:
 	assert_eq(otro.id_en(30), &"frijol")
 	assert_eq(otro.cantidad_en(30), 7)
 	assert_true(otro.esta_vacio(1))
+
+
+func test_totales_suma_los_espacios() -> void:
+	var mochila := Inventario.new()
+	assert_eq(mochila.totales(), {})
+	mochila.agregar(&"maiz", 120)
+	mochila.agregar(&"huevo", 2)
+	assert_eq(mochila.totales(), {"maiz": 120, "huevo": 2})

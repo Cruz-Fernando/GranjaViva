@@ -39,6 +39,16 @@ func cantidad(id: StringName) -> int:
 	return total
 
 
+## Lo que hay en la mochila sumando sus espacios: id (texto) -> cuántos. Lo usan
+## los diálogos (condición tiene_objeto).
+func totales() -> Dictionary:
+	var por_id := {}
+	for i in _ids.size():
+		if _ids[i] != &"":
+			por_id[String(_ids[i])] = int(por_id.get(String(_ids[i]), 0)) + _cantidades[i]
+	return por_id
+
+
 func id_en(indice: int) -> StringName:
 	return _ids[indice] if _es_valido(indice) else &""
 

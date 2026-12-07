@@ -9,7 +9,8 @@ extends RefCounted
 ##
 ## El contexto es un diccionario con lo que se sabe del momento: corazones,
 ## confianza, animos, romance, temporada, clima, clima_manana (el pronóstico, para
-## la radio), hora, lugar, dia_semana y banderas.
+## la radio), hora, lugar, dia_semana, banderas y objetos (lo que lleva Diana en
+## la mochila: id -> cuántos, para la condición tiene_objeto).
 
 const NO_REPETIR := 3
 
@@ -57,9 +58,24 @@ static func cumple(cond: Dictionary, ctx: Dictionary) -> bool:
 				if ctx.get("banderas", {}).has(valor): return false
 			"romance", "temporada", "clima", "clima_manana", "lugar", "dia_semana":
 				if ctx.get(clave, "") != valor: return false
+			"tiene_objeto":
+				# {"tiene_objeto": "leche_buena", "cantidad": 3}: Diana lleva al menos esos.
+				if int(ctx.get("objetos", {}).get(String(valor), 0)) < cantidad_de(cond): return false
+			"cantidad":
+				if not cond.has("tiene_objeto"): return false  # solo va junto a tiene_objeto
 			_:
 				return false  # condición que todavía no se entiende: mejor no decirla
 	return true
+
+
+## El "cantidad" que acompaña a tiene_objeto, da_objeto o quita_objeto
+## ({"da_objeto": "colino_platano", "cantidad": 2}), o 1 si no lo trae o no sirve.
+## El JSON trae los números como decimales.
+static func cantidad_de(datos: Dictionary) -> int:
+	var cantidad: Variant = datos.get("cantidad", 1)
+	if not (cantidad is int or cantidad is float):
+		return 1
+	return maxi(1, roundi(cantidad))
 
 
 ## La línea de ese tipo que mejor encaja, o un diccionario vacío si no hay.

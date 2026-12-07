@@ -83,7 +83,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [Para decidir] Los precios de la radio son los `precio_venta` fijos de `data/items/`. El diseño habla de precios por oferta (Market): que cambien por temporada o por lo que se vendió · 05/12/2026
 - [x] ~~[Mapas] La radio de la casa comunal se puso a mano en `interiores/casa_comunal.tscn`~~: ya la pone `generar_mapas.py` (`Muebles/Radio` sobre la cabina, con `mostrar_sprite = false`); regenerar no la borra · 06/12/2026
 - [Fase 1] Banderas que leen los diálogos: `gallinas_llegaron` y `primera_gallina` son lo mismo (unificarlas o poner las dos con la primera gallina). `tierra_cansada` y `compostera_hecha` ya las pone el suelo vivo y la compostera · 06/12/2026
-- [Fase 1] Los diálogos no pueden mirar la mochila: `ruperta_cuajada` debería salir cuando Diana le lleva 3 litros de leche buena. Una condición `tiene_objeto` (por ejemplo `{"tiene_objeto": "leche_buena", "cantidad": 3}`) lo resolvería · 06/12/2026
+- [x] ~~[Fase 1] Los diálogos no pueden mirar la mochila~~: condición `tiene_objeto` con `cantidad` y efecto `quita_objeto`; `ruperta_cuajada` sale con 3 litros de leche buena y Ruperta se los queda · 07/12/2026
 - [x] ~~[Fase 1] La receta de la compostera está en la mochila desde el día 1~~: pide la bandera `receta_compostera`, que llega con `tierra_cansada` o con la tercera boñiga recogida · 07/12/2026
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [x] ~~[Fase 1] Barra de agua de la regadera en la ranura~~: hecha, con el parpadeo y el ícono de vacía · 07/12/2026

@@ -106,9 +106,9 @@
     },
     {
       "id": "ruperta_cuajada",
-      "cond": { "corazones_min": 3, "bandera": "ruperta_lucero_vista", "sin_bandera": "receta_cuajada" },
+      "cond": { "corazones_min": 3, "bandera": "ruperta_lucero_vista", "sin_bandera": "receta_cuajada", "tiene_objeto": "leche_buena", "cantidad": 3 },
       "pasos": [
-        { "habla": "ruperta", "texto": "A ver esa leche, niña. …Limpia y con cuerpo. Venga a la quesera, que hoy le enseño la cuajada." },
+        { "habla": "ruperta", "texto": "A ver esa leche, niña. …Limpia y con cuerpo. Venga a la quesera, que hoy le enseño la cuajada.", "efectos": { "quita_objeto": "leche_buena", "cantidad": 3 } },
         { "habla": "ruperta", "texto": "Es lo primero que una aprende con la leche. A mí me enseñó mi mamá a los siete años, trepada en un banquito." },
         { "habla": "ruperta", "texto": "La leche se calienta apenas tibia, como sale de la vaca. Meta el dedo: si le quema, se pasó y el cuajo no agarra." },
         { "habla": "ruperta", "texto": "El cuajo, lo que diga el sobre, disuelto en un poquito de agua. Se revuelve y se deja quieta. Quieta, niña." },
