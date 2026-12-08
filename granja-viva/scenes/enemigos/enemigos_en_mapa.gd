@@ -53,7 +53,8 @@ func panales() -> Array[Panal]:
 	return lista
 
 
-## Cuelga los panales y avisperos guardados de los árboles de este mapa.
+## Cuelga los panales y avisperos guardados de los árboles (y de los aleros de las
+## casas) de este mapa.
 func _poner_panales() -> void:
 	var mapa := get_parent()
 	var lugares := Partida.enemigos.en_mapa(ruta_mapa)
@@ -61,7 +62,8 @@ func _poner_panales() -> void:
 		var arbol := mapa.get_node_or_null(nodo) as Node2D
 		if arbol == null or arbol.is_queued_for_deletion():
 			continue
-		add_child(Panal.crear(EnemigosSim.clave(ruta_mapa, nodo), lugares[nodo], arbol, datos()))
+		var colgado := datos().colgado_en(ruta_mapa, nodo, Panal.COLGADO)
+		add_child(Panal.crear(EnemigosSim.clave(ruta_mapa, nodo), lugares[nodo], arbol, datos(), colgado))
 
 
 ## En cada zona de pasto alto puede haber una culebra hoy (la misma todo el día,

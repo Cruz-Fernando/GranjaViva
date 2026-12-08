@@ -46,6 +46,7 @@ Todos quitan 1 corazón por picadura o mordisco y esperan 1 a 1,5 s antes del si
 ### Panales y avisperos
 
 - Empiezan 2 panales y 1 avispero en la finca (árboles 97, 84 y 22) y 2 panales y 1 avispero en el bosque de niebla. Están en `data/enemigos/enemigos.tres` (`EnemigosData`).
+- **Avisperos en los aleros:** uno bajo el alero de cada casa de balcón del pueblo (`CasaBalcon1`, esquina izquierda, y `CasaBalcon3`, esquina derecha, lejos de las puertas) y uno en la casa de Mateo en la vereda (`avisperos_aleros`). Se portan como los de los árboles: se alborotan si Diana se queda cerca y se calman con humo; las casas no se tumban, así que se quedan.
 - El enjambre sale si Diana le da un hachazo al árbol, lo tala o se queda cerca: 6 s a menos de 36 px del panal; el avispero, 3 s a menos de 44 px. Antes de salir el panal tiembla.
 - Se va si Diana se aleja lo suficiente, si se cansa de perseguirla o si ella llega al agua (las casillas con el custom data `agua` no se pueden pisar, así que cuenta pararse en la orilla: su casilla o una vecina). Después el panal descansa 10 s.
 - **Ahumador** (receta: 3 leña + 2 fibra de fique; la enseña Efraín con la bandera `receta_ahumador`): usado a menos de unos 40 px del panal, lo deja tranquilo 120 minutos de juego (unos 90 s reales) y espanta al enjambre que esté afuera. Gasta 2 de energía.
@@ -91,4 +92,4 @@ Archivos con estos nombres exactos (el código ya los busca; mientras no estén 
 - Si la miel debería salir también sin talar el árbol (cosechar el panal con humo), para no acabar con los árboles.
 - El agua: hoy basta con pararse en la orilla; ¿hace falta un vado o un charco que se pueda pisar?
 - **Machete** (Aurelio, 250 Dz): espanta a la culebra de un golpe, como el hacha, y además limpia la maleza de a tres casillas y tumba el plátano de un machetazo.
-- Falta: los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).
+- Falta: los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).

@@ -23,6 +23,11 @@ extends Resource
 @export var panales_iniciales: Dictionary = {}
 ## Avisperos con que empieza la partida, igual.
 @export var avisperos_iniciales: Dictionary = {}
+## Avisperos colgados en los aleros de las casas (docs/diseno/vida_y_enemigos.md):
+## ruta del mapa -> {nodo de la casa: dónde cuelga, en px desde el pie de la casa}.
+## Se ponen al empezar la partida como los avisperos_iniciales. Las casas no se
+## talan: el avispero se queda ahí y se calma con humo.
+@export var avisperos_aleros: Dictionary = {}
 ## Árboles del monte donde puede llegar un enjambre nuevo al amanecer.
 @export var arboles_monte: Dictionary = {}
 ## Probabilidad de que llegue un enjambre nuevo a un árbol del monte cada amanecer.
@@ -77,3 +82,10 @@ extends Resource
 ## Lo que baja el bienestar (0 a 1) de cada gallina si el zorro ronda toda la noche.
 ## No mueren (decisión del MVP).
 @export_range(0.0, 1.0, 0.01) var bienestar_que_quita_zorro: float = 0.15
+
+
+## Dónde cuelga el panal o avispero de ese nodo: lo de avisperos_aleros si es una
+## casa, o [param defecto] (debajo de la copa de un árbol).
+func colgado_en(ruta: String, nodo: String, defecto: Vector2) -> Vector2:
+	var casas: Dictionary = avisperos_aleros.get(ruta, {})
+	return casas.get(nodo, defecto)

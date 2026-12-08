@@ -39,12 +39,12 @@ static func minuto_total(dia_total: int, minuto_del_dia: int) -> int:
 	return dia_total * MINUTOS_DIA + minuto_del_dia
 
 
-## Pone los panales y avisperos con que empieza la partida (cada lugar una sola
-## vez: uno que se taló no vuelve). [param talado] dice si un árbol ya no está:
+## Pone los panales y avisperos con que empieza la partida, también los de los
+## aleros de las casas (cada lugar una sola vez: uno que se taló no vuelve). [param talado] dice si un árbol ya no está:
 ## recibe "ruta|nodo" y devuelve bool.
 func iniciar(datos: EnemigosData, talado := Callable()) -> void:
 	iniciado = true
-	for tipo_y_lugares in [[PANAL, datos.panales_iniciales], [AVISPERO, datos.avisperos_iniciales]]:
+	for tipo_y_lugares in [[PANAL, datos.panales_iniciales], [AVISPERO, datos.avisperos_iniciales], [AVISPERO, datos.avisperos_aleros]]:
 		var lugares: Dictionary = tipo_y_lugares[1]
 		for ruta in lugares:
 			for nodo in lugares[ruta]:

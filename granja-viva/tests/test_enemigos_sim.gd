@@ -55,7 +55,9 @@ func test_no_pone_panales_en_arboles_talados() -> void:
 
 func test_avispas_en_la_vereda_y_culebras_en_el_rio() -> void:
 	bichos.iniciar(DATOS)
-	assert_eq(bichos.en_mapa("res://scenes/world/vereda.tscn").values().count(EnemigosSim.AVISPERO), 2)
+	var vereda := "res://scenes/world/vereda.tscn"
+	var en_aleros: int = DATOS.avisperos_aleros.get(vereda, {}).size()
+	assert_eq(bichos.en_mapa(vereda).values().count(EnemigosSim.AVISPERO), 2 + en_aleros, "2 en árboles y los de los aleros")
 	assert_eq(DATOS.zonas_culebra.get("res://scenes/world/rio.tscn", []).size(), 1)
 
 
@@ -225,3 +227,25 @@ func test_la_miel_y_el_ahumador() -> void:
 	assert_true(receta.ingredientes.has(&"fibra") and receta.ingredientes.has(&"lena"), "fique y leña")
 	assert_eq(receta.requiere_bandera, "receta_ahumador")
 	assert_false(receta.disponible({}), "la enseña Efraín")
+
+
+func test_los_avisperos_de_los_aleros_se_ponen_al_empezar() -> void:
+	bichos.iniciar(DATOS)
+	assert_false(DATOS.avisperos_aleros.is_empty(), "hay avisperos en las casas")
+	for ruta: String in DATOS.avisperos_aleros:
+		for nodo: String in DATOS.avisperos_aleros[ruta]:
+			var c := EnemigosSim.clave(ruta, nodo)
+			assert_eq(bichos.tipo(c), EnemigosSim.AVISPERO, c)
+			assert_eq(DATOS.colgado_en(ruta, nodo, Vector2.ZERO), DATOS.avisperos_aleros[ruta][nodo])
+
+
+func test_en_un_arbol_cuelga_debajo_de_la_copa() -> void:
+	assert_eq(DATOS.colgado_en(FINCA, "Arboles/Arbol97", Panal.COLGADO), Panal.COLGADO)
+
+
+func test_las_casas_de_los_aleros_existen_en_su_mapa() -> void:
+	for ruta: String in DATOS.avisperos_aleros:
+		var mapa: Node = load(ruta).instantiate()
+		for nodo: String in DATOS.avisperos_aleros[ruta]:
+			assert_true(mapa.has_node(nodo), "%s no tiene %s" % [ruta, nodo])
+		mapa.free()

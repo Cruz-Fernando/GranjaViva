@@ -46,6 +46,17 @@ func _ready() -> void:
 
 	await _abejas(main, jugador, enemigos)
 
+	# --- En el pueblo hay avisperos bajo el alero de las casas de balcón
+	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/pueblo.tscn", "SalidaIglesia")
+	await _esperar(10)
+	var pueblo := _mapa(main)
+	var bichos_pueblo: EnemigosEnMapa = pueblo.get_node("Enemigos")
+	var casa: Node2D = pueblo.get_node("Edificios/CasaBalcon1")
+	var alero := _panal_en(bichos_pueblo, "CasaBalcon1")
+	_ok(alero != null and alero.tipo == EnemigosSim.AVISPERO, "un avispero cuelga de la casa de balcón")
+	_ok(alero != null and alero.punto().is_equal_approx(casa.global_position + Vector2(0, 1) + Partida.datos_enemigos.avisperos_aleros["res://scenes/world/pueblo.tscn"]["Edificios/CasaBalcon1"]),
+		"bajo el alero, no en el pie de la casa")
+
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)
 

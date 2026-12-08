@@ -120,7 +120,7 @@ func _ready() -> void:
 	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/vereda.tscn", "SalidaCasaComunal")
 	await _esperar(4)
 	var avisperos := (_mapa(main).get_node("Enemigos") as EnemigosEnMapa).panales()
-	_ok(avisperos.size() == 2 and avisperos.all(func(p: Panal) -> bool: return p.tipo == EnemigosSim.AVISPERO), "en la vereda cuelgan 2 avisperos")
+	_ok(avisperos.size() == 3 and avisperos.all(func(p: Panal) -> bool: return p.tipo == EnemigosSim.AVISPERO), "en la vereda cuelgan 3 avisperos: 2 en árboles y 1 en el alero de la casa de Mateo (%d)" % avisperos.size())
 	EventBus.cambio_de_mapa_pedido.emit("res://scenes/world/rio.tscn", "DesdePueblo")
 	await _esperar(4)
 	var en_rio := _bichos(main, &"culebra")
