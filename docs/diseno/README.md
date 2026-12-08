@@ -29,7 +29,7 @@ validar con Diana"**.
 | [Libreta de campo](objetos/libreta_de_campo.md) | 1 | **en código**, dibujada y conectada (07/12/2026) | — |
 | Queso campesino con la prensa de Ruperta | 2 | idea (al final de la ficha de la cuajada) | — |
 | [Vida y enemigos](vida_y_enemigos.md): corazones, desmayo, panales, ahumador, miel, culebra, ratas y zorro | 1 | **en código** (arte temporal) | gameplay, artista |
-| [Encargos y Tablero de la Junta](encargos_y_junta.md): pedidos de los vecinos, proyectos de la vereda y objetivos | 1 | **en código** (arte temporal) | gameplay |
+| [Encargos y Tablero de la Junta](encargos_y_junta.md): pedidos de los vecinos, proyectos de la vereda que abren el bosque y el páramo, y el panel de objetivos | 1 | **en código** (arte temporal) | gameplay |
 
 **Nota (06/12/2026):** ya están en `data/` los `.tres` de las mejoras y de la cuajada; los íconos apuntan a la fila 4 de `iconos.png` del artista.
 

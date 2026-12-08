@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ProyectoData" format=3]
+
+[ext_resource type="Script" path="res://data/proyecto_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"camino_real"
+nombre = "Arreglar el camino real"
+descripcion = "El camino real está lleno de huecos y la chiva de Yeison sube con miedo. Empedrado, la chiva paga mejor lo del cajón de envío (del 80 al 90 %)."
+orden = 2
+aportes = {&"piedra": 40, &"camino_piedra": 10, &"lena": 10}
+dinero = 250
+requiere_bandera = "proyecto_puente_colgante_hecho"
+aviso = "La chiva de Yeison ya paga el 90 % por lo del cajón."
+bono_cajon = 0.1
+notas = "Para validar con Diana. No está en la tabla de la historia: es la recompensa que mueve la economía. Vale unos 400 Dz (piedra 2, camino de piedra = 1 piedra cada 2, leña 4 y 250 Dz). El 10 % más del cajón se paga en unas semanas."

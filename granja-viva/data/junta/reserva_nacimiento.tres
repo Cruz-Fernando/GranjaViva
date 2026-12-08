@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ProyectoData" format=3]
+
+[ext_resource type="Script" path="res://data/proyecto_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"reserva_nacimiento"
+nombre = "La Reserva del nacimiento"
+descripcion = "Cercar el nacimiento, abonar los árboles nativos y abrir un sendero para cuidar el agua. Con la Reserva hecha se puede subir al páramo."
+orden = 3
+aportes = {&"cerca": 12, &"compost": 10, &"lena": 20}
+dinero = 350
+requiere_bandera = "proyecto_puente_colgante_hecho"
+aviso = "Ya se puede subir al páramo de los frailejones."
+notas = "Para validar con Diana. Historia: 50 árboles nativos, 20 postes, 1 cerca viva, 3 aves vistas; no hay árboles nativos ni aves en el juego, van cercas, compost y leña. Vale unos 530 Dz."

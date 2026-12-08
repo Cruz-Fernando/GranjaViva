@@ -1478,6 +1478,8 @@ position = Vector2(552, 56)
 position = Vector2(552, 10)
 mapa_destino = "res://scenes/world/bosque_niebla.tscn"
 punto_llegada = "DesdeFinca"
+requiere_bandera = "proyecto_puente_colgante_hecho"
+aviso_cerrada = "El puente colgante de la quebrada está caído. La Junta lo quiere volver a colgar: mire el tablero de la casa comunal."
 
 [node name="Puntos" type="Node2D" parent="." unique_id=356251122]
 

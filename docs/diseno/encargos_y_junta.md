@@ -63,3 +63,39 @@ Todos para validar con Diana. Un encargo paga entre el 110 y el 125 % de la tien
 - Las gracias y el reclamo salen de las líneas `favor_gracias` y `favor_vencido` de cada vecino. Si no tiene, dice una frase de respaldo.
 - Una escena puede abrir un encargo con el efecto `"abre_encargo": "rosalba_huevos"` (el revisor comprueba que exista).
 - Al cumplir un encargo queda la bandera `encargo_<id>_cumplido` (por ejemplo `encargo_rosalba_huevos_cumplido`) y `primer_encargo_cumplido`, para que los vecinos y la radio lo comenten.
+
+## Tablero de la Junta
+
+La meta grande de la vereda ([historia](../historia.md#proyectos-de-la-junta)). El tablero está en la pared de la casa comunal y se lee con E. Hasta que Don Efraín se lo explica (su escena `efrain_junta`, bandera `tablero_junta_abierto`) solo dice que hay que hablar con él.
+
+**Cómo se aporta:** cada proyecto pide tres objetos y Duraznos. En el tablero, E sobre una fila aporta todo lo que Diana lleve de ese objeto (nunca más de lo que falta) o 50 Dz. El primer aporte deja la bandera `junta_primer_aporte`. Con el último aporte la Junta lo termina: queda la bandera del proyecto, sube +2 de cariño con todos los vecinos que Diana conoce y +5 con Efraín, y el HUD lo anuncia ("¡La Junta terminó el puente colgante! Ya se puede subir al bosque de niebla.").
+
+### Los proyectos de hoy
+
+Todos para validar con Diana. La historia pide tablas, guaduas, fique, árboles nativos o postes, que todavía no existen en el juego: se cambiaron por lo que Diana ya puede conseguir (leña, fibra, piedra, cercas, compost).
+
+| Proyecto | Pide | Sale | Cambia el mundo |
+| --- | --- | --- | --- |
+| El puente colgante | 30 de leña, 20 de fibra, 10 piedras, 250 Dz (unos 410 Dz) | con el tablero abierto | **se abre el bosque de niebla** |
+| Arreglar el camino real | 40 piedras, 10 de camino de piedra, 10 de leña, 250 Dz (unos 400) | con el puente | **el cajón de envío paga el 90 %** en vez del 80 % |
+| La Reserva del nacimiento | 12 cercas, 10 de compost, 20 de leña, 350 Dz (unos 530) | con el puente | **se abre el páramo** |
+| La antena de Fernando | 20 piedras, 12 huevos, 10 de leña, 500 Dz (unos 720) | con el camino real | Fernando empieza a pedir cosas para la ciudad (su encargo de 24 huevos) |
+
+El tablero muestra dos proyectos a la vez; los demás salen como "Después: ...".
+
+### Las zonas altas, cerradas (decisión)
+
+El bosque y el páramo se cierran hasta que se terminen sus proyectos: era simple (dos datos nuevos en la puerta, `requiere_bandera` y `aviso_cerrada`) y no rompe nada, porque hoy esos dos mapas solo tienen paisaje (árboles, frailejones, niebla y mariposas: nada que Diana necesite). Las pruebas de puertas los prueban abiertos y también cerrados. Si Diana pisa la salida cerrada, el HUD dice "El puente colgante de la quebrada está caído. La Junta lo quiere volver a colgar: mire el tablero de la casa comunal."
+
+**Para validar con el usuario:** una partida vieja que ya había subido al bosque lo encuentra cerrado otra vez hasta hacer el puente.
+
+### Para el programador
+
+- Datos: `data/junta/*.tres` (`ProyectoData`). Para agregar un proyecto basta con el `.tres`; si abre una zona, se pone su bandera en la `Puerta`.
+- Lógica: `JuntaSim` (`sim/junta_sim.gd`); en el juego, `Metas` (aportar, terminar, guardar). Ver [API_SISTEMAS](../API_SISTEMAS.md#tablero-de-la-junta).
+- Pruebas: `tests/test_junta_sim.gd` y `herramientas/pruebas_juego/prueba_junta.gd` (juega el puente entero y sube al bosque).
+
+### Para el guionista
+
+- Al terminar cada proyecto queda `proyecto_<id>_hecho` (`proyecto_puente_colgante_hecho`, `proyecto_camino_real_hecho`, `proyecto_reserva_nacimiento_hecho`, `proyecto_antena_hecho`): sirve en `cond` para que los vecinos y la radio lo comenten.
+- `junta_primer_aporte` queda con el primer aporte.

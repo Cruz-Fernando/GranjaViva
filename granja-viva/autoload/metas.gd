@@ -1,7 +1,7 @@
 extends Node
 ## Las metas de Diana, lo que le da algo que hacer cada día: los encargos de los
-## vecinos (EncargosSim) y los objetivos de la historia que guían a quien empieza
-## (ObjetivosSim). Junta la lógica de sim/ con la mochila, el dinero y los
+## vecinos (EncargosSim), los proyectos del Tablero de la Junta (JuntaSim) y los
+## objetivos de la historia que guían a quien empieza (ObjetivosSim). Junta la lógica de sim/ con la mochila, el dinero y los
 ## vecinos. Se guarda con la partida (SaveManager, clave "metas"); los objetivos
 ## no se guardan: salen de las banderas.
 ##
@@ -24,11 +24,19 @@ const ESCENA_RECLAMO := "encargo_reclamo"
 const GRACIAS_DE_RESPALDO := "¡Cumplió! Muchas gracias, {diana}. Así da gusto."
 const RECLAMO_DE_RESPALDO := "Me quedó mal con el encargo, {diana}. Si dice que sí, cumpla."
 
+## Bandera de la escena de Efraín que abre el Tablero de la Junta.
+const BANDERA_TABLERO_JUNTA := "tablero_junta_abierto"
+## Bandera que queda con el primer aporte a la Junta.
+const BANDERA_PRIMER_APORTE := "junta_primer_aporte"
+## Duraznos que se aportan cada vez en el tablero de la Junta.
+const APORTE_DINERO := 50
+
 ## Lo que suena al cumplir un objetivo de la historia (se anota en la libreta).
 const SONIDO_OBJETIVO := &"lapiz"
 
 var encargos := EncargosSim.new(load(AJUSTES_ENCARGOS))
 var objetivos := ObjetivosSim.new()
+var junta := JuntaSim.new()
 
 ## Los objetivos que se ven ahora en el panel (ids) y sus textos: si uno de
 ## estos se cumple, se avisa.
@@ -43,6 +51,8 @@ func _ready() -> void:
 	_azar.randomize()
 	encargos.cargar_carpeta(CARPETA_ENCARGOS)
 	encargos.cambio.connect(cambio.emit)
+	junta.cargar_carpeta()
+	junta.cambio.connect(cambio.emit)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	objetivos.cargar_archivo()
 	# Lo que puede cumplir un objetivo: banderas, la mochila (y lo que Diana
@@ -99,7 +109,7 @@ func entregar_encargo(id: StringName) -> bool:
 	if e.regalo != &"" and e.regalo_cantidad > 0 and Partida.item(e.regalo):
 		Partida.dar(e.regalo, e.regalo_cantidad)
 		EventBus.mensaje.emit("%s le regaló %d %s." % [Gente.nombre(e.vecino), e.regalo_cantidad, Partida.item(e.regalo).nombre])
-	Sonido.tocar(&"lapiz")
+	Sonido.tocar(&"monedas")
 	return true
 
 
@@ -228,6 +238,95 @@ func nuevo_dia() -> void:
 		EventBus.mensaje.emit("%s pide %s: háblele o mire el tablero de la tienda." % [Gente.nombre(nuevo.vecino), nuevo.que])
 
 
+# ---------------------------------------------------------------- junta
+
+## Ya se puede aportar: Don Efraín le mostró el tablero.
+func tablero_junta_abierto() -> bool:
+	return Gente.relaciones.banderas.has(BANDERA_TABLERO_JUNTA)
+
+
+## Diana aporta de [param objeto] todo lo que lleva, hasta lo que falta.
+## Devuelve cuántos aportó.
+func aportar_objeto(proyecto: StringName, objeto: StringName) -> int:
+	var lleva := Partida.inventario.cantidad(objeto)
+	var dio := junta.aportar(proyecto, objeto, lleva)
+	if dio <= 0:
+		return 0
+	Partida.inventario.quitar(objeto, dio)
+	var ficha := Partida.item(objeto)
+	EventBus.mensaje.emit("Aportó %d %s a %s." % [dio, ficha.nombre if ficha else String(objeto), _nombre_proyecto(proyecto)])
+	Sonido.tocar(&"lapiz")
+	_despues_de_aportar(proyecto)
+	return dio
+
+
+## Diana aporta [constant APORTE_DINERO] Duraznos (o lo que falte). Devuelve
+## cuánto aportó; 0 si no le alcanza.
+func aportar_dinero(proyecto: StringName, cantidad := APORTE_DINERO) -> int:
+	var va := mini(cantidad, junta.falta_dinero(proyecto))
+	if va <= 0:
+		return 0
+	if not Partida.gastar_dinero(va):
+		EventBus.mensaje.emit("No le alcanza: tiene %s." % Partida.formatear_dinero(Partida.dinero))
+		return 0
+	junta.aportar_dinero(proyecto, va)
+	EventBus.mensaje.emit("Aportó %s a %s." % [Partida.formatear_dinero(va), _nombre_proyecto(proyecto)])
+	Sonido.tocar(&"monedas")
+	_despues_de_aportar(proyecto)
+	return va
+
+
+## El proyecto con todo lo que pide: la Junta lo termina. Queda su bandera, sube
+## el cariño con los vecinos conocidos y con Efraín, da el regalo y el bono del
+## cajón, y lo avisa.
+func terminar_proyecto(id: StringName) -> bool:
+	if not junta.terminar(id):
+		return false
+	var p := junta.proyecto(id)
+	Gente.relaciones.banderas[p.bandera_hecho()] = true
+	for vecino in LibretaSim.vecinos_conocidos(Gente.relaciones, Gente.relaciones.ids()):
+		Gente.relaciones.aplicar_efectos(StringName(vecino), {"carino": p.carino_todos})
+	Gente.relaciones.aplicar_efectos(&"efrain", {"carino": p.carino_efrain})
+	if p.regalo != &"" and p.regalo_cantidad > 0 and Partida.item(p.regalo):
+		Partida.dar(p.regalo, p.regalo_cantidad)
+	Partida.bono_cajon = junta.bono_cajon()
+	EventBus.mensaje_importante.emit(("¡La Junta terminó %s! %s" % [_con_minuscula(p.nombre), p.aviso]).strip_edges())
+	Sonido.tocar(&"curar_corazon")
+	return true
+
+
+func _despues_de_aportar(proyecto: StringName) -> void:
+	Gente.relaciones.banderas[BANDERA_PRIMER_APORTE] = true
+	pedir_revision()
+	if junta.completo(proyecto):
+		terminar_proyecto(proyecto)
+
+
+func _nombre_proyecto(id: StringName) -> String:
+	var p := junta.proyecto(id)
+	return String(id) if p == null else _con_minuscula(p.nombre)
+
+
+## "El puente colgante" → "el puente colgante", para usarlo en medio de una frase.
+static func _con_minuscula(nombre: String) -> String:
+	for articulo in ["El ", "La ", "Los ", "Las "]:
+		if nombre.begins_with(articulo):
+			return articulo.to_lower() + nombre.substr(articulo.length())
+	return nombre.left(1).to_lower() + nombre.substr(1)
+
+
+## Para el panel: "El puente colgante: 45 %" de los proyectos con algo aportado.
+func lineas_junta() -> Array[String]:
+	var lineas: Array[String] = []
+	if not tablero_junta_abierto():
+		return lineas
+	for p in junta.disponibles(Gente.relaciones.banderas):
+		var avance := junta.progreso(p.id)
+		if avance > 0.0:
+			lineas.append("%s: %d %%" % [p.nombre, floori(avance * 100)])
+	return lineas
+
+
 # ---------------------------------------------------------------- objetivos
 
 ## Lo que miran los objetivos: banderas de la historia y lo que Diana conoce.
@@ -304,11 +403,13 @@ func revisar_objetivos(avisar := true) -> void:
 
 ## Para el guardado: solo tipos de JSON.
 func guardar() -> Dictionary:
-	return {"encargos": encargos.guardar()}
+	return {"encargos": encargos.guardar(), "junta": junta.guardar()}
 
 
-## Una partida vieja no trae "metas": empieza sin encargos.
+## Una partida vieja no trae "metas": empieza sin encargos ni aportes.
 func cargar(datos: Dictionary) -> void:
 	encargos.cargar(datos.get("encargos", {}))
+	junta.cargar(datos.get("junta", {}))
+	Partida.bono_cajon = junta.bono_cajon()
 	# Los objetivos que ya estaban cumplidos en la partida cargada no se avisan.
 	revisar_objetivos(false)

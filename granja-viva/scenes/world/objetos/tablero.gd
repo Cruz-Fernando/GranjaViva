@@ -22,6 +22,9 @@ func _ready() -> void:
 	$Sprite2D.visible = mostrar_sprite
 	if not mostrar_sprite:
 		$Cuerpo.queue_free()
+		# Sin el tablero de pie el aviso va más abajo, sobre el corcho de la pared.
+		_aviso.offset_top += 24
+		_aviso.offset_bottom += 24
 	_aviso.text = "E: leer el tablero de la Junta" if tipo == &"junta" else "E: leer el tablero de encargos"
 	_aviso.hide()
 	_alcance.body_entered.connect(_al_entrar_cuerpo)

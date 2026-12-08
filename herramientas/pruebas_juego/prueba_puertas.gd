@@ -4,6 +4,7 @@ var main: Node
 var j: Node2D
 var mundo: Node
 var fallos := 0
+const CERRADAS := ["proyecto_puente_colgante_hecho", "proyecto_reserva_nacimiento_hecho"]
 
 func _esperar(n: int) -> void:
 	for i in n:
@@ -20,6 +21,10 @@ func _ready() -> void:
 	await _esperar(3)
 	j = main.get_node("Jugador")
 	mundo = main.get_node("Mundo")
+	# Las zonas altas se abren con los proyectos de la Junta: aquí se prueban abiertas
+	# y al final, cerradas.
+	for bandera in CERRADAS:
+		Gente.relaciones.banderas[bandera] = true
 	var mapas := []
 	for d in ["res://scenes/world/", "res://scenes/world/interiores/"]:
 		for f in ResourceLoader.list_directory(d):
@@ -46,5 +51,25 @@ func _ready() -> void:
 			if not bien: fallos += 1
 			conexiones += 1
 			print(("  OK   " if bien else "  FALLA ") + "%s --%s--> %s (%s)" % [ruta.get_file().get_basename(), datos[0], datos[1].get_file().get_basename(), datos[2]])
+	# Sin los proyectos de la Junta, las puertas del bosque y del páramo no dejan pasar.
+	for bandera in CERRADAS:
+		Gente.relaciones.banderas.erase(bandera)
+	for datos in [["res://scenes/world/finca.tscn", "SalidaBosque", "puente colgante"],
+			["res://scenes/world/nacimiento.tscn", "Salidas/HaciaBosque", "puente colgante"],
+			["res://scenes/world/nacimiento.tscn", "Salidas/HaciaParamo", "Reserva del nacimiento"]]:
+		var plantilla: Node = load(datos[0]).instantiate()
+		var llegada: String = plantilla.get_node("Llegadas").get_child(0).name
+		plantilla.free()
+		EventBus.cambio_de_mapa_pedido.emit(datos[0], llegada)
+		await _esperar(5)
+		var avisos := []
+		var oir := func(texto: String) -> void: avisos.append(texto)
+		EventBus.mensaje.connect(oir)
+		j.global_position = _mapa().get_node(datos[1]).global_position + Vector2(0, 4)
+		await _esperar(6)
+		EventBus.mensaje.disconnect(oir)
+		var bien: bool = _mapa().scene_file_path == datos[0] and avisos.size() == 1 and String(avisos[0]).contains(datos[2])
+		if not bien: fallos += 1
+		print(("  OK   " if bien else "  FALLA ") + "%s --%s--> cerrada sin el proyecto (%s)" % [datos[0].get_file().get_basename(), datos[1], avisos])
 	print("RESULTADO: %d conexiones, %s" % [conexiones, "TODO BIEN" if fallos == 0 else "%d fallos" % fallos])
 	get_tree().quit(fallos)

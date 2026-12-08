@@ -3,7 +3,8 @@ extends PanelContainer
 ## La ventana de un tablero de corcho (EventBus.tablero_pedido). Hay dos:
 ## - &"encargos", en la tienda de Don Aurelio: lo que piden los vecinos (se
 ##   acepta aquí mismo) y los encargos aceptados con lo que falta.
-## - &"junta", en la casa comunal: los proyectos de la vereda (ver Metas y JuntaSim).
+## - &"junta", en la casa comunal: los proyectos de la vereda (ver Metas y
+##   JuntaSim). E aporta todo lo que Diana lleva de la fila elegida, o 50 Dz.
 ## ↑/↓ eligen, E hace lo de la fila elegida, Esc (o I) cierra. También con el ratón.
 ## Mientras está abierta el juego queda en pausa. Se arma en código, como la radio.
 
@@ -55,6 +56,8 @@ func actualizar() -> void:
 	_elegibles.clear()
 	if tipo == &"encargos":
 		_armar_encargos()
+	else:
+		_armar_junta()
 	_elegida = clampi(_elegida, 0, maxi(0, _elegibles.size() - 1))
 	_marcar()
 	_ubicar.call_deferred()
@@ -69,9 +72,10 @@ func textos() -> PackedStringArray:
 	return lista
 
 
-## Hace lo de la fila elegida (E). Devuelve false si no hay nada que hacer.
+## Hace lo de la fila elegida (E). Devuelve false si no hay nada que hacer
+## (o la fila está apagada: no lleva de eso o no le alcanza la plata).
 func activar() -> bool:
-	if _elegibles.is_empty():
+	if _elegibles.is_empty() or (_elegibles[_elegida]["boton"] as Button).disabled:
 		return false
 	var accion: Callable = _elegibles[_elegida]["accion"]
 	accion.call()
@@ -94,6 +98,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interactuar") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		activar()
+
+
+## Elige la primera fila cuyo texto tenga [param parte] (para las pruebas).
+func elegir(parte: String) -> bool:
+	for i in _elegibles.size():
+		if (_elegibles[i]["boton"] as Button).text.contains(parte):
+			_elegida = i
+			_marcar()
+			return true
+	return false
 
 
 func _mover(paso: int) -> void:
@@ -130,6 +144,65 @@ func _armar_encargos() -> void:
 
 func _aceptar(id: StringName) -> void:
 	Metas.aceptar_encargo(id)
+
+
+# ---------------------------------------------------------------- junta
+
+## Cuántos proyectos se muestran para aportar a la vez (no caben más en la pantalla).
+const PROYECTOS_A_LA_VEZ := 2
+
+func _armar_junta() -> void:
+	var junta := Metas.junta
+	var banderas := Gente.relaciones.banderas
+	_titulo.text = "Tablero de la Junta de Acción Comunal"
+	_pie.text = "↑↓: elegir · E: aportar lo que lleva · Esc: salir"
+	if not Metas.tablero_junta_abierto():
+		_nota("\"Escuela, puente, acueducto… lo que la vereda necesita y no tiene.\" Don Efraín se lo tiene que explicar primero: búsquelo en la casa comunal o en la vereda.")
+		_pie.text = "Esc: salir"
+		return
+	var disponibles := junta.disponibles(banderas)
+	if disponibles.is_empty() and junta.bloqueados(banderas).is_empty():
+		_nota("La vereda terminó todos los proyectos que había. ¡Gracias, %s!" % Gente.nombre(&"diana"))
+	for p in disponibles.slice(0, PROYECTOS_A_LA_VEZ):
+		_seccion("%s · %d %%" % [p.nombre, floori(junta.progreso(p.id) * 100)])
+		_nota(p.descripcion)
+		for objeto in p.aportes:
+			var id := StringName(objeto)
+			var ficha := Partida.item(id)
+			var nombre := ficha.nombre if ficha else String(id)
+			var pide := int(p.aportes[objeto])
+			var lleva := Partida.inventario.cantidad(id)
+			var falta := junta.falta(p.id, id)
+			var texto := "%s: %d/%d" % [nombre, pide - falta, pide]
+			if falta > 0:
+				texto += " · lleva %d" % lleva
+			_fila(texto, _aportar_objeto.bind(p.id, id), falta > 0 and lleva > 0)
+		if p.dinero > 0:
+			var falta_dinero := junta.falta_dinero(p.id)
+			var texto_dinero := "Duraznos: %d/%d" % [p.dinero - falta_dinero, p.dinero]
+			if falta_dinero > 0:
+				texto_dinero += " · aportar %s" % Partida.formatear_dinero(mini(Metas.APORTE_DINERO, falta_dinero))
+			_fila(texto_dinero, _aportar_dinero.bind(p.id), falta_dinero > 0 and Partida.dinero >= mini(Metas.APORTE_DINERO, falta_dinero))
+	var despues: Array[String] = []
+	for p in disponibles.slice(PROYECTOS_A_LA_VEZ):
+		despues.append(p.nombre)
+	for p in junta.bloqueados(banderas):
+		despues.append(p.nombre)
+	if not despues.is_empty():
+		_nota("Después: " + ", ".join(despues) + ".")
+	var hechos: Array[String] = []
+	for p in junta.terminados():
+		hechos.append(p.nombre)
+	if not hechos.is_empty():
+		_nota("Terminados: " + ", ".join(hechos) + ".", VERDE)
+
+
+func _aportar_objeto(proyecto: StringName, objeto: StringName) -> void:
+	Metas.aportar_objeto(proyecto, objeto)
+
+
+func _aportar_dinero(proyecto: StringName) -> void:
+	Metas.aportar_dinero(proyecto)
 
 
 # ---------------------------------------------------------------- armado

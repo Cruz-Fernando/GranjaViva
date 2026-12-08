@@ -2,7 +2,8 @@ class_name PanelObjetivos
 extends PanelContainer
 ## El panel de objetivos, arriba a la derecha bajo el reloj: los encargos
 ## aceptados con lo que falta ("Rosalba: Huevo 4/12 · quedan 2 días"), quién está
-## pidiendo algo y los objetivos de la historia del momento (Metas). Se pliega y
+## pidiendo algo, cuánto van los proyectos de la Junta y los objetivos de la
+## historia del momento (Metas). Se pliega y
 ## se despliega con O (acción "objetivos"). Lo pone en el HUD MetasHud.
 
 const MADERA := Color(0.42, 0.27, 0.15)
@@ -60,6 +61,7 @@ func actualizar() -> void:
 	var encargos := Metas.lineas_encargos()
 	var historia := Metas.textos_objetivos()
 	var piden := Metas.quienes_piden()
+	var junta := Metas.lineas_junta()
 	var cuantos := encargos.size() + historia.size()
 	_titulo.text = "Objetivos (O)" if cuantos == 0 else "Objetivos: %d (O)" % cuantos
 	_lista.visible = not plegado
@@ -70,11 +72,15 @@ func actualizar() -> void:
 				_linea(encargos[i], VERDE if Metas.encargo_completo(i) else TINTA)
 		if not piden.is_empty():
 			_linea("Piden: " + ", ".join(piden), GRIS)
+		if not junta.is_empty():
+			_linea("Junta", MADERA)
+			for texto in junta:
+				_linea(texto, TINTA)
 		if not historia.is_empty():
 			_linea("Historia", MADERA)
 			for texto in historia:
 				_linea("· " + texto, TINTA)
-		if encargos.is_empty() and historia.is_empty() and piden.is_empty():
+		if encargos.is_empty() and historia.is_empty() and piden.is_empty() and junta.is_empty():
 			_linea("Nada pendiente. Mire el tablero de la tienda.", GRIS)
 	_ubicar.call_deferred()
 

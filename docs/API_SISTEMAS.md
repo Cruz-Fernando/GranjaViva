@@ -45,7 +45,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 
 | Señal | Para qué |
 | --- | --- |
-| `cambio_de_mapa_pedido(ruta, llegada)` | una puerta pide llevar a Diana a otro mapa, al `Marker2D` `Llegadas/<llegada>` |
+| `cambio_de_mapa_pedido(ruta, llegada)` | una puerta pide llevar a Diana a otro mapa, al `Marker2D` `Llegadas/<llegada>`. Una `Puerta` con `requiere_bandera` no lo pide sin esa bandera: dice su `aviso_cerrada` (las del bosque y el páramo, que abren los proyectos de la Junta) |
 | `accion_en_celda(celda: Vector2i, accion: StringName)` | Diana usa la herramienta (`&"usar"`) o interactúa (`&"interactuar"`) con la casilla de enfrente |
 | `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol". Van en fila: los que llegan juntos se ven uno tras otro (ver abajo) |
 | `mensaje_importante(texto: String)` | igual, pero no se descarta aunque la fila esté llena y dura completo. Lo usan el parto, el desmayo y los animales que amanecen enfermos |
@@ -195,7 +195,7 @@ Lote cerrado: la primera noche con algo adentro se tapa y ya no recibe más. Cad
 
 ### Cajón de envío
 
-Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche la chiva de Yeison se lo lleva y paga **el 80 % de `precio_venta`** (`Partida.precio_cajon(id)`); el dinero se suma antes de guardar. Ese 80 % está en `data/economia/economia.tres` (`EconomiaData.pago_cajon`). La tienda de Aurelio paga entre el 90 y el 110 % según el cariño (`TiendaSim.PAGO_MINIMO` y `PAGO_MAXIMO`): siempre más que el cajón.
+Está en la finca, junto a la casa (`scenes/world/objetos/cajon_envio.tscn`). Lo de adentro lo guarda `Partida.cajon` (clase `CajonEnvio`). Cada noche la chiva de Yeison se lo lleva y paga **el 80 % de `precio_venta`** (`Partida.precio_cajon(id)`); el dinero se suma antes de guardar. Ese 80 % está en `data/economia/economia.tres` (`EconomiaData.pago_cajon`); con el camino real arreglado (proyecto de la Junta) sube al 90 %: `Partida.bono_cajon` (no se guarda, lo pone `Metas`) y `Partida.parte_cajon()` = `pago_cajon + bono_cajon`. La tienda de Aurelio paga entre el 90 y el 110 % según el cariño (`TiendaSim.PAGO_MINIMO` y `PAGO_MAXIMO`): siempre más que el cajón.
 
 | Miembro | Para qué |
 | --- | --- |
@@ -471,6 +471,25 @@ El autoload `Metas` (`autoload/metas.gd`) es lo que le da a Diana algo que hacer
 
 **Tablero de encargos:** en la tienda de Aurelio (`interiores/tienda_aurelio.tscn`, `Muebles/Tablero`, lo pone `generar_mapas.py`). La escena es `scenes/world/objetos/tablero.tscn` (`TableroAnuncios`, con `tipo` `&"encargos"` o `&"junta"` y `mostrar_sprite`): con E emite `EventBus.tablero_pedido(tipo)` y la ventana `HUD/Tablero` (`VentanaTablero`, `scenes/ui/ventana_tablero.gd`) muestra los pedidos (E los acepta) y los aceptados con lo que falta. ↑/↓ eligen, Esc o I cierran, pausa el juego. `MetasHud.agregar_a(hud)` (`scenes/ui/metas_hud.gd`) pone la ventana en el HUD; `hud.gd` lo llama con una línea.
 
+### Tablero de la Junta
+
+`Metas.junta` (`JuntaSim`, `sim/junta_sim.gd`, pruebas en `tests/test_junta_sim.gd`) con un `ProyectoData` por `.tres` en `data/junta/` (`id`, `nombre`, `descripcion`, `orden`, `aportes` {objeto: cuántos}, `dinero`, `requiere_bandera`, `bandera` (vacía: `proyecto_<id>_hecho`, `bandera_hecho()`), `aviso`, y de recompensa `carino_todos`, `carino_efrain`, `regalo`, `regalo_cantidad`, `bono_cajon`).
+
+| Miembro | Para qué |
+| --- | --- |
+| `junta.disponibles(banderas)`, `bloqueados(banderas)`, `terminados()` | los proyectos según las banderas, en orden |
+| `junta.falta(id, objeto)`, `falta_dinero(id)`, `progreso(id)` (0 a 1), `completo(id)`, `esta_hecho(id)`, `bono_cajon()` | leer |
+| `junta.aportar(id, objeto, n)`, `aportar_dinero(id, n)` | reciben hasta lo que falta y devuelven cuánto recibieron (no tocan la mochila) |
+| `Metas.tablero_junta_abierto()` | Efraín ya le explicó el tablero (bandera `tablero_junta_abierto` de su escena `efrain_junta`) |
+| `Metas.aportar_objeto(id, objeto) -> int` | aporta todo lo que Diana lleva de ese objeto, hasta lo que falta |
+| `Metas.aportar_dinero(id, n := 50) -> int` | aporta Duraznos (0 si no le alcanza) |
+| `Metas.terminar_proyecto(id)` | lo llama solo el último aporte: bandera del proyecto, cariño a los vecinos conocidos y a Efraín, regalo, bono del cajón y "¡La Junta terminó el puente colgante! ..." |
+| `Metas.lineas_junta()` | "El puente colgante: 45 %" de los que tienen algo aportado (para el panel) |
+
+El primer aporte deja la bandera `junta_primer_aporte`. La ventana es la misma `VentanaTablero` en modo `&"junta"`: muestra 2 proyectos a la vez con una fila por aporte ("Leña: 12/30 · lleva 5", E aporta) y otra para los Duraznos (de a 50), y abajo los que esperan y los terminados. El tablero está en `interiores/casa_comunal.tscn` (`Muebles/Tablero`, sin dibujo, sobre el corcho). Se guarda en `"metas"` → `"junta"` (aportes, Duraznos y terminados; una partida vieja empieza en cero).
+
+**Las zonas altas:** `Puerta.requiere_bandera` y `Puerta.aviso_cerrada`. La salida del bosque de la finca y la del nacimiento piden `proyecto_puente_colgante_hecho`; la del páramo, `proyecto_reserva_nacimiento_hecho`. Las de regreso están siempre abiertas. `generar_mapas.py` las pone (`CERRADA_BOSQUE`, `CERRADA_PARAMO`); la de la finca está a mano en `finca.tscn`.
+
 ### Objetivos y panel
 
 **Objetivos de la historia:** `data/objetivos/historia.json` (`{"objetivos": [{"id", "texto", "aviso", "cuando", "hecho"}]}`, en el orden en que se muestran). `cuando` dice desde cuándo se muestra y `hecho` cuándo se cumplió, con `bandera`, `sin_bandera` (un id o una lista) y `conoce_alguno` (objetos de `Partida.conocidos`). `{tramos}` en el texto son los tramos de la cerca arreglados. No se guardan: salen de las banderas. Lógica en `ObjetivosSim` (`sim/objetivos_sim.gd`, pruebas en `tests/test_objetivos.gd`).
@@ -508,7 +527,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), lo que Diana conoce para la radio (`"partida"` → `"conocidos"`; si no está, lo de la mochila), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron, las metas (`"metas"`: encargos publicados, aceptados, cumplidos, en espera y por reclamar; sin cambiar la versión) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), lo que Diana conoce para la radio (`"partida"` → `"conocidos"`; si no está, lo de la mochila), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron, las metas (`"metas"`: encargos publicados, aceptados, cumplidos, en espera y por reclamar, y lo aportado a cada proyecto de la Junta con los terminados; sin cambiar la versión) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
@@ -540,4 +559,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_encargos`, `prueba_objetivos`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_encargos`, `prueba_objetivos`, `prueba_junta`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
