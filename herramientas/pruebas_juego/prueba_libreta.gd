@@ -91,6 +91,13 @@ func _ready() -> void:
 	_ok(libreta.pestana == 1, "E pasa a la pestaña de cultivos")
 	_ok(_texto(libreta._izquierda).contains("Cultivos"), "la página de cultivos se llena")
 	_cabe(libreta, "cultivos")
+	# Sin tierra arada no hay mapa de la huerta: no puede quedar un nodo suelto cada vez
+	var sueltos := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	for vez in 3:
+		libreta.actualizar()
+		await _esperar(1)
+	var ahora := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	_ok(ahora == sueltos, "la página de cultivos sin tierra arada no deja nodos sueltos (%d -> %d)" % [sueltos, ahora])
 	await _tecla(KEY_E)
 	_ok(libreta.pestana == 2, "E pasa a la pestaña de vecinos")
 	_ok(_texto(libreta._izquierda).contains("Abuela Inés"), "la abuela sale entre los vecinos conocidos")

@@ -277,7 +277,9 @@ func _ficha_animal(animal: AnimalSim) -> void:
 	var anoche: PackedStringArray = []
 	anoche.append("comió" if animal.comio_hoy else "no comió")
 	anoche.append("bebió" if animal.bebio_hoy else "no bebió")
-	if lugar is CorralSim:
+	# El ordeño es de la vaca adulta: la cría que todavía no da leche no se ordeña.
+	var es_cria := animal.madre != "" and ficha != null and animal.edad_dias < ficha.edad_produccion_dias
+	if lugar is CorralSim and not es_cria:
 		anoche.append("ordeñada hoy" if lugar.ordenada_hoy else "sin ordeñar hoy")
 	_texto(_derecha, "Anoche: %s" % ", ".join(anoche), TINTA, true)
 	_linea(_derecha)
@@ -334,6 +336,7 @@ func _pagina_cultivos() -> void:
 			punto = MADERA_OSC
 		mapa.celdas[celda] = [COLOR_BANDA[Partida.cultivos.banda(celda)], punto]
 	if mapa.celdas.is_empty():
+		mapa.free()  # no se agrega a la página: si no, queda suelto cada vez
 		_texto(_izquierda, "Todavía no hay tierra arada.", TINTA, true)
 	else:
 		_izquierda.add_child(mapa)

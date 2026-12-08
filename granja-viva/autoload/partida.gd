@@ -561,14 +561,16 @@ func _al_desmayarse() -> void:
 	await get_tree().create_timer(vida.datos.segundos_desmayo, false).timeout
 	if not _desmayo_pendiente:
 		return  # ya amaneció por otro lado (se cargó la partida, durmió a las 2 a. m.)
-	EventBus.cambio_de_mapa_pedido.emit(MAPA_DESMAYO, LLEGADA_DESMAYO)
 	TimeManager.dormir()
 
 
-## La mañana después del desmayo: media energía, el cobro de la Dra. Camila y el aviso.
-## No pierde nada de la mochila.
+## La mañana después del desmayo: amanece en la cama de la abuela con media energía,
+## el cobro de la Dra. Camila y el aviso. No pierde nada de la mochila.
+## El mapa se pide aquí y no antes de dormir: si el reloj la duerme a las 2:00 a. m.
+## mientras está en el suelo, también amanece en la casa.
 func _despertar_del_desmayo() -> void:
 	_desmayo_pendiente = false
+	EventBus.cambio_de_mapa_pedido.emit(MAPA_DESMAYO, LLEGADA_DESMAYO)
 	energia.actual = roundi(energia.maximo * vida.datos.fraccion_energia_desmayo)
 	energia.cambio.emit(energia.actual, energia.maximo)
 	var cobro := cobro_por_desmayo()
