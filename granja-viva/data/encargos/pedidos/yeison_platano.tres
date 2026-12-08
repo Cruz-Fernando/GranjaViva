@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"yeison_platano"
+vecino = &"yeison"
+objeto = &"platano"
+cantidad = 8
+que = "8 plátanos"
+plazo = 5
+pago = 240
+texto_pide = "En el mercado de Pamplona piden plátano. Tráigame {que} en {plazo} días y se lo pago a {pago}."
+requiere_bandera = "colinos_regalados"
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). 8 x 25 = 200 en la tienda; paga el 120 %. Pide colinos_regalados: la abuela ya le dio con qué sembrar."

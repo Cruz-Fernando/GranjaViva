@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"julian_frijol"
+vecino = &"julian"
+objeto = &"frijol"
+cantidad = 6
+que = "6 de fríjol"
+plazo = 5
+pago = 255
+texto_pide = "Me voy unos días río arriba. Necesito {que} para el fiambre. Tiene {plazo} días. Le pago {pago}."
+requiere_bandera = "julian_conocido"
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). 6 x 35 = 210 en la tienda; paga el 121 %."

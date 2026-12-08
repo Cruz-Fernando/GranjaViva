@@ -22,6 +22,7 @@ TimeManager="*res://autoload/time_manager.gd"
 Partida="*res://autoload/partida.gd"
 Gente="*res://autoload/gente.gd"
 Clima="*res://autoload/clima.gd"
+Metas="*res://autoload/metas.gd"
 SaveManager="*res://autoload/save_manager.gd"
 Sonido="*res://autoload/sonido.gd"
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargosData" format=3]
+
+[ext_resource type="Script" path="res://data/encargos_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+notas = "Ver docs/diseno/encargos_y_junta.md. Todo para validar con Diana.
+- Máximo 3 encargos aceptados a la vez (pedido del usuario, 08/12/2026).
+- Cada mañana llega un pedido nuevo con probabilidad 0,7 si hay menos de 2 publicados; un pedido sigue publicado 3 días.
+- Un vecino espera 5 días para volver a pedir lo mismo.
+- Lo de cada encargo (qué, cuántos, plazo, pago) está en data/encargos/pedidos/."
+maximo_activos = 3
+maximo_ofrecidos = 2
+probabilidad_pedido = 0.7
+dias_publicado = 3
+dias_para_repetir = 5

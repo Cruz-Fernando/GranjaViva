@@ -33,6 +33,7 @@ func _ready() -> void:
 	corazones.name = "Corazones"
 	add_child(corazones)
 	move_child(corazones, 0)
+	MetasHud.agregar_a(self)
 
 
 ## Pone un aviso en la fila. [param importante]: no se descarta y dura completo.

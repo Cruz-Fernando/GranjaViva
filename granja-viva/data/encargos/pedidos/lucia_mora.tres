@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"lucia_mora"
+vecino = &"lucia"
+objeto = &"mora"
+cantidad = 8
+que = "8 moras"
+plazo = 4
+pago = 145
+texto_pide = "Quiero hacer mermelada de mora con miel. ¿Me trae {que} en {plazo} días? Le pago {pago}."
+requiere_bandera = "lucia_conocida"
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). 8 x 15 = 120 en la tienda; paga el 121 %. Las moras se recogen en la vereda y el río."

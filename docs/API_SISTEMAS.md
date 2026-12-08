@@ -18,7 +18,7 @@ Los nombres van en español, como el resto del proyecto. Si vienes de un encargo
 
 ## Orden de carga
 
-`EventBus` → `TimeManager` → `Partida` → `Gente` → `Clima` → `SaveManager`. Cada uno puede usar a los anteriores en su `_ready()`. `Clima` va antes de `SaveManager` a propósito: los dos escuchan `dia_empezado` y el guardado de la mañana tiene que llevar el clima nuevo. Un autoload nuevo que no guarde nada puede ir al final.
+`EventBus` → `TimeManager` → `Partida` → `Gente` → `Clima` → `Metas` → `SaveManager`. Cada uno puede usar a los anteriores en su `_ready()`. `Clima` y `Metas` van antes de `SaveManager` a propósito: los tres escuchan `dia_empezado` y el guardado de la mañana tiene que llevar el clima nuevo, los encargos vencidos y el pedido nuevo del día. Un autoload nuevo que no guarde nada puede ir al final.
 
 ## TimeManager: el reloj
 
@@ -60,6 +60,7 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `diana_golpeada(origen: Vector2, fuente: StringName)` | un bicho le quitó un corazón (no se emite en la invulnerabilidad ni con el golpe que la desmaya). `origen` es dónde estaba quien la golpeó (el retroceso va al revés) y `fuente` qué fue (`&"abeja"`, `&"rata"`...) |
 | `diana_desmayada` | se quedó sin corazones. Enseguida pasa a la mañana siguiente en la cama de la abuela. Los bichos se van |
 | `arbol_golpeado(arbol: Node2D, talado: bool)` | Diana le dio un hachazo a un `Arbol`; `talado` si con ese cayó. Lo escuchan los panales |
+| `tablero_pedido(tipo: StringName)` | Diana lee un tablero con E: `&"encargos"` (tienda de Aurelio) o `&"junta"` (casa comunal). Abre `VentanaTablero` (ver [Metas](#metas-encargos-junta-y-objetivos)) |
 
 **La fila de avisos del HUD** (`ColaMensajes`, `sim/cola_mensajes.gd`; la usa `hud.gd`). Antes el último aviso borraba a los demás y al amanecer se perdía, por ejemplo, "Nació Aurora" si esa noche también se vendió el cajón o entraron ratas. Ahora:
 
@@ -443,6 +444,33 @@ Sin `requiere_bandera` (o vacía) la nota se ve desde el principio. Salen en el 
 
 **Falta:** el día en que llegó cada animal; los favores abiertos de cada vecino.
 
+## Metas: encargos, Junta y objetivos
+
+El autoload `Metas` (`autoload/metas.gd`) es lo que le da a Diana algo que hacer cada día. Junta la lógica de `sim/` con la mochila, el dinero y los vecinos, y se guarda en `"metas"` (sin cambiar la versión: una partida vieja empieza sin encargos). El diseño y los números están en [encargos y Junta](diseno/encargos_y_junta.md).
+
+### Encargos de los vecinos
+
+`Metas.encargos` (`EncargosSim`, `sim/encargos_sim.gd`) con `datos` (`EncargosData`, `data/encargos/encargos.tres`) y el catálogo (`EncargoData`, uno por `.tres` en `data/encargos/pedidos/`, se cargan solos). Los días son `Fecha.dia_total()` (`Metas.hoy()`).
+
+| Miembro | Para qué |
+| --- | --- |
+| `encargos.ofrecidos`, `encargos.activos` | publicados (`[{"id", "hasta"}]`) y aceptados (`[{"id", "dia_limite"}]`) |
+| `encargos.encargo(id)`, `activo_de(vecino)`, `ofrecido_de(vecino)`, `cabe_otro()`, `faltan(id, totales)`, `dias_que_quedan(id, dia)`, `total_cumplidos()` | leer |
+| `encargos.publicar(id, dia)` | publica uno a mano (pruebas, escenas) |
+| `Metas.aceptar_encargo(id) -> bool` | Diana dice que sí (avisa si ya tiene 3) |
+| `Metas.entregar_encargo(id) -> bool` | quita lo pedido, paga, cariño +5, confianza +8, gratitud, regalo, banderas `encargo_<id>_cumplido` y `primer_encargo_cumplido` |
+| `Metas.escena_entrega(vecino)`, `escena_reclamo(vecino)`, `escena_pide(vecino)` | las escenas que se arman aquí (ids `encargo_entrega`, `encargo_reclamo`, `encargo_pide`) |
+| `Metas.lineas_encargos()` | "Rosalba: Huevo 4/12 · quedan 2 días", una por aceptado |
+| `Metas.avisos_radio()` | lo que dice la radio de los pedidos publicados |
+| `Metas.nuevo_dia()` | la mañana (la llama `dia_empezado`): vencen los pasados de plazo (−3 cariño, −10 confianza, molestia) y a veces llega un pedido |
+| señal `Metas.cambio` | cambió algo que muestra el panel |
+
+**En la charla:** `Gente.escena_disponible(id)` elige, en orden: entregar el encargo (si Diana lleva todo), reclamar uno vencido, las escenas de la historia (`data/dialogos/`) y, al final, pedir el encargo publicado de ese vecino (si a Diana le cabe otro). Entregar no gasta la escena del día. `Gente.aplicar_efectos` le pasa a `Metas.aplicar_efectos` los efectos `abre_encargo` (lo pueden usar los JSON de diálogos; el revisor comprueba que el encargo exista), `rechaza_encargo`, `entrega_encargo` y `olvida_reclamo`.
+
+**En la radio:** `RadioSim.transmision(..., avisos)` y `emision_del_dia(..., avisos)` reciben frases ya armadas que van después de la noticia; `radio.gd` le pasa `Metas.avisos_radio()`.
+
+**Tablero de encargos:** en la tienda de Aurelio (`interiores/tienda_aurelio.tscn`, `Muebles/Tablero`, lo pone `generar_mapas.py`). La escena es `scenes/world/objetos/tablero.tscn` (`TableroAnuncios`, con `tipo` `&"encargos"` o `&"junta"` y `mostrar_sprite`): con E emite `EventBus.tablero_pedido(tipo)` y la ventana `HUD/Tablero` (`VentanaTablero`, `scenes/ui/ventana_tablero.gd`) muestra los pedidos (E los acepta) y los aceptados con lo que falta. ↑/↓ eligen, Esc o I cierran, pausa el juego. `MetasHud.agregar_a(hud)` (`scenes/ui/metas_hud.gd`) pone la ventana en el HUD; `hud.gd` lo llama con una línea.
+
 ## SaveManager: guardado
 
 Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas: `SaveManager.migrar(guardado)` lo lleva paso a paso a la versión de hoy antes de cargarlo.
@@ -466,7 +494,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), lo que Diana conoce para la radio (`"partida"` → `"conocidos"`; si no está, lo de la mochila), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), lo que Diana conoce para la radio (`"partida"` → `"conocidos"`; si no está, lo de la mochila), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron, las metas (`"metas"`: encargos publicados, aceptados, cumplidos, en espera y por reclamar; sin cambiar la versión) y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
@@ -497,4 +525,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_encargos`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

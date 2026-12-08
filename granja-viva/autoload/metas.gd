@@ -1,0 +1,218 @@
+extends Node
+## Las metas de Diana, lo que le da algo que hacer cada día: los encargos de los
+## vecinos (EncargosSim). Junta la lógica de sim/ con la mochila, el dinero y los
+## vecinos. Se guarda con la partida (SaveManager, clave "metas").
+##
+## Va después de Clima y antes de SaveManager en el orden de carga: los dos
+## escuchan dia_empezado y el guardado de la mañana tiene que llevar los
+## encargos vencidos y el pedido nuevo del día.
+
+## Cambió algo que muestra el panel de objetivos (un encargo, la mochila...).
+signal cambio
+
+const AJUSTES_ENCARGOS := "res://data/encargos/encargos.tres"
+const CARPETA_ENCARGOS := "res://data/encargos/pedidos/"
+## Bandera que queda con el primer encargo cumplido (la leen la historia y la radio).
+const BANDERA_PRIMER_ENCARGO := "primer_encargo_cumplido"
+## Los ids de las escenas que se arman aquí (no están en data/dialogos/).
+const ESCENA_PIDE := "encargo_pide"
+const ESCENA_ENTREGA := "encargo_entrega"
+const ESCENA_RECLAMO := "encargo_reclamo"
+## Lo que dice el vecino si su archivo no trae favor_gracias o favor_vencido.
+const GRACIAS_DE_RESPALDO := "¡Cumplió! Muchas gracias, {diana}. Así da gusto."
+const RECLAMO_DE_RESPALDO := "Me quedó mal con el encargo, {diana}. Si dice que sí, cumpla."
+
+var encargos := EncargosSim.new(load(AJUSTES_ENCARGOS))
+
+var _azar := RandomNumberGenerator.new()
+
+
+func _ready() -> void:
+	_azar.randomize()
+	encargos.cargar_carpeta(CARPETA_ENCARGOS)
+	encargos.cambio.connect(cambio.emit)
+	TimeManager.dia_empezado.connect(_al_empezar_dia)
+
+
+## El día de hoy como número (Fecha.dia_total()).
+func hoy() -> int:
+	return TimeManager.fecha.dia_total()
+
+
+# ---------------------------------------------------------------- encargos
+
+## Diana acepta un encargo (en la charla o en el tablero de la tienda).
+## Devuelve false y avisa si ya tiene el máximo.
+func aceptar_encargo(id: StringName) -> bool:
+	var e := encargos.encargo(id)
+	if e == null:
+		return false
+	if encargos.esta_activo(id):
+		return false
+	if not encargos.cabe_otro():
+		EventBus.mensaje.emit("Ya tiene %d encargos: entregue uno antes de aceptar otro." % encargos.datos.maximo_activos)
+		return false
+	encargos.aceptar(id, hoy())
+	EventBus.mensaje.emit("Encargo aceptado: %s para %s (%s)." % [e.que, Gente.nombre(e.vecino), texto_plazo(e.plazo)])
+	return true
+
+
+## Entrega el encargo: quita lo pedido de la mochila, paga, sube el cariño y la
+## confianza (con gratitud), da el regalo y deja las banderas
+## encargo_<id>_cumplido y primer_encargo_cumplido. False si falta algo.
+func entregar_encargo(id: StringName) -> bool:
+	var e := encargos.encargo(id)
+	if e == null or not encargos.esta_activo(id):
+		return false
+	if not Partida.inventario.quitar(e.objeto, e.cantidad):
+		return false
+	encargos.entregar(id, hoy())
+	if e.pago > 0:
+		Partida.ganar_dinero(e.pago)
+	Gente.relaciones.aplicar_efectos(e.vecino, {"carino": e.carino, "confianza": e.confianza, "animo": {"gratitud": 1}})
+	Gente.relaciones.banderas["encargo_%s_cumplido" % e.id] = true
+	Gente.relaciones.banderas[BANDERA_PRIMER_ENCARGO] = true
+	var aviso := "¡Encargo cumplido! %s recibió %s" % [Gente.nombre(e.vecino), e.que]
+	EventBus.mensaje_importante.emit(aviso + (": +%s" % Partida.formatear_dinero(e.pago) if e.pago > 0 else "."))
+	if e.regalo != &"" and e.regalo_cantidad > 0 and Partida.item(e.regalo):
+		Partida.dar(e.regalo, e.regalo_cantidad)
+		EventBus.mensaje.emit("%s le regaló %d %s." % [Gente.nombre(e.vecino), e.regalo_cantidad, Partida.item(e.regalo).nombre])
+	Sonido.tocar(&"lapiz")
+	return true
+
+
+## Una línea por encargo aceptado, con lo que ya lleva Diana y los días que
+## quedan: "Rosalba: Huevo 4/12 · quedan 2 días". La usan el panel y el tablero.
+func lineas_encargos() -> Array[String]:
+	var lineas: Array[String] = []
+	var totales := Partida.inventario.totales()
+	for a in encargos.activos:
+		var e := encargos.encargo(StringName(a["id"]))
+		if e == null:
+			continue
+		var objeto := Partida.item(e.objeto)
+		lineas.append(linea_encargo(Gente.nombre(e.vecino), objeto.nombre if objeto else String(e.objeto),
+			e.cantidad - encargos.faltan(e.id, totales), e.cantidad, encargos.dias_que_quedan(e.id, hoy())))
+	return lineas
+
+
+static func linea_encargo(vecino: String, objeto: String, tiene: int, cantidad: int, quedan: int) -> String:
+	return "%s: %s %d/%d · %s" % [vecino, objeto, mini(tiene, cantidad), cantidad, texto_quedan(quedan)]
+
+
+## "3 días", "1 día".
+static func texto_plazo(dias: int) -> String:
+	return "%d %s" % [dias, "día" if dias == 1 else "días"]
+
+
+## "Quedan 2 días", "Último día", "Vence mañana".
+static func texto_quedan(dias: int) -> String:
+	if dias <= 0:
+		return "último día"
+	if dias == 1:
+		return "queda 1 día"
+	return "quedan %d días" % dias
+
+
+## La escena que se abre al hablarle a un vecino por un encargo, o vacía. En este
+## orden: entregar lo que pidió (si Diana ya lo lleva), reclamar uno vencido, o
+## pedir el que tiene publicado (si a Diana le cabe otro). Gente.escena_disponible
+## pone las de la historia (data/dialogos/) entre el reclamo y el pedido.
+func escena_entrega(vecino: StringName) -> Dictionary:
+	var e := encargos.listo_para_entregar(vecino, Partida.inventario.totales())
+	if e == null:
+		return {}
+	return {"id": ESCENA_ENTREGA, "pasos": [
+		{"habla": "diana", "texto": "Aquí le traigo %s, como quedamos." % e.que},
+		{"habla": String(vecino), "texto": _linea(vecino, "favor_gracias", GRACIAS_DE_RESPALDO), "efectos": {"entrega_encargo": String(e.id)}},
+	]}
+
+
+func escena_reclamo(vecino: StringName) -> Dictionary:
+	if encargos.reclamo_de(vecino) == null:
+		return {}
+	return {"id": ESCENA_RECLAMO, "pasos": [
+		{"habla": String(vecino), "texto": _linea(vecino, "favor_vencido", RECLAMO_DE_RESPALDO), "efectos": {"olvida_reclamo": true}},
+	]}
+
+
+func escena_pide(vecino: StringName) -> Dictionary:
+	var e := encargos.ofrecido_de(vecino)
+	if e == null or not encargos.cabe_otro():
+		return {}
+	return {"id": ESCENA_PIDE, "pasos": [
+		{"habla": String(vecino), "texto": e.preparar(e.texto_pide)},
+		{"opciones": [
+			{"texto": "Cuente conmigo.", "efectos": {"abre_encargo": String(e.id)}},
+			{"texto": "Hoy no puedo, qué pena con usted.", "efectos": {"rechaza_encargo": String(e.id)}},
+		]},
+	]}
+
+
+## Lo de una escena que es de los encargos (Gente.aplicar_efectos se lo pasa):
+## "abre_encargo" (acepta), "rechaza_encargo", "entrega_encargo" y "olvida_reclamo".
+func aplicar_efectos(vecino: StringName, efectos: Dictionary) -> void:
+	if efectos.has("abre_encargo"):
+		aceptar_encargo(StringName(efectos["abre_encargo"]))
+	if efectos.has("rechaza_encargo"):
+		encargos.rechazar(StringName(efectos["rechaza_encargo"]), hoy())
+	if efectos.has("entrega_encargo") and entregar_encargo(StringName(efectos["entrega_encargo"])):
+		# Entregar no gasta la escena del día: si el vecino tiene una de la
+		# historia pendiente, sale en la siguiente charla.
+		var r := Gente.relaciones.relacion(vecino)
+		if r:
+			r.escena_hoy = false
+	if efectos.has("olvida_reclamo"):
+		encargos.olvidar_reclamo(vecino)
+
+
+## Lo que anuncia la radio de los pedidos publicados, una línea por cada uno.
+func avisos_radio() -> Array[String]:
+	var avisos: Array[String] = []
+	for o in encargos.ofrecidos:
+		var e := encargos.encargo(StringName(o["id"]))
+		if e:
+			avisos.append(texto_aviso_radio(e, Gente.nombre(e.vecino)))
+	return avisos
+
+
+static func texto_aviso_radio(e: EncargoData, nombre: String) -> String:
+	var paga := "paga %s Duraznos" % e.pago if e.pago > 0 else "le paga con cariño"
+	return "Razón para la vereda: %s busca %s en %s, y %s. Mire el tablero de la tienda de Aurelio." % [nombre, e.que, texto_plazo(e.plazo), paga]
+
+
+## La línea del vecino de ese tipo (favor_gracias, favor_vencido) o la de respaldo.
+func _linea(vecino: StringName, tipo: String, respaldo: String) -> String:
+	if Gente.dialogos.lineas_que_cumplen(vecino, tipo, Gente.contexto(vecino)).is_empty():
+		return Gente.preparar(respaldo)
+	return Gente.decir(vecino, tipo)
+
+
+func _al_empezar_dia(_fecha: Fecha) -> void:
+	nuevo_dia()
+
+
+## La mañana: vencen los encargos pasados de plazo (baja el cariño y la confianza
+## del vecino, que queda con molestia) y a veces llega un pedido nuevo.
+func nuevo_dia() -> void:
+	var dia := hoy()
+	for e in encargos.nuevo_dia(dia):
+		var r := Gente.relaciones.relacion(e.vecino)
+		var molestia := maxf(1.0, float(r.animos.get("molestia", 0.0))) if r else 1.0
+		Gente.relaciones.aplicar_efectos(e.vecino, {"carino": e.carino_vencido, "confianza": e.confianza_vencido, "animo": {"molestia": molestia}})
+		EventBus.mensaje_importante.emit("Venció el encargo de %s (%s): se quedó esperando." % [Gente.nombre(e.vecino), e.que])
+	var nuevo := encargos.pedir_del_dia(Gente.relaciones.banderas, dia, _azar)
+	if nuevo:
+		EventBus.mensaje.emit("%s pide %s: háblele o mire el tablero de la tienda." % [Gente.nombre(nuevo.vecino), nuevo.que])
+
+
+# ---------------------------------------------------------------- guardado
+
+## Para el guardado: solo tipos de JSON.
+func guardar() -> Dictionary:
+	return {"encargos": encargos.guardar()}
+
+
+## Una partida vieja no trae "metas": empieza sin encargos.
+func cargar(datos: Dictionary) -> void:
+	encargos.cargar(datos.get("encargos", {}))

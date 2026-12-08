@@ -79,6 +79,18 @@
       ]
     },
     {
+      "id": "rosalba_primer_encargo",
+      "cond": { "bandera": "primera_gallina", "sin_bandera": "rosalba_primer_encargo_visto" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "¡Mi amor! Supe que ya tiene gallinas. Los huevos que me traen de Pamplona llegan todos rotos." },
+        { "habla": "rosalba", "texto": "¿Me consigue una docena en tres días? Le pago 150 Duraznos. Y le cuento a todo el pueblo, corazón." },
+        { "opciones": [
+          { "texto": "Trato hecho, Rosalba.", "efectos": { "abre_encargo": "rosalba_huevos", "bandera": "rosalba_primer_encargo_visto" } },
+          { "texto": "Todavía ponen poquito. Más adelante.", "efectos": { "bandera": "rosalba_primer_encargo_visto" } }
+        ] }
+      ]
+    },
+    {
       "id": "rosalba_aviso",
       "cond": { "corazones_min": 4, "confianza_min": 30, "sin_bandera": "rosalba_aviso_visto" },
       "pasos": [

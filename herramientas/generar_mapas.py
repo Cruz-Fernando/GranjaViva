@@ -345,6 +345,8 @@ def escenas_base():
     CATALOGO["aviso"] = dict(textura=None, ruta="res://scenes/world/objetos/aviso.tscn")
     # La radio está hecha a mano (scenes/world/objetos/radio.tscn); aquí solo se pone.
     CATALOGO["radio"] = dict(textura=None, ruta="res://scenes/world/objetos/radio.tscn")
+    # Los tableros que se leen con E (encargos y Junta) también están hechos a mano.
+    CATALOGO["tablero"] = dict(textura=None, ruta="res://scenes/world/objetos/tablero.tscn")
     CATALOGO["arbol"] = dict(textura=RAIZ / "assets/sprites/temporal/arbol_verde.png", ancho=32, alto=48,
                              ruta="res://scenes/world/objetos/arbol.tscn")
 
@@ -1181,6 +1183,8 @@ def interiores():
     m.punto("tienda_aurelio_mostrador", 10, 5.75)
     m.aviso(10, 8.2, "Don Aurelio atiende de 7:00 a 19:00. Háblele para comprar y vender")
     m.poner("Muebles", "matera_decorado", 1.6, 8.6)
+    # El tablero de encargos de los vecinos, de pie junto a la pared de la derecha.
+    m.poner("Muebles", "tablero", 222 / T, 140 / T, tipo=Nombre("encargos"))
     lista.append(m)
 
     m = interior("panaderia_mogolla", "PanaderiaMogolla", 14, 10, 7, (2, 2), "blanca", "pueblo",

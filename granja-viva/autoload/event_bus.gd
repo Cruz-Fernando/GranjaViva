@@ -75,3 +75,8 @@ signal diana_desmayada
 ## Diana le dio un hachazo a un árbol (Arbol). [param talado]: con ese golpe cayó
 ## (el nodo se borra al final del cuadro). Lo escuchan los panales y avisperos.
 signal arbol_golpeado(arbol: Node2D, talado: bool)
+
+## Diana lee un tablero con E. [param tipo] es &"encargos" (el de la tienda de
+## Aurelio, con los pedidos de los vecinos) o &"junta" (el de la casa comunal, con
+## los proyectos de la Junta). Se abre la ventana del tablero (VentanaTablero).
+signal tablero_pedido(tipo: StringName)

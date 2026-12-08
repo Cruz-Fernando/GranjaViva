@@ -39,11 +39,13 @@ TEMPORADAS = {"verano_grande", "primeras_lluvias", "veranillo", "segundas_lluvia
 DIAS = {"lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"}
 CLIMAS = {"sol", "nublado", "lluvia", "tormenta"}
 EFECTOS = {"carino", "confianza", "animo", "romance", "bandera", "abre_mision", "da_objeto", "reconcilia",
-           "da_animal", "cantidad", "carino_a", "quita_objeto"}
+           "da_animal", "cantidad", "carino_a", "quita_objeto", "abre_encargo"}
 # Vecinos que pueden recibir cariño con "carino_a" (los de personajes.json).
 PERSONAJES = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "personajes" / "personajes.json"
 # Objetos que puede pedir "tiene_objeto" o quitar "quita_objeto".
 ITEMS = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "items"
+# Encargos que puede abrir "abre_encargo" (uno por .tres, el id es el nombre del archivo).
+ENCARGOS = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "encargos" / "pedidos"
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
@@ -154,6 +156,11 @@ def revisar_efectos(efectos, donde: str, errores: list) -> None:
                 errores.append(f"{donde}: cantidad debe ser un entero de 1 en adelante")
         elif clave == "carino_a":
             revisar_carino_a(valor, donde, errores)
+        elif clave == "abre_encargo":
+            if not isinstance(valor, str) or not ID_VALIDO.match(valor):
+                errores.append(f"{donde}: abre_encargo debe ser el id de un encargo de data/encargos/pedidos/")
+            elif not (ENCARGOS / f"{valor}.tres").exists():
+                errores.append(f"{donde}: abre_encargo '{valor}' no existe en data/encargos/pedidos/")
 
 
 def _vecinos() -> set:

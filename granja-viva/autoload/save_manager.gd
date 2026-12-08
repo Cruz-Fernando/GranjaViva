@@ -53,6 +53,7 @@ func datos() -> Dictionary:
 		"clima": Clima.guardar(),
 		"partida": Partida.guardar(),
 		"gente": Gente.guardar(),
+		"metas": Metas.guardar(),
 		"recolectables": Recolectable.registro.guardar(),
 	}
 
@@ -97,6 +98,8 @@ func aplicar(guardado: Dictionary) -> void:
 	Clima.cargar(guardado.get("clima", {}))
 	Partida.cargar(guardado["partida"])
 	Gente.cargar(guardado.get("gente", {}))
+	# Los encargos y la Junta llegaron después: una partida vieja empieza sin ellos.
+	Metas.cargar(guardado.get("metas", {}))
 	Gente.anotar_animales(Partida.animales)
 	Partida.anotar_puerta_gallinero()
 	Partida.anotar_receta_compostera(false)
