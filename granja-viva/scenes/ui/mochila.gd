@@ -45,6 +45,10 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var cerrar_cajon := visible and _modo == Modo.CAJON and not event is InputEventMouseButton and event.is_action_pressed("interactuar")
 	if event.is_action_pressed("inventario") or (visible and event.is_action_pressed("pausa")) or cerrar_cajon:
+		# Con otra ventana abierta (diálogo, radio) el juego ya está en pausa: no se
+		# abre encima, porque al cerrarla soltaría la pausa con la otra abierta.
+		if not visible and get_tree().paused:
+			return
 		get_viewport().set_input_as_handled()
 		alternar()
 
