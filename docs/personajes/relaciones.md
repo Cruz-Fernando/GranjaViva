@@ -273,6 +273,8 @@ Una línea puede traer también `replica` sola (sin respuestas): es lo que conte
 
 Las dos primeras salen de las `respuestas` de la línea; si no trae, del banco de Diana (`diana.json`) según el `tema`. Diana no repite una frase que ya le dijo hoy a ese vecino mientras haya otra. El vecino contesta con la réplica que traiga la respuesta; si no trae, con una línea suya de tipo `replica` para ese tono y tema; si no, con la réplica general del tema (`diana.json`), con su `reaccion_amable` (si Diana fue amable) o con la réplica general del tono. Después sigue con otra `charla`. A la tercera respuesta cierra la conversación con `cierre`; si Diana se despide, contesta con `despedida`. Si ya se vieron hoy, la conversación empieza con un `reencuentro` y una `charla`, no con el saludo.
 
+**Según el momento.** Los saludos, reencuentros y despedidas tienen en cuenta la hora, el clima, si ya se vieron hoy (entonces es `reencuentro`), si Diana viene cansada (`energia_max`) o herida (`vida_max`) y si el vecino cumple años (`cumpleanos`). Hay líneas comunes para todo esto en `diana.json`, e Inés, Aurelio, Camila, Ruperta y Efraín tienen las suyas. Diana también cambia lo que dice: si está cansada contesta "Rendida, {trato}…" y se despide "Me voy a descansar…", y el día del cumpleaños felicita. En el banco de Diana, las frases con `cumpleanos`, `energia_max` o `vida_max` se prefieren a las demás cuando se cumplen.
+
 **Réplicas propias de un vecino.** Una línea de tipo `replica` dice en qué caso se usa con `tono` y `tema` en `cond` (por lo menos uno de los dos): `{"tipo": "replica", "texto": "¡Ja! Usted sí es la nieta de Ramón.", "cond": {"tono": "chistosa"}}`. Gana la más específica, como siempre.
 
 **Condiciones** (todas opcionales; sin tilde ni eñe en las claves):
@@ -291,12 +293,15 @@ Las dos primeras salen de las `respuestas` de la línea; si no trae, del banco d
 | `bandera`, `sin_bandera` | `"primer_parto"` | Si pasó o no pasó algo en la historia |
 | `tiene_objeto` (con `cantidad` al lado) | `"leche_buena"`, `3` | Diana lleva en la mochila al menos esa cantidad de ese objeto (sin `cantidad`, uno). Lo usa `ruperta_cuajada` |
 | `tono`, `tema` | `"chistosa"`, `"consejo"` | Solo en las líneas `replica`: el tono de lo que respondió Diana y el tema de la línea a la que respondió |
+| `energia_max` | `0.25` | Diana está cansada: le queda esa fracción de energía o menos (de 0 a 1) |
+| `vida_max` | `0.5` | Diana está herida: le queda esa fracción de corazones de vida o menos (de 0 a 1) |
+| `cumpleanos` | `true` | Hoy cumple años el vecino que habla (según `personajes.json`) |
 
 **Cómo se elige una línea:**
 
 1. Se descartan las que no cumplen todas sus condiciones.
 2. En las charlas (y los regalos, favores…) primero se rota: se quedan las que ese vecino no ha dicho, o que dijo hace 14 días o más. Si ya dijo todas, la que hace más tiempo no dice. Así no repite una charla hasta haber dicho las demás que cumplen. Lo que dijo cada vecino y qué día (`lineas_dichas`) se guarda con la partida.
-3. De las que quedan, ganan las más específicas, las que tienen más condiciones. En los tipos "del momento" (`saludo`, `reencuentro`, `despedida`, `cierre`, `replica`, `reaccion_amable`) esto va primero y la rotación después, para que con lluvia gane el saludo de lluvia.
+3. De las que quedan, ganan las más específicas, las que tienen más condiciones. `cumpleanos` cuenta por tres (ese día gana a cualquier otro saludo) y `energia_max` o `vida_max` por dos (se nota antes que la hora o el clima). En los tipos "del momento" (`saludo`, `reencuentro`, `despedida`, `cierre`, `replica`, `reaccion_amable`) esto va primero y la rotación después, para que con lluvia gane el saludo de lluvia.
 4. Entre empatadas se elige al azar según `peso` (1 si no lo dice).
 5. En una misma conversación no se repiten las 3 últimas que dijo.
 

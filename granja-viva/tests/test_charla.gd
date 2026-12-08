@@ -254,3 +254,50 @@ func test_decir_linea_recuerda_el_dia() -> void:
 	assert_true(linea.has("id"))
 	assert_eq(Gente.relaciones.relacion(&"efrain").lineas_dichas.get(linea["id"]), TimeManager.fecha.dia_total())
 	Gente.relaciones.cargar(antes)
+
+
+# --- Saludos y despedidas según cómo está Diana y el día del vecino
+
+func test_condiciones_de_diana_y_del_cumpleanos() -> void:
+	assert_true(Dialogos.cumple({"energia_max": 0.25}, _ctx({"energia": 0.2})))
+	assert_false(Dialogos.cumple({"energia_max": 0.25}, _ctx({"energia": 0.8})))
+	assert_false(Dialogos.cumple({"energia_max": 0.25}, _ctx()), "sin dato, Diana está descansada")
+	assert_true(Dialogos.cumple({"vida_max": 0.5}, _ctx({"vida": 0.4})))
+	assert_false(Dialogos.cumple({"vida_max": 0.5}, _ctx({"vida": 1.0})))
+	assert_true(Dialogos.cumple({"cumpleanos": true}, _ctx({"cumpleanos": true})))
+	assert_false(Dialogos.cumple({"cumpleanos": true}, _ctx()))
+	assert_true(Dialogos.cumple({"cumpleanos": false}, _ctx()))
+
+
+func test_el_cumpleanos_y_el_cansancio_mandan_en_el_saludo() -> void:
+	var d := Dialogos.new()
+	d.cargar_texto(&"pepe", """{"personaje": "pepe", "lineas": [
+		{"id": "pepe_saludo_tejo", "tipo": "saludo", "texto": "Al tejo.", "cond": {"lugar": "cancha_tejo", "hora": [18, 22]}},
+		{"id": "pepe_saludo_noche", "tipo": "saludo", "texto": "Buenas noches.", "cond": {"hora": [18, 24]}},
+		{"id": "pepe_saludo_cansada", "tipo": "saludo", "texto": "¿Y esa cara?", "cond": {"energia_max": 0.25}},
+		{"id": "pepe_saludo_cumple", "tipo": "saludo", "texto": "¡Hoy cumplo!", "cond": {"cumpleanos": true}}
+	]}""")
+	var noche := {"hora": 20.0}
+	assert_eq(d.elegir_linea(&"pepe", "saludo", _ctx(noche.merged({"energia": 0.1})), [], azar)["id"], "pepe_saludo_cansada", "cansada le gana a la hora")
+	var tejo := _ctx({"hora": 20.0, "lugar": "cancha_tejo", "cumpleanos": true, "energia": 0.1})
+	assert_eq(d.elegir_linea(&"pepe", "saludo", tejo, [], azar)["id"], "pepe_saludo_cumple", "el cumpleaños le gana a todo")
+
+
+func test_diana_se_despide_segun_como_esta() -> void:
+	var real := CharlaSim.new()
+	assert_true(real.cargar_archivo())
+	for i in 5:
+		var cansada: String = real.despedida(_ctx({"hora": 20.0, "energia": 0.1}), [], azar, "abuela")["texto"]
+		assert_true(cansada.contains("descansar") or cansada.contains("revivo"), "cansada: " + cansada)
+		var cumple: String = real.despedida(_ctx({"cumpleanos": true}), [], azar, "abuela")["texto"]
+		assert_true(cumple.contains("cumpleaños"), "cumpleaños: " + cumple)
+	var saludo := real.opciones({"tema": "saludo"}, _ctx({"cumpleanos": true}), [], azar, "abuela")
+	assert_eq(saludo[0]["texto"], "¡Feliz cumpleaños, abuela! Que cumpla muchos más.", "el día del cumpleaños Diana lo felicita")
+
+
+func test_el_contexto_sabe_como_esta_diana() -> void:
+	var ctx := Gente.contexto(&"ines")
+	assert_true(ctx.has("energia") and ctx.has("vida") and ctx.has("cumpleanos"))
+	assert_between(float(ctx["energia"]), 0.0, 1.0)
+	assert_between(float(ctx["vida"]), 0.0, 1.0)
+	assert_eq(ctx["cumpleanos"], Gente.es_cumpleanos(&"ines"))

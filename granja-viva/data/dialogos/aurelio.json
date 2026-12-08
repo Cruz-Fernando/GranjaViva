@@ -156,7 +156,24 @@
     { "id": "aurelio_despedida_noche", "tipo": "despedida", "texto": "Que descanse, mi señora. Mañana abro a las siete.", "cond": { "hora": [19, 24] } },
     { "id": "aurelio_despedida_lluvia", "tipo": "despedida", "texto": "Llévese una bolsa pa' la cabeza. Esa no se la cobro.", "cond": { "clima": "lluvia" } },
     { "id": "aurelio_cierre_tienda", "tipo": "cierre", "texto": "Bueno, patrona, la charla está buena, pero la tienda no se atiende sola." },
-    { "id": "aurelio_cierre_cliente", "tipo": "cierre", "texto": "Ahí llegó un cliente. Otro día seguimos, mi reina." }
+    { "id": "aurelio_cierre_cliente", "tipo": "cierre", "texto": "Ahí llegó un cliente. Otro día seguimos, mi reina." },
+
+    { "id": "aurelio_saludo_cansada", "tipo": "saludo", "tema": "opinion", "texto": "Patrona, usted está gastando más energía de la que produce. Eso es mal negocio.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Tiene razón, don Aurelio. Hoy me pasé.", "tono": "amable", "replica": "Descanse. El descanso no cuesta. Es lo único que no cuesta." },
+        { "texto": "¿Me fía un poquito de energía?", "tono": "chistosa", "replica": "Ja. Eso sí no lo vendo. Ni fiado." }
+      ] },
+    { "id": "aurelio_saludo_herida", "tipo": "saludo", "tema": "broma", "texto": "¡Uy! ¿Y esos golpes? Tengo curitas a trescientos. Para usted, doscientos cincuenta.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Gracias, don Aurelio. Deme dos.", "tono": "amable", "replica": "Dos a quinientos. Ya ve: rebaja por volumen." },
+        { "texto": "¿Y si me curo sola, me hace descuento?", "tono": "chistosa", "replica": "Ja. Ahí sí no gano yo." }
+      ] },
+    { "id": "aurelio_saludo_cumpleanos", "tipo": "saludo", "tema": "broma", "texto": "Hoy cumplo años, mi reina. Y no, no hay descuento de cumpleaños. Bueno… un dos por ciento.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, don Aurelio!", "tono": "amable", "replica": "Gracias. Eso no cuesta y vale mucho. Anotado." },
+        { "texto": "¿Dos por ciento? ¡Qué generosidad!", "tono": "chistosa", "replica": "Es mi cumpleaños, patrona. No me haga sentir culpable." }
+      ] },
+    { "id": "aurelio_despedida_cansada", "tipo": "despedida", "texto": "Vaya a dormir, que el sueño es gratis. Lo único gratis en este pueblo.", "cond": { "energia_max": 0.25 } }
   ],
   "escenas": [
     {

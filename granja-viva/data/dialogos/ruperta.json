@@ -158,7 +158,24 @@
     { "id": "ruperta_replica_consejo", "tipo": "replica", "texto": "No me agradezca. Hágalo bien y ya.", "cond": { "tono": "amable", "tema": "consejo" } },
     { "id": "ruperta_despedida_noche", "tipo": "despedida", "texto": "Váyase ya, niña, que de noche se atraviesan las culebras en el camino.", "cond": { "hora": [19, 24] } },
     { "id": "ruperta_despedida_lluvia", "tipo": "despedida", "texto": "Llévese este costal pa' la cabeza. Y me lo devuelve.", "cond": { "clima": "lluvia" } },
-    { "id": "ruperta_cierre_cinco", "tipo": "cierre", "texto": "Ahoritica no puedo más, niña. Mañana a las cinco, ¿oyó?" }
+    { "id": "ruperta_cierre_cinco", "tipo": "cierre", "texto": "Ahoritica no puedo más, niña. Mañana a las cinco, ¿oyó?" },
+
+    { "id": "ruperta_saludo_cansada", "tipo": "saludo", "tema": "consejo", "texto": "¡Mírese esa cara, niña! ¿Quién le dijo que trabajara como mula? Siéntese.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Tiene razón, doña Ruperta. Me pasé.", "tono": "amable", "replica": "Claro que tengo razón. Tome una arepa y para la casa." },
+        { "texto": "Es que me enseñó usted, doña Ruperta.", "tono": "chistosa", "replica": "¡Atrevida! …Bueno, sí. Pero yo sí sé cuándo parar." }
+      ] },
+    { "id": "ruperta_saludo_herida", "tipo": "saludo", "tema": "pregunta", "texto": "¿Y eso? ¿Con quién se agarró? Venga, que agua limpia sí tengo.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Con un bicho del monte, doña Ruperta. Ya estoy bien.", "tono": "amable", "replica": "Bien no está. Pero va a estar. Y ande con palo." },
+        { "texto": "Con el monte. Y ganó el monte.", "tono": "chistosa", "replica": "Ja. Pues la próxima le gana usted." }
+      ] },
+    { "id": "ruperta_saludo_cumpleanos", "tipo": "saludo", "tema": "broma", "texto": "Hoy cumplo, niña, y no pregunte cuántos, que la saco a escobazos.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, doña Ruperta! No pregunto nada.", "tono": "amable", "replica": "Así me gusta. Gracias, niña." },
+        { "texto": "¿Veinte? ¿Veintidós?", "tono": "chistosa", "replica": "¡Ja! Zalamera. Venga le doy cuajada." }
+      ] },
+    { "id": "ruperta_despedida_cansada", "tipo": "despedida", "texto": "Váyase a dormir, niña, antes de que se me desmaye aquí.", "cond": { "energia_max": 0.25 } }
   ],
   "escenas": [
     {

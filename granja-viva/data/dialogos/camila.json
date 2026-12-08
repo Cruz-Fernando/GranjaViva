@@ -169,7 +169,24 @@
     { "id": "camila_despedida_noche", "tipo": "despedida", "texto": "Duerma. Los animales madrugan aunque uno no.", "cond": { "hora": [19, 24] } },
     { "id": "camila_despedida_lluvia", "tipo": "despedida", "texto": "Cuidado en el camino. Con este barro se resbala hasta una mula.", "cond": { "clima": "lluvia" } },
     { "id": "camila_cierre_vaca", "tipo": "cierre", "texto": "Tengo una vaca esperando. Hablamos después, colega." },
-    { "id": "camila_cierre_minutos", "tipo": "cierre", "texto": "Se me acabaron los cinco minutos. Hasta luego." }
+    { "id": "camila_cierre_minutos", "tipo": "cierre", "texto": "Se me acabaron los cinco minutos. Hasta luego." },
+
+    { "id": "camila_saludo_cansada", "tipo": "saludo", "tema": "consejo", "texto": "Tiene cara de agotamiento. Coma, tome agua y duerma ocho horas. Es una indicación médica.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Le hago caso, doctora.", "tono": "amable", "replica": "Bien. Una ganadera cansada se equivoca con los animales." },
+        { "texto": "¿Me formula vacaciones?", "tono": "chistosa", "replica": "Le formulo una siesta. Es lo que hay." }
+      ] },
+    { "id": "camila_saludo_herida", "tipo": "saludo", "tema": "consejo", "texto": "Muéstreme ese brazo. …Lávelo con agua y jabón. Y nada de emplastos de hierbas encima.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Gracias, doctora. Ya mismo lo lavo.", "tono": "amable", "replica": "Si se pone rojo o caliente, me busca. No espere." },
+        { "texto": "Fue un animal del monte. ¿Me debo preocupar?", "tono": "seria", "replica": "Si no fue un perro ni un murciélago, no. Igual vigílelo." }
+      ] },
+    { "id": "camila_saludo_cumpleanos", "tipo": "saludo", "tema": "noticia", "texto": "Hoy es mi cumpleaños. No me gustan las fiestas, por si acaso.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, doctora. Sin fiesta, prometido.", "tono": "amable", "replica": "Gracias. Un saludo así está bien." },
+        { "texto": "¿Ni una velita?", "tono": "chistosa", "replica": "Una. Pequeña. Y lejos del heno." }
+      ] },
+    { "id": "camila_despedida_cansada", "tipo": "despedida", "texto": "Vaya a descansar. Es una orden médica, no una sugerencia.", "cond": { "energia_max": 0.25 } }
   ],
   "escenas": [
     {

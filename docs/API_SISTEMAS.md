@@ -486,7 +486,7 @@ Lo que dice cada vecino lo elige `Dialogos` (`sim/dialogos.gd`) y lo que contest
 
 **En la relación** (`RelacionesSim.Relacion`, se guardan con los vecinos; una partida vieja carga sin nada): `lineas_dichas` (id de línea → `dia_total` en que la dijo por última vez) y `frases_hoy` (lo que Diana le dijo hoy y las réplicas generales que oyó; `nuevo_dia()` lo borra). `ultimas_lineas` sigue igual (las 3 últimas, la usa también la libreta).
 
-**Condiciones nuevas** en `Dialogos.cumple`: `tono` y `tema` (las pone `Gente.replica` en el contexto para elegir una línea `replica`).
+**Condiciones nuevas** en `Dialogos.cumple`: `tono` y `tema` (las pone `Gente.replica` en el contexto para elegir una línea `replica`); `energia_max` y `vida_max` (fracción de 0 a 1: `Gente.contexto_general()` trae `"energia"` y `"vida"` de Diana, `Partida.energia` y `Partida.vida`), y `cumpleanos` (bool: `Gente.contexto(id)` trae `"cumpleanos": Gente.es_cumpleanos(id)`). `Dialogos.cuenta_conds(cond)` mide qué tan específica es una línea: `cumpleanos` suma 2 más y `energia_max`/`vida_max` 1 más. `CharlaSim.del_momento(frases)` deja solo las frases de Diana con esas condiciones si alguna se cumple (`CharlaSim.CONDS_DEL_MOMENTO`).
 
 **Para los encargos:** una respuesta propia puede traer `efectos` (por ejemplo `bandera` o `abre_mision`) y `cond`; `dialogo.gd` aplica los efectos al elegirla, igual que en las escenas. Con `sigue` la respuesta abre una escena del mismo archivo y esa escena reemplaza la réplica.
 

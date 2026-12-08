@@ -90,13 +90,15 @@ func contexto(id: StringName) -> Dictionary:
 		"animos": r.animos,
 		"romance": r.romance,
 		"lugar": horarios.ubicacion(lugar).get("zona", lugar),
+		"cumpleanos": es_cumpleanos(id),
 	})
 	return ctx
 
 
 ## Lo del momento que no depende de ningún vecino: temporada, clima de hoy y de
-## mañana, hora, día de la semana, banderas de la historia y lo que lleva Diana en
-## la mochila ("objetos"). Lo usa también la radio.
+## mañana, hora, día de la semana, banderas de la historia, lo que lleva Diana en
+## la mochila ("objetos") y cómo está ella: "energia" y "vida" de 0 a 1. Lo usa
+## también la radio.
 func contexto_general() -> Dictionary:
 	return {
 		"temporada": _temporada(),
@@ -106,7 +108,13 @@ func contexto_general() -> Dictionary:
 		"dia_semana": _dia(),
 		"banderas": relaciones.banderas,
 		"objetos": Partida.inventario.totales(),
+		"energia": _fraccion(Partida.energia.actual, Partida.energia.maximo),
+		"vida": _fraccion(Partida.vida.actual, Partida.vida.maximo),
 	}
+
+
+static func _fraccion(actual: int, maximo: int) -> float:
+	return clampf(float(actual) / maximo, 0.0, 1.0) if maximo > 0 else 1.0
 
 
 ## Elige una línea y la recuerda para no repetirla pronto. Devuelve el texto listo.

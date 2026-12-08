@@ -85,6 +85,15 @@ static func cumple(cond: Dictionary, ctx: Dictionary) -> bool:
 				if ctx.get("banderas", {}).has(valor): return false
 			"romance", "temporada", "clima", "clima_manana", "lugar", "dia_semana", "tono", "tema":
 				if ctx.get(clave, "") != valor: return false
+			"energia_max":
+				# Diana cansada: {"energia_max": 0.25} = le queda un cuarto o menos.
+				if ctx.get("energia", 1.0) > valor: return false
+			"vida_max":
+				# Diana herida: {"vida_max": 0.5} = con la mitad de la vida o menos.
+				if ctx.get("vida", 1.0) > valor: return false
+			"cumpleanos":
+				# {"cumpleanos": true}: hoy cumple años el vecino que habla.
+				if bool(ctx.get("cumpleanos", false)) != bool(valor): return false
 			"tiene_objeto":
 				# {"tiene_objeto": "leche_buena", "cantidad": 3}: Diana lleva al menos esos.
 				if int(ctx.get("objetos", {}).get(String(valor), 0)) < cantidad_de(cond): return false
@@ -133,7 +142,7 @@ func candidatas_con_comunes(id: StringName, tipo: String, ctx: Dictionary) -> Ar
 		return comunes
 	var la_propia := especificidad(propias)
 	return propias + comunes.filter(func(l: Dictionary) -> bool:
-		var cuantas: int = l.get("cond", {}).size()
+		var cuantas := cuenta_conds(l.get("cond", {}))
 		return cuantas > 0 and cuantas >= la_propia)
 
 
@@ -167,15 +176,27 @@ func lineas_que_cumplen(id: StringName, tipo: String, ctx: Dictionary) -> Array:
 ## Las que tienen más condiciones (las más específicas) de [param lineas].
 static func mas_especificas(lineas: Array) -> Array:
 	var mas_especifica := especificidad(lineas)
-	return lineas.filter(func(l: Dictionary) -> bool: return l.get("cond", {}).size() == mas_especifica)
+	return lineas.filter(func(l: Dictionary) -> bool: return cuenta_conds(l.get("cond", {})) == mas_especifica)
 
 
 ## Cuántas condiciones tiene la más específica de [param lineas] (0 si no hay).
 static func especificidad(lineas: Array) -> int:
 	var mas_especifica := 0
 	for linea: Dictionary in lineas:
-		mas_especifica = maxi(mas_especifica, linea.get("cond", {}).size())
+		mas_especifica = maxi(mas_especifica, cuenta_conds(linea.get("cond", {})))
 	return mas_especifica
+
+
+## Cuánto pesa una "cond" para ver qué tan específica es: una por condición; el
+## cumpleaños del vecino vale por tres (gana a lugar + hora: ese día no se habla
+## de otra cosa) y Diana cansada o herida, por dos (se nota antes que la hora).
+static func cuenta_conds(cond: Dictionary) -> int:
+	var cuenta := cond.size()
+	if cond.get("cumpleanos", false):
+		cuenta += 2
+	if cond.has("energia_max") or cond.has("vida_max"):
+		cuenta += 1
+	return cuenta
 
 
 ## La primera escena que se abre sola (tiene condiciones), las cumple y no se ha visto.

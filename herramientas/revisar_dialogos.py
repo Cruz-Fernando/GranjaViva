@@ -113,6 +113,12 @@ def revisar_cond(cond, donde: str, errores: list) -> None:
         elif clave in ("lugar", "bandera", "sin_bandera"):
             if not isinstance(valor, str) or not ID_VALIDO.match(valor):
                 errores.append(f"{donde}: {clave} debe ser un id en minúscula")
+        elif clave in ("energia_max", "vida_max"):
+            if isinstance(valor, bool) or not isinstance(valor, (int, float)) or not 0 <= valor <= 1:
+                errores.append(f"{donde}: {clave} debe ser un número de 0 a 1 (la fracción que le queda a Diana)")
+        elif clave == "cumpleanos":
+            if not isinstance(valor, bool):
+                errores.append(f"{donde}: cumpleanos debe ser true o false")
         elif clave == "tiene_objeto":
             revisar_objeto(valor, clave, donde, errores)
         elif clave == "cantidad":

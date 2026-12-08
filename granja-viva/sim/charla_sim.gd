@@ -25,6 +25,8 @@ const AMABLE := "amable"
 const OTROS_TONOS: Array[String] = ["curiosa", "chistosa", "seria"]
 ## El tema que sirve para cualquier línea.
 const GENERAL := "_"
+## Condiciones que mandan sobre las demás al elegir qué dice Diana (ver del_momento).
+const CONDS_DEL_MOMENTO: Array[String] = ["cumpleanos", "energia_max", "vida_max"]
 const TEMAS: Array[String] = [
 	"saludo", "pregunta", "consejo", "queja", "chisme", "broma", "noticia", "triste",
 	"recuerdo", "opinion", "agradece", "rechazo", "molesto", "celos", "pedido",
@@ -105,7 +107,7 @@ func despedida(ctx: Dictionary, evitar: Array, azar: RandomNumberGenerator, p_tr
 		frases = nuevas
 	if frases.is_empty():
 		return {"texto": "Bueno, me voy yendo. Que esté bien.", "accion": "adios"}
-	var elegida := Dialogos.al_azar_por_peso(Dialogos.mas_especificas(frases), azar)
+	var elegida := Dialogos.al_azar_por_peso(Dialogos.mas_especificas(del_momento(frases)), azar)
 	return {"texto": elegida["texto"], "accion": "adios"}
 
 
@@ -134,10 +136,19 @@ func _del_banco(tema: String, tonos: Array, ctx: Dictionary, evitar: Array, azar
 				if not repetir:
 					frases = frases.filter(func(f: Dictionary) -> bool: return not f["texto"] in evitar)
 				if not frases.is_empty():
-					var elegida := _al_azar(frases, azar)
+					var elegida := _al_azar(del_momento(frases), azar)
 					elegida["tono"] = tono
 					return elegida
 	return {"texto": "Ajá.", "tono": tonos[0]}
+
+
+## Si alguna de [param frases] habla de cómo está Diana (cansada, herida) o del
+## cumpleaños del vecino, solo esas: eso se nota antes que la hora o el clima.
+static func del_momento(frases: Array) -> Array:
+	var urgentes := frases.filter(func(f: Dictionary) -> bool:
+		var cond: Dictionary = f.get("cond", {})
+		return CONDS_DEL_MOMENTO.any(func(c: String) -> bool: return cond.has(c)))
+	return urgentes if not urgentes.is_empty() else frases
 
 
 ## Las frases de [param lista] que cumplen su "cond", como diccionarios con el

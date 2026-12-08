@@ -196,7 +196,24 @@
     { "id": "efrain_replica_consejo", "tipo": "replica", "texto": "No me dé las gracias. Hágalo y ya.", "cond": { "tono": "amable", "tema": "consejo" } },
     { "id": "efrain_despedida_noche", "tipo": "despedida", "texto": "A la casa, que de noche la vereda es del zorro.", "cond": { "hora": [19, 24] } },
     { "id": "efrain_despedida_lluvia", "tipo": "despedida", "texto": "No se moje más. Ese aguacero da gripa hasta al ganado.", "cond": { "clima": "lluvia" } },
-    { "id": "efrain_cierre_junta", "tipo": "cierre", "texto": "Bueno. La Junta no se reúne sola. Hasta luego." }
+    { "id": "efrain_cierre_junta", "tipo": "cierre", "texto": "Bueno. La Junta no se reúne sola. Hasta luego." },
+
+    { "id": "efrain_saludo_cansada", "tipo": "saludo", "tema": "consejo", "texto": "Señorita, se le ve cansada. El campo no se acaba en un día; uno sí.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Tiene razón, don Efraín. Ya voy a descansar.", "tono": "amable", "replica": "Eso. Mañana se sigue." },
+        { "texto": "Es que hay mucho por hacer.", "tono": "seria", "replica": "Siempre hay. Por eso hay que durar." }
+      ] },
+    { "id": "efrain_saludo_herida", "tipo": "saludo", "tema": "consejo", "texto": "Eso es de un animal del monte. Lávese con agua de la quebrada de arriba, que es la limpia.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Gracias, don Efraín. Así haré.", "tono": "amable", "replica": "Y no ande sola por el rastrojo de noche." },
+        { "texto": "¿A usted también le ha pasado?", "tono": "curiosa", "replica": "Muchas veces. Por eso tengo esta cicatriz. Y esta." }
+      ] },
+    { "id": "efrain_saludo_cumpleanos", "tipo": "saludo", "tema": "noticia", "texto": "Hoy cumplo años. No le diga a nadie, que Rosalba arma fiesta.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, don Efraín. Queda entre los dos.", "tono": "amable", "replica": "Gracias. Eso vale más que la fiesta." },
+        { "texto": "Muy tarde: ya lo sabe todo el pueblo.", "tono": "chistosa", "replica": "…Ya me lo temía." }
+      ] },
+    { "id": "efrain_despedida_cansada", "tipo": "despedida", "texto": "Vaya a dormir, señorita. La tierra espera.", "cond": { "energia_max": 0.25 } }
   ],
   "escenas": [
     {

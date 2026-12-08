@@ -212,7 +212,25 @@
     { "id": "ines_despedida_noche", "tipo": "despedida", "texto": "Derechito a dormir, ¿oyó? Nada de trasnocho.", "cond": { "hora": [19, 24] } },
     { "id": "ines_despedida_lluvia", "tipo": "despedida", "texto": "Llévese la ruana, que ese aguacero no perdona.", "cond": { "clima": "lluvia" } },
     { "id": "ines_cierre_finca", "tipo": "cierre", "texto": "Bueno, mija, la dejo ir, que la finca la espera. Pero vuelva." },
-    { "id": "ines_cierre_entretengo", "tipo": "cierre", "texto": "Ya, ya, que la entretengo. Vaya, vaya, que se le hace tarde." }
+    { "id": "ines_cierre_entretengo", "tipo": "cierre", "texto": "Ya, ya, que la entretengo. Vaya, vaya, que se le hace tarde." },
+
+    { "id": "ines_saludo_cansada", "tipo": "saludo", "tema": "consejo", "texto": "Mija, usted viene arrastrando los pies. Siéntese, que le sirvo aguapanela.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Gracias, abuela. Me cae como bendición.", "tono": "amable", "replica": "Tómesela calientica y se acuesta temprano, ¿me oyó?" },
+        { "texto": "Si me siento, no me paro hasta mañana.", "tono": "chistosa", "replica": "Pues mejor. Mañana la finca sigue ahí, mija." }
+      ] },
+    { "id": "ines_saludo_herida", "tipo": "saludo", "tema": "pregunta", "texto": "¡Virgen santa, mija! ¿Qué le pasó? Venga le pongo árnica.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Un bicho del monte, abuela. Ya pasó.", "tono": "amable", "replica": "Ya pasó, ya pasó… Póngase esto y no se me meta sola al monte." },
+        { "texto": "Me descuidé. La próxima voy con más cuidado.", "tono": "seria", "replica": "Eso, mija. El monte respeta al que lo respeta." }
+      ] },
+    { "id": "ines_saludo_cumpleanos", "tipo": "saludo", "tema": "noticia", "texto": "¿Se acordó, mija? Hoy cumplo años. Ya ni los cuento, pero los cumplo.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, abuela! Usted es lo más lindo que tengo.", "tono": "amable", "replica": "Ay, mija… no me haga llorar, que se me corre el chocolate." },
+        { "texto": "¿Cuántos? ¿Treinta y pico?", "tono": "chistosa", "replica": "¡Ja! Treinta y pico de veces dos. Venga, que hay torta." }
+      ] },
+    { "id": "ines_reencuentro_cansada", "tipo": "reencuentro", "texto": "¿Otra vez de pie, mija? A esta hora ya debería estar en la cama.", "cond": { "energia_max": 0.25 } },
+    { "id": "ines_despedida_cansada", "tipo": "despedida", "texto": "Vaya a acostarse, mija. Esa cara no es de trabajar más.", "cond": { "energia_max": 0.25 } }
   ],
   "escenas": [
     {

@@ -41,7 +41,8 @@
         "Bien, gracias a Dios. ¿Y usted cómo ha estado?",
         {"texto": "Buenos días, {trato}. Que le rinda la mañana.", "cond": {"hora": [5, 12]}},
         {"texto": "Buenas tardes, {trato}. ¿Cómo le ha ido hoy?", "cond": {"hora": [12, 18]}},
-        {"texto": "Buenas noches, {trato}. Ya casi termino el día.", "cond": {"hora": [18, 24]}}
+        {"texto": "Buenas noches, {trato}. Ya casi termino el día.", "cond": {"hora": [18, 24]}},
+        {"texto": "¡Feliz cumpleaños, {trato}! Que cumpla muchos más.", "cond": {"cumpleanos": true}, "peso": 4}
       ],
       "curiosa": [
         {"texto": "¿Y qué se cuenta hoy, {trato}?", "replica": "Pues mire, le cuento…"},
@@ -51,11 +52,15 @@
         "Aquí, con más barro que zapatos, pero contenta.",
         {"texto": "Bien, aunque el gallo me madruga más que yo.", "cond": {"bandera": "primera_gallina"}},
         {"texto": "Aquí, empapada pero viva.", "cond": {"clima": "lluvia"}},
-        {"texto": "Aquí, derritiéndome con este sol.", "cond": {"clima": "sol", "temporada": "verano_grande"}}
+        {"texto": "Aquí, derritiéndome con este sol.", "cond": {"clima": "sol", "temporada": "verano_grande"}},
+        {"texto": "Aquí, aporreada pero de pie.", "cond": {"vida_max": 0.5}, "peso": 3},
+        {"texto": "Aquí, más cansada que mula de trapiche.", "cond": {"energia_max": 0.25}, "peso": 3}
       ],
       "seria": [
         "Buenas. Aquí, con harto trabajo, pero bien.",
-        "Cansada, pero la finca va saliendo."
+        "Cansada, pero la finca va saliendo.",
+        {"texto": "Rendida, {trato}. Hoy el día me ganó.", "cond": {"energia_max": 0.25}, "peso": 3},
+        {"texto": "Un poco golpeada, {trato}. El monte no perdona.", "cond": {"vida_max": 0.5}, "peso": 3}
       ]
     },
     "pregunta": {
@@ -312,7 +317,13 @@
     {"texto": "Feliz domingo, {trato}. Nos vemos.", "cond": {"dia_semana": "domingo"}},
     {"texto": "Me voy antes de que arrecie. No se moje, {trato}.", "cond": {"clima": "lluvia"}},
     {"texto": "Cuídese de este aguacero. Hasta luego.", "cond": {"clima": "lluvia"}},
-    {"texto": "Tómese algo fresco, que este sol está bravo.", "cond": {"clima": "sol", "temporada": "verano_grande"}}
+    {"texto": "Tómese algo fresco, que este sol está bravo.", "cond": {"clima": "sol", "temporada": "verano_grande"}},
+    {"texto": "Me voy a descansar, {trato}, que ya no me tengo en pie.", "cond": {"energia_max": 0.25}, "peso": 3},
+    {"texto": "Hasta luego. Voy a echarme agua en la cara, a ver si revivo.", "cond": {"energia_max": 0.25}, "peso": 3},
+    {"texto": "Me voy a curar estos raspones. Hasta luego, {trato}.", "cond": {"vida_max": 0.5}, "peso": 3},
+    {"texto": "¡Que pase un feliz cumpleaños, {trato}!", "cond": {"cumpleanos": true}, "peso": 4},
+    {"texto": "Feliz cumpleaños otra vez. Que se lo celebren bonito.", "cond": {"cumpleanos": true}, "peso": 4},
+    {"texto": "Me voy rápido, que este aguacero de noche asusta.", "cond": {"clima": "lluvia", "hora": [18, 24]}}
   ],
   "replicas": {
     "_": {
@@ -420,10 +431,18 @@
     {"id": "comun_saludo_manana", "tipo": "saludo", "tema": "saludo", "texto": "Buenas, {diana}. ¿Cómo amaneció?"},
     {"id": "comun_saludo_finca", "tipo": "saludo", "tema": "saludo", "texto": "¡Quiubo, {diana}! ¿Cómo va esa finca?"},
     {"id": "comun_saludo_gusto", "tipo": "saludo", "tema": "saludo", "texto": "Buenas. Qué gusto verla por aquí."},
+    {"id": "comun_saludo_cansada", "tipo": "saludo", "tema": "saludo", "texto": "Uy, {diana}, ¿y esa cara? Se le ve rendida.", "cond": {"energia_max": 0.25}, "peso": 3},
+    {"id": "comun_saludo_herida", "tipo": "saludo", "tema": "saludo", "texto": "¡{diana}! ¿Qué le pasó? Viene toda aporreada.", "cond": {"vida_max": 0.5}, "peso": 3},
+    {"id": "comun_saludo_cumpleanos", "tipo": "saludo", "tema": "saludo", "texto": "¿Sabe qué día es hoy, {diana}? Mi cumpleaños. Usted es la primera que me saluda.", "cond": {"cumpleanos": true}, "peso": 3},
+    {"id": "comun_saludo_lluvia", "tipo": "saludo", "tema": "saludo", "texto": "¡Entre, {diana}, que se está mojando!", "cond": {"clima": "lluvia"}},
     {"id": "comun_reencuentro_otra_vez", "tipo": "reencuentro", "texto": "¿Otra vez por aquí, {diana}?"},
     {"id": "comun_reencuentro_se_le_quedo", "tipo": "reencuentro", "texto": "¿Y ahora? ¿Se le quedó algo, {diana}?"},
     {"id": "comun_reencuentro_volvio", "tipo": "reencuentro", "texto": "Ah, volvió. ¿Qué más pues?"},
     {"id": "comun_reencuentro_malacostumbrar", "tipo": "reencuentro", "texto": "Dos veces en un día. Me va a malacostumbrar, {diana}."},
+    {"id": "comun_reencuentro_cansada", "tipo": "reencuentro", "texto": "¿Otra vez por aquí? Y con esa cara de cansada. Vaya a descansar, {diana}.", "cond": {"energia_max": 0.25}, "peso": 3},
+    {"id": "comun_reencuentro_herida", "tipo": "reencuentro", "texto": "¿Y esos raspones? Hace un rato no los tenía.", "cond": {"vida_max": 0.5}, "peso": 3},
+    {"id": "comun_reencuentro_cumpleanos", "tipo": "reencuentro", "texto": "¿Volvió? Ya van dos saludos de cumpleaños. Voy contando.", "cond": {"cumpleanos": true}},
+    {"id": "comun_reencuentro_noche", "tipo": "reencuentro", "texto": "¿Todavía por ahí a esta hora, {diana}?", "cond": {"hora": [20, 24]}},
     {"id": "comun_charla_trabajando", "tipo": "charla", "tema": "queja", "texto": "Aquí, pues, trabajando. Como siempre."},
     {"id": "comun_charla_lluvia", "tipo": "charla", "tema": "noticia", "texto": "Dicen que este año va a llover bonito."},
     {"id": "comun_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Juepucha, esto me encanta! Gracias, {diana}."},
@@ -438,6 +457,10 @@
     {"id": "comun_despedida_dios", "tipo": "despedida", "texto": "Vaya con Dios, {diana}."},
     {"id": "comun_despedida_bien", "tipo": "despedida", "texto": "Bueno, que le vaya bien."},
     {"id": "comun_despedida_cuidese", "tipo": "despedida", "texto": "Cuídese, ¿oyó?"},
+    {"id": "comun_despedida_cansada", "tipo": "despedida", "texto": "Vaya y duerma, {diana}, que mañana no le rinde.", "cond": {"energia_max": 0.25}, "peso": 3},
+    {"id": "comun_despedida_herida", "tipo": "despedida", "texto": "Vaya y cúrese eso. Y no se meta al monte así.", "cond": {"vida_max": 0.5}, "peso": 3},
+    {"id": "comun_despedida_lluvia", "tipo": "despedida", "texto": "No se moje mucho, {diana}.", "cond": {"clima": "lluvia"}},
+    {"id": "comun_despedida_noche", "tipo": "despedida", "texto": "Buenas noches, {diana}. Llegue con bien.", "cond": {"hora": [19, 24]}},
     {"id": "comun_cierre_cosas", "tipo": "cierre", "texto": "Bueno, {diana}, la dejo, que tengo cosas que hacer."},
     {"id": "comun_cierre_otro_dia", "tipo": "cierre", "texto": "Ya me tengo que ir. Otro día seguimos."}
   ]
