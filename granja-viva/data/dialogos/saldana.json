@@ -1,56 +1,149 @@
 {
   "personaje": "saldana",
   "lineas": [
-    { "id": "saldana_saludo_manana", "tipo": "saludo", "texto": "Buenos días, señorita Diana. Madrugar aquí es otra cosa: la neblina no deja ver la tableta.", "cond": { "hora": [5, 12] } },
-    { "id": "saldana_saludo_tarde", "tipo": "saludo", "texto": "Buenas tardes. Con todo respeto, ¿tiene un minuto? Traigo unos números.", "cond": { "hora": [12, 19] } },
-    { "id": "saldana_saludo_noche", "tipo": "saludo", "texto": "Buenas noches. Estoy en los cuartos de doña Rosalba. El pan me está arruinando la dieta.", "cond": { "hora": [19, 24] } },
-    { "id": "saldana_saludo_distante", "tipo": "saludo", "texto": "Señorita Diana. Rodrigo Saldaña, de Inversiones Altamira. Mucho gusto.", "cond": { "corazones_max": 1} },
-    { "id": "saldana_saludo_cercano", "tipo": "saludo", "texto": "Diana. Ya digo \"ahoritica\", qué peligro. Buenas.", "cond": { "corazones_min": 4} },
-    { "id": "saldana_saludo_botas", "tipo": "saludo", "texto": "¡Diana! Mire, ya tengo botas propias. Negras, de caucho. Mis hijas se rieron una semana entera.", "cond": { "corazones_min": 6 } },
-    { "id": "saldana_saludo_desayuno", "tipo": "saludo", "texto": "Buenos días. Desayuno de doña Rosalba: tres panes y una noticia. La noticia no la pedí.", "cond": { "lugar": "panaderia_mogolla", "hora": [7, 8] } },
-    { "id": "saldana_saludo_senal", "tipo": "saludo", "texto": "Disculpe, estoy buscando señal. Bajo la ceiba entra una rayita. Mis hijas ya ni me contestan.", "cond": { "lugar": "plaza", "hora": [17, 19] } },
-    { "id": "saldana_saludo_lluvia", "tipo": "saludo", "texto": "¿Siempre llueve así? Mi informe decía \"pluviosidad moderada\". Mi informe se equivocó.", "cond": { "clima": "lluvia" } },
-    { "id": "saldana_saludo_molestia", "tipo": "saludo", "texto": "Buenas tardes, señorita. Hoy estoy algo ocupado, si me disculpa.", "cond": { "animo": "molestia" }, "peso": 4 },
-    { "id": "saldana_charla_numeros", "tipo": "charla", "texto": "Con todo respeto, los números no mienten. Una hectárea de pino rinde más que una de potrero.", "cond": { "corazones_max": 3 } },
-    { "id": "saldana_charla_barro", "tipo": "charla", "texto": "Estas botas eran nuevas. Ya no sé de qué color eran.", "cond": { "corazones_min": 0 } },
-    { "id": "saldana_charla_progreso", "tipo": "charla", "texto": "Altamira quiere traer progreso a regiones que no producen. Eso es lo que yo creo.", "cond": { "corazones_max": 3 } },
-    { "id": "saldana_charla_hijas", "tipo": "charla", "texto": "Mis hijas están en Bogotá. Les mando fotos de las montañas. Dicen que parezco otro.", "cond": { "corazones_min": 0 } },
-    { "id": "saldana_charla_tableta", "tipo": "charla", "texto": "Aquí tengo todo: suelos, lluvias, precios. Bueno, casi todo. La señal se va mucho.", "cond": { "corazones_min": 0 } },
-    { "id": "saldana_charla_cooperativa", "tipo": "charla", "texto": "Estuve en la cooperativa toda la mañana. Aquí la gente discute los precios como si fueran familia. Es fascinante.", "cond": { "corazones_min": 0 } },
-    { "id": "saldana_charla_duda", "tipo": "charla", "texto": "Hay cosas que no caben en la hoja de cálculo. Lo estoy aprendiendo tarde.", "cond": { "corazones_min": 4} },
-    { "id": "saldana_charla_agua", "tipo": "charla", "texto": "Busqué lo que me dijo del agua y los pinos. Hay estudios serios que le dan la razón. No me gusta, pero es así.", "cond": { "bandera": "saldana_cifras_vista" } },
-    { "id": "saldana_charla_libreta", "tipo": "charla", "texto": "Su libreta tiene más datos de esta vereda que todos mis informes juntos. Eso es una vergüenza. Mía, no suya.", "cond": { "corazones_min": 4 } },
-    { "id": "saldana_charla_hija_vet", "tipo": "charla", "texto": "Mi hija menor quiere ser veterinaria. Le conté de usted. Ahora me pregunta más por usted que por mí.", "cond": { "corazones_min": 5 } },
-    { "id": "saldana_charla_noche", "tipo": "charla", "texto": "De noche, desde el cuarto de doña Rosalba, se oye la quebrada. Cada visita la oigo más bajito.", "cond": { "hora": [19, 24] } },
-    { "id": "saldana_charla_verano", "tipo": "charla", "texto": "En Bogotá nadie me cree que aquí en verano grande el sol quema de día y la noche hiela. Hay que vivirlo.", "cond": { "temporada": "verano_grande" } },
-    { "id": "saldana_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias. En mi tabla esto es \"temporada productiva\". Aquí es barro hasta la rodilla.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "saldana_charla_veranillo", "tipo": "charla", "texto": "En veranillo la quebrada baja casi a nada. Lo tengo medido. No sé si ese dato me ayuda a mí o a ustedes.", "cond": { "temporada": "veranillo" } },
-    { "id": "saldana_charla_segundas", "tipo": "charla", "texto": "Con estas lluvias la camioneta no pasa del puente. Me toca subir a pie. Bueno, a pie y a resbalones.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "saldana_charla_gallinas", "tipo": "charla", "texto": "Vi sus gallinas en el patio. ¿Cuántos huevos dan al día? Perdone, deformación profesional: todo lo cuento.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "saldana_charla_lucero", "tipo": "charla", "texto": "¿Cuántos litros da su vaca al día? Si los tiene anotados día por día, ese es un dato que vale oro.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "saldana_charla_aurora", "tipo": "charla", "texto": "Me contaron que nació una ternera en su finca. En mi tableta no hay columna para eso. Debería haberla.", "cond": { "bandera": "primer_parto" } },
-    { "id": "saldana_charla_secreto", "tipo": "charla", "texto": "Lo de mi vereda… gracias por guardarlo. Algún día lo cuento yo. Cuando tenga el valor.", "cond": { "bandera": "saldana_secreto_contado" } },
-    { "id": "saldana_charla_abeja", "tipo": "charla", "texto": "Me picó una abeja en la mano de la tableta. Ahora escribo con la otra. Muy despacio. Lucía dice que me lo merecía.", "cond": { "corazones_min": 0 } },
-    { "id": "saldana_charla_pinar_flores", "tipo": "charla", "texto": "Lucía me explicó que debajo de un pinar no florece nada y las abejas no tienen qué comer. Eso no estaba en mi informe.", "cond": { "corazones_min": 4 } },
+    { "id": "saldana_saludo_manana", "tipo": "saludo", "tema": "queja", "texto": "Buenos días, señorita Diana. Madrugar aquí es otra cosa: la neblina no deja ver la tableta.", "cond": { "hora": [5, 12] } },
+    { "id": "saldana_saludo_tarde", "tipo": "saludo", "tema": "pregunta", "texto": "Buenas tardes. Con todo respeto, ¿tiene un minuto? Traigo unos números.", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "Claro, ingeniero. Lo escucho.", "tono": "amable", "replica": "Gracias. Es sobre el rendimiento por hectárea. Pocos me escuchan hasta el final." },
+        { "texto": "¿Números de pino o de agua?", "tono": "curiosa", "replica": "De pino. …Los de agua no los traje. Debería, ¿cierto?" },
+        { "texto": "Si son de pinos, prefiero no.", "tono": "seria", "replica": "Entiendo. Con todo respeto, algún día me gustaría que los viera." }
+      ] },
+    { "id": "saldana_saludo_noche", "tipo": "saludo", "tema": "broma", "texto": "Buenas noches. Estoy en los cuartos de doña Rosalba. El pan me está arruinando la dieta.", "cond": { "hora": [19, 24] } },
+    { "id": "saldana_saludo_distante", "tipo": "saludo", "tema": "saludo", "texto": "Señorita Diana. Rodrigo Saldaña, de Inversiones Altamira. Mucho gusto.", "cond": { "corazones_max": 1 } },
+    { "id": "saldana_saludo_cercano", "tipo": "saludo", "tema": "broma", "texto": "Diana. Ya digo \"ahoritica\", qué peligro. Buenas.", "cond": { "corazones_min": 4 } },
+    { "id": "saldana_saludo_botas", "tipo": "saludo", "tema": "noticia", "texto": "¡Diana! Mire, ya tengo botas propias. Negras, de caucho. Mis hijas se rieron una semana entera.", "cond": { "corazones_min": 6 } },
+    { "id": "saldana_saludo_desayuno", "tipo": "saludo", "tema": "broma", "texto": "Buenos días. Desayuno de doña Rosalba: tres panes y una noticia. La noticia no la pedí.", "cond": { "lugar": "panaderia_mogolla", "hora": [7, 8] } },
+    { "id": "saldana_saludo_senal", "tipo": "saludo", "tema": "queja", "texto": "Disculpe, estoy buscando señal. Bajo la ceiba entra una rayita. Mis hijas ya ni me contestan.", "cond": { "lugar": "plaza", "hora": [17, 19] } },
+    { "id": "saldana_saludo_lluvia", "tipo": "saludo", "tema": "pregunta", "texto": "¿Siempre llueve así? Mi informe decía \"pluviosidad moderada\". Mi informe se equivocó.", "cond": { "clima": "lluvia" },
+      "respuestas": [
+        { "texto": "Sí, ingeniero. Aquí la montaña no lee informes.", "tono": "chistosa", "replica": "Ya me di cuenta. Debería contratarla a ella." },
+        { "texto": "En el páramo llueve más de lo que miden afuera.", "tono": "seria", "replica": "Eso explicaría muchas cosas de mi informe. Lo anoto." }
+      ] },
+    { "id": "saldana_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Buenas tardes, señorita. Hoy estoy algo ocupado, si me disculpa.", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "saldana_charla_numeros", "tipo": "charla", "tema": "opinion", "texto": "Con todo respeto, los números no mienten. Una hectárea de pino rinde más que una de potrero.", "cond": { "corazones_max": 3 },
+      "respuestas": [
+        { "texto": "¿Y el agua sale en esos números?", "tono": "curiosa", "replica": "…No hay columna para el agua. Supongo que debería." },
+        { "texto": "Los números también pueden mostrar lo que se pierde.", "tono": "seria", "replica": "Tiene razón. Eso no lo calculé." },
+        { "texto": "Con respeto, ingeniero, el potrero da leche y vida.", "tono": "amable", "replica": "Vida. Eso es difícil de poner en una tabla. Pero lo pienso." }
+      ] },
+    { "id": "saldana_charla_barro", "tipo": "charla", "tema": "queja", "texto": "Estas botas eran nuevas. Ya no sé de qué color eran.", "cond": { "corazones_min": 0 } },
+    { "id": "saldana_charla_progreso", "tipo": "charla", "tema": "opinion", "texto": "Altamira quiere traer progreso a regiones que no producen. Eso es lo que yo creo.", "cond": { "corazones_max": 3 },
+      "respuestas": [
+        { "texto": "Aquí sí producimos, ingeniero. Comida y agua.", "tono": "seria", "replica": "…Agua. Nunca lo había visto como un producto. Interesante." },
+        { "texto": "¿Progreso para quién, ingeniero?", "tono": "curiosa", "replica": "Para… la región. O eso dice el folleto. Déjeme pensarlo." }
+      ] },
+    { "id": "saldana_charla_hijas", "tipo": "charla", "tema": "recuerdo", "texto": "Mis hijas están en Bogotá. Les mando fotos de las montañas. Dicen que parezco otro.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Debe extrañarlas mucho, ingeniero.", "tono": "amable", "replica": "Mucho. Cada viaje se me hace más largo." },
+        { "texto": "Parece otro porque está más tranquilo.", "tono": "seria", "replica": "¿Tranquilo? …Puede ser. Aquí no hay trancones." }
+      ] },
+    { "id": "saldana_charla_tableta", "tipo": "charla", "tema": "queja", "texto": "Aquí tengo todo: suelos, lluvias, precios. Bueno, casi todo. La señal se va mucho.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Y lo que falta lo sabe la gente de aquí.", "tono": "seria", "replica": "Eso empiezo a sospechar. Lo anoto. A mano." },
+        { "texto": "Bajo la ceiba entra una rayita, dicen.", "tono": "chistosa", "replica": "Una rayita. Mi oficina entera depende de una ceiba." }
+      ] },
+    { "id": "saldana_charla_cooperativa", "tipo": "charla", "tema": "opinion", "texto": "Estuve en la cooperativa toda la mañana. Aquí la gente discute los precios como si fueran familia. Es fascinante.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Es que aquí todos somos un poco familia.", "tono": "amable", "replica": "Eso no lo tiene ninguna empresa en Bogotá. Se lo aseguro." },
+        { "texto": "¿Y a quién le dio la razón al final?", "tono": "curiosa", "replica": "A doña Ruperta. Aunque no la tenía. Nadie se atrevió." }
+      ] },
+    { "id": "saldana_charla_duda", "tipo": "charla", "tema": "triste", "texto": "Hay cosas que no caben en la hoja de cálculo. Lo estoy aprendiendo tarde.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Nunca es tarde, ingeniero.", "tono": "amable", "replica": "Gracias, Diana. Lo dice como si fuera cierto." },
+        { "texto": "¿Qué cosas, por ejemplo?", "tono": "curiosa", "replica": "El sonido de la quebrada. Lo que vale una gallina con nombre. Esas cosas." }
+      ] },
+    { "id": "saldana_charla_agua", "tipo": "charla", "tema": "opinion", "texto": "Busqué lo que me dijo del agua y los pinos. Hay estudios serios que le dan la razón. No me gusta, pero es así.", "cond": { "bandera": "saldana_cifras_vista" },
+      "respuestas": [
+        { "texto": "Gracias por buscarlo, ingeniero. No todos lo hacen.", "tono": "amable", "replica": "Era lo mínimo. Usted me dio los datos; yo solo los leí." },
+        { "texto": "¿Y qué va a hacer ahora con eso?", "tono": "curiosa", "replica": "Todavía no sé. Pero no lo voy a borrar de la tableta." }
+      ] },
+    { "id": "saldana_charla_libreta", "tipo": "charla", "tema": "opinion", "texto": "Su libreta tiene más datos de esta vereda que todos mis informes juntos. Eso es una vergüenza. Mía, no suya.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Si quiere, se la presto para su informe.", "tono": "amable", "replica": "¿De verdad? La cito con nombre y apellido. Prometido." },
+        { "texto": "Es que yo pregunto. Usted mide.", "tono": "seria", "replica": "Y preguntar sirve más. Me está quedando claro." }
+      ] },
+    { "id": "saldana_charla_hija_vet", "tipo": "charla", "tema": "noticia", "texto": "Mi hija menor quiere ser veterinaria. Le conté de usted. Ahora me pregunta más por usted que por mí.", "cond": { "corazones_min": 5 },
+      "respuestas": [
+        { "texto": "¡Qué bonito! Tráigala a la finca un día.", "tono": "amable", "replica": "¿De verdad? Se va a volver loca de felicidad. Gracias, Diana." },
+        { "texto": "¿Y qué le contó de mí?", "tono": "curiosa", "replica": "Que atiende partos de vaca y que sabe más de la vereda que mi tableta." }
+      ] },
+    { "id": "saldana_charla_noche", "tipo": "charla", "tema": "triste", "texto": "De noche, desde el cuarto de doña Rosalba, se oye la quebrada. Cada visita la oigo más bajito.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Es porque cada vez hay menos agua, ingeniero.", "tono": "seria", "replica": "Lo sé. Y sé que los pinos no ayudan. Eso es lo que no me deja dormir." },
+        { "texto": "Qué bonito que la escuche.", "tono": "amable", "replica": "En Bogotá uno no oye nada que no sea un carro." }
+      ] },
+    { "id": "saldana_charla_verano", "tipo": "charla", "tema": "queja", "texto": "En Bogotá nadie me cree que aquí en verano grande el sol quema de día y la noche hiela. Hay que vivirlo.", "cond": { "temporada": "verano_grande" } },
+    { "id": "saldana_charla_lluvias", "tipo": "charla", "tema": "broma", "texto": "Primeras lluvias. En mi tabla esto es \"temporada productiva\". Aquí es barro hasta la rodilla.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "saldana_charla_veranillo", "tipo": "charla", "tema": "opinion", "texto": "En veranillo la quebrada baja casi a nada. Lo tengo medido. No sé si ese dato me ayuda a mí o a ustedes.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "A todos, si lo cuenta con honestidad.", "tono": "seria", "replica": "Con honestidad. Eso me va a costar en la oficina." },
+        { "texto": "¿Y cuánto ha bajado desde que mide?", "tono": "curiosa", "replica": "Un treinta por ciento en dos años. Es un número que no me gusta." }
+      ] },
+    { "id": "saldana_charla_segundas", "tipo": "charla", "tema": "queja", "texto": "Con estas lluvias la camioneta no pasa del puente. Me toca subir a pie. Bueno, a pie y a resbalones.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "saldana_charla_gallinas", "tipo": "charla", "tema": "pregunta", "texto": "Vi sus gallinas en el patio. ¿Cuántos huevos dan al día? Perdone, deformación profesional: todo lo cuento.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Unos cuantos al día, ingeniero. Depende del ánimo.", "tono": "amable", "replica": "Del ánimo. Ya veo. Ninguna tabla tiene esa variable.", "cond": { "bandera": "primera_gallina" } },
+        { "texto": "Las gallinas no se cuentan, ingeniero. Se cuidan.", "tono": "chistosa", "replica": "Ja. Me lo merezco. Lo anoto igual." }
+      ] },
+    { "id": "saldana_charla_lucero", "tipo": "charla", "tema": "pregunta", "texto": "¿Cuántos litros da su vaca al día? Si los tiene anotados día por día, ese es un dato que vale oro.", "cond": { "bandera": "lucero_regalada" },
+      "respuestas": [
+        { "texto": "Los anoto en la libreta todos los días.", "tono": "amable", "replica": "¿De verdad? Un registro así me ayudaría a entender la región. Gracias." },
+        { "texto": "Los litros sí. Lo que vale Lucero, no.", "tono": "seria", "replica": "Touché. Algunas cosas no se miden. Lo estoy aprendiendo." }
+      ] },
+    { "id": "saldana_charla_aurora", "tipo": "charla", "tema": "opinion", "texto": "Me contaron que nació una ternera en su finca. En mi tableta no hay columna para eso. Debería haberla.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Póngale una columna, ingeniero. Se llama 'vida'.", "tono": "amable", "replica": "Vida. Creo que voy a necesitar una tabla nueva." },
+        { "texto": "Si la pone, Aurora va en la primera fila.", "tono": "chistosa", "replica": "Primera fila, columna A. Prometido." }
+      ] },
+    { "id": "saldana_charla_secreto", "tipo": "charla", "tema": "agradece", "texto": "Lo de mi vereda… gracias por guardarlo. Algún día lo cuento yo. Cuando tenga el valor.", "cond": { "bandera": "saldana_secreto_contado" },
+      "respuestas": [
+        { "texto": "Cuando quiera, ingeniero. Aquí lo espero.", "tono": "amable", "replica": "Gracias, Diana. Pocas veces me han esperado así." },
+        { "texto": "No le debo nada. Esas cosas se cuidan.", "tono": "seria", "replica": "Aun así. Gracias." }
+      ] },
+    { "id": "saldana_charla_abeja", "tipo": "charla", "tema": "broma", "texto": "Me picó una abeja en la mano de la tableta. Ahora escribo con la otra. Muy despacio. Lucía dice que me lo merecía.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Pobre, ingeniero. ¿Ya le bajó la hinchazón?", "tono": "amable", "replica": "Casi. Pero aprendí a no espantarlas con la tableta." },
+        { "texto": "Lucía tiene razón, ¿no cree?", "tono": "chistosa", "replica": "…Probablemente. Pero no se lo diga." }
+      ] },
+    { "id": "saldana_charla_pinar_flores", "tipo": "charla", "tema": "opinion", "texto": "Lucía me explicó que debajo de un pinar no florece nada y las abejas no tienen qué comer. Eso no estaba en mi informe.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Lucía sabe mucho, ingeniero. Óigala.", "tono": "amable", "replica": "Ya la oigo. Me cuesta, pero la oigo." },
+        { "texto": "Sin flores no hay abejas, ni fríjol ni café.", "tono": "seria", "replica": "Una cadena. Lo voy a poner en el informe. Así no lo quieran leer." }
+      ] },
     { "id": "saldana_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Es usted muy amable. No es lo que me esperaba encontrar aquí, la verdad." },
     { "id": "saldana_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Gracias. En la oficina nadie me habla así. Bueno, en la oficina nadie habla." },
     { "id": "saldana_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Lo anoto. No en la tableta: aquí, en la memoria." },
     { "id": "saldana_despedida_1", "tipo": "despedida", "texto": "Con permiso, Diana. Tengo que llamar a la oficina antes de que se vaya la señal." },
     { "id": "saldana_despedida_2", "tipo": "despedida", "texto": "Que tenga buena tarde. Y gracias por el tiempo; sé que aquí vale más que en la ciudad." },
     { "id": "saldana_cierre", "tipo": "cierre", "texto": "Disculpe, se me hace tarde para la reunión. Seguimos otro día, si le parece." },
-    { "id": "saldana_resentido", "tipo": "resentido", "texto": "Señorita. Tengo una reunión. Con permiso.", "cond": { "corazones_max": -1} },
-    { "id": "saldana_extrana", "tipo": "extrana", "texto": "Diana, qué bueno verla. En Bogotá me hacían falta las conversaciones de aquí. Quién lo diría." },
-    { "id": "saldana_favor_pide_camino", "tipo": "favor_pide", "texto": "Disculpe, ¿la casa de don Efraín es por el camino de arriba o el de abajo? Mi mapa no dice.", "cond": { "confianza_max": 29 } },
-    { "id": "saldana_favor_pide_cooperativa", "tipo": "favor_pide", "texto": "¿Me explicaría cómo funciona la cooperativa? Quiero entender por qué aquí la gente vende junta y no suelta.", "cond": { "confianza_min": 30 } },
-    { "id": "saldana_favor_gracias", "tipo": "favor_gracias", "texto": "Muy agradecido. Si algún día necesita algo de la ciudad, me avisa. Lo digo en serio." },
-    { "id": "saldana_regalo_ama", "tipo": "regalo_ama", "texto": "Esto es… muy generoso, Diana. No me lo esperaba. Gracias." },
-    { "id": "saldana_regalo_ama_2", "tipo": "regalo_ama", "texto": "¿De su finca? Esto no se consigue en Bogotá ni pagando. Se lo voy a llevar a mis hijas." },
-    { "id": "saldana_regalo_gusta", "tipo": "regalo_gusta", "texto": "Muy amable, gracias." },
-    { "id": "saldana_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Gracias, Diana. Para el camino de vuelta, que es largo." },
-    { "id": "saldana_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Lo anoto." },
-    { "id": "saldana_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ah. Ehh… gracias. Lo dejo aquí." },
-    { "id": "saldana_regalo_odia", "tipo": "regalo_odia", "texto": "Con todo respeto, no puedo aceptar esto." },
-    { "id": "saldana_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Nadie aquí tenía por qué saberlo. Gracias, Diana. De verdad." }
+    { "id": "saldana_resentido", "tipo": "resentido", "tema": "molesto", "texto": "Señorita. Tengo una reunión. Con permiso.", "cond": { "corazones_max": -1 } },
+    { "id": "saldana_extrana", "tipo": "extrana", "tema": "carino", "texto": "Diana, qué bueno verla. En Bogotá me hacían falta las conversaciones de aquí. Quién lo diría." },
+    { "id": "saldana_favor_pide_camino", "tipo": "favor_pide", "tema": "pedido", "texto": "Disculpe, ¿la casa de don Efraín es por el camino de arriba o el de abajo? Mi mapa no dice.", "cond": { "confianza_max": 29 } },
+    { "id": "saldana_favor_pide_cooperativa", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me explicaría cómo funciona la cooperativa? Quiero entender por qué aquí la gente vende junta y no suelta.", "cond": { "confianza_min": 30 } },
+    { "id": "saldana_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Muy agradecido. Si algún día necesita algo de la ciudad, me avisa. Lo digo en serio." },
+    { "id": "saldana_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "Esto es… muy generoso, Diana. No me lo esperaba. Gracias." },
+    { "id": "saldana_regalo_ama_2", "tipo": "regalo_ama", "tema": "pregunta", "texto": "¿De su finca? Esto no se consigue en Bogotá ni pagando. Se lo voy a llevar a mis hijas.",
+      "respuestas": [
+        { "texto": "Sí, ingeniero. De la finca, con cariño.", "tono": "amable", "replica": "Con cariño. Eso tampoco se consigue en Bogotá." },
+        { "texto": "Si las niñas preguntan, diga que lo hizo usted.", "tono": "chistosa", "replica": "Ja. No me creerían. Les digo que fue la doctora." }
+      ] },
+    { "id": "saldana_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Muy amable, gracias." },
+    { "id": "saldana_regalo_gusta_2", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Gracias, Diana. Para el camino de vuelta, que es largo." },
+    { "id": "saldana_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias. Lo anoto." },
+    { "id": "saldana_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ah. Ehh… gracias. Lo dejo aquí." },
+    { "id": "saldana_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "Con todo respeto, no puedo aceptar esto." },
+    { "id": "saldana_cumpleanos", "tipo": "cumpleanos", "tema": "pregunta", "texto": "¿Mi cumpleaños? Nadie aquí tenía por qué saberlo. Gracias, Diana. De verdad.",
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, ingeniero.", "tono": "amable", "replica": "Gracias. Lo voy a recordar. Sin tableta." },
+        { "texto": "Aquí todo se sabe. Pregúntele a Rosalba.", "tono": "chistosa", "replica": "Claro. Rosalba. Mi dato más confiable de la vereda." }
+      ] },
+
+    { "id": "saldana_reencuentro_datos", "tipo": "reencuentro", "texto": "Señorita Diana, otra vez. ¿Viene a corregirme algún dato?", "cond": { "corazones_max": 3 } },
+    { "id": "saldana_reencuentro_cercano", "tipo": "reencuentro", "texto": "Diana. Qué bueno, otra vez. Ya iba a buscar señal, pero esto es mejor.", "cond": { "corazones_min": 4 } },
+    { "id": "saldana_replica_chistosa", "tipo": "replica", "texto": "Ja. Lo voy a anotar como 'humor local'. Muy bueno.", "cond": { "tono": "chistosa" } },
+    { "id": "saldana_replica_seria", "tipo": "replica", "texto": "Con todo respeto… tiene razón. Me lo llevo para pensar.", "cond": { "tono": "seria" } },
+    { "id": "saldana_despedida_noche", "tipo": "despedida", "texto": "Buenas noches, Diana. Voy a dormir oyendo la quebrada. Lo poco que queda.", "cond": { "hora": [19, 24] } },
+    { "id": "saldana_despedida_lluvia", "tipo": "despedida", "texto": "Cuídese de la lluvia. Mis botas ya aprendieron; yo todavía no.", "cond": { "clima": "lluvia" } }
   ],
   "escenas": [
     {

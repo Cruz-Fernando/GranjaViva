@@ -409,7 +409,6 @@ def revisar_archivo(ruta: Path) -> tuple[list, list]:
 
     tipos_vistos = set()
     charlas = 0
-    sin_tema = []
     ids_escenas = {e.get("id") for e in datos.get("escenas", [])}
     for i, linea in enumerate(datos.get("lineas", [])):
         donde = f"{ruta.name} línea {linea.get('id', i)}"
@@ -419,18 +418,15 @@ def revisar_archivo(ruta: Path) -> tuple[list, list]:
         revisar_linea(linea, donde, errores, ids_escenas)
         if tipo == "charla":
             charlas += 1
-        if tipo in TIPOS_CON_RESPUESTA and "respuestas" not in linea:
-            if linea.get("tema") == "pregunta":
+        if tipo in TIPOS_CON_RESPUESTA:
+            if "tema" not in linea:
+                errores.append(f"{donde}: falta 'tema' (Diana necesita saber de qué le hablan para contestar)")
+            elif linea["tema"] == "pregunta" and "respuestas" not in linea:
                 errores.append(f"{donde}: tema 'pregunta' sin respuestas propias de Diana (el banco no sabe qué contestar)")
-            elif "tema" not in linea:
-                sin_tema.append(linea.get("id"))
 
     faltan = TIPOS_MINIMOS - tipos_vistos
     if faltan:
         avisos.append(f"{ruta.name}: faltan líneas de tipo {', '.join(sorted(faltan))}")
-    if sin_tema:
-        avisos.append(f"{ruta.name}: {len(sin_tema)} líneas sin 'tema' (Diana contesta con lo general): "
-                      f"{', '.join(sin_tema[:4])}{'…' if len(sin_tema) > 4 else ''}")
 
     escenas = datos.get("escenas", [])
     for escena in escenas:

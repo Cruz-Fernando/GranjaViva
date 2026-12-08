@@ -1,74 +1,206 @@
 {
   "personaje": "lucia",
   "lineas": [
-    { "id": "lucia_saludo_manana", "tipo": "saludo", "texto": "Buenos días, Diana. Las abejas ya salieron… hoy madrugaron más que yo.", "cond": { "hora": [5, 12] } },
-    { "id": "lucia_saludo_tarde", "tipo": "saludo", "texto": "Hola. Estoy revisando las colmenas. Hable pasito, ¿sí?", "cond": { "hora": [12, 19] } },
-    { "id": "lucia_saludo_noche", "tipo": "saludo", "texto": "A esta hora las abejas duermen. Yo casi.", "cond": { "hora": [19, 24] } },
-    { "id": "lucia_saludo_distante", "tipo": "saludo", "texto": "Hola. Usted es Diana, ¿cierto? Bienvenida a la vereda.", "cond": { "corazones_max": 1 } },
-    { "id": "lucia_saludo_vecina", "tipo": "saludo", "texto": "Quiubo, vecina. Le guardé un poquito de miel del panal nuevo.", "cond": { "corazones_min": 4 } },
-    { "id": "lucia_saludo_colmenas", "tipo": "saludo", "texto": "Shh… estoy abriendo una colmena. Quédese ahí, quietica. Ya casi.", "cond": { "lugar": "colmenas" } },
-    { "id": "lucia_saludo_cascadas", "tipo": "saludo", "texto": "Vengo a ver caer el agua cuando cae la tarde. Cada vez cae menos.", "cond": { "lugar": "cascadas" } },
-    { "id": "lucia_saludo_mercado", "tipo": "saludo", "texto": "Hola, Diana. Miel de la cosecha nueva. Pruébela, sin compromiso.", "cond": { "lugar": "mercado" } },
-    { "id": "lucia_saludo_lluvia", "tipo": "saludo", "texto": "Con lluvia las abejas no salen. Yo tampoco. Entre, que se moja.", "cond": { "clima": "lluvia" } },
-    { "id": "lucia_saludo_triste", "tipo": "saludo", "texto": "Hola, Diana… perdone. Hoy las abejas están mal, y yo con ellas.", "cond": { "animo": "triste" }, "peso": 2 },
-    { "id": "lucia_saludo_molestia", "tipo": "saludo", "texto": "Hola. Estoy ocupada.", "cond": { "animo": "molestia" }, "peso": 2 },
-    { "id": "lucia_saludo_gratitud", "tipo": "saludo", "texto": "¡Diana! Las abejas y yo le debemos una. Pase, pase.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "lucia_saludo_manana", "tipo": "saludo", "tema": "broma", "texto": "Buenos días, Diana. Las abejas ya salieron… hoy madrugaron más que yo.", "cond": { "hora": [5, 12] },
+      "respuestas": [
+        { "texto": "Buenos días, Lucía. ¿Cómo amanecieron ellas?", "tono": "amable", "replica": "Contentas. Hay flor de durazno. Eso las pone así." },
+        { "texto": "Hoy le ganaron por poquito.", "tono": "chistosa", "replica": "Siempre me ganan. Pero no me importa." }
+      ] },
+    { "id": "lucia_saludo_tarde", "tipo": "saludo", "tema": "saludo", "texto": "Hola. Estoy revisando las colmenas. Hable pasito, ¿sí?", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "Perdón. ¿Cómo están hoy?", "tono": "amable", "replica": "Tranquilas. Mire esa que baila: les está contando a las otras dónde hay flores." },
+        { "texto": "¿Qué está revisando?", "tono": "curiosa", "replica": "Que la reina esté poniendo. Si hay huevitos, todo va bien." }
+      ] },
+    { "id": "lucia_saludo_noche", "tipo": "saludo", "tema": "broma", "texto": "A esta hora las abejas duermen. Yo casi.", "cond": { "hora": [19, 24] } },
+    { "id": "lucia_saludo_distante", "tipo": "saludo", "tema": "pregunta", "texto": "Hola. Usted es Diana, ¿cierto? Bienvenida a la vereda.", "cond": { "corazones_max": 1 },
+      "respuestas": [
+        { "texto": "Sí, Lucía. Mucho gusto.", "tono": "amable", "replica": "Mucho gusto. Si quiere conocer las abejas, venga sin perfume." },
+        { "texto": "¿Usted es la de las abejas?", "tono": "curiosa", "replica": "Sí. Bueno, ellas son de ellas mismas. Yo las cuido." }
+      ] },
+    { "id": "lucia_saludo_vecina", "tipo": "saludo", "tema": "carino", "texto": "Quiubo, vecina. Le guardé un poquito de miel del panal nuevo.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "¡Gracias, Lucía! Usted es un amor.", "tono": "amable", "replica": "…Ay. Bueno. Es del panal nuevo, ojalá le guste." },
+        { "texto": "Vecina, así me va a malacostumbrar.", "tono": "chistosa", "replica": "Mejor malacostumbrada a la miel que al azúcar." }
+      ] },
+    { "id": "lucia_saludo_colmenas", "tipo": "saludo", "tema": "saludo", "texto": "Shh… estoy abriendo una colmena. Quédese ahí, quietica. Ya casi.", "cond": { "lugar": "colmenas" },
+      "respuestas": [
+        { "texto": "Aquí espero, Lucía. Quietica.", "tono": "amable", "replica": "Gracias. Ya. Puede respirar." },
+        { "texto": "¿Quieta como estatua o como frailejón?", "tono": "chistosa", "replica": "Como frailejón. Esos no se mueven en cien años." }
+      ] },
+    { "id": "lucia_saludo_cascadas", "tipo": "saludo", "tema": "triste", "texto": "Vengo a ver caer el agua cuando cae la tarde. Cada vez cae menos.", "cond": { "lugar": "cascadas" },
+      "respuestas": [
+        { "texto": "Ojalá vuelvan a caer como antes.", "tono": "amable", "replica": "Ojalá. Usted trabaja para eso, ¿cierto? Se le nota." },
+        { "texto": "¿Desde cuándo cae menos?", "tono": "curiosa", "replica": "Desde que tumbaron el monte de arriba. Hace unos diez años." }
+      ] },
+    { "id": "lucia_saludo_mercado", "tipo": "saludo", "tema": "noticia", "texto": "Hola, Diana. Miel de la cosecha nueva. Pruébela, sin compromiso.", "cond": { "lugar": "mercado" },
+      "respuestas": [
+        { "texto": "¡Qué rica, Lucía! Me llevo un frasco.", "tono": "amable", "replica": "Gracias. Es de flor de guamo. Se nota en lo clarita." },
+        { "texto": "¿De qué flor es esta miel?", "tono": "curiosa", "replica": "De guamo y de durazno. Pruebe: sabe a flor, no a azúcar." }
+      ] },
+    { "id": "lucia_saludo_lluvia", "tipo": "saludo", "tema": "saludo", "texto": "Con lluvia las abejas no salen. Yo tampoco. Entre, que se moja.", "cond": { "clima": "lluvia" } },
+    { "id": "lucia_saludo_triste", "tipo": "saludo", "tema": "triste", "texto": "Hola, Diana… perdone. Hoy las abejas están mal, y yo con ellas.", "cond": { "animo": "triste" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Cuénteme, Lucía. ¿Qué les pasa?", "tono": "amable", "replica": "Amanecieron muertas en la entrada. Creo que fue un fumigo. Gracias por preguntar." },
+        { "texto": "Si quiere, la acompaño un rato.", "tono": "seria", "replica": "…Sí. Un rato. Sin hablar mucho." }
+      ] },
+    { "id": "lucia_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Hola. Estoy ocupada.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "lucia_saludo_gratitud", "tipo": "saludo", "tema": "agradece", "texto": "¡Diana! Las abejas y yo le debemos una. Pase, pase.", "cond": { "animo": "gratitud" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Ellas no me deben nada, Lucía.", "tono": "amable", "replica": "Sí le deben. Y yo también. Pase." },
+        { "texto": "Entonces me pagan en miel.", "tono": "chistosa", "replica": "Jm. Trato hecho. La de la cosecha nueva." }
+      ] },
 
-    { "id": "lucia_charla_bravas", "tipo": "charla", "texto": "Hoy están bravas, no las moleste. Cuando va a llover se ponen así." },
-    { "id": "lucia_charla_cantar", "tipo": "charla", "texto": "Yo les canto cuando abro las colmenas. Mi abuelo Toño decía que así se calman. Y es verdad." },
-    { "id": "lucia_charla_flores", "tipo": "charla", "texto": "Si siembra flores en la cerca, las abejas le ayudan con el fríjol y el maíz. Todos ganan." },
-    { "id": "lucia_charla_venenos", "tipo": "charla", "texto": "Un solo fumigo mal echado y se me muere medio apiario. Por favor, pregunte antes." },
-    { "id": "lucia_charla_pajaros", "tipo": "charla", "texto": "Ese que canta allá es un toche. Siempre llega cuando florece el guamo." },
-    { "id": "lucia_charla_obrera", "tipo": "charla", "texto": "Una abeja obrera vive unas pocas semanas cuando hay flores. Trabaja hasta el último día." },
-    { "id": "lucia_charla_humo", "tipo": "charla", "texto": "El humo no las duerme. Les tapa el olor de alarma y se ponen a comer miel. Así se distraen y no pican." },
-    { "id": "lucia_charla_julian", "tipo": "charla", "texto": "Julián habla poco, pero cuando habla dice cosas bonitas. Lo que pasa es que nadie se queda a oírlo." },
-    { "id": "lucia_charla_verano", "tipo": "charla", "texto": "En verano grande hay pocas flores. A las colmenas no les saco toda la miel, para que aguanten.", "cond": { "temporada": "verano_grande" } },
-    { "id": "lucia_charla_lluvias", "tipo": "charla", "texto": "Con las lluvias todo florece y las abejas no dan abasto. Es la mejor época. Cuando no llueve, claro.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "lucia_charla_cosecha", "tipo": "charla", "texto": "En veranillo cosecho miel. Si quiere aprender, venga con manga larga y sin perfume.", "cond": { "temporada": "veranillo" } },
-    { "id": "lucia_charla_reservas", "tipo": "charla", "texto": "Cuando llueve muchos días seguidos, las abejas comen de lo que guardaron. Hay que mirar que no les falte.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "lucia_charla_chorro", "tipo": "charla", "texto": "De niña, el chorro de arriba sonaba tan duro que no se oía hablar. Ahora casi no suena.", "cond": { "hora": [17, 19] } },
-    { "id": "lucia_charla_mateo", "tipo": "charla", "texto": "Mateo dice que se va para la ciudad. Lo dice desde los quince. Pero esta vez creo que es en serio.", "cond": { "corazones_min": 2 } },
-    { "id": "lucia_charla_gallinas", "tipo": "charla", "texto": "Las gallinas le limpian la huerta de bichos. Y la gallinaza, bien compostada, es buen abono para las flores.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "lucia_charla_lucero", "tipo": "charla", "texto": "Si deja un rincón del potrero con trébol, Lucero come mejor y las abejas lo visitan. Poquito, eso sí.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "lucia_charla_aurora", "tipo": "charla", "texto": "¿Le puso Aurora a la ternera? Qué bonito. Como la primera luz, cuando salen las abejas.", "cond": { "bandera": "primer_parto" } },
-    { "id": "lucia_charla_altamira", "tipo": "charla", "texto": "¡Pino! Debajo del pino no florece nada, Diana. ¡Nada! …Perdón. Es que me da mucha rabia.", "cond": { "bandera": "altamira_llego" } },
-    { "id": "lucia_charla_chorritas", "tipo": "charla", "texto": "Ahora todo el mundo habla de las Chorritas. Mi abuelo Toño estaría feliz. Él sí creía.", "cond": { "bandera": "chorritas_vistas" } },
-    { "id": "lucia_charla_tono", "tipo": "charla", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4 } },
-    { "id": "lucia_charla_cancion", "tipo": "charla", "texto": "La canción que les canto no tiene letra. Es un mmm largo, como el zumbido. Mi abuelo la inventó.", "cond": { "corazones_min": 6 } },
-    { "id": "lucia_charla_panal_monte", "tipo": "charla", "texto": "Si encuentra un panal de monte, no lo queme ni lo fumigue. Avíseme. Esas abejas polinizan media vereda.", "cond": { "corazones_min": 0 } },
-    { "id": "lucia_charla_persiguen", "tipo": "charla", "texto": "Si se le alborotan, no manotee, que eso las enoja más. Tápese la cara y corra. Si la siguen, al agua de la quebrada.", "cond": { "corazones_min": 0 } },
-    { "id": "lucia_charla_enjambre", "tipo": "charla", "texto": "En verano se enjambran. Una bola de abejas colgada de una rama va de paso, buscando casa. No la toque.", "cond": { "temporada": "verano_grande" } },
-    { "id": "lucia_charla_enjambre_caja", "tipo": "charla", "texto": "Si ve un enjambre, avíseme ligerito. Con una caja y paciencia lo meto en una colmena y no se pierde.", "cond": { "temporada": "veranillo" } },
-    { "id": "lucia_charla_avispas", "tipo": "charla", "texto": "Las avispas no son abejas, Diana. La abeja pica una vez y se muere; la avispa pica y vuelve. A esas no se arrime.", "cond": { "temporada": "verano_grande" } },
-    { "id": "lucia_charla_miel_monte", "tipo": "charla", "texto": "¿Ya tiene ahumador? Del panal de monte saque solo lo de la orilla y deje la mitad. Ellas también tienen que comer.", "cond": { "bandera": "receta_ahumador" } },
-    { "id": "lucia_resentido", "tipo": "resentido", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1 } },
+    { "id": "lucia_charla_bravas", "tipo": "charla", "tema": "consejo", "texto": "Hoy están bravas, no las moleste. Cuando va a llover se ponen así.",
+      "respuestas": [
+        { "texto": "Gracias por avisarme. Hoy no me acerco.", "tono": "amable", "replica": "Mejor. Mañana están de buen genio." },
+        { "texto": "¿Por qué se ponen bravas antes de llover?", "tono": "curiosa", "replica": "Sienten el cambio en el aire. Uno no lo siente; ellas sí." }
+      ] },
+    { "id": "lucia_charla_cantar", "tipo": "charla", "tema": "recuerdo", "texto": "Yo les canto cuando abro las colmenas. Mi abuelo Toño decía que así se calman. Y es verdad.",
+      "respuestas": [
+        { "texto": "Me encantaría oírla cantar un día.", "tono": "amable", "replica": "…Bueno. Un día. Si no se ríe." },
+        { "texto": "¿Y qué les canta?", "tono": "curiosa", "replica": "No tiene letra. Es un mmm largo. Como si uno fuera otra abeja." }
+      ] },
+    { "id": "lucia_charla_flores", "tipo": "charla", "tema": "consejo", "texto": "Si siembra flores en la cerca, las abejas le ayudan con el fríjol y el maíz. Todos ganan.",
+      "respuestas": [
+        { "texto": "Voy a sembrar flores en la cerca, Lucía.", "tono": "amable", "replica": "¡Gracias! Siembre de varias, que florezcan en distintos meses." },
+        { "texto": "Con abejas el fríjol carga más. Es polinización.", "tono": "seria", "replica": "Eso. Usted lo dice con palabras de libro. Yo lo digo con miel." }
+      ] },
+    { "id": "lucia_charla_venenos", "tipo": "charla", "tema": "pedido", "texto": "Un solo fumigo mal echado y se me muere medio apiario. Por favor, pregunte antes.",
+      "respuestas": [
+        { "texto": "Se lo prometo, Lucía. Antes de fumigar, le pregunto.", "tono": "amable", "replica": "Gracias. De verdad. Ellas no pueden pedirlo." },
+        { "texto": "En la finca voy a usar lo menos posible.", "tono": "seria", "replica": "Eso es lo mejor que me han dicho esta semana." }
+      ] },
+    { "id": "lucia_charla_pajaros", "tipo": "charla", "tema": "noticia", "texto": "Ese que canta allá es un toche. Siempre llega cuando florece el guamo.",
+      "respuestas": [
+        { "texto": "Qué bonito canta, Lucía.", "tono": "amable", "replica": "¿Cierto? Mi abuelo decía que les canta a las flores." },
+        { "texto": "¿Y cómo lo distingue de los otros?", "tono": "curiosa", "replica": "Por el naranja del pecho y el silbido largo. Escúchelo." }
+      ] },
+    { "id": "lucia_charla_obrera", "tipo": "charla", "tema": "noticia", "texto": "Una abeja obrera vive unas pocas semanas cuando hay flores. Trabaja hasta el último día.",
+      "respuestas": [
+        { "texto": "Qué trabajadoras. Como usted, Lucía.", "tono": "amable", "replica": "…No tanto. Pero gracias." },
+        { "texto": "Por eso cada abeja cuenta.", "tono": "seria", "replica": "Cada una. Y nadie las ve." }
+      ] },
+    { "id": "lucia_charla_humo", "tipo": "charla", "tema": "consejo", "texto": "El humo no las duerme. Les tapa el olor de alarma y se ponen a comer miel. Así se distraen y no pican.",
+      "respuestas": [
+        { "texto": "Gracias, Lucía. Ahora entiendo para qué sirve.", "tono": "amable", "replica": "De nada. Poquito humo, eso sí. No es para asfixiarlas." },
+        { "texto": "¿El olor de alarma?", "tono": "curiosa", "replica": "Cuando una pica, suelta un olor que llama a las demás. El humo lo tapa." }
+      ] },
+    { "id": "lucia_charla_julian", "tipo": "charla", "tema": "opinion", "texto": "Julián habla poco, pero cuando habla dice cosas bonitas. Lo que pasa es que nadie se queda a oírlo.",
+      "respuestas": [
+        { "texto": "Yo me quedo a oírlo, Lucía.", "tono": "amable", "replica": "Ojalá. Él necesita que alguien se quede." },
+        { "texto": "¿Usted lo conoce desde niño?", "tono": "curiosa", "replica": "Desde siempre. Él pescaba y yo le espantaba las truchas. A propósito." }
+      ] },
+    { "id": "lucia_charla_verano", "tipo": "charla", "tema": "consejo", "texto": "En verano grande hay pocas flores. A las colmenas no les saco toda la miel, para que aguanten.", "cond": { "temporada": "verano_grande" } },
+    { "id": "lucia_charla_lluvias", "tipo": "charla", "tema": "noticia", "texto": "Con las lluvias todo florece y las abejas no dan abasto. Es la mejor época. Cuando no llueve, claro.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "lucia_charla_cosecha", "tipo": "charla", "tema": "pedido", "texto": "En veranillo cosecho miel. Si quiere aprender, venga con manga larga y sin perfume.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "¡Me encantaría aprender, Lucía!", "tono": "amable", "replica": "Bien. Manga larga, sin perfume y sin miedo. Ellas huelen el miedo." },
+        { "texto": "¿Sin perfume, pero con desodorante?", "tono": "chistosa", "replica": "Jm. Sin nada que huela a flor. Si no, la confunden." }
+      ] },
+    { "id": "lucia_charla_reservas", "tipo": "charla", "tema": "consejo", "texto": "Cuando llueve muchos días seguidos, las abejas comen de lo que guardaron. Hay que mirar que no les falte.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "lucia_charla_chorro", "tipo": "charla", "tema": "recuerdo", "texto": "De niña, el chorro de arriba sonaba tan duro que no se oía hablar. Ahora casi no suena.", "cond": { "hora": [17, 19] },
+      "respuestas": [
+        { "texto": "Ojalá vuelva a sonar así, Lucía.", "tono": "amable", "replica": "Ojalá. Usted lo dice como si fuera posible." },
+        { "texto": "¿Qué cree que pasó?", "tono": "curiosa", "replica": "Tumbaron el monte de arriba. Sin monte no hay agua. Así de simple." }
+      ] },
+    { "id": "lucia_charla_mateo", "tipo": "charla", "tema": "opinion", "texto": "Mateo dice que se va para la ciudad. Lo dice desde los quince. Pero esta vez creo que es en serio.", "cond": { "corazones_min": 2 },
+      "respuestas": [
+        { "texto": "A lo mejor vuelve, como yo.", "tono": "amable", "replica": "Usted volvió… Ojalá él también." },
+        { "texto": "Debe hacer lo que lo haga feliz, Lucía.", "tono": "seria", "replica": "Sí. Pero duele igual." }
+      ] },
+    { "id": "lucia_charla_gallinas", "tipo": "charla", "tema": "consejo", "texto": "Las gallinas le limpian la huerta de bichos. Y la gallinaza, bien compostada, es buen abono para las flores.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "lucia_charla_lucero", "tipo": "charla", "tema": "consejo", "texto": "Si deja un rincón del potrero con trébol, Lucero come mejor y las abejas lo visitan. Poquito, eso sí.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "lucia_charla_aurora", "tipo": "charla", "tema": "pregunta", "texto": "¿Le puso Aurora a la ternera? Qué bonito. Como la primera luz, cuando salen las abejas.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Sí, por la primera luz del día en que nació.", "tono": "amable", "replica": "Qué bonito, Diana. Usted pone nombres como mi abuelo." },
+        { "texto": "¿Usted qué nombre le habría puesto?", "tono": "curiosa", "replica": "Melipona. Pero eso es nombre de abeja. Aurora está mejor." }
+      ] },
+    { "id": "lucia_charla_altamira", "tipo": "charla", "tema": "opinion", "texto": "¡Pino! Debajo del pino no florece nada, Diana. ¡Nada! …Perdón. Es que me da mucha rabia.", "cond": { "bandera": "altamira_llego" },
+      "respuestas": [
+        { "texto": "Tiene razón, Lucía. No se disculpe.", "tono": "amable", "replica": "…Gracias. Es que nadie más se pone bravo por las flores." },
+        { "texto": "Hay que mostrar en la Junta lo que pasa con el agua.", "tono": "seria", "replica": "Si usted habla, yo la acompaño. Aunque me tiemble la voz." }
+      ] },
+    { "id": "lucia_charla_chorritas", "tipo": "charla", "tema": "recuerdo", "texto": "Ahora todo el mundo habla de las Chorritas. Mi abuelo Toño estaría feliz. Él sí creía.", "cond": { "bandera": "chorritas_vistas" },
+      "respuestas": [
+        { "texto": "Su abuelo tenía razón, Lucía.", "tono": "amable", "replica": "Siempre la tenía. Lo malo es que nadie lo oía." },
+        { "texto": "¿Usted también las vio?", "tono": "curiosa", "replica": "…Una vez. Junto a las colmenas viejas. No se lo había contado a nadie." }
+      ] },
+    { "id": "lucia_charla_tono", "tipo": "charla", "tema": "recuerdo", "texto": "Mi abuelo me dejó el apiario. Nunca me quise ir. Aquí está todo lo que quiero.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Se nota que aquí es feliz, Lucía.", "tono": "amable", "replica": "Sí. Con las abejas y el monte, ¿qué más?" },
+        { "texto": "¿Nunca le dio curiosidad la ciudad?", "tono": "curiosa", "replica": "Fui una vez. Mucho ruido y ni una flor que no fuera de plástico." }
+      ] },
+    { "id": "lucia_charla_cancion", "tipo": "charla", "tema": "carino", "texto": "La canción que les canto no tiene letra. Es un mmm largo, como el zumbido. Mi abuelo la inventó.", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "Gracias por contarme, Lucía.", "tono": "amable", "replica": "Nunca se lo había contado a nadie. Bueno, a las abejas." },
+        { "texto": "¿Me la enseña?", "tono": "curiosa", "replica": "Mmm… así. Más largo. Ya. Ahora las abejas la van a conocer a usted." }
+      ] },
+    { "id": "lucia_charla_panal_monte", "tipo": "charla", "tema": "pedido", "texto": "Si encuentra un panal de monte, no lo queme ni lo fumigue. Avíseme. Esas abejas polinizan media vereda.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Le aviso, Lucía. Se lo prometo.", "tono": "amable", "replica": "Gracias. Esas no tienen quién las cuide." },
+        { "texto": "¿Las de monte son distintas?", "tono": "curiosa", "replica": "Algunas no pican. Son chiquiticas y hacen una miel ácida, buenísima." }
+      ] },
+    { "id": "lucia_charla_persiguen", "tipo": "charla", "tema": "consejo", "texto": "Si se le alborotan, no manotee, que eso las enoja más. Tápese la cara y corra. Si la siguen, al agua de la quebrada.", "cond": { "corazones_min": 0 } },
+    { "id": "lucia_charla_enjambre", "tipo": "charla", "tema": "consejo", "texto": "En verano se enjambran. Una bola de abejas colgada de una rama va de paso, buscando casa. No la toque.", "cond": { "temporada": "verano_grande" } },
+    { "id": "lucia_charla_enjambre_caja", "tipo": "charla", "tema": "pedido", "texto": "Si ve un enjambre, avíseme ligerito. Con una caja y paciencia lo meto en una colmena y no se pierde.", "cond": { "temporada": "veranillo" } },
+    { "id": "lucia_charla_avispas", "tipo": "charla", "tema": "consejo", "texto": "Las avispas no son abejas, Diana. La abeja pica una vez y se muere; la avispa pica y vuelve. A esas no se arrime.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "Gracias por la diferencia, Lucía.", "tono": "amable", "replica": "De nada. A la abeja no le tenga miedo. A la avispa, un poquito." },
+        { "texto": "¿Y por qué se muere la abeja al picar?", "tono": "curiosa", "replica": "El aguijón tiene ganchitos y se queda. Se le arranca con él." }
+      ] },
+    { "id": "lucia_charla_miel_monte", "tipo": "charla", "tema": "pregunta", "texto": "¿Ya tiene ahumador? Del panal de monte saque solo lo de la orilla y deje la mitad. Ellas también tienen que comer.", "cond": { "bandera": "receta_ahumador" },
+      "respuestas": [
+        { "texto": "Sí, Lucía. Solo la orilla, prometido.", "tono": "amable", "replica": "Gracias. Ellas se lo van a agradecer volviendo." },
+        { "texto": "¿Y cómo sé cuál es la mitad de ellas?", "tono": "curiosa", "replica": "Los panales del centro y los de la cría son de ellas. Saque solo los de la orilla." }
+      ] },
+    { "id": "lucia_resentido", "tipo": "resentido", "tema": "molesto", "texto": "…Hola. Estoy ocupada con las colmenas.", "cond": { "corazones_max": -1 } },
 
-    { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },
-    { "id": "lucia_regalo_ama_colmenas", "tipo": "regalo_ama", "texto": "Esto va hoy mismo al lado de las colmenas. Las abejas le van a dar las gracias. Yo también." },
-    { "id": "lucia_regalo_gusta", "tipo": "regalo_gusta", "texto": "Qué lindo. Gracias." },
-    { "id": "lucia_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, Diana." },
-    { "id": "lucia_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Mmm… gracias. Lo voy a poner por allá." },
-    { "id": "lucia_regalo_disgusta_panela", "tipo": "regalo_disgusta", "texto": "¿{regalo}, a la que tiene miel? Bueno… gracias, Diana." },
-    { "id": "lucia_regalo_odia", "tipo": "regalo_odia", "texto": "No. Eso le hace daño a las abejas. No me lo traiga, por favor." },
-    { "id": "lucia_cumpleanos", "tipo": "cumpleanos", "texto": "¿Se acordó? Las abejas no saben de cumpleaños… pero yo sí. Gracias." },
+    { "id": "lucia_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "Ay, Diana… esto es precioso. Gracias, de verdad." },
+    { "id": "lucia_regalo_ama_colmenas", "tipo": "regalo_ama", "tema": "agradece", "texto": "Esto va hoy mismo al lado de las colmenas. Las abejas le van a dar las gracias. Yo también." },
+    { "id": "lucia_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Qué lindo. Gracias." },
+    { "id": "lucia_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias, Diana." },
+    { "id": "lucia_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Mmm… gracias. Lo voy a poner por allá." },
+    { "id": "lucia_regalo_disgusta_panela", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "¿{regalo}, a la que tiene miel? Bueno… gracias, Diana.",
+      "respuestas": [
+        { "texto": "Perdón, Lucía. Fue sin pensar.", "tono": "amable", "replica": "No pasa nada. La intención es dulce, aunque sea panela." },
+        { "texto": "Por si algún día se le acaba la miel.", "tono": "chistosa", "replica": "Jm. Eso no pasa. Pero gracias." }
+      ] },
+    { "id": "lucia_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "No. Eso le hace daño a las abejas. No me lo traiga, por favor.",
+      "respuestas": [
+        { "texto": "Perdón, Lucía. No lo vuelvo a traer.", "tono": "amable", "replica": "Gracias. Ellas tampoco lo quieren cerca." },
+        { "texto": "No sabía que era tan dañino.", "tono": "seria", "replica": "Ahora sabe. Eso es lo que importa." }
+      ] },
+    { "id": "lucia_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¿Se acordó? Las abejas no saben de cumpleaños… pero yo sí. Gracias.",
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, Lucía.", "tono": "amable", "replica": "Gracias. Hoy les canto a las abejas una más larga." },
+        { "texto": "Ellas no saben, pero yo les cuento.", "tono": "chistosa", "replica": "Jm. Entonces hoy van a zumbar más bonito." }
+      ] },
 
-    { "id": "lucia_favor_pide_flores", "tipo": "favor_pide", "texto": "¿Me trae flores silvestres? Las que encuentre. Quiero ver cuáles visitan más las abejas.", "cond": { "confianza_max": 29 } },
-    { "id": "lucia_favor_pide_abejas", "tipo": "favor_pide", "texto": "Si ve abejas en su finca, cuénteme en qué flores. Es importante, de verdad.", "cond": { "confianza_max": 29 } },
-    { "id": "lucia_favor_pide_miel", "tipo": "favor_pide", "texto": "Mañana cosecho miel. ¿Me ayuda? Le presto velo y guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "lucia_favor_pide_sembrar", "tipo": "favor_pide", "texto": "¿Me ayuda a sembrar flores alrededor del apiario? Le regalo un frasco de miel.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "lucia_favor_pide_cuidar", "tipo": "favor_pide", "texto": "Tengo que ir al municipio dos días. ¿Me cuida las colmenas? Solo mirarlas, no abrirlas.", "cond": { "confianza_min": 60 } },
-    { "id": "lucia_favor_gracias", "tipo": "favor_gracias", "texto": "Gracias, Diana. Las abejas también le dan las gracias. A su manera." },
-    { "id": "lucia_favor_vencido", "tipo": "favor_vencido", "texto": "No vino… Está bien. Las flores se marchitaron, pero ya sembraré otras." },
+    { "id": "lucia_favor_pide_flores", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me trae flores silvestres? Las que encuentre. Quiero ver cuáles visitan más las abejas.", "cond": { "confianza_max": 29 } },
+    { "id": "lucia_favor_pide_abejas", "tipo": "favor_pide", "tema": "pedido", "texto": "Si ve abejas en su finca, cuénteme en qué flores. Es importante, de verdad.", "cond": { "confianza_max": 29 } },
+    { "id": "lucia_favor_pide_miel", "tipo": "favor_pide", "tema": "pedido", "texto": "Mañana cosecho miel. ¿Me ayuda? Le presto velo y guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "lucia_favor_pide_sembrar", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me ayuda a sembrar flores alrededor del apiario? Le regalo un frasco de miel.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "lucia_favor_pide_cuidar", "tipo": "favor_pide", "tema": "pedido", "texto": "Tengo que ir al municipio dos días. ¿Me cuida las colmenas? Solo mirarlas, no abrirlas.", "cond": { "confianza_min": 60 } },
+    { "id": "lucia_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Gracias, Diana. Las abejas también le dan las gracias. A su manera." },
+    { "id": "lucia_favor_vencido", "tipo": "favor_vencido", "tema": "triste", "texto": "No vino… Está bien. Las flores se marchitaron, pero ya sembraré otras." },
 
-    { "id": "lucia_extrana", "tipo": "extrana", "texto": "Diana… hacía días. Le guardé un panal. Pensé que ya no iba a venir por él." },
-    { "id": "lucia_coqueteo", "tipo": "coqueteo", "texto": "Usted huele a flor de durazno. …No, perdón, es la miel. O no sé. Mejor no digo nada." },
-    { "id": "lucia_coqueteo_abeja", "tipo": "coqueteo", "texto": "Si yo fuera abeja, me iba para su finca. Allá hay flores. Y está usted." },
-    { "id": "lucia_celos", "tipo": "celos", "texto": "Estoy bien. Las abejas necesitan que me quede aquí hoy. Y mañana. No sé." },
+    { "id": "lucia_extrana", "tipo": "extrana", "tema": "carino", "texto": "Diana… hacía días. Le guardé un panal. Pensé que ya no iba a venir por él." },
+    { "id": "lucia_coqueteo", "tipo": "coqueteo", "tema": "coqueteo", "texto": "Usted huele a flor de durazno. …No, perdón, es la miel. O no sé. Mejor no digo nada." },
+    { "id": "lucia_coqueteo_abeja", "tipo": "coqueteo", "tema": "coqueteo", "texto": "Si yo fuera abeja, me iba para su finca. Allá hay flores. Y está usted." },
+    { "id": "lucia_celos", "tipo": "celos", "tema": "celos", "texto": "Estoy bien. Las abejas necesitan que me quede aquí hoy. Y mañana. No sé." },
     { "id": "lucia_reaccion_amable", "tipo": "reaccion_amable", "texto": "Gracias… usted es de las pocas que me deja hablar despacio." },
     { "id": "lucia_reaccion_amable_pena", "tipo": "reaccion_amable", "texto": "Ay, qué pena. Me puso colorada.", "cond": { "corazones_min": 4 } },
     { "id": "lucia_despedida", "tipo": "despedida", "texto": "Vaya despacio. Y si ve una abeja, no la espante. Ella va a lo suyo." },
     { "id": "lucia_despedida_vecina", "tipo": "despedida", "texto": "Chao, vecina." },
-    { "id": "lucia_cierre", "tipo": "cierre", "texto": "Ya me voy, que las abejas se preocupan si tardo. Bueno, la que se preocupa soy yo." }
+    { "id": "lucia_cierre", "tipo": "cierre", "texto": "Ya me voy, que las abejas se preocupan si tardo. Bueno, la que se preocupa soy yo." },
+
+    { "id": "lucia_reencuentro_conocen", "tipo": "reencuentro", "texto": "¿Volvió? …Qué bueno. Las abejas ya la conocen." },
+    { "id": "lucia_reencuentro_pasito", "tipo": "reencuentro", "texto": "Hola otra vez, Diana. Hable pasito, que están trabajando." },
+    { "id": "lucia_replica_chistosa", "tipo": "replica", "texto": "Jm. Usted me hace reír sin querer. Bueno, queriendo.", "cond": { "tono": "chistosa" } },
+    { "id": "lucia_replica_seria", "tipo": "replica", "texto": "Sí. Usted entiende. Eso me gusta.", "cond": { "tono": "seria" } },
+    { "id": "lucia_despedida_noche", "tipo": "despedida", "texto": "Buenas noches, Diana. Ellas ya duermen; usted también debería.", "cond": { "hora": [19, 24] } },
+    { "id": "lucia_despedida_lluvia", "tipo": "despedida", "texto": "No se moje. Y si ve abejas mojadas en el camino, no las pise.", "cond": { "clima": "lluvia" } },
+    { "id": "lucia_cierre_colmena", "tipo": "cierre", "texto": "Perdone, tengo que cerrar una colmena antes de que oscurezca." }
   ],
   "escenas": [
     {
