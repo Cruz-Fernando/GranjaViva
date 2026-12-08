@@ -322,3 +322,94 @@ func test_los_retratos_de_los_animales_y_los_vecinos() -> void:
 		assert_ne(LibretaSim.ruta_retrato(id), "", "retrato de " + id)
 	assert_eq(LibretaSim.ruta_retrato("nadie"), "")
 	assert_eq(LibretaSim.ruta_retrato(""), "")
+
+
+# --- La cría (Aurora) y las palabras de salud y bienestar ---
+
+func _aurora(dias := 3) -> AnimalSim:
+	var cria := AnimalSim.new()
+	cria.nombre = "Aurora"
+	cria.especie = &"vaca"
+	cria.raza = ORE.id
+	cria.madre = "vaca_1"
+	cria.edad_dias = dias
+	return cria
+
+
+func test_la_cria_es_cria_hasta_la_edad_de_producir() -> void:
+	var aurora := _aurora()
+	assert_true(aurora.es_cria(ORE))
+	aurora.edad_dias = ORE.edad_produccion_dias
+	assert_false(aurora.es_cria(ORE))
+	var lucero := AnimalSim.new()
+	lucero.edad_dias = 10
+	assert_false(lucero.es_cria(ORE), "una vaca que llegó comprada o regalada no es cría")
+
+
+func test_dias_de_lactancia_que_le_quedan() -> void:
+	assert_eq(_aurora(0).dias_de_lactancia(ORE), ORE.dias_lactancia)
+	assert_eq(_aurora(10).dias_de_lactancia(ORE), ORE.dias_lactancia - 10)
+	assert_eq(_aurora(ORE.dias_lactancia + 3).dias_de_lactancia(ORE), 0)
+
+
+func test_lineas_de_la_ficha_de_la_cria() -> void:
+	var aurora := _aurora(3)
+	var lineas := LibretaSim.lineas_cria(aurora, ORE, "Lucero")
+	assert_eq(lineas[0], "Hija de Lucero · 3 días de vida")
+	assert_eq(lineas[1], "Tomó el calostro")
+	assert_eq(lineas[2], "Toma leche de Lucero: le quedan %d días" % (ORE.dias_lactancia - 3))
+	assert_string_contains(lineas[3], "Dará leche en unos")
+	aurora.tomo_calostro = false
+	aurora.edad_dias = 0
+	lineas = LibretaSim.lineas_cria(aurora, ORE, "Lucero")
+	assert_eq(lineas[0], "Hija de Lucero · Nació anoche")
+	assert_eq(lineas[1], "No tomó el calostro")
+	aurora.edad_dias = ORE.dias_lactancia
+	assert_eq(LibretaSim.lineas_cria(aurora, ORE, "")[2], "Ya no toma leche: come del pesebre")
+
+
+func test_sana_y_contenta_solo_con_valores_altos() -> void:
+	var aurora := _aurora()
+	assert_string_contains(aurora.descripcion(ORE), "sana y contenta")
+	# Lo que encontró el tester: bienestar 0,5 y decía "sana y contenta".
+	aurora.bienestar = 0.5
+	var texto := aurora.descripcion(ORE)
+	assert_false(texto.contains("contenta"), texto)
+	assert_string_contains(texto, "un poco intranquila")
+	aurora.bienestar = 0.4
+	assert_string_contains(aurora.descripcion(ORE), "anda inquieta")
+	aurora.bienestar = 1.0
+	aurora.salud = 0.6
+	assert_string_contains(aurora.descripcion(ORE), "algo decaída")
+	aurora.salud = 0.45
+	assert_string_contains(aurora.descripcion(ORE), "se ve débil")
+
+
+func test_palabras_de_salud_y_bienestar() -> void:
+	assert_eq(AnimalSim.palabra_salud(0.9), "sana")
+	assert_eq(AnimalSim.palabra_salud(0.6), "algo decaída")
+	assert_eq(AnimalSim.palabra_salud(0.2), "débil")
+	assert_eq(AnimalSim.palabra_bienestar(0.8), "contenta")
+	assert_eq(AnimalSim.palabra_bienestar(0.5), "un poco intranquila")
+	assert_eq(AnimalSim.palabra_bienestar(0.1), "inquieta")
+	assert_eq(LibretaSim.texto_salud_bienestar(_aurora()), "Salud: sana · Bienestar: contenta")
+
+
+func test_a_la_cria_que_lacta_le_falta_leche_no_tiene_hambre_ni_sed() -> void:
+	var aurora := _aurora()
+	aurora.comio_hoy = false
+	aurora.bebio_hoy = false
+	var texto := aurora.descripcion(ORE)
+	assert_string_contains(texto, "le faltó leche")
+	assert_false(texto.contains("sed"), texto)
+	assert_eq(LibretaSim.atencion([aurora], func(_id: StringName) -> RazaData: return ORE), "a Aurora le faltó leche")
+	aurora.comio_hoy = true
+	assert_eq(LibretaSim.estado(aurora, ORE), LibretaSim.BIEN, "no beber del bebedero no la pone en atención")
+	aurora.nutricion = 0.7
+	assert_string_contains(aurora.descripcion(ORE), "si a su madre le alcanzara la comida")
+
+
+func test_la_adulta_con_poca_racion_rendiria_mas() -> void:
+	var pinta := _animal()
+	pinta.nutricion = 0.7
+	assert_string_contains(pinta.descripcion(GALLINA), "sana y contenta; con mejor ración rendiría más")

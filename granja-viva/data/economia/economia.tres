@@ -6,7 +6,9 @@
 script = ExtResource("1_script")
 notas = "Ver docs/diseno/economia.md.
 - El cajón paga el 80 % del precio de venta (decidido por el usuario el 05/12/2026). Aurelio paga entre el 90 y el 110 % según el cariño (TiendaSim).
-- Pesca (decidido el 05/12/2026; números para validar con Diana): 2 de energía por lance y 2 peces por pozo al día, que vuelven en la noche. El río tiene 3 pozos. La trucha vale 40 y el capitán 55."
+- Pesca (decidido el 05/12/2026; números para validar con Diana): 2 de energía por lance y 2 peces por pozo al día, que vuelven en la noche. El río tiene 3 pozos. La trucha vale 40 y el capitán 55.
+- Radio (decidido por el usuario el 08/12/2026): solo anuncia precios de lo que Diana conoce y de 5 Dz para arriba (precio_minimo_radio)."
 pago_cajon = 0.8
 energia_por_lance = 2
 peces_por_pozo = 2
+precio_minimo_radio = 5

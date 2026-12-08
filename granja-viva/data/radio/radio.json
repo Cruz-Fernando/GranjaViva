@@ -32,6 +32,8 @@
     { "id": "radio_precios_verano", "tipo": "precios", "texto": "En verano todos preguntan por precios. {producto}: {precio} Duraznos en la tienda de Don Aurelio.", "cond": { "temporada": "verano_grande" } },
     { "id": "radio_precios_lluvias", "tipo": "precios", "texto": "Precios con lluvia: {producto}, a {precio} Duraznos. Y dice Don Aurelio que la semilla de fríjol vuela.", "cond": { "temporada": "primeras_lluvias" } },
     { "id": "radio_precios_cooperativa", "tipo": "precios", "texto": "En la cooperativa, {producto} se paga a {precio} Duraznos. Vendiendo juntos se vende mejor, vecinos.", "cond": { "bandera": "cooperativa_abierta" } },
+    { "id": "radio_sin_precios_plaza", "tipo": "sin_precios", "texto": "De precios no hay novedad, vecinos: la plaza sigue igualita. Cuando saquen cosecha, pregunten donde Don Aurelio." },
+    { "id": "radio_sin_precios_aurelio", "tipo": "sin_precios", "texto": "Don Aurelio dice que hoy no hay precios que valga la pena anunciar. Que traigan cosecha y hablamos." },
 
     { "id": "radio_noticia_convite", "tipo": "noticia", "texto": "La Junta invita a convite para limpiar el camino real. Cada quien trae su machete y su fiambre." },
     { "id": "radio_noticia_quebrada", "tipo": "noticia", "texto": "La quebrada sigue bajando. Don Efraín pide no lavar con jabón arriba de las cascadas. El agua es de todos." },

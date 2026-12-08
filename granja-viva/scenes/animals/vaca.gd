@@ -131,7 +131,7 @@ func ordenar() -> bool:
 		EventBus.mensaje.emit("Diana ordeña el calostro de %s y se lo da a %s: esa primera leche la protege." % [ficha().nombre, cria.nombre])
 		return true
 	var objeto := corral.objeto_leche()
-	if not Partida.inventario.cabe(objeto, corral.leche):
+	if not Partida.cabe_o_cae(objeto, corral.leche):
 		EventBus.mensaje.emit("La mochila está llena: no cabe la leche.")
 		return false
 	var litros := corral.ordenar()

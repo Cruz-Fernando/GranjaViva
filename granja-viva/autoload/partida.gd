@@ -46,6 +46,8 @@ const REGALO_DE_LA_ABUELA := {
 const DINERO_INICIAL := 500
 ## Lo que dice el juego al querer regar o llenar un bebedero sin agua.
 const MENSAJE_SIN_AGUA := "La regadera está vacía. Hay agua en la quebrada o en la pila."
+## Lo que dice el juego cuando algo no cupo en la mochila y quedó en el suelo.
+const MENSAJE_AL_SUELO := "La mochila está llena: lo dejé en el suelo."
 ## El aviso del amanecer después de un día entero con la puerta del gallinero cerrada.
 const MENSAJE_ENCERRADAS := "Las gallinas pasaron todo el día encerradas: amanecieron aburridas."
 
@@ -61,6 +63,14 @@ var regaderas := RegaderasSim.new()
 var composteras := ComposterasSim.new()
 ## Peces sacados hoy de cada pozo del río (el límite por pozo).
 var pozos := PozosSim.new()
+## Lo que no cupo en la mochila y quedó en el suelo de algún mapa (CaidosEnMapa lo dibuja).
+var caidos := CaidosSim.new()
+## Lo que Diana ya cosechó, produjo, recibió o vendió alguna vez (id en texto -> true).
+## La radio solo anuncia precios de esto (ver conocer()).
+var conocidos := {}
+## La escena del mapa donde está Diana (la avisa main con EventBus.mapa_cargado).
+## Vacía fuera del juego (en las pruebas de lógica): ahí lo que no cabe se pierde.
+var mapa_actual := ""
 var economia: EconomiaData = load(ECONOMIA)
 ## Los corazones de Diana: los golpes de los enemigos los bajan y se curan solos.
 var vida := VidaSim.new(load(VIDA))
@@ -85,6 +95,8 @@ var _cultivos := {}
 var _venta_de_anoche := 0
 ## Partos de anoche para avisar al amanecer: [cria, madre] (AnimalSim).
 var _partos_de_anoche: Array = []
+## Animales que enfermaron anoche (AnimalSim), para el aviso importante del amanecer.
+var _enfermos_de_anoche: Array[AnimalSim] = []
 ## Diana se desmayó: al amanecer despierta con media energía y paga a la Dra. Camila.
 var _desmayo_pendiente := false
 ## Lo que pasó anoche con los bichos (ratas, zorro), para avisar al amanecer.
@@ -113,6 +125,7 @@ func _ready() -> void:
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
+	EventBus.mapa_cargado.connect(func(ruta: String) -> void: mapa_actual = ruta)
 	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
 	vida.cambio.connect(func(actual: int, maximo: int) -> void: EventBus.vida_cambio.emit(actual, maximo))
 	vida.desmayada.connect(_al_desmayarse)
@@ -224,10 +237,10 @@ func mover_ranura(paso: int) -> void:
 	elegir_ranura(posmod(ranura + paso, Inventario.ESPACIOS_BARRA))
 
 
-## Le da algo a Diana. Si la mochila se llena, avisa y lo que no cupo se pierde:
-## antes de cosechar o recoger conviene preguntar inventario.cabe().
-## Devuelve cuántos no cupieron. Un animal no entra a la mochila: llega a su
-## instalación mientras haya sitio.
+## Le da algo a Diana. Lo que no cabe en la mochila cae al suelo junto a ella
+## (caidos) y avisa MENSAJE_AL_SUELO; fuera de un mapa se pierde.
+## Devuelve cuántos no cupieron en la mochila. Un animal no entra a la mochila:
+## llega a su instalación mientras haya sitio.
 func dar(id: StringName, cuantos := 1) -> int:
 	if es_animal(id):
 		var ficha := item(id)
@@ -237,10 +250,56 @@ func dar(id: StringName, cuantos := 1) -> int:
 		for i in llegan:
 			EventBus.animal_llega.emit(ficha.raza.especie, {"raza": String(ficha.raza.id)})
 		return cuantos - llegan
+	conocer(id)
 	var sobran := inventario.agregar(id, cuantos)
 	if sobran > 0:
-		EventBus.mensaje.emit("La mochila está llena.")
+		soltar_al_suelo(id, sobran)
 	return sobran
+
+
+## Anota que Diana ya conoce este objeto (lo cosechó, lo produjo, se lo dieron o
+## lo vendió): desde ahí la radio puede anunciar su precio.
+func conocer(id: StringName) -> void:
+	if id != &"":
+		conocidos[String(id)] = true
+
+
+## Si se le puede dar esto a Diana sin perder nada: cabe en la mochila o hay
+## suelo donde dejarlo (está en un mapa). Para lo que se perdería si no se toma
+## ya, como los huevos o la leche: con la mochila llena igual se toma y cae al suelo.
+func cabe_o_cae(id: StringName, cuantos := 1) -> bool:
+	return inventario.cabe(id, cuantos) or _diana_en_mapa() != null
+
+
+## Deja [param cuantos] de [param id] en el suelo junto a Diana y avisa.
+## Devuelve false si no está en un mapa (fuera del juego): ahí se pierde.
+func soltar_al_suelo(id: StringName, cuantos: int) -> bool:
+	var diana := _diana_en_mapa()
+	if diana == null:
+		EventBus.mensaje.emit("La mochila está llena.")
+		return false
+	caidos.soltar(mapa_actual, diana.global_position, id, cuantos)
+	EventBus.mensaje.emit(MENSAJE_AL_SUELO)
+	return true
+
+
+## Diana recoge un montoncito del suelo: lo que quepa va a la mochila y el resto
+## se queda. Devuelve cuántos recogió (0 si no cupo nada).
+func recoger_del_suelo(uid: int) -> int:
+	var monton := caidos.buscar(uid)
+	if monton.is_empty():
+		return 0
+	var id := StringName(monton["item"])
+	var cuantos := int(monton["cantidad"])
+	var recogidos := cuantos - inventario.agregar(id, cuantos)
+	return caidos.recoger(uid, recogidos)
+
+
+## Diana, si está en un mapa del juego (para soltar cosas junto a ella).
+func _diana_en_mapa() -> Node2D:
+	if mapa_actual == "" or not is_inside_tree():
+		return null
+	return get_tree().get_first_node_in_group(&"jugador") as Node2D
 
 
 func ganar_dinero(cantidad: int) -> void:
@@ -276,6 +335,7 @@ func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 func vender(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 	if cantidad <= 0 or not inventario.quitar(id, cantidad):
 		return false
+	conocer(id)
 	ganar_dinero(cantidad * precio_unidad)
 	return true
 
@@ -338,6 +398,8 @@ func sacar_del_cajon(id: StringName) -> bool:
 ## Vende lo del cajón a precio_cajon() y suma los Duraznos. La llama el fin del día.
 func vender_cajon() -> Dictionary:
 	var venta := cajon.vender(precio_cajon)
+	for id in venta["vendido"]:
+		conocer(StringName(id))
 	if venta["total"] > 0:
 		ganar_dinero(venta["total"])
 		envio_vendido.emit(venta["total"], venta["vendido"])
@@ -390,6 +452,7 @@ func fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		inventario.quitar(id, receta.ingredientes[id])
 	inventario.agregar(receta.resultado, receta.cantidad)
+	conocer(receta.resultado)
 	return true
 
 
@@ -408,6 +471,8 @@ func guardar() -> Dictionary:
 		"composteras": composteras.guardar(),
 		"pozos": pozos.guardar(),
 		"enemigos": enemigos.guardar(),
+		"caidos": caidos.guardar(),
+		"conocidos": conocidos.keys(),
 	}
 
 
@@ -425,14 +490,29 @@ func cargar(datos: Dictionary) -> void:
 	composteras.cargar(datos.get("composteras", []))
 	pozos.cargar(datos.get("pozos", {}))
 	enemigos.cargar(datos.get("enemigos", {}))
+	caidos.cargar(datos.get("caidos", []))
+	cargar_conocidos(datos.get("conocidos", null))
 	if enemigos_activos:
 		enemigos.iniciar(datos_enemigos, arbol_talado)
 	_avisos_enemigos.clear()
 	_venta_de_anoche = 0
 	_partos_de_anoche.clear()
+	_enfermos_de_anoche.clear()
 	_desmayo_pendiente = false
 	vida.llenar()
 	elegir_ranura(int(datos.get("ranura", 0)))
+
+
+## Los objetos que Diana conoce. Una partida vieja no los trae: se toma lo que
+## tenga en la mochila (por eso se llama después de cargar el inventario).
+func cargar_conocidos(datos: Variant) -> void:
+	conocidos.clear()
+	if datos is Array:
+		for id: Variant in datos:
+			conocer(StringName(str(id)))
+		return
+	for id: StringName in inventario.totales():
+		conocer(id)
 
 
 ## "1.500 Dz": separador de miles con punto, como en Colombia.
@@ -511,7 +591,9 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	# Las ratas comen del comedero antes que las gallinas; el zorro las asusta.
 	if enemigos_activos:
 		_avisos_enemigos = enemigos.pasar_noche(datos_enemigos, animales.gallinero, animales.gallinero.puerta_cerrada)
+	var sanos := animales.todos().filter(func(a: AnimalSim) -> bool: return not a.enfermo)
 	animales.nuevo_dia()
+	_enfermos_de_anoche.assign(sanos.filter(func(a: AnimalSim) -> bool: return a.enfermo))
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
 	composteras.nuevo_dia(fecha.dia_total() if fecha else 0)
@@ -528,9 +610,12 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 	for parto in _partos_de_anoche:
 		var cria: AnimalSim = parto[0]
 		var madre: AnimalSim = parto[1]
-		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
+		EventBus.mensaje_importante.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
 		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
 	_partos_de_anoche.clear()
+	if not _enfermos_de_anoche.is_empty():
+		EventBus.mensaje_importante.emit(texto_enfermos(_enfermos_de_anoche, animales.corral.cria_sin_calostro_anoche))
+		_enfermos_de_anoche.clear()
 	if animales.gallinero.encerradas_anoche:
 		EventBus.mensaje.emit(MENSAJE_ENCERRADAS)
 	if enemigos_activos:
@@ -582,7 +667,27 @@ func _despertar_del_desmayo() -> void:
 	# Después del fundido del amanecer, para que se alcance a leer.
 	if is_inside_tree():
 		await get_tree().create_timer(1.0, false).timeout
-	EventBus.mensaje.emit(aviso)
+	EventBus.mensaje_importante.emit(aviso)
+
+
+## El aviso de los animales que amanecieron enfermos: "Pinta amaneció enferma: ...",
+## "Amanecieron enfermas: Pinta y Rosita. ..." o el de la mastitis y el calostro.
+static func texto_enfermos(enfermos: Array[AnimalSim], sin_calostro := false) -> String:
+	if enfermos.is_empty():
+		return ""
+	if enfermos.size() == 1:
+		var animal := enfermos[0]
+		if animal.enfermedad == &"mastitis":
+			return "%s amaneció con mastitis por no ordeñarla: hay que ordeñarla y cuidarla unos días." % animal.nombre
+		if sin_calostro and animal.madre != "":
+			return "%s amaneció débil y enferma: no tomó el calostro. Necesita unos días de cuidado." % animal.nombre
+		return "%s amaneció enferma: necesita comida, agua y unos días de cuidado." % animal.nombre
+	var nombres: PackedStringArray = []
+	for animal in enfermos:
+		nombres.append(animal.nombre)
+	var ultimo := nombres[nombres.size() - 1]
+	nombres.remove_at(nombres.size() - 1)
+	return "Amanecieron enfermas: %s y %s. Necesitan comida, agua y unos días de cuidado." % [", ".join(nombres), ultimo]
 
 
 ## "Diana se desmayó. La Dra. Camila la atendió: 50 Dz. Amaneció en la cama de la abuela."

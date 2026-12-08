@@ -99,7 +99,7 @@ func echar(item: ItemData) -> bool:
 func sacar() -> int:
 	var composta := sim()
 	var cuantos := composta.compost_que_da()
-	if cuantos > 0 and not Partida.inventario.cabe(&"compost", cuantos):
+	if cuantos > 0 and not Partida.cabe_o_cae(&"compost", cuantos):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return 0
 	composta.sacar()

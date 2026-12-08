@@ -47,7 +47,8 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | --- | --- |
 | `cambio_de_mapa_pedido(ruta, llegada)` | una puerta pide llevar a Diana a otro mapa, al `Marker2D` `Llegadas/<llegada>` |
 | `accion_en_celda(celda: Vector2i, accion: StringName)` | Diana usa la herramienta (`&"usar"`) o interactúa (`&"interactuar"`) con la casilla de enfrente |
-| `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol" |
+| `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol". Van en fila: los que llegan juntos se ven uno tras otro (ver abajo) |
+| `mensaje_importante(texto: String)` | igual, pero no se descarta aunque la fila esté llena y dura completo. Lo usan el parto, el desmayo y los animales que amanecen enfermos |
 | `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
 | `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
 | `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
@@ -59,6 +60,15 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `diana_golpeada(origen: Vector2, fuente: StringName)` | un bicho le quitó un corazón (no se emite en la invulnerabilidad ni con el golpe que la desmaya). `origen` es dónde estaba quien la golpeó (el retroceso va al revés) y `fuente` qué fue (`&"abeja"`, `&"rata"`...) |
 | `diana_desmayada` | se quedó sin corazones. Enseguida pasa a la mañana siguiente en la cama de la abuela. Los bichos se van |
 | `arbol_golpeado(arbol: Node2D, talado: bool)` | Diana le dio un hachazo a un `Arbol`; `talado` si con ese cayó. Lo escuchan los panales |
+
+**La fila de avisos del HUD** (`ColaMensajes`, `sim/cola_mensajes.gd`; la usa `hud.gd`). Antes el último aviso borraba a los demás y al amanecer se perdía, por ejemplo, "Nació Aurora" si esa noche también se vendió el cajón o entraron ratas. Ahora:
+
+- Cada aviso dura `DURACION` (2,5 s), un poco más si es largo (`duracion_de(texto)`: 0,03 s por letra después de 50, hasta 6 s). Solo el último de la fila se desvanece al final.
+- Si hay otros esperando, uno normal se acorta a `DURACION_CON_COLA` (1,3 s); uno importante dura completo.
+- En la fila esperan hasta `MAXIMO_EN_COLA` (4) normales: si llega otro, se descarta el normal más viejo. Los importantes nunca se descartan.
+- El mismo texto dos veces seguidas no se repite. El nombre de lo que Diana tiene en la mano (al cambiar de ranura) es "de paso": lo reemplaza el siguiente aviso y no hace fila.
+- `HUD.mostrar_mensaje(texto, importante = false, de_paso = false)`. Para las pruebas: `HUD.ultimo_mensaje()` (el último que llegó) y `HUD.textos_en_fila()` (el de ahora y los que esperan); no lean el `Label` directamente, porque puede estar mostrando uno anterior.
+- Al amanecer Partida avisa con `mensaje_importante` el parto, el desmayo y los animales que enfermaron anoche (`Partida.texto_enfermos(enfermos, sin_calostro)`: "Pinta amaneció enferma...", "Amanecieron enfermas: Pinta y Rosita...", la mastitis o la cría que no tomó calostro).
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 
@@ -97,8 +107,9 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 
 | Miembro | Para qué |
 | --- | --- |
-| `Partida.dar(id, cuantos) -> int` | **la forma de darle algo a Diana.** Devuelve cuántos no cupieron y avisa "La mochila está llena" |
-| `inventario.cabe(id, cuantos) -> bool` | pregúntalo antes de cosechar o recoger, para no perder nada |
+| `Partida.dar(id, cuantos) -> int` | **la forma de darle algo a Diana.** Lo que no cabe cae al suelo junto a ella (ver abajo) y avisa "La mochila está llena: lo dejé en el suelo". Devuelve cuántos no cupieron en la mochila |
+| `Partida.cabe_o_cae(id, cuantos) -> bool` | cabe en la mochila o hay suelo donde dejarlo (Diana está en un mapa). Para lo que se perdería si no se toma ya (huevos, leche, cosecha, miel, compost, frutas) |
+| `inventario.cabe(id, cuantos) -> bool` | si cabe en la mochila. La boñiga lo usa: ya está en el suelo, así que con la mochila llena se queda donde está |
 | `inventario.cantidad(id) -> int` | total de un objeto sumando todos sus espacios |
 | `inventario.quitar(id, cuantos) -> bool` | gasta si alcanza (empieza por el espacio de más a la izquierda) |
 | `inventario.id_en(i)`, `cantidad_en(i)`, `esta_vacio(i)`, `buscar(id)` | leer espacio por espacio |
@@ -110,6 +121,15 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | señal `ranura_cambiada(indice)` | cambió lo que hay en la mano (`-1` si se sacó algo de la mochila) |
 | `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
 | `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
+
+### Lo que no cabe cae al suelo
+
+Cuando `Partida.dar()` no puede meter todo en la mochila (un regalo `da_objeto` de una escena, la leña al talar, las piedras al picar, la miel, la compostera o el portón al desarmarlos, una cosecha, los huevos, la leche...), lo que sobra cae como un montoncito en el suelo junto a Diana, en el mapa donde está, y el HUD avisa `Partida.MENSAJE_AL_SUELO`. Antes se perdía.
+
+- **La lógica:** `Partida.caidos` (clase `CaidosSim`, `sim/caidos_sim.gd`). Cada montoncito es `{"uid", "mapa", "x", "y", "item", "cantidad"}`. `soltar(mapa, junto_a, item, cantidad) -> uid` lo pone en el primer sitio libre de `ALREDEDOR` (a unos 12 px de los pies de Diana, sin encimarse a otro: `SEPARACION`); si ya hay uno del mismo objeto a menos de `RADIO_JUNTAR` (26 px), se suma a ese. `recoger(uid, cuantos) -> int`, `buscar(uid)`, `en_mapa(mapa)`, `todos()`, `cantidad(item)`. Señales `cambio(uid)`, `recogido(uid)` y `recargado` (al cargar).
+- **Partida:** `mapa_actual` (lo pone `EventBus.mapa_cargado`), `soltar_al_suelo(id, cuantos) -> bool`, `recoger_del_suelo(uid) -> int` (mete lo que quepa; el resto se queda) y `cabe_o_cae(id, cuantos)`. Fuera de un mapa (pruebas de lógica sin Diana) no hay suelo: lo que no cabe se pierde como antes y `cabe_o_cae` es `cabe`.
+- **En el mapa:** `main` agrega a cada mapa un nodo `Caidos` (`CaidosEnMapa`, `scenes/world/objetos/caidos_en_mapa.gd`), como `Gente` y `Enemigos`, que dibuja un `ObjetoCaido` (`objeto_caido.gd`, armado en código, sin escena) por montoncito: el ícono del objeto (`Partida.icono_de`), una sombrita, un brillito que destella cada 1,6 s, la cantidad si es más de 1 y "E: recoger ..." al acercarse. Se recoge **al pasar por encima** si cabe algo, o **con E** (si no cabe nada: "La mochila está llena."). Lo que acaba de caer junto a Diana no se recoge solo hasta que ella se aleje (`ObjetoCaido.armado`).
+- **No desaparecen:** ni al dormir ni al cambiar de mapa; se quedan hasta que Diana los recoja. Se guardan en `"partida"` → `"caidos"` (lista con `mapa`, `x`, `y`, `item`, `cantidad`), sin cambiar la versión: una partida vieja carga con el suelo limpio.
 
 ### Tierra y cultivos
 
@@ -247,7 +267,7 @@ Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huev
 | `objeto_leche() -> StringName` | el objeto que va a la mochila: `leche_corriente`, `leche_buena` o `leche_excelente` |
 | `leche_perdida`, `noches_sin_ordenar`, `mastitis_anoche` | para avisar lo que pasó anoche por no ordeñar |
 
-Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`, `registro`, `por_temporada`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto). Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
+Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `salud`, `bienestar`, `nutricion` de 0 a 1, `enfermo`, `enfermedad` (`&""` o `&"mastitis"`), `comio_hoy`, `bebio_hoy`, `dias_prenez`, `registro`, `por_temporada`). `descripcion(raza)` dice cómo se ve en palabras (y cuánto le falta para el parto): "se ve sana y contenta" solo si salud, bienestar y nutrición están desde `AnimalSim.ALTO` (0,8); entre `MEDIO` (0,5) y `ALTO` dice "algo decaída" o "un poco intranquila" (`AnimalSim.palabra_salud(valor)`, `palabra_bienestar(valor)`), y por debajo de `MEDIO` salen los síntomas "se ve débil" o "anda inquieta". Con nutrición bajo 0,8 agrega "con mejor ración rendiría más" (a una cría que lacta: "si a su madre le alcanzara la comida, crecería mejor"). A la cría que lacta no le da "hambre" ni "sed": "le faltó leche". Los animales no mueren: enferman y se curan con unos días de cuidado. La producción sigue el diseño: Potencial × Nutrición × Salud × Bienestar, con los números de la raza (`RazaData`, en `data/breeds/`), todos marcados "para validar con Diana".
 
 **La leche de Lucero.** Cada noche come del pesebre (pasto de corte: energía, proteína y fibra) y bebe; la leche que da queda para ordeñar al día siguiente. La calidad sale de nutrición × salud × bienestar con los umbrales de `blanco_orejinegro.tres`. Si no se ordeña, en la noche se pierde, la salud baja un poco y hay riesgo de mastitis (20 % por cada noche seguida sin ordeñar, para validar con Diana). Con mastitis no da leche y se cura con cuidado.
 
@@ -267,6 +287,7 @@ Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `
 - **Calostro el primer día:** la leche del día siguiente al parto es calostro (`corral.calostro`, `hay_calostro()`). `ordenar()` no lo da a la mochila; E en Lucero llama `corral.dar_calostro()` y Aurora lo toma (cuenta como el ordeño del día). Si nadie se lo da, esa noche Aurora amanece débil (`RazaData.salud_baja_sin_calostro` 0,75 y `bienestar_baja_sin_calostro` 0,3: enferma y se cura con cuidado) y `cria_sin_calostro_anoche` queda en `true` para avisar.
 - **Lactancia:** durante `RazaData.dias_lactancia` (56) la cría no come del pesebre ni bebe del bebedero (`InstalacionSim.come_del_comedero()`): le va bien si a la madre le alcanzó la comida. Se toma `leche_para_cria` (1 litro) de lo que da Lucero cada noche. No da leche hasta `edad_produccion_dias`.
 - Todos esos números están en `blanco_orejinegro.tres`, **para validar con Diana**. Se guardan `madre` y `tomo_calostro` en cada animal y `calostro` en el corral; las partidas viejas cargan sin crías, y una Lucero que se había quedado en el tope pare la noche siguiente.
+- `AnimalSim.es_cria(ficha)`: nació en la finca y todavía no tiene `edad_produccion_dias`. `dias_de_lactancia(ficha)`: los días que le quedan tomando leche (0 si ya no lacta).
 - En el mapa, `corral_animales.gd` dibuja a Aurora con la escena de la vaca a escala (`escala_cria`), al lado de la madre, hasta que el artista haga la ternera. Con E dice cómo está.
 
 **Puerta del gallinero.** En la finca, `Granja/Gallinero/Puerta` (`scenes/world/objetos/puerta_gallinero.tscn`, clase `PuertaGallinero`; `puerta_gallinero.png`, 2 cuadros de 20x13: abierta y cerrada, de `arte_objetos.py`). Con E mirándola de frente (hacia arriba) llama `Partida.cambiar_puerta_gallinero() -> bool` (devuelve si quedó cerrada), suena `puerta` y avisa en el HUD. Partida deja la bandera `gallinero_cerrado` (`EnemigosData.bandera_gallinero_cerrado`) puesta mientras esté cerrada y la quita al abrirla (`Partida.anotar_puerta_gallinero()`, que también llama el SaveManager al cargar). Con la puerta cerrada el nodo `Gallinas` no dibuja las gallinas (están adentro); al abrirla salen por la rampa a picotear en su corralito del frente. El aviso del gallinero dice si la puerta está abierta o cerrada. Se guarda con el gallinero (`"puerta_cerrada"`, `"abierta_de_dia"`); una partida vieja carga con la puerta abierta.
@@ -290,7 +311,7 @@ En el río hay 3 pozos (`scenes/world/objetos/punto_pesca.tscn`, en `rio.tscn` �
 | `Partida.pozos` (clase `PozosSim`) | peces sacados hoy de cada pozo; la clave es "ruta del mapa:ruta del nodo", como en los recolectables |
 | `pozos.quedan(clave, limite) -> int`, `pozos.sacar(clave)` | cuántos da todavía y anotar uno |
 | `pozos.nuevo_dia()` | lo llama Partida al terminar el día |
-| `Partida.economia: EconomiaData` | `pago_cajon`, `energia_por_lance`, `peces_por_pozo` |
+| `Partida.economia: EconomiaData` | `pago_cajon`, `energia_por_lance`, `peces_por_pozo`, `precio_minimo_radio` |
 
 Se guarda en `"partida"` → `"pozos"`; una partida vieja carga con los pozos llenos.
 
@@ -379,18 +400,20 @@ El autoload `Clima` (`autoload/clima.gd`, lógica en `ClimaSim`, `sim/clima_sim.
 
 Hay una radio en la mesa de la casa de la finca (`casa_abuela.tscn`, `Muebles/Radio`) y otra en la cabina de la casa comunal (`interiores/casa_comunal.tscn`, `Muebles/Radio`, con `mostrar_sprite = false` porque la cabina ya se ve). La escena es `scenes/world/objetos/radio.tscn` (sprite temporal `assets/sprites/temporal/radio.png`, 16x16): con E emite `EventBus.radio_pedida` y la ventana `HUD/Radio` (`scenes/ui/radio.gd`) transmite línea por línea, letra por letra y con una pausa entre líneas. E adelanta; al final E o Esc la apagan. Mientras suena el juego está en pausa. La emisión es la misma todo el día y cambia de un día a otro sin repetir siempre las mismas líneas (ver abajo).
 
-La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronóstico de mañana, 2 o 3 precios, una noticia de la vereda y el cierre.
+La emisión (`RadioSim`, `sim/radio_sim.gd`) va en este orden: saludo, pronóstico de mañana, 2 o 3 precios (o una línea de relleno si no hay ninguno que anunciar), una noticia de la vereda y el cierre.
 
 **Contrato de `data/radio/radio.json`** (lo escribe el chat de personajes):
 
 ```json
-{"lineas": [{"id": "...", "tipo": "saludo|pronostico|precios|noticia|cierre", "texto": "...", "cond": {...}, "peso": 1}]}
+{"lineas": [{"id": "...", "tipo": "saludo|pronostico|precios|sin_precios|noticia|cierre", "texto": "...", "cond": {...}, "peso": 1}]}
 ```
 
 - **Rotación:** se descartan las que no cumplen `cond` y, de las que quedan, se toma la que hace más tiempo no suena (las que nunca han sonado van primero); solo entre esas gana la más específica y después decide `peso`. Así una noticia nueva, que se abre con su `bandera`, sale el primer día y después todas van rotando: no se repite una línea hasta que hayan sonado las demás que cumplen. `RadioSim.escuchadas` (id → `dia_total` en que sonó) se guarda con los vecinos: la radio vive en `Gente.radio` y `Gente.guardar()` la lleva en `"radio"`; una partida vieja empieza sin nada escuchado.
 - La emisión de un día se arma una sola vez (`Gente.radio.emision_del_dia(dia_total, ...)`) y se repite igual el resto del día, aunque cambie una bandera. Las condiciones son las de `Dialogos.cumple()` más `"clima_manana": "sol|nublado|lluvia"` (para el pronóstico). El contexto es `Gente.contexto_general()`: `temporada`, `clima`, `clima_manana`, `hora`, `dia_semana`, `banderas` (no hay `corazones` ni `lugar`).
 - Marcas en los textos: `{producto}` y `{precio}` (en las de precios), `{dia}` (número del día) y `{temporada}` ("Primeras lluvias").
-- Precios: `RadioSim.elegir_precios(items, azar)` toma de 2 a 3 productos (`ItemData.Tipo.PRODUCTO`) con su `precio_venta`, lo que paga el mercado; el precio llega como "15 Dz". Cada precio usa una línea de tipo `precios` sin repetir la frase si hay varias. No se usa `precio_compra` porque la frase no sabe si es para comprar o para vender.
+- Precios: `RadioSim.elegir_precios(items, azar, conocidos, minimo)` toma de 2 a 3 productos (`ItemData.Tipo.PRODUCTO`) con su `precio_venta`, lo que paga el mercado, **solo de los que Diana conoce** (`Partida.conocidos`) y que valen al menos `EconomiaData.precio_minimo_radio` (5 Dz en `economia.tres`: la fibra, el cuajo o la piedra no son noticia). El precio llega solo con el número ("15", "1.500"), porque las líneas dicen "{precio} Duraznos". Cada precio usa una línea de tipo `precios` sin repetir la frase si hay varias. No se usa `precio_compra` porque la frase no sabe si es para comprar o para vender.
+- Si no hay ningún precio que anunciar (al principio de la partida), en su lugar va una línea de tipo `sin_precios` (`RadioSim.SIN_PRECIOS`; en `radio.json` hay dos, y si faltan, la de respaldo).
+- **Lo que Diana conoce:** `Partida.conocidos` (id en texto → `true`). `Partida.conocer(id)` lo anota; lo llaman `dar()` (cosechas, producción, regalos, lo que se recoge), `vender()`, `vender_cajon()` (lo que se llevó la chiva) y `fabricar()`. Se guarda en `"partida"` → `"conocidos"` (lista de ids); una partida vieja que no lo trae toma lo que hay en la mochila al cargar (`Partida.cargar_conocidos(datos)`).
 - Si el archivo no existe, está mal escrito o le falta un tipo, ese tipo dice una frase de respaldo (`RadioSim.RESPALDO`, y para el pronóstico `RESPALDO_PRONOSTICO` según el clima de mañana). Nunca falla.
 - Las pruebas cargan el JSON desde texto: `RadioSim.new().cargar_texto(texto)`.
 
@@ -403,6 +426,8 @@ Pantalla `HUD/Libreta` (`scenes/ui/libreta.gd`): se abre con **L** (acción `lib
 **Animaciones y sonidos:** abrir pasa los 3 cuadros de `libreta_abrir.png` (60 ms cada uno) con `abrir_libreta`; cerrar, los mismos al revés: el juego sigue de una vez y la libreta se esconde al terminar (L durante el cierre la abre otra vez). Cambiar de pestaña pasa los 4 cuadros de `libreta_pagina.png` (40 ms) con `pasar_pagina`. La primera vez que se lee una nota de la abuela suena `lapiz` y queda la bandera `nota_leida_<id>` (`LibretaSim.leer(nota, banderas)`, `es_nueva()`); las que faltan por leer dicen "(nueva)" en la lista.
 
 Las cuentas y los textos están en `LibretaSim` (`sim/libreta_sim.gd`, estático, con pruebas): `estado(animal, raza)` (`"bien"`, `"atencion"`, `"enferma"`), `atencion(animales, buscar_raza)`, `nivel_racion(hay, requerida)` y `texto_racion(instalacion, raza)` ("falta" por debajo del 90 % de lo que pide la raza, "sobra" por encima del 125 %, **para validar con Diana**), `texto_produccion`, `resumen(registro)`, `por_noche(animales, hoy, noches)` (huevos del gallinero por noche), `sembrado(cultivos)`, `vecinos_conocidos(relaciones, ids)` (le han hablado, tuvo una escena o recibió un regalo) y `decimal(valor)` ("2,6").
+
+**Ficha de una cría** (`AnimalSim.es_cria`, como Aurora): debajo del retrato (`aurora.png`) salen `LibretaSim.lineas_cria(cria, raza, nombre_madre)` ("Hija de Lucero · 3 días de vida", "Tomó el calostro" en tinta o "No tomó el calostro" en rojo, "Toma leche de Lucero: le quedan 53 días" o "Ya no toma leche: come del pesebre", "Dará leche en unos 2 años"), las barras de nutrición, salud y bienestar, `LibretaSim.texto_salud_bienestar(animal)` ("Salud: sana · Bienestar: un poco intranquila"), si está enferma, "Anoche: tomó leche" (o "le faltó leche") y su descripción. **No** lleva potencial, producción, ración del pesebre, condición corporal ni la gráfica de leche. En la lista, `LibretaSim.estado` y `atencion` no la ponen en atención por no beber mientras lacta ("a Aurora le faltó leche" si la madre no comió); un animal con salud bajo 0,5 sale en atención.
 
 **Regalos descubiertos:** cada regalo aceptado queda en `Relacion.descubiertos` (id del objeto → categoría) y no se borra con la temporada, a diferencia de `regalos_temporada`. `Gente.relaciones.descubiertos(id)` los devuelve agrupados: `{"ama": [&"hierbabuena"], "gusta": [], "neutro": [], "disgusta": [], "odia": []}` (siempre las cinco, en orden de id). Se guardan con los vecinos; una partida vieja carga sin ninguno.
 
@@ -441,7 +466,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), lo que Diana conoce para la radio (`"partida"` → `"conocidos"`; si no está, lo de la mochila), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
@@ -472,4 +497,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

@@ -170,7 +170,7 @@ func _ready() -> void:
 	await _pararse(Vector2i(39, 10), Vector2.RIGHT)
 	_ok(cafetal.get_node("Letrero/Aviso").visible, "junto al letrero aparece el precio: " + cafetal.get_node("Letrero/Aviso").text)
 	await _pulsar("interactuar")
-	_ok(is_instance_valid(cafetal) and hud.get_node("%Mensaje").text.begins_with("Faltan"), "sin plata avisa: " + hud.get_node("%Mensaje").text)
+	_ok(is_instance_valid(cafetal) and hud.ultimo_mensaje().begins_with("Faltan"), "sin plata avisa: " + hud.ultimo_mensaje())
 	Partida.ganar_dinero(600)
 	await _pulsar("interactuar")
 	await _esperar(2)

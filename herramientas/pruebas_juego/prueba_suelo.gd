@@ -36,7 +36,7 @@ func _ready() -> void:
 	await _esperar(3)
 	j = main.get_node("Jugador")
 	var hud: Node = main.get_node("HUD")
-	var mensaje := func() -> String: return hud.get_node("%Mensaje").text
+	var mensaje := func() -> String: return hud.ultimo_mensaje()
 	var celda := Vector2i(22, 6)
 	var tierra := Partida.cultivos
 

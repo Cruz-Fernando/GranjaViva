@@ -34,17 +34,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Lo pasa a la mochila. Devuelve false si no cabe o si ya no hay huevos.
 func recoger() -> bool:
-	if not Partida.inventario.cabe(&"huevo"):
+	if not Partida.cabe_o_cae(&"huevo"):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return false
 	recogido = true
 	Cercania.salir(self)
 	var gallinero := Partida.animales.gallinero
-	# Con el nidal los huevos están juntos: se recogen todos los que quepan.
+	# Con el nidal los huevos están juntos: se recogen todos (lo que no quepa cae al suelo).
 	var cuantos := 1
 	if gallinero.tiene(&"nidal"):
 		cuantos = gallinero.huevos
-		while cuantos > 1 and not Partida.inventario.cabe(&"huevo", cuantos):
+		while cuantos > 1 and not Partida.cabe_o_cae(&"huevo", cuantos):
 			cuantos -= 1
 	var recogidos := gallinero.recoger_huevos(cuantos)
 	if recogidos == 0:

@@ -48,14 +48,16 @@ func abrir() -> void:
 	_siguiente()
 
 
-## Arma la emisión con lo del momento: clima, fecha y precios de data/items.
+## Arma la emisión con lo del momento: clima, fecha y precios de data/items
+## (solo de lo que Diana conoce: Partida.conocidos).
 static func emision_de_hoy(radio: RadioSim) -> Array[String]:
 	var fecha := TimeManager.fecha
 	var azar := RandomNumberGenerator.new()
 	azar.seed = fecha.dia_total()
 	var precios := []
-	for p: Dictionary in RadioSim.elegir_precios(Partida.items(), azar):
-		precios.append({"producto": p["producto"], "precio": Partida.formatear_dinero(p["precio"])})
+	# Solo lo que Diana conoce y no es baratísimo. Las líneas dicen "{precio} Duraznos".
+	for p: Dictionary in RadioSim.elegir_precios(Partida.items(), azar, Partida.conocidos, Partida.economia.precio_minimo_radio):
+		precios.append({"producto": p["producto"], "precio": Partida.formatear_dinero(p["precio"]).trim_suffix(" Dz")})
 	var marcas := {"dia": fecha.dia, "temporada": Calendario.nombre_temporada(fecha.temporada)}
 	return radio.emision_del_dia(fecha.dia_total(), Gente.contexto_general(), precios, marcas, azar)
 

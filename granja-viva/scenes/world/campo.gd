@@ -58,7 +58,7 @@ func intentar_cosechar(celda: Vector2i) -> bool:
 		return false
 	var listo := Partida.cultivos.parcela(celda).cultivo
 	var cantidad := Partida.cultivos.cantidad_de_cosecha(celda)
-	if not Partida.inventario.cabe(listo.producto, cantidad):
+	if not Partida.cabe_o_cae(listo.producto, cantidad):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return true
 	var cultivo := Partida.cultivos.cosechar(celda)

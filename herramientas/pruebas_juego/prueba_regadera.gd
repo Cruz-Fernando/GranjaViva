@@ -50,7 +50,7 @@ func _ready() -> void:
 	var hud: Node = main.get_node("HUD")
 	var finca: MapaFinca = mundo.get_child(mundo.get_child_count() - 1)
 	var lata := Partida.item(&"regadera")
-	var mensaje := func() -> String: return hud.get_node("%Mensaje").text
+	var mensaje := func() -> String: return hud.ultimo_mensaje()
 
 	_ok(Partida.regaderas.cargas(lata) == 12, "la regadera de la abuela empieza llena (12)")
 

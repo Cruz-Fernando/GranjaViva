@@ -248,16 +248,10 @@ func _pagina_animales() -> void:
 func _ficha_animal(animal: AnimalSim) -> void:
 	var ficha := Partida.animales.raza(animal.raza)
 	var lugar := Partida.animales.instalacion_del_animal(animal)
-	var cabeza := HBoxContainer.new()
-	cabeza.add_theme_constant_override("separation", 4)
-	cabeza.add_child(_retrato(LibretaSim.retrato_animal(animal), 2))
-	var datos := VBoxContainer.new()
-	datos.add_theme_constant_override("separation", 0)
-	datos.add_child(_etiqueta(animal.nombre, MADERA_OSC))
-	datos.add_child(_etiqueta("%s · %s" % [ficha.nombre if ficha else String(animal.raza), LibretaSim.texto_edad(animal.edad_dias)], TINTA))
-	cabeza.add_child(datos)
-	_derecha.add_child(cabeza)
-	_linea(_derecha)
+	_cabeza(animal, ficha)
+	if animal.es_cria(ficha):
+		_ficha_cria(animal, ficha, lugar)
+		return
 	if ficha:
 		_barra("Potencial", 1.0, "%s %s" % [LibretaSim.decimal(ficha.potencial), LibretaSim.unidad(ficha)])
 	_barra("Nutrición", animal.nutricion, LibretaSim.decimal(animal.nutricion, 2))
@@ -277,15 +271,55 @@ func _ficha_animal(animal: AnimalSim) -> void:
 	var anoche: PackedStringArray = []
 	anoche.append("comió" if animal.comio_hoy else "no comió")
 	anoche.append("bebió" if animal.bebio_hoy else "no bebió")
-	# El ordeño es de la vaca adulta: la cría que todavía no da leche no se ordeña.
-	var es_cria := animal.madre != "" and ficha != null and animal.edad_dias < ficha.edad_produccion_dias
-	if lugar is CorralSim and not es_cria:
+	if lugar is CorralSim:
 		anoche.append("ordeñada hoy" if lugar.ordenada_hoy else "sin ordeñar hoy")
 	_texto(_derecha, "Anoche: %s" % ", ".join(anoche), TINTA, true)
 	_linea(_derecha)
 	_registro(animal, ficha, lugar)
 	_espacio(_derecha)
 	_texto(_derecha, animal.descripcion(ficha), MADERA_OSC, true)
+
+
+## El retrato grande, el nombre y "raza · edad", arriba de la ficha.
+func _cabeza(animal: AnimalSim, ficha: RazaData) -> void:
+	var cabeza := HBoxContainer.new()
+	cabeza.add_theme_constant_override("separation", 4)
+	cabeza.add_child(_retrato(LibretaSim.retrato_animal(animal), 2))
+	var datos := VBoxContainer.new()
+	datos.add_theme_constant_override("separation", 0)
+	datos.add_child(_etiqueta(animal.nombre, MADERA_OSC))
+	datos.add_child(_etiqueta("%s · %s" % [ficha.nombre if ficha else String(animal.raza), LibretaSim.texto_edad(animal.edad_dias)], TINTA))
+	cabeza.add_child(datos)
+	_derecha.add_child(cabeza)
+	_linea(_derecha)
+
+
+## La ficha de una cría (Aurora): días de vida, calostro, lactancia, salud y
+## bienestar en palabras. Sin potencial, ración del pesebre ni gráfica de leche:
+## todavía no produce y mientras lacta toma leche de la madre.
+func _ficha_cria(cria: AnimalSim, ficha: RazaData, lugar: InstalacionSim) -> void:
+	var madre: AnimalSim = lugar.buscar(cria.madre) if lugar else null
+	var nombre_madre := madre.nombre if madre else ""
+	var lineas := LibretaSim.lineas_cria(cria, ficha, nombre_madre)
+	for i in lineas.size():
+		var color := ROJO if i == 1 and not cria.tomo_calostro else TINTA
+		_texto(_derecha, lineas[i], color, true)
+	_linea(_derecha)
+	_barra("Nutrición", cria.nutricion, LibretaSim.decimal(cria.nutricion, 2))
+	_barra("Salud", cria.salud, LibretaSim.decimal(cria.salud, 2))
+	_barra("Bienestar", cria.bienestar, LibretaSim.decimal(cria.bienestar, 2))
+	_texto(_derecha, LibretaSim.texto_salud_bienestar(cria), TINTA, true)
+	if cria.enfermo:
+		var faltan := maxi(0, ficha.dias_para_recuperarse - cria.dias_de_cuidado) if ficha else 0
+		_texto(_derecha, "Enferma: le faltan %d días de cuidado" % faltan, ROJO, true)
+	var anoche := ""
+	if cria.es_lactante(ficha):
+		anoche = "tomó leche" if cria.comio_hoy else "le faltó leche"
+	else:
+		anoche = "%s, %s" % ["comió" if cria.comio_hoy else "no comió", "bebió" if cria.bebio_hoy else "no bebió"]
+	_texto(_derecha, "Anoche: %s" % anoche, TINTA, true)
+	_espacio(_derecha)
+	_texto(_derecha, cria.descripcion(ficha), MADERA_OSC, true)
 
 
 ## La gráfica de las últimas 14 noches y el resumen. Lucero: sus litros pintados

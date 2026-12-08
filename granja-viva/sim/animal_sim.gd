@@ -11,6 +11,11 @@ extends RefCounted
 
 ## Cuántas noches guarda el registro de la libreta de campo (una temporada).
 const NOCHES_REGISTRO := 28
+## Umbrales de las palabras con que se describe la salud y el bienestar (de 0 a 1):
+## desde ALTO se ve "sana" y "contenta"; desde MEDIO, "algo decaída" y "un poco
+## intranquila"; por debajo, "débil" e "inquieta" (ver palabra_salud y palabra_bienestar).
+const ALTO := 0.8
+const MEDIO := 0.5
 
 var id: String = ""
 var nombre: String = ""
@@ -129,6 +134,32 @@ func esta_prenada() -> bool:
 	return dias_prenez >= 0
 
 
+## Nació en la finca y todavía no tiene edad de producir (Aurora, la ternera).
+func es_cria(ficha: RazaData) -> bool:
+	return madre != "" and ficha != null and edad_dias < ficha.edad_produccion_dias
+
+
+## Días que le quedan tomando leche de la madre (0 si ya no lacta o no nació en la finca).
+func dias_de_lactancia(ficha: RazaData) -> int:
+	if madre == "" or ficha == null:
+		return 0
+	return maxi(0, ficha.dias_lactancia - edad_dias)
+
+
+## "sana", "algo decaída" o "débil", según la salud (ALTO y MEDIO).
+static func palabra_salud(valor: float) -> String:
+	if valor >= ALTO:
+		return "sana"
+	return "algo decaída" if valor >= MEDIO else "débil"
+
+
+## "contenta", "un poco intranquila" o "inquieta", según el bienestar (ALTO y MEDIO).
+static func palabra_bienestar(valor: float) -> String:
+	if valor >= ALTO:
+		return "contenta"
+	return "un poco intranquila" if valor >= MEDIO else "inquieta"
+
+
 ## Ya cumplió la gestación de su raza: pare esta noche.
 func cumplio_gestacion(ficha: RazaData) -> bool:
 	return esta_prenada() and ficha != null and ficha.dias_gestacion > 0 and dias_prenez >= ficha.dias_gestacion
@@ -202,23 +233,35 @@ func condicion_corporal() -> float:
 
 
 ## Cómo se ve, en palabras: el diseño pide síntomas y no barras de vida.
+## "Sana y contenta" solo con salud, bienestar y nutrición altos (ALTO).
 func descripcion(ficha: RazaData) -> String:
 	var sintomas: PackedStringArray = []
+	# La cría que lacta no come del pesebre: si la madre no comió, le faltó leche.
+	var lactante := es_lactante(ficha)
 	if enfermo and enfermedad == &"mastitis":
 		sintomas.append("tiene la ubre hinchada, caliente y le duele al tocarla")
 	elif enfermo:
 		sintomas.append("está decaída, con las plumas esponjadas" if especie == &"gallina" else "está decaída y sin apetito")
 	if not comio_hoy:
-		sintomas.append("tiene hambre")
-	if not bebio_hoy:
+		sintomas.append("le faltó leche" if lactante else "tiene hambre")
+	if not bebio_hoy and not lactante:
 		sintomas.append("tiene sed")
 	if ficha and nutricion < ficha.nutricion_minima:
 		sintomas.append("se ve flaca")
-	if bienestar < 0.5 and not enfermo:
+	if salud < MEDIO and not enfermo:
+		sintomas.append("se ve débil")
+	if bienestar < MEDIO and not enfermo:
 		sintomas.append("anda inquieta")
 	var texto := ""
 	if sintomas.is_empty():
-		var animo := "se ve sana y contenta" if nutricion >= 0.8 else "se ve sana; con mejor ración rendiría más"
+		var animo := "se ve %s y %s" % [palabra_salud(salud), palabra_bienestar(bienestar)]
+		if nutricion < ALTO:
+			if lactante:
+				animo += "; si a su madre le alcanzara la comida, crecería mejor"
+			elif es_cria(ficha):
+				animo += "; con mejor ración crecería mejor"
+			else:
+				animo += "; con mejor ración rendiría más"
 		texto = "%s %s." % [nombre, animo]
 	else:
 		texto = "%s %s." % [nombre, ", ".join(sintomas)]

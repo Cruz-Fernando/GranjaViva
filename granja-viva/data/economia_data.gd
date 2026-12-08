@@ -15,6 +15,11 @@ extends Resource
 ## madrugada y cobra el flete. Decidido por el usuario el 05/12/2026: 0,8.
 @export_range(0.0, 1.0, 0.01) var pago_cajon: float = 0.8
 
+@export_group("Radio")
+## La radio no anuncia productos que valgan menos que esto (fibra, cuajo, piedra a
+## 1 o 2 Dz no son noticia). Decidido por el usuario el 08/12/2026: 5 Dz.
+@export_range(0, 1000) var precio_minimo_radio: int = 5
+
 @export_group("Pesca")
 ## Energía que gasta cada lance en el río, pique o no pique. Para validar con Diana.
 @export_range(0, 20) var energia_por_lance: int = 2

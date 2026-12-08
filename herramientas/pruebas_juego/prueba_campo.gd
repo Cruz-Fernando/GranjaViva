@@ -43,7 +43,7 @@ func _ready() -> void:
 
 	await _pulsar(ranura.call(&"azadon"))
 	_ok(Partida.item_en_mano().id == &"azadon", "tecla 1 elige el azadón")
-	_ok(hud.get_node("%Mensaje").text == "Azadón", "aparece el nombre del objeto: " + hud.get_node("%Mensaje").text)
+	_ok(hud.ultimo_mensaje() == "Azadón", "aparece el nombre del objeto: " + hud.ultimo_mensaje())
 	await _pulsar("usar_herramienta")
 	_ok(Partida.cultivos.esta_arada(celda), "el azadón ara la casilla")
 	_ok(Partida.energia.actual == 98, "arar gasta 2 de energía (%d)" % Partida.energia.actual)
@@ -70,7 +70,7 @@ func _ready() -> void:
 
 	await _pulsar("interactuar")
 	_ok(Partida.inventario.cantidad(&"frijol") == 3, "cosecha 3 fríjoles")
-	_ok(hud.get_node("%Mensaje").text == "+3 Fríjol", "mensaje de cosecha: " + hud.get_node("%Mensaje").text)
+	_ok(hud.ultimo_mensaje() == "+3 Fríjol", "mensaje de cosecha: " + hud.ultimo_mensaje())
 	await _esperar(2)
 	_ok(campo.get_node("Plantas").get_child_count() == 0, "la mata desaparece al cosecharla")
 
@@ -80,7 +80,7 @@ func _ready() -> void:
 	j.mirando = Vector2.RIGHT
 	await _pulsar("usar_herramienta")
 	_ok(not Partida.cultivos.esta_arada(j.celda_objetivo()), "sin energía no ara")
-	_ok(hud.get_node("%Mensaje").text.begins_with("Diana está muy cansada"), "y avisa que está cansada")
+	_ok(hud.ultimo_mensaje().begins_with("Diana está muy cansada"), "y avisa que está cansada")
 
 	# Fuera del lote no pasa nada
 	Partida.elegir_ranura(-1)
