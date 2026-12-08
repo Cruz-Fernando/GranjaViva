@@ -6,9 +6,12 @@ const TAMANO_RANURA := Vector2(24, 24)
 const MADERA := Color(0.42, 0.27, 0.15)
 const CREMA := Color(0.937, 0.886, 0.765)
 const ELEGIDA := Color(0.85, 0.22, 0.16)
+## Las ranuras dibujadas (madera; la elegida con tela de ruana). Si no están, cuadros lisos.
+const RANURA := "res://assets/sprites/ui/hud_ranura.png"
+const RANURA_ELEGIDA := "res://assets/sprites/ui/hud_ranura_elegida.png"
 
-var _estilo_normal := _estilo(MADERA, 1)
-var _estilo_elegida := _estilo(ELEGIDA, 2)
+var _estilo_normal := _estilo_dibujado(RANURA, MADERA, 1)
+var _estilo_elegida := _estilo_dibujado(RANURA_ELEGIDA, ELEGIDA, 2)
 
 
 func _ready() -> void:
@@ -65,6 +68,16 @@ func _crear_ranura() -> PanelContainer:
 	cantidad.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	ranura.add_child(cantidad)
 	return ranura
+
+
+func _estilo_dibujado(ruta: String, borde: Color, grosor: int) -> StyleBox:
+	if not ResourceLoader.exists(ruta):
+		return _estilo(borde, grosor)
+	var estilo := StyleBoxTexture.new()
+	estilo.texture = load(ruta)
+	estilo.set_texture_margin_all(5)
+	estilo.set_content_margin_all(1)
+	return estilo
 
 
 func _estilo(borde: Color, grosor: int) -> StyleBoxFlat:

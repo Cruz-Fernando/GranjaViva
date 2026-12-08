@@ -9,41 +9,39 @@
 [ext_resource type="Script" path="res://scenes/ui/radio.gd" id="7_radio"]
 [ext_resource type="Script" path="res://scenes/ui/libreta.gd" id="8_libreta"]
 [ext_resource type="Script" path="res://scenes/ui/icono_clima.gd" id="9_clima"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_marco.png" id="r3_hud_marco"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_energia_fondo.png" id="r3_hud_energia_fondo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_energia_relleno.png" id="r3_hud_energia_relleno"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_marco"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_marco"]
 content_margin_left = 8.0
-content_margin_top = 3.0
+content_margin_top = 6.0
 content_margin_right = 8.0
+content_margin_bottom = 4.0
+texture = ExtResource("r3_hud_marco")
+texture_margin_left = 6.0
+texture_margin_top = 8.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fondo_energia"]
+content_margin_left = 3.0
+content_margin_top = 3.0
+content_margin_right = 3.0
 content_margin_bottom = 3.0
-bg_color = Color(0.937, 0.886, 0.765, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.42, 0.27, 0.15, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
+texture = ExtResource("r3_hud_energia_fondo")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fondo_energia"]
-bg_color = Color(0.16, 0.11, 0.08, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.42, 0.27, 0.15, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_relleno_energia"]
-bg_color = Color(0.45, 0.78, 0.3, 1)
-corner_radius_top_left = 1
-corner_radius_top_right = 1
-corner_radius_bottom_right = 1
-corner_radius_bottom_left = 1
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_relleno_energia"]
+texture = ExtResource("r3_hud_energia_relleno")
+texture_margin_left = 2.0
+texture_margin_top = 1.0
+texture_margin_right = 2.0
+texture_margin_bottom = 2.0
 
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
@@ -57,7 +55,7 @@ offset_top = 6.0
 offset_right = -6.0
 offset_bottom = 50.0
 grow_horizontal = 0
-theme_override_styles/panel = SubResource("StyleBoxFlat_marco")
+theme_override_styles/panel = SubResource("StyleBoxTexture_marco")
 
 [node name="Lineas" type="VBoxContainer" parent="Reloj"]
 layout_mode = 2
@@ -112,8 +110,8 @@ offset_right = -8.0
 offset_bottom = -8.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_fondo_energia")
-theme_override_styles/fill = SubResource("StyleBoxFlat_relleno_energia")
+theme_override_styles/background = SubResource("StyleBoxTexture_fondo_energia")
+theme_override_styles/fill = SubResource("StyleBoxTexture_relleno_energia")
 value = 100.0
 fill_mode = 3
 show_percentage = false

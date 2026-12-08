@@ -142,6 +142,9 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `../enemigos/rata.png` | 16x16 | 4 columnas: 0-1 corre, 2-3 quieta olfateando | `rata()` | `data/enemigos/rata.tres` |
 | `../enemigos/zorro.png` | 32x32 | 4 columnas: 0-1 trota, 2-3 quieto moviendo la cola | `zorro()` | `data/enemigos/zorro.tres` |
 | `../ui/corazones.png` | 16x16 | 4 columnas: lleno, vacío, curándose (medio lleno con brillito verde), golpe (blanco y partido) | `corazones()` | `scenes/ui/corazones.gd` |
+| `../ui/hud_marco.png` | 20x20, nueve partes (márgenes 6, arriba 8; el medio se repite a lo ancho) | Madera con clavos, tira de ruana roja con franja amarilla y flecos arriba, centro crema | `arte_vida.py` `hud_marco()` | `StyleBoxTexture_marco` del reloj en `hud.tscn` |
+| `../ui/hud_ranura.png`, `../ui/hud_ranura_elegida.png` | 24x24, nueve partes (márgenes 5) | Madera con crema; la elegida bordeada de ruana con puntadas amarillas | `hud_ranura()` | `barra.gd` (si faltan, vuelve a los cuadros lisos) |
+| `../ui/hud_energia_fondo.png`, `../ui/hud_energia_relleno.png` | 10x16 (márgenes 3) y 10x8 (márgenes 2, arriba 1) | Canal de madera oscura; relleno verde con brillo, con 2 px vacíos a los lados y abajo para no tapar la madera | `hud_energia()` | `Energia` en `hud.tscn` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
 la usan (buscarlos con `grep -rn nombre.png granja-viva`). Las escenas de

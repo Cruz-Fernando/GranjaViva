@@ -242,6 +242,45 @@ def variar_pasto_finca(proporcion=0.13):
     return True
 
 
+# HUD: los StyleBoxFlat del reloj y la energía pasan a texturas de nueve partes
+# (madera, crema y tela de ruana). La barra de objetos las carga en barra.gd.
+HUD = "scenes/ui/hud.tscn"
+UI = "res://assets/sprites/ui/"
+ESTILOS_HUD = {
+    # id viejo: (id nuevo, textura, márgenes (izq, arriba, der, abajo), márgenes del contenido, extra)
+    "StyleBoxFlat_marco": ("StyleBoxTexture_marco", "hud_marco.png", (6, 8, 6, 6), (8, 6, 8, 4),
+                           ["axis_stretch_horizontal = 1"]),
+    "StyleBoxFlat_fondo_energia": ("StyleBoxTexture_fondo_energia", "hud_energia_fondo.png", (3, 3, 3, 3), (3, 3, 3, 3), []),
+    "StyleBoxFlat_relleno_energia": ("StyleBoxTexture_relleno_energia", "hud_energia_relleno.png", (2, 1, 2, 2), None, []),
+}
+
+
+def estilo_hud():
+    p = RAIZ / HUD
+    texto = p.read_text()
+    cambio = False
+    for viejo, (nuevo, png, margenes, contenido, extra) in ESTILOS_HUD.items():
+        m = re.search(r'^\[sub_resource type="StyleBoxFlat" id="%s"\]\n(?:[^\[\n][^\n]*\n)*' % viejo, texto, re.M)
+        if not m:
+            continue
+        texto, ident = agregar_recurso(texto, "Texture2D", UI + png)
+        m = re.search(r'^\[sub_resource type="StyleBoxFlat" id="%s"\]\n(?:[^\[\n][^\n]*\n)*' % viejo, texto, re.M)
+        lineas = [f'[sub_resource type="StyleBoxTexture" id="{nuevo}"]']
+        if contenido:
+            for lado, v in zip(("left", "top", "right", "bottom"), contenido):
+                lineas.append(f"content_margin_{lado} = {float(v)}")
+        lineas.append(f'texture = ExtResource("{ident}")')
+        for lado, v in zip(("left", "top", "right", "bottom"), margenes):
+            lineas.append(f"texture_margin_{lado} = {float(v)}")
+        lineas += extra
+        texto = texto[:m.start()] + "\n".join(lineas) + "\n" + texto[m.end():]
+        texto = texto.replace(f'SubResource("{viejo}")', f'SubResource("{nuevo}")')
+        cambio = True
+    if cambio:
+        p.write_text(texto)
+    return cambio
+
+
 def main():
     for ruta, (cual, pos, escala) in SOMBRAS_ESCENAS.items():
         if poner_sombra(ruta, cual, pos, escala):
@@ -253,6 +292,8 @@ def main():
         print("Humo en la chimenea de la casa de la abuela")
     if poner_ambiente_finca():
         print("Bichos de ambiente en la finca")
+    if estilo_hud():
+        print("HUD con madera y ruana")
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ Genera en assets/sprites/ (ver docs/arte/ENTREGAS_RONDA3.md):
   - temporal/ambiente/*.png      copetón, periquito y luciérnaga
   - enemigos/*.png               abeja, avispa, panal, avispero, culebra, rata y zorro
   - ui/corazones.png             los corazones de Diana (lleno, vacío, curándose, golpe)
+  - ui/hud_*.png                 marco del reloj, ranuras de la barra y barra de energía
 
 Lo corre arte_temporal.py al final (después de arte_objetos.py), así un solo
 comando regenera todo el arte.
@@ -469,6 +470,91 @@ def corazones():
     return tira(cuadros)
 
 
+# ---------------------------------------------------------------- HUD
+# Madera de la finca con clavitos, crema de la libreta y la tela de la ruana de
+# Diana (rojo con la franja amarilla). Son "nueve partes": las esquinas quedan y
+# lo del medio se estira (márgenes en ENTREGAS_RONDA3.md).
+CREMA_HUD = (239, 226, 195)
+CREMA_SOMBRA = (214, 196, 158)
+RUANA, RUANA_OSC = (178, 64, 46), (140, 46, 34)
+CLAVO = (196, 200, 206)
+
+
+def _marco_madera(lz, ancho, alto, grosor=3):
+    """Contorno, madera de [grosor] px (clara arriba-izquierda, oscura abajo-derecha)
+    y una línea oscura por dentro."""
+    lz.rect(0, 0, ancho - 1, alto - 1, CONTORNO)
+    for g in range(1, grosor + 1):
+        for x in range(g, ancho - g):
+            lz.p(x, g, MADERA_CLA if g == 1 else MADERA)
+            lz.p(x, alto - 1 - g, MADERA_OSC)
+        for y in range(g, alto - g):
+            lz.p(g, y, MADERA_CLA if g == 1 else MADERA)
+            lz.p(ancho - 1 - g, y, MADERA_OSC if g < grosor else MADERA)
+    d = grosor + 1
+    lz.rect(d, d, ancho - 1 - d, alto - 1 - d, MADERA_OSC)
+
+
+def hud_marco():
+    """Marco del reloj, 20x20 (márgenes 6, arriba 8): madera con clavos en las
+    esquinas, una tira de tela de ruana (roja con franja amarilla) arriba y el
+    centro crema con sombrita."""
+    lz = Lienzo(20, 20)
+    _marco_madera(lz, 20, 20)
+    lz.rect(5, 5, 14, 14, CREMA_HUD)
+    lz.rect(5, 5, 5, 14, CREMA_SOMBRA)
+    # Tela de ruana sobre el borde de arriba: entre las esquinas, y se estira
+    for x in range(5, 15):
+        for y, c in ((1, RUANA), (2, RUANA), (3, AMARILLO), (4, RUANA), (5, RUANA_OSC), (6, CREMA_SOMBRA)):
+            lz.p(x, y, c)
+        if x % 2:
+            lz.p(x, 6, RUANA_OSC)  # flecos
+    for x, y in ((2, 2), (17, 2), (2, 17), (17, 17)):
+        lz.p(x, y, CLAVO)
+    return lz
+
+
+def hud_ranura(elegida):
+    """Ranura de la barra, 24x24 (márgenes 5). La elegida va bordeada de ruana
+    con puntadas amarillas y el centro más claro."""
+    lz = Lienzo(24, 24)
+    if elegida:
+        lz.rect(0, 0, 23, 23, CONTORNO)
+        lz.rect(1, 1, 22, 22, RUANA)
+        lz.rect(2, 2, 21, 2, (214, 96, 70))
+        lz.rect(2, 21, 21, 21, RUANA_OSC)
+        for i in range(3, 21, 3):
+            for x, y in ((i, 1), (i, 22), (1, i), (22, i)):
+                lz.p(x, y, AMARILLO)
+        lz.rect(3, 3, 20, 20, RUANA_OSC)
+        lz.rect(4, 4, 19, 19, BLANCO)
+        lz.rect(4, 4, 19, 4, CREMA_HUD)
+    else:
+        _marco_madera(lz, 24, 24, grosor=2)
+        lz.rect(4, 4, 19, 19, CREMA_HUD)
+        lz.rect(4, 4, 19, 4, CREMA_SOMBRA)
+        lz.rect(4, 4, 4, 19, CREMA_SOMBRA)
+    return lz
+
+
+def hud_energia():
+    """Barra de energía: el fondo (10x16, márgenes 3) es una canal de madera
+    oscura por dentro; el relleno (10x8, márgenes 2 a los lados y abajo, que
+    quedan vacíos para no tapar la madera; arriba 1) es verde con brillo a la izquierda."""
+    fondo = Lienzo(10, 16)
+    fondo.rect(0, 0, 9, 15, CONTORNO)
+    fondo.rect(1, 1, 8, 14, MADERA)
+    fondo.rect(1, 1, 8, 1, MADERA_CLA)
+    fondo.rect(1, 1, 1, 14, MADERA_CLA)
+    fondo.rect(1, 14, 8, 14, MADERA_OSC)
+    fondo.rect(2, 2, 7, 13, (40, 28, 22))
+    relleno = Lienzo(10, 8)
+    for x, c in zip(range(2, 8), ((190, 236, 110), (130, 206, 72), (110, 190, 64), (110, 190, 64), (84, 158, 54), (62, 124, 50))):
+        relleno.rect(x, 0, x, 5, c)
+    relleno.rect(2, 0, 7, 0, (220, 248, 150))  # el borde de arriba brilla (margen 1)
+    return fondo, relleno
+
+
 def main():
     (SPRITES / "sombras").mkdir(parents=True, exist_ok=True)
     for nombre, (ancho, alto) in SOMBRAS.items():
@@ -488,6 +574,12 @@ def main():
     zorro().img.save(ENEMIGOS / "zorro.png")
     UI.mkdir(parents=True, exist_ok=True)
     corazones().img.save(UI / "corazones.png")
+    hud_marco().img.save(UI / "hud_marco.png")
+    hud_ranura(False).img.save(UI / "hud_ranura.png")
+    hud_ranura(True).img.save(UI / "hud_ranura_elegida.png")
+    fondo, relleno = hud_energia()
+    fondo.img.save(UI / "hud_energia_fondo.png")
+    relleno.img.save(UI / "hud_energia_relleno.png")
     print("Arte de la ronda 3 generado en", SALIDA / "sprites")
 
 
