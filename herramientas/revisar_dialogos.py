@@ -280,7 +280,8 @@ def revisar_respuestas(respuestas, donde: str, errores: list, ids_escenas: set) 
         tono = respuesta.get("tono")
         if tono not in TONOS:
             errores.append(f"{donde_r}: falta 'tono' ({', '.join(sorted(TONOS))})")
-        tonos.append(tono)
+        if "cond" not in respuesta:
+            tonos.append(tono)  # con cond puede repetir tono: salen en momentos distintos
         if "replica" in respuesta:
             revisar_replica(respuesta["replica"], donde_r, errores)
         if "efectos" in respuesta:
@@ -291,7 +292,7 @@ def revisar_respuestas(respuestas, donde: str, errores: list, ids_escenas: set) 
         if sigue is not None and sigue not in ids_escenas:
             errores.append(f"{donde_r}: 'sigue' apunta a una escena que no existe: '{sigue}'")
     if len(set(tonos)) < len(tonos):
-        errores.append(f"{donde}: las respuestas de Diana deben tener tonos distintos")
+        errores.append(f"{donde}: las respuestas de Diana deben tener tonos distintos (salvo las que traen 'cond')")
 
 
 def revisar_frases(lista, donde: str, errores: list, claves: set) -> None:

@@ -1,71 +1,202 @@
 {
   "personaje": "efrain",
   "lineas": [
-    { "id": "efrain_saludo_manana", "tipo": "saludo", "texto": "Buenos días, señorita. A esta hora ya uno debería llevar medio día trabajado.", "cond": { "hora": [5, 12] } },
-    { "id": "efrain_saludo_tarde", "tipo": "saludo", "texto": "Buenas tardes. Como presidente de la Junta le pregunto: ¿cómo va esa finca?", "cond": { "hora": [12, 19] } },
-    { "id": "efrain_saludo_noche", "tipo": "saludo", "texto": "Ya es tarde para andar por la vereda. Pero diga, pues.", "cond": { "hora": [19, 24] } },
-    { "id": "efrain_saludo_distante", "tipo": "saludo", "texto": "Señorita. Hablar no cuesta nada. Veremos cuánto le dura.", "cond": { "corazones_max": 1 } },
-    { "id": "efrain_saludo_mija", "tipo": "saludo", "texto": "Quiubo, mija. Tarzana ya la reconoce, y esa perra no se equivoca.", "cond": { "corazones_min": 4 } },
-    { "id": "efrain_saludo_loma", "tipo": "saludo", "texto": "Buenos días. Aquí arriba el ganado se cuenta antes del tinto. Veintiocho, veintinueve… no me desconcentre.", "cond": { "lugar": "loma_efrain" } },
-    { "id": "efrain_saludo_tablero", "tipo": "saludo", "texto": "¿Viene a mirar el tablero o a ponerle algo? Mirar no cuenta, señorita.", "cond": { "lugar": "tablero_junta" } },
-    { "id": "efrain_saludo_tejo", "tipo": "saludo", "texto": "Viernes de tejo. Aquí no soy presidente de nada, así que no me traiga quejas.", "cond": { "lugar": "cancha_tejo" } },
-    { "id": "efrain_saludo_lluvia", "tipo": "saludo", "texto": "Entre, que ese aguacero cala hasta el hueso. La Junta se reúne igual, llueva o no llueva.", "cond": { "clima": "lluvia" } },
-    { "id": "efrain_saludo_domingo", "tipo": "saludo", "texto": "Domingo. Bajo al pueblo a misa y a pelear precios. En ese orden.", "cond": { "dia_semana": "domingo" } },
-    { "id": "efrain_saludo_molestia", "tipo": "saludo", "texto": "Señorita. Lo que se promete se cumple. Hablamos otro día.", "cond": { "animo": "molestia" }, "peso": 2 },
-    { "id": "efrain_saludo_gratitud", "tipo": "saludo", "texto": "Cumplió. Eso en esta vereda vale más que un título. Siga, siga.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "efrain_saludo_manana", "tipo": "saludo", "tema": "opinion", "texto": "Buenos días, señorita. A esta hora ya uno debería llevar medio día trabajado.", "cond": { "hora": [5, 12] },
+      "respuestas": [
+        { "texto": "Buenos días, don Efraín. Ya llevo un rato en pie.", "tono": "amable", "replica": "Hmm. Veremos qué tanto rindió." },
+        { "texto": "Medio día no, pero el tinto ya me lo tomé.", "tono": "chistosa", "replica": "El tinto no cuenta como trabajo, señorita." }
+      ] },
+    { "id": "efrain_saludo_tarde", "tipo": "saludo", "tema": "pregunta", "texto": "Buenas tardes. Como presidente de la Junta le pregunto: ¿cómo va esa finca?", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "Va saliendo, don Efraín. Poco a poco.", "tono": "amable", "replica": "Poco a poco se llega lejos. Pero llegue." },
+        { "texto": "Le informo a la Junta: mucha maleza, pocas manos.", "tono": "chistosa", "replica": "Ejem. Al menos el informe es honesto." },
+        { "texto": "Hay mucho por hacer, pero ya se ve el cambio.", "tono": "seria", "replica": "Lo voy a ir a ver con mis propios ojos. Ahí hablamos." }
+      ] },
+    { "id": "efrain_saludo_noche", "tipo": "saludo", "tema": "saludo", "texto": "Ya es tarde para andar por la vereda. Pero diga, pues.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Solo pasaba a saludar, don Efraín.", "tono": "amable", "replica": "Saludado. Ahora a la casa, que la noche es larga." },
+        { "texto": "¿Usted tampoco duerme, don Efraín?", "tono": "curiosa", "replica": "El que tiene ganado duerme con un ojo abierto." }
+      ] },
+    { "id": "efrain_saludo_distante", "tipo": "saludo", "tema": "opinion", "texto": "Señorita. Hablar no cuesta nada. Veremos cuánto le dura.", "cond": { "corazones_max": 1 },
+      "respuestas": [
+        { "texto": "Me va a durar, don Efraín. Ya verá.", "tono": "amable", "replica": "Eso decía el último. Duró un mes." },
+        { "texto": "Tiene razón. Mejor se lo muestro con trabajo.", "tono": "seria", "replica": "Así se habla. Con pala, no con lengua." }
+      ] },
+    { "id": "efrain_saludo_mija", "tipo": "saludo", "tema": "carino", "texto": "Quiubo, mija. Tarzana ya la reconoce, y esa perra no se equivoca.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Tarzana y yo ya somos amigas.", "tono": "amable", "replica": "Esa perra no se hace amiga de cualquiera. Ejem. Yo tampoco." },
+        { "texto": "¿Y usted también me reconoce, don Efraín?", "tono": "chistosa", "replica": "Ejem. Más que Tarzana. Pero no le diga a ella." }
+      ] },
+    { "id": "efrain_saludo_loma", "tipo": "saludo", "tema": "broma", "texto": "Buenos días. Aquí arriba el ganado se cuenta antes del tinto. Veintiocho, veintinueve… no me desconcentre.", "cond": { "lugar": "loma_efrain" },
+      "respuestas": [
+        { "texto": "Perdón, don Efraín. Le ayudo a contar.", "tono": "amable", "replica": "Treinta, treinta y uno… completos. Gracias." },
+        { "texto": "¿Y si le digo un número al azar?", "tono": "chistosa", "replica": "¡Ya me perdí! Uno, dos… Usted no tiene compasión, señorita." }
+      ] },
+    { "id": "efrain_saludo_tablero", "tipo": "saludo", "tema": "pregunta", "texto": "¿Viene a mirar el tablero o a ponerle algo? Mirar no cuenta, señorita.", "cond": { "lugar": "tablero_junta" },
+      "respuestas": [
+        { "texto": "A ponerle algo, don Efraín. ¿Qué hace falta?", "tono": "amable", "replica": "Mire la lista: el arreglo del camino y semilla para la escuela." },
+        { "texto": "¿Qué es lo que más se necesita ahora?", "tono": "curiosa", "replica": "Manos. Siempre manos. La plata se consigue; la gente no." },
+        { "texto": "Primero miro. Después aporto.", "tono": "seria", "replica": "Mirar no cuenta, pero bueno. Que sea pronto." }
+      ] },
+    { "id": "efrain_saludo_tejo", "tipo": "saludo", "tema": "broma", "texto": "Viernes de tejo. Aquí no soy presidente de nada, así que no me traiga quejas.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "efrain_saludo_lluvia", "tipo": "saludo", "tema": "saludo", "texto": "Entre, que ese aguacero cala hasta el hueso. La Junta se reúne igual, llueva o no llueva.", "cond": { "clima": "lluvia" } },
+    { "id": "efrain_saludo_domingo", "tipo": "saludo", "tema": "broma", "texto": "Domingo. Bajo al pueblo a misa y a pelear precios. En ese orden.", "cond": { "dia_semana": "domingo" } },
+    { "id": "efrain_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Señorita. Lo que se promete se cumple. Hablamos otro día.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "efrain_saludo_gratitud", "tipo": "saludo", "tema": "agradece", "texto": "Cumplió. Eso en esta vereda vale más que un título. Siga, siga.", "cond": { "animo": "gratitud" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Lo prometido es deuda, don Efraín.", "tono": "amable", "replica": "Eso. Así se habla en esta vereda." },
+        { "texto": "¿Más que un título? Entonces me salgo de la universidad.", "tono": "chistosa", "replica": "Ejem. No tanto. Termine, que la vereda necesita gente estudiada." }
+      ] },
 
-    { "id": "efrain_charla_pala", "tipo": "charla", "texto": "Eso no se arregla hablando, se arregla con pala." },
-    { "id": "efrain_charla_tablero", "tipo": "charla", "texto": "El Tablero de la Junta no es de adorno. Lo que se pone ahí es lo que la vereda necesita." },
-    { "id": "efrain_charla_ganado", "tipo": "charla", "texto": "El ganado de la loma no necesita mucho: agua limpia, sal mineralizada y que nadie lo afane." },
-    { "id": "efrain_charla_veinte_anos", "tipo": "charla", "texto": "Veinte años de presidente. No porque sea bueno: porque nadie más se le mide." },
-    { "id": "efrain_charla_tarzana", "tipo": "charla", "texto": "Tarzana ya está vieja, pero todavía me avisa cuando un ternero se sale. Mejor que cualquier vecino." },
-    { "id": "efrain_charla_convite", "tipo": "charla", "texto": "Un convite es simple: cada uno trae su herramienta y sus ganas. Al final, sancocho. Así se hizo la escuela." },
-    { "id": "efrain_charla_lluvias", "tipo": "charla", "texto": "Con estas lluvias se cae la cerca de alguien cada semana. Mantenga la suya parada.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "efrain_charla_verano", "tipo": "charla", "texto": "En verano grande el ganado camina más buscando agua. Rote el potrero y no lo deje pelado, que no se recupera.", "cond": { "temporada": "verano_grande" } },
-    { "id": "efrain_charla_veranillo", "tipo": "charla", "texto": "Con el veranillo se secan los charcos del potrero. Revise que a sus animales no les falte el agua.", "cond": { "temporada": "veranillo" } },
-    { "id": "efrain_charla_ensilaje", "tipo": "charla", "texto": "Ahora que hay pasto de sobra es cuando se pica y se ensila. El que no guarda ahora, llora en verano grande.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "efrain_charla_tarde", "tipo": "charla", "texto": "A esta hora reviso el tablero. Si nadie aportó, mañana toco puertas. Así es esto.", "cond": { "hora": [17, 19] } },
-    { "id": "efrain_charla_jovenes", "tipo": "charla", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3 } },
-    { "id": "efrain_charla_corral", "tipo": "charla", "texto": "Ese corral viejo lo paró su abuelo Ramón con mi papá. Cerca bien templada dura más que uno.", "cond": { "bandera": "mision_cerca_corral_abierta" } },
-    { "id": "efrain_charla_lucero", "tipo": "charla", "texto": "Así que Inés le dio a Lucero. La Blanco Orejinegro es de aquí: aguanta loma, sol y garrapata. Buena vaca.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "efrain_charla_aurora", "tipo": "charla", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "primer_parto" } },
-    { "id": "efrain_charla_gallinas", "tipo": "charla", "texto": "Gallinas criollas, ¿cierto? Esas se defienden solas de día. De noche enciérrelas, que el zorro no perdona.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "efrain_charla_altamira", "tipo": "charla", "texto": "Los de Altamira llegaron a mi puerta con carpeta y todo. Les ofrecí tinto. Nada más les ofrecí.", "cond": { "bandera": "altamira_llego" } },
-    { "id": "efrain_charla_amparo", "tipo": "charla", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4 } },
-    { "id": "efrain_charla_mateo", "tipo": "charla", "texto": "Mateo es mi ahijado. Anda con la cabeza en la ciudad. Yo ya perdí a uno así; a ese no lo pierdo.", "cond": { "corazones_min": 4 } },
-    { "id": "efrain_charla_acta", "tipo": "charla", "texto": "Usted escribe derecho. El acta de la última reunión la hice yo y ni yo la entiendo.", "cond": { "corazones_min": 6 } },
-    { "id": "efrain_charla_cansado", "tipo": "charla", "texto": "A veces me pregunto para qué sigo. Después veo a la gente llegar al convite con la pala al hombro y se me pasa.", "cond": { "corazones_min": 8 } },
-    { "id": "efrain_charla_culebra", "tipo": "charla", "texto": "Con las lluvias salen las culebras al rastrojo. Botas, y un palo para tantear antes de meter la mano. Se lo digo yo.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "efrain_charla_culebra_pasto", "tipo": "charla", "texto": "En el pasto alto pise duro, que la culebra siente el golpe y se aparta. La que uno pisa sin avisar es la que muerde.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "efrain_charla_zorro", "tipo": "charla", "texto": "El zorro entra por donde le cabe la cabeza, y escarba. Revise la malla del gallinero por abajo. Hágame caso.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "efrain_charla_avispero", "tipo": "charla", "texto": "Un avispero lejos de la casa se deja quieto. Si está en el camino, se rodea. Lo digo por experiencia. No pregunte.", "cond": { "temporada": "verano_grande" } },
-    { "id": "efrain_charla_ahumador", "tipo": "charla", "texto": "¿Ya armó el ahumador? Humo blanco y despacio. Si le sale llama, échele pasto verde encima.", "cond": { "bandera": "receta_ahumador" } },
-    { "id": "efrain_resentido", "tipo": "resentido", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1 } },
+    { "id": "efrain_charla_pala", "tipo": "charla", "tema": "opinion", "texto": "Eso no se arregla hablando, se arregla con pala.",
+      "respuestas": [
+        { "texto": "Tiene razón. Mañana le llego con pala.", "tono": "amable", "replica": "Temprano. Antes de que pegue el sol." },
+        { "texto": "¿Y la pala la presta la Junta?", "tono": "chistosa", "replica": "La Junta presta la pala. El sudor lo pone cada quien." }
+      ] },
+    { "id": "efrain_charla_tablero", "tipo": "charla", "tema": "consejo", "texto": "El Tablero de la Junta no es de adorno. Lo que se pone ahí es lo que la vereda necesita." },
+    { "id": "efrain_charla_ganado", "tipo": "charla", "tema": "consejo", "texto": "El ganado de la loma no necesita mucho: agua limpia, sal mineralizada y que nadie lo afane." },
+    { "id": "efrain_charla_veinte_anos", "tipo": "charla", "tema": "queja", "texto": "Veinte años de presidente. No porque sea bueno: porque nadie más se le mide.",
+      "respuestas": [
+        { "texto": "Lo ha hecho muy bien, don Efraín.", "tono": "amable", "replica": "Ejem. Bueno. Alguien tiene que hacerlo." },
+        { "texto": "¿Y si se lanza otro, usted vota por él?", "tono": "chistosa", "replica": "Si se lanza otro, le hago fiesta. Y le entrego la carpeta." }
+      ] },
+    { "id": "efrain_charla_tarzana", "tipo": "charla", "tema": "carino", "texto": "Tarzana ya está vieja, pero todavía me avisa cuando un ternero se sale. Mejor que cualquier vecino.",
+      "respuestas": [
+        { "texto": "Tarzana es una berraca.", "tono": "amable", "replica": "La más berraca de la loma. Ejem. Después de mí." },
+        { "texto": "¿Cuántos años tiene Tarzana?", "tono": "curiosa", "replica": "Trece. Es más vieja que muchos terneros que he vendido." }
+      ] },
+    { "id": "efrain_charla_convite", "tipo": "charla", "tema": "recuerdo", "texto": "Un convite es simple: cada uno trae su herramienta y sus ganas. Al final, sancocho. Así se hizo la escuela.",
+      "respuestas": [
+        { "texto": "Cuente conmigo para el próximo convite.", "tono": "amable", "replica": "Anotada. Traiga pala, ganas y una olla." },
+        { "texto": "¿La escuela la hicieron en convite?", "tono": "curiosa", "replica": "Ladrillo por ladrillo, seis domingos. Yo cargué la arena." }
+      ] },
+    { "id": "efrain_charla_lluvias", "tipo": "charla", "tema": "consejo", "texto": "Con estas lluvias se cae la cerca de alguien cada semana. Mantenga la suya parada.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "efrain_charla_verano", "tipo": "charla", "tema": "consejo", "texto": "En verano grande el ganado camina más buscando agua. Rote el potrero y no lo deje pelado, que no se recupera.", "cond": { "temporada": "verano_grande" } },
+    { "id": "efrain_charla_veranillo", "tipo": "charla", "tema": "consejo", "texto": "Con el veranillo se secan los charcos del potrero. Revise que a sus animales no les falte el agua.", "cond": { "temporada": "veranillo" } },
+    { "id": "efrain_charla_ensilaje", "tipo": "charla", "tema": "consejo", "texto": "Ahora que hay pasto de sobra es cuando se pica y se ensila. El que no guarda ahora, llora en verano grande.", "cond": { "temporada": "segundas_lluvias" },
+      "respuestas": [
+        { "texto": "Gracias, don Efraín. Este año guardo.", "tono": "amable", "replica": "Eso. El verano no avisa." },
+        { "texto": "¿Cómo se hace un buen ensilaje?", "tono": "curiosa", "replica": "Pasto picado, bien pisado y tapado sin aire. Si le entra aire, se pudre." }
+      ] },
+    { "id": "efrain_charla_tarde", "tipo": "charla", "tema": "queja", "texto": "A esta hora reviso el tablero. Si nadie aportó, mañana toco puertas. Así es esto.", "cond": { "hora": [17, 19] } },
+    { "id": "efrain_charla_jovenes", "tipo": "charla", "tema": "opinion", "texto": "Vienen de afuera, se toman la foto y se van. Usted no se ha ido. Todavía.", "cond": { "corazones_max": 3 },
+      "respuestas": [
+        { "texto": "Y no me voy a ir, don Efraín.", "tono": "amable", "replica": "Eso dicen todos. Pero usted… veremos." },
+        { "texto": "Entiendo que desconfíe. Mi trabajo va a hablar por mí.", "tono": "seria", "replica": "Así es. Las palabras se las lleva el viento." }
+      ] },
+    { "id": "efrain_charla_corral", "tipo": "charla", "tema": "recuerdo", "texto": "Ese corral viejo lo paró su abuelo Ramón con mi papá. Cerca bien templada dura más que uno.", "cond": { "bandera": "mision_cerca_corral_abierta" },
+      "respuestas": [
+        { "texto": "Lo voy a dejar como lo dejaron ellos.", "tono": "amable", "replica": "Eso espero. Cerca templada y poste de corazón de madera." },
+        { "texto": "¿Usted también ayudó a pararlo?", "tono": "curiosa", "replica": "Yo cargaba los postes. Tenía doce años y me creía hombre." }
+      ] },
+    { "id": "efrain_charla_lucero", "tipo": "charla", "tema": "opinion", "texto": "Así que Inés le dio a Lucero. La Blanco Orejinegro es de aquí: aguanta loma, sol y garrapata. Buena vaca.", "cond": { "bandera": "lucero_regalada" },
+      "respuestas": [
+        { "texto": "Es una vaca noble. La abuela la quería mucho.", "tono": "amable", "replica": "Inés no regala lo que no quiere. Cuídela." },
+        { "texto": "Las razas criollas son las que aguantan aquí.", "tono": "seria", "replica": "Eso. Lo de afuera se ve bonito, pero se muere con el primer verano." }
+      ] },
+    { "id": "efrain_charla_aurora", "tipo": "charla", "tema": "agradece", "texto": "Supe que Lucero parió y que usted misma atendió. Ejem. Bien hecho. Ahora cuide que la ternera mame bien.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Gracias, don Efraín. Viniendo de usted, vale doble.", "tono": "amable", "replica": "Ejem. No se me crezca. Vigile que la ternera mame." },
+        { "texto": "¿Eso fue una felicitación, don Efraín?", "tono": "chistosa", "replica": "Ejem. Fue un comentario. Siga trabajando." }
+      ] },
+    { "id": "efrain_charla_gallinas", "tipo": "charla", "tema": "consejo", "texto": "Gallinas criollas, ¿cierto? Esas se defienden solas de día. De noche enciérrelas, que el zorro no perdona.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Sí, criollas. Las encierro apenas oscurece.", "tono": "amable", "replica": "Bien. Y cuente que estén todas antes de cerrar." },
+        { "texto": "¿Y el zorro por dónde entra?", "tono": "curiosa", "replica": "Por debajo, escarbando. Entierre la malla un palmo, por lo menos." }
+      ] },
+    { "id": "efrain_charla_altamira", "tipo": "charla", "tema": "chisme", "texto": "Los de Altamira llegaron a mi puerta con carpeta y todo. Les ofrecí tinto. Nada más les ofrecí.", "cond": { "bandera": "altamira_llego" },
+      "respuestas": [
+        { "texto": "Hizo bien, don Efraín.", "tono": "amable", "replica": "La finca no se vende. Ni con tinto ni sin tinto." },
+        { "texto": "¿Y el tinto al menos estaba bueno?", "tono": "chistosa", "replica": "Recalentado. A propósito." }
+      ] },
+    { "id": "efrain_charla_amparo", "tipo": "charla", "tema": "triste", "texto": "Amparo me llamó anoche. Dice que los nietos están grandes. Ejem… ¿y sus vacas qué?", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Debe extrañarla mucho, don Efraín.", "tono": "amable", "replica": "Ejem. Las vacas están bien. Eso le iba a decir." },
+        { "texto": "¿Y no ha pensado ir a visitarla?", "tono": "curiosa", "replica": "Pensado sí. Pero ¿quién me cuida el ganado? …Ejem." }
+      ] },
+    { "id": "efrain_charla_mateo", "tipo": "charla", "tema": "triste", "texto": "Mateo es mi ahijado. Anda con la cabeza en la ciudad. Yo ya perdí a uno así; a ese no lo pierdo.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Mateo lo quiere mucho, don Efraín. Se le nota.", "tono": "amable", "replica": "Ejem. Eso no se dice. Pero gracias." },
+        { "texto": "A veces irse no es perder. Uno puede volver.", "tono": "seria", "replica": "Hmm. Usted volvió. Puede que tenga razón." }
+      ] },
+    { "id": "efrain_charla_acta", "tipo": "charla", "tema": "broma", "texto": "Usted escribe derecho. El acta de la última reunión la hice yo y ni yo la entiendo.", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "Si quiere, la próxima acta la escribo yo.", "tono": "amable", "replica": "Le tomo la palabra. Sábado a las ocho, con lapicero." },
+        { "texto": "Déjeme verla. Igual sirve como jeroglífico.", "tono": "chistosa", "replica": "Ja. Eso mismo dijo la profe. Ustedes las estudiadas son tremendas." }
+      ] },
+    { "id": "efrain_charla_cansado", "tipo": "charla", "tema": "triste", "texto": "A veces me pregunto para qué sigo. Después veo a la gente llegar al convite con la pala al hombro y se me pasa.", "cond": { "corazones_min": 8 },
+      "respuestas": [
+        { "texto": "Usted es el corazón de esta vereda, don Efraín.", "tono": "amable", "replica": "Ejem… bueno. ¿Y sus vacas cómo van?" },
+        { "texto": "Por eso hay que seguir. Yo lo ayudo.", "tono": "seria", "replica": "Gracias, mija. Con eso me alcanza." }
+      ] },
+    { "id": "efrain_charla_culebra", "tipo": "charla", "tema": "consejo", "texto": "Con las lluvias salen las culebras al rastrojo. Botas, y un palo para tantear antes de meter la mano. Se lo digo yo.", "cond": { "temporada": "primeras_lluvias" },
+      "respuestas": [
+        { "texto": "Gracias, don Efraín. Ya tengo botas.", "tono": "amable", "replica": "Bien. Y nunca meta la mano donde no ve." },
+        { "texto": "¿A usted lo ha mordido alguna?", "tono": "curiosa", "replica": "Una vez, de joven. Tres días en el hospital. No se lo deseo a nadie." }
+      ] },
+    { "id": "efrain_charla_culebra_pasto", "tipo": "charla", "tema": "consejo", "texto": "En el pasto alto pise duro, que la culebra siente el golpe y se aparta. La que uno pisa sin avisar es la que muerde.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "efrain_charla_zorro", "tipo": "charla", "tema": "consejo", "texto": "El zorro entra por donde le cabe la cabeza, y escarba. Revise la malla del gallinero por abajo. Hágame caso.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "efrain_charla_avispero", "tipo": "charla", "tema": "broma", "texto": "Un avispero lejos de la casa se deja quieto. Si está en el camino, se rodea. Lo digo por experiencia. No pregunte.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "¿Qué le pasó con el avispero, don Efraín?", "tono": "curiosa", "replica": "Dije que no pregunte, señorita." },
+        { "texto": "No pregunto, pero ya me lo imagino.", "tono": "chistosa", "replica": "Ejem. Imagínese menos y trabaje más." }
+      ] },
+    { "id": "efrain_charla_ahumador", "tipo": "charla", "tema": "consejo", "texto": "¿Ya armó el ahumador? Humo blanco y despacio. Si le sale llama, échele pasto verde encima.", "cond": { "bandera": "receta_ahumador" },
+      "respuestas": [
+        { "texto": "Ya lo armé, don Efraín. Humo blanco, despacio.", "tono": "amable", "replica": "Eso. Y no se le acerque al panal de afán." },
+        { "texto": "Todavía no. ¿Usted me enseña?", "tono": "curiosa", "replica": "Ejem. El sábado, después de la reunión. Traiga el tarro." }
+      ] },
+    { "id": "efrain_resentido", "tipo": "resentido", "tema": "molesto", "texto": "Lo que se promete se cumple, señorita. Ahora no tengo nada que hablar con usted.", "cond": { "corazones_max": -1 } },
 
-    { "id": "efrain_regalo_ama", "tipo": "regalo_ama", "texto": "Ejem. Esto sí es un regalo de verdad. Gracias, mija." },
-    { "id": "efrain_regalo_gusta", "tipo": "regalo_gusta", "texto": "Esto sirve. Gracias." },
-    { "id": "efrain_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "{regalo}. Esto sí rinde en una casa. Gracias, se lo recibo." },
-    { "id": "efrain_regalo_neutro", "tipo": "regalo_neutro", "texto": "Bueno. Gracias." },
-    { "id": "efrain_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y yo qué hago con eso?" },
-    { "id": "efrain_regalo_odia", "tipo": "regalo_odia", "texto": "¿Esto? ¿A mí? Usted sabe lo que esas cosas le hacen al agua. Lléveselo." },
-    { "id": "efrain_cumpleanos", "tipo": "cumpleanos", "texto": "¿Quién le dijo? Ejem… bueno. Gracias. Hace años nadie se acordaba." },
-    { "id": "efrain_cumpleanos_amparo", "tipo": "cumpleanos", "texto": "Amparo me llamó, y ahora usted. Dos personas en un día. Ejem… el ganado está bien, ¿sabe?", "cond": { "corazones_min": 6 } },
+    { "id": "efrain_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "Ejem. Esto sí es un regalo de verdad. Gracias, mija." },
+    { "id": "efrain_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Esto sirve. Gracias." },
+    { "id": "efrain_regalo_gusta_2", "tipo": "regalo_gusta", "tema": "agradece", "texto": "{regalo}. Esto sí rinde en una casa. Gracias, se lo recibo." },
+    { "id": "efrain_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Bueno. Gracias." },
+    { "id": "efrain_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "¿Y yo qué hago con eso?",
+      "respuestas": [
+        { "texto": "Perdón, don Efraín. La próxima le traigo algo útil.", "tono": "amable", "replica": "Útil. Eso. Un bulto de sal, una pala. Cosas así." },
+        { "texto": "Póngalo de adorno en la casa comunal.", "tono": "chistosa", "replica": "Ja. La casa comunal no es museo, señorita." }
+      ] },
+    { "id": "efrain_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "¿Esto? ¿A mí? Usted sabe lo que esas cosas le hacen al agua. Lléveselo.",
+      "respuestas": [
+        { "texto": "Tiene razón. No lo pensé.", "tono": "amable", "replica": "Piénselo la próxima vez. El agua es de todos." },
+        { "texto": "Me lo llevo y no lo vuelvo a usar.", "tono": "seria", "replica": "Eso. Así se arreglan las cosas." }
+      ] },
+    { "id": "efrain_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¿Quién le dijo? Ejem… bueno. Gracias. Hace años nadie se acordaba.",
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, don Efraín. Se lo merece.", "tono": "amable", "replica": "Ejem. Gracias. ¿Y sus animales cómo van?" },
+        { "texto": "Me lo dijo Tarzana.", "tono": "chistosa", "replica": "Ja. Esa perra es una chismosa." }
+      ] },
+    { "id": "efrain_cumpleanos_amparo", "tipo": "cumpleanos", "tema": "agradece", "texto": "Amparo me llamó, y ahora usted. Dos personas en un día. Ejem… el ganado está bien, ¿sabe?", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "Me alegra que lo llamara, don Efraín.", "tono": "amable", "replica": "Ejem. Sí. Bueno. El ganado está bien." },
+        { "texto": "¿Y qué le dijo doña Amparo?", "tono": "curiosa", "replica": "Que me cuide. Que coma. Lo mismo que dice usted. Se pusieron de acuerdo." }
+      ] },
 
-    { "id": "efrain_favor_pide_razon", "tipo": "favor_pide", "texto": "Llévele esta razón a Ruperta: reunión el sábado a las ocho. A las ocho, no a las ocho y media.", "cond": { "confianza_max": 29 } },
-    { "id": "efrain_favor_pide_sal", "tipo": "favor_pide", "texto": "Se me acabó la sal mineralizada. ¿Me trae un bulto de donde Aurelio? Se la pago, no se preocupe.", "cond": { "confianza_max": 29 } },
-    { "id": "efrain_favor_pide_cerca", "tipo": "favor_pide", "texto": "La cerca de la casa comunal se cayó por el lado del barranco. ¿Me ayuda mañana? Traiga guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "efrain_favor_pide_ganado", "tipo": "favor_pide", "texto": "Mañana voy a contar el ganado de la loma. Dos ojos ven más que uno. ¿Me acompaña temprano?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "efrain_favor_pide_bucaramanga", "tipo": "favor_pide", "texto": "Tengo que ir a Bucaramanga a ver a Amparo. ¿Me cuida el ganado tres días? Tarzana le ayuda.", "cond": { "confianza_min": 60 } },
-    { "id": "efrain_favor_gracias", "tipo": "favor_gracias", "texto": "Cumplió. No le voy a decir más, pero lo anoté." },
-    { "id": "efrain_favor_vencido", "tipo": "favor_vencido", "texto": "Le dije a la gente que usted iba a cumplir. Quedé mal yo, señorita." },
+    { "id": "efrain_favor_pide_razon", "tipo": "favor_pide", "tema": "pedido", "texto": "Llévele esta razón a Ruperta: reunión el sábado a las ocho. A las ocho, no a las ocho y media.", "cond": { "confianza_max": 29 } },
+    { "id": "efrain_favor_pide_sal", "tipo": "favor_pide", "tema": "pedido", "texto": "Se me acabó la sal mineralizada. ¿Me trae un bulto de donde Aurelio? Se la pago, no se preocupe.", "cond": { "confianza_max": 29 } },
+    { "id": "efrain_favor_pide_cerca", "tipo": "favor_pide", "tema": "pedido", "texto": "La cerca de la casa comunal se cayó por el lado del barranco. ¿Me ayuda mañana? Traiga guantes.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "efrain_favor_pide_ganado", "tipo": "favor_pide", "tema": "pedido", "texto": "Mañana voy a contar el ganado de la loma. Dos ojos ven más que uno. ¿Me acompaña temprano?", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "efrain_favor_pide_bucaramanga", "tipo": "favor_pide", "tema": "pedido", "texto": "Tengo que ir a Bucaramanga a ver a Amparo. ¿Me cuida el ganado tres días? Tarzana le ayuda.", "cond": { "confianza_min": 60 } },
+    { "id": "efrain_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Cumplió. No le voy a decir más, pero lo anoté." },
+    { "id": "efrain_favor_vencido", "tipo": "favor_vencido", "tema": "molesto", "texto": "Le dije a la gente que usted iba a cumplir. Quedé mal yo, señorita." },
 
-    { "id": "efrain_extrana", "tipo": "extrana", "texto": "¿Dónde se había metido? Ejem… no es que la estuviera esperando. Tarzana sí." },
-    { "id": "efrain_celos_saldana", "tipo": "celos", "texto": "¿Y ahora usted es de los de Altamira? Tres días seguidos hablando con ese ingeniero." },
+    { "id": "efrain_extrana", "tipo": "extrana", "tema": "carino", "texto": "¿Dónde se había metido? Ejem… no es que la estuviera esperando. Tarzana sí." },
+    { "id": "efrain_celos_saldana", "tipo": "celos", "tema": "celos", "texto": "¿Y ahora usted es de los de Altamira? Tres días seguidos hablando con ese ingeniero." },
     { "id": "efrain_reaccion_amable", "tipo": "reaccion_amable", "texto": "Bueno, bueno. Tampoco me endulce, que yo no soy panela." },
     { "id": "efrain_reaccion_amable_mija", "tipo": "reaccion_amable", "texto": "Ejem. Gracias, mija. ¿Y sus vacas qué, cómo van?", "cond": { "corazones_min": 6 } },
     { "id": "efrain_despedida", "tipo": "despedida", "texto": "Vaya, pues. Y no se le olvide lo del tablero." },
     { "id": "efrain_despedida_dia", "tipo": "despedida", "texto": "Que le rinda el día. A mí ya se me fue la mitad." },
-    { "id": "efrain_cierre", "tipo": "cierre", "texto": "Bueno, señorita: hablar no cuesta nada, pero tampoco paga. Me voy a trabajar." }
+    { "id": "efrain_cierre", "tipo": "cierre", "texto": "Bueno, señorita: hablar no cuesta nada, pero tampoco paga. Me voy a trabajar." },
+
+    { "id": "efrain_reencuentro_paso", "tipo": "reencuentro", "texto": "¿Otra vez usted? ¿Pasó algo en la vereda?" },
+    { "id": "efrain_reencuentro_hablar", "tipo": "reencuentro", "texto": "Ejem. Dos veces en un día. ¿Viene a hablar o a trabajar?" },
+    { "id": "efrain_replica_chistosa", "tipo": "replica", "texto": "Ejem. Bueno. Tiene gracia, señorita.", "cond": { "tono": "chistosa" } },
+    { "id": "efrain_replica_seria", "tipo": "replica", "texto": "Así es. Esa es la actitud.", "cond": { "tono": "seria" } },
+    { "id": "efrain_replica_consejo", "tipo": "replica", "texto": "No me dé las gracias. Hágalo y ya.", "cond": { "tono": "amable", "tema": "consejo" } },
+    { "id": "efrain_despedida_noche", "tipo": "despedida", "texto": "A la casa, que de noche la vereda es del zorro.", "cond": { "hora": [19, 24] } },
+    { "id": "efrain_despedida_lluvia", "tipo": "despedida", "texto": "No se moje más. Ese aguacero da gripa hasta al ganado.", "cond": { "clima": "lluvia" } },
+    { "id": "efrain_cierre_junta", "tipo": "cierre", "texto": "Bueno. La Junta no se reúne sola. Hasta luego." }
   ],
   "escenas": [
     {

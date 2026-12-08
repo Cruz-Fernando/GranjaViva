@@ -1,69 +1,218 @@
 {
   "personaje": "ines",
   "lineas": [
-    { "id": "ines_saludo_manana", "tipo": "saludo", "texto": "Buenos días, mija. ¿Ya desayunó? Mire que con el estómago vacío no se trabaja.", "cond": { "hora": [6, 12] } },
-    { "id": "ines_saludo_tarde", "tipo": "saludo", "texto": "Ay, mi niña, qué alegría verla. Siéntese un ratico.", "cond": { "hora": [12, 18] } },
-    { "id": "ines_saludo_noche", "tipo": "saludo", "texto": "¿Y usted qué hace por aquí a esta hora? Venga, que le caliento algo.", "cond": { "hora": [18, 24] } },
-    { "id": "ines_saludo_lluvia", "tipo": "saludo", "texto": "Mija, entre que se moja. Ese aguacero no perdona.", "cond": { "clima": "lluvia" } },
-    { "id": "ines_saludo_misa", "tipo": "saludo", "texto": "Shh, que el padre ya va a empezar. Después hablamos, mija.", "cond": { "lugar": "iglesia", "hora": [6, 7] } },
-    { "id": "ines_saludo_banca", "tipo": "saludo", "texto": "Aquí, bajo la ceiba, se ve pasar todo el pueblo. Siéntese conmigo.", "cond": { "lugar": "plaza", "hora": [11, 13] } },
-    { "id": "ines_saludo_domingo", "tipo": "saludo", "texto": "Domingo de mercado. ¿Me acompaña a escoger las papas? Usted tiene buen ojo.", "cond": { "dia_semana": "domingo", "hora": [7, 11] } },
-    { "id": "ines_saludo_preocupada", "tipo": "saludo", "texto": "¿Otra vez trasnochando? Usted salió igualita a su mamá.", "cond": { "animo": "preocupada" }, "peso": 2 },
-    { "id": "ines_saludo_preocupada_animal", "tipo": "saludo", "texto": "Me dijeron que tiene un animalito enfermo. ¿Ya lo vio la doctora o le preparo algo?", "cond": { "animo": "preocupada", "bandera": "animal_enfermo" }, "peso": 3 },
-    { "id": "ines_saludo_preocupada_desmayo", "tipo": "saludo", "texto": "Mija, venga le miro esa cara. ¿Sí está comiendo a sus horas? Desde lo del desmayo no duermo tranquila.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 3 },
-    { "id": "ines_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenos días. Ahí sabrá usted lo que hace.", "cond": { "animo": "molestia" }, "peso": 2 },
-    { "id": "ines_saludo_gratitud", "tipo": "saludo", "texto": "¡Mi niña! Todavía estoy contenta por lo de ayer. Dios me la bendiga.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "ines_saludo_manana", "tipo": "saludo", "tema": "pregunta", "texto": "Buenos días, mija. ¿Ya desayunó? Mire que con el estómago vacío no se trabaja.", "cond": { "hora": [6, 12] },
+      "respuestas": [
+        { "texto": "Sí, abuela: arepa con quesito y tinto.", "tono": "amable", "replica": "Así me gusta. Barriga llena, corazón contento, decía su abuelo." },
+        { "texto": "Un tinto cuenta como desayuno, ¿cierto?", "tono": "chistosa", "replica": "¡Ave María! Siéntese ya mismo, que hay caldo de papa." },
+        { "texto": "Todavía no. Salí corriendo a ver la finca.", "tono": "seria", "replica": "Mija, la finca no se va a ir a ningún lado. El estómago sí se le va a quejar." }
+      ] },
+    { "id": "ines_saludo_tarde", "tipo": "saludo", "tema": "saludo", "texto": "Ay, mi niña, qué alegría verla. Siéntese un ratico.", "cond": { "hora": [12, 18] },
+      "respuestas": [
+        { "texto": "Un ratico sí, abuela. Me hacía falta.", "tono": "amable", "replica": "Venga, que le tengo aguapanela fría con limón." },
+        { "texto": "Si me siento, no me paro hasta mañana.", "tono": "chistosa", "replica": "Pues quédese, mija. Aquí hay cama y hay cobija." }
+      ] },
+    { "id": "ines_saludo_noche", "tipo": "saludo", "tema": "pregunta", "texto": "¿Y usted qué hace por aquí a esta hora? Venga, que le caliento algo.", "cond": { "hora": [18, 24] },
+      "respuestas": [
+        { "texto": "Vine a verla antes de dormir, abuela.", "tono": "amable", "replica": "Ay, Dios me la bendiga. Tómese esta agüita de panela y se va derechito." },
+        { "texto": "Me guió el olor de su cocina.", "tono": "chistosa", "replica": "Jum. Esa nariz es de su abuelo. Siéntese, pues." },
+        { "texto": "Se me hizo tarde en la finca.", "tono": "seria", "replica": "Mija, la noche es pa' dormir. Hasta los animales descansan." }
+      ] },
+    { "id": "ines_saludo_lluvia", "tipo": "saludo", "tema": "saludo", "texto": "Mija, entre que se moja. Ese aguacero no perdona.", "cond": { "clima": "lluvia" },
+      "respuestas": [
+        { "texto": "Gracias, abuela. Vengo hecha una sopa.", "tono": "amable", "replica": "Quítese esas botas, que le traigo una toalla y un tinto." },
+        { "texto": "Ya no me mojo más: no me cabe más agua.", "tono": "chistosa", "replica": "Ay, esta muchacha. Venga a la cocina, que el fogón está prendido." }
+      ] },
+    { "id": "ines_saludo_misa", "tipo": "saludo", "tema": "saludo", "texto": "Shh, que el padre ya va a empezar. Después hablamos, mija.", "cond": { "lugar": "iglesia", "hora": [6, 7] },
+      "respuestas": [
+        { "texto": "Perdón, abuela. Después hablamos.", "tono": "amable", "replica": "Shh. Rece por la finca, que falta le hace." },
+        { "texto": "Le guardo puesto en la banca de atrás.", "tono": "chistosa", "replica": "Atrás se duerme uno. Adelante, mija, adelante." }
+      ] },
+    { "id": "ines_saludo_banca", "tipo": "saludo", "tema": "saludo", "texto": "Aquí, bajo la ceiba, se ve pasar todo el pueblo. Siéntese conmigo.", "cond": { "lugar": "plaza", "hora": [11, 13] },
+      "respuestas": [
+        { "texto": "Con mucho gusto, abuela. ¿Qué ha visto hoy?", "tono": "amable", "replica": "Que Aurelio subió la panela otra vez. Y que Rosalba ya lo sabía." },
+        { "texto": "Usted aquí sentada es mejor que la radio.", "tono": "chistosa", "replica": "Ja. La radio dice lo que le cuentan. Yo lo veo con estos ojos." }
+      ] },
+    { "id": "ines_saludo_domingo", "tipo": "saludo", "tema": "pregunta", "texto": "Domingo de mercado. ¿Me acompaña a escoger las papas? Usted tiene buen ojo.", "cond": { "dia_semana": "domingo", "hora": [7, 11] },
+      "respuestas": [
+        { "texto": "Claro, abuela. Usted escoge y yo cargo.", "tono": "amable", "replica": "Así da gusto. Las pastusas, mija, las de cáscara delgadita." },
+        { "texto": "Si después me invita a mogolla, sí.", "tono": "chistosa", "replica": "Mogolla y chocolate donde Rosalba. Trato hecho." },
+        { "texto": "Hoy no alcanzo, abuela. Tengo la finca encima.", "tono": "seria", "replica": "Bueno, mija. Otro domingo será. Pero coma algo, ¿oyó?" }
+      ] },
+    { "id": "ines_saludo_preocupada", "tipo": "saludo", "tema": "pregunta", "texto": "¿Otra vez trasnochando? Usted salió igualita a su mamá.", "cond": { "animo": "preocupada" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Perdóneme, abuela. Hoy me acuesto temprano.", "tono": "amable", "replica": "Eso dice siempre. A las ocho, mija, como las gallinas." },
+        { "texto": "¿Mi mamá también trasnochaba?", "tono": "curiosa", "replica": "Leyendo con vela hasta la madrugada. Por eso se fue a estudiar." },
+        { "texto": "Es que la finca no da espera, abuela.", "tono": "seria", "replica": "La finca esperó ocho años. Usted no aguanta ocho días sin dormir." }
+      ] },
+    { "id": "ines_saludo_preocupada_animal", "tipo": "saludo", "tema": "pregunta", "texto": "Me dijeron que tiene un animalito enfermo. ¿Ya lo vio la doctora o le preparo algo?", "cond": { "animo": "preocupada", "bandera": "animal_enfermo" }, "peso": 3,
+      "respuestas": [
+        { "texto": "Ya lo vio la doctora, abuela. Tranquila.", "tono": "amable", "replica": "Bueno. Esa muchacha sabe. Pero si quiere, le hago una agüita." },
+        { "texto": "¿Y usted qué le prepararía?", "tono": "curiosa", "replica": "Agüita de hierbabuena y paciencia, mija. Pero hágale caso a la doctora." },
+        { "texto": "Todavía no. Hoy mismo la llamo.", "tono": "seria", "replica": "Hoy mismo, mija. Un animal enfermo no espera." }
+      ] },
+    { "id": "ines_saludo_preocupada_desmayo", "tipo": "saludo", "tema": "pregunta", "texto": "Mija, venga le miro esa cara. ¿Sí está comiendo a sus horas? Desde lo del desmayo no duermo tranquila.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 3,
+      "respuestas": [
+        { "texto": "Sí, abuela. Ya estoy mejor, se lo prometo.", "tono": "amable", "replica": "Le voy a creer. Pero igual le mando almuerzo con Yeison." },
+        { "texto": "No siempre. Voy a cuidarme más.", "tono": "seria", "replica": "Eso, mija. Usted es lo único que me queda cerquita." }
+      ] },
+    { "id": "ines_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Ajá. Buenos días. Ahí sabrá usted lo que hace.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "ines_saludo_gratitud", "tipo": "saludo", "tema": "agradece", "texto": "¡Mi niña! Todavía estoy contenta por lo de ayer. Dios me la bendiga.", "cond": { "animo": "gratitud" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Fue con todo el cariño, abuela.", "tono": "amable", "replica": "Ya sé, mija. Por eso me duró la alegría hasta hoy." },
+        { "texto": "¿Tanto? Entonces mañana le hago otra.", "tono": "chistosa", "replica": "No me malacostumbre, que después me pongo exigente." }
+      ] },
 
-    { "id": "ines_charla_finca_1", "tipo": "charla", "texto": "Su abuelo decía que la tierra le devuelve a uno lo que uno le da. Ni más, ni menos.", "cond": { "corazones_max": 8 } },
-    { "id": "ines_charla_finca_2", "tipo": "charla", "texto": "No se mate trabajando el primer mes. La finca lleva años esperando; puede esperar un día más.", "cond": { "corazones_max": 8 } },
-    { "id": "ines_charla_libreta", "tipo": "charla", "texto": "Esa libreta tiene cuarenta años de notas. Léala despacio, que ahí está todo lo que aprendí a las malas." },
-    { "id": "ines_charla_remedio", "tipo": "charla", "texto": "Para la diarrea de los terneros, agua de arroz con sal. Eso me lo enseñó mi mamá. La doctora dirá otra cosa." },
-    { "id": "ines_charla_lluvias", "tipo": "charla", "texto": "En lluvias suben los parásitos. Mueva el ganado de potrero, mija, que el barro trae de todo.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "ines_charla_lluvias_2", "tipo": "charla", "texto": "Cuando llueve así, su abuelo se sentaba en el corredor a oír el agua. Decía que era la quebrada contenta.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "ines_charla_verano", "tipo": "charla", "texto": "En verano grande los animales sufren el sol. Sombra y agua fresca, como a uno.", "cond": { "temporada": "verano_grande" } },
-    { "id": "ines_charla_veranillo", "tipo": "charla", "texto": "En veranillo se seca el maíz. Su abuelo lo colgaba en el zarzo y la casa olía a mazorca.", "cond": { "temporada": "veranillo" } },
-    { "id": "ines_charla_chorritas_1", "tipo": "charla", "texto": "Cuando yo era niña vi una Chorrita en el primer chorro. Brillaba como una gota con sol. Nadie me creyó." },
-    { "id": "ines_charla_chorritas_2", "tipo": "charla", "texto": "Las Chorritas solo vuelven donde cuidan el agua. Eso decía mi abuela, y ella no decía mentiras.", "cond": { "corazones_min": 9 } },
-    { "id": "ines_charla_ruperta", "tipo": "charla", "texto": "¿Fue donde Ruperta? Ella dirá que su arequipe es mejor. Pues que diga, que hablar es gratis." },
-    { "id": "ines_charla_gloria", "tipo": "charla", "texto": "Su mamá de niña les ponía nombre a todas las gallinas. Y lloraba cuando se las comíamos.", "cond": { "corazones_min": 9 } },
-    { "id": "ines_charla_ramon", "tipo": "charla", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" } },
-    { "id": "ines_charla_rodillas", "tipo": "charla", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba." },
-    { "id": "ines_charla_cerca", "tipo": "charla", "texto": "¿Y la cerca del corral? Amárrela con fique bien templado. Así la amarraba su abuelo y aguantaba años.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" }, "peso": 2 },
-    { "id": "ines_charla_lucero", "tipo": "charla", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" } },
-    { "id": "ines_charla_aurora", "tipo": "charla", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "primer_parto" } },
-    { "id": "ines_charla_altamira", "tipo": "charla", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" } },
-    { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" } },
-    { "id": "ines_charla_rotacion", "tipo": "charla", "texto": "La tierra se cansa como uno, mija. Después del maíz siémbrele fríjol, que el fríjol le devuelve lo que el maíz se lleva." },
-    { "id": "ines_charla_rotacion_ramon", "tipo": "charla", "texto": "Su abuelo nunca sembraba lo mismo dos veces seguidas en el mismo pedazo. Decía que la tierra también se aburre." },
-    { "id": "ines_charla_rotacion_cansada", "tipo": "charla", "texto": "¿Tiene un pedazo de tierra pálida? Eso es cansancio, mija. Fríjol o compost, y en una temporada se repone.", "cond": { "bandera": "tierra_cansada" }, "peso": 2 },
-    { "id": "ines_charla_compostera", "tipo": "charla", "texto": "Lo que la tierra da, a la tierra vuelve. Hasta la boñiga de Lucero, mija, que eso es oro. Pero compostada.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "ines_charla_compostera_fresca", "tipo": "charla", "texto": "La boñiga fresca no se le echa a la huerta, que quema las matas. Primero a la compostera, con maleza y hojas secas." },
-    { "id": "ines_charla_compostera_voltear", "tipo": "charla", "texto": "Al compost hay que voltearlo cada semana. Si no le entra aire se pudre y huele a diablo. Bien hecho, huele a monte.", "cond": { "bandera": "compostera_hecha" } },
-    { "id": "ines_charla_minimo", "tipo": "charla", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3 },
-    { "id": "ines_charla_desmayo", "tipo": "charla", "texto": "Usted trabaja como su abuelo: hasta que el cuerpo dice basta. Y el cuerpo no avisa dos veces, mija.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 2 },
-    { "id": "ines_charla_operada", "tipo": "charla", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3 },
-    { "id": "ines_charla_miel_ramon", "tipo": "charla", "texto": "Su abuelo sacaba miel con humo de boñiga seca y nunca mató una abeja. Decía: abeja muerta, durazno sin flor.", "cond": { "bandera": "receta_ahumador" } },
-    { "id": "ines_charla_picadura", "tipo": "charla", "texto": "Pa' la picadura de abeja, raspar el aguijón y un trapo con agua fría. Mi mamá ponía barro… la doctora dirá que no.", "cond": { "temporada": "veranillo" } },
+    { "id": "ines_charla_finca_1", "tipo": "charla", "tema": "consejo", "texto": "Su abuelo decía que la tierra le devuelve a uno lo que uno le da. Ni más, ni menos.", "cond": { "corazones_max": 8 } },
+    { "id": "ines_charla_finca_2", "tipo": "charla", "tema": "consejo", "texto": "No se mate trabajando el primer mes. La finca lleva años esperando; puede esperar un día más.", "cond": { "corazones_max": 8 },
+      "respuestas": [
+        { "texto": "Tranquila, abuela. Voy despacio.", "tono": "amable", "replica": "Despacio y con buena letra, mija." },
+        { "texto": "¿Y quién le explica eso a la maleza?", "tono": "chistosa", "replica": "La maleza no tiene afán y siempre gana. Aprenda de ella." }
+      ] },
+    { "id": "ines_charla_libreta", "tipo": "charla", "tema": "consejo", "texto": "Esa libreta tiene cuarenta años de notas. Léala despacio, que ahí está todo lo que aprendí a las malas." },
+    { "id": "ines_charla_remedio", "tipo": "charla", "tema": "consejo", "texto": "Para la diarrea de los terneros, agua de arroz con sal. Eso me lo enseñó mi mamá. La doctora dirá otra cosa.",
+      "respuestas": [
+        { "texto": "Lo anoto, abuela. Pero igual le pregunto a la doctora.", "tono": "amable", "replica": "Pregúntele, pregúntele. Y después me cuenta quién tenía razón." },
+        { "texto": "¿Y por qué sirve el agua de arroz?", "tono": "curiosa", "replica": "Porque el ternero se seca por dentro, mija. Mi mamá no estudió, pero sabía." },
+        { "texto": "Con diarrea lo primero es hidratar. En eso tiene razón.", "tono": "seria", "replica": "¿Vio? Los viejos sabíamos cosas sin tanto libro." }
+      ] },
+    { "id": "ines_charla_lluvias", "tipo": "charla", "tema": "consejo", "texto": "En lluvias suben los parásitos. Mueva el ganado de potrero, mija, que el barro trae de todo.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "ines_charla_lluvias_2", "tipo": "charla", "tema": "recuerdo", "texto": "Cuando llueve así, su abuelo se sentaba en el corredor a oír el agua. Decía que era la quebrada contenta.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "ines_charla_verano", "tipo": "charla", "tema": "consejo", "texto": "En verano grande los animales sufren el sol. Sombra y agua fresca, como a uno.", "cond": { "temporada": "verano_grande" } },
+    { "id": "ines_charla_veranillo", "tipo": "charla", "tema": "recuerdo", "texto": "En veranillo se seca el maíz. Su abuelo lo colgaba en el zarzo y la casa olía a mazorca.", "cond": { "temporada": "veranillo" } },
+    { "id": "ines_charla_chorritas_1", "tipo": "charla", "tema": "recuerdo", "texto": "Cuando yo era niña vi una Chorrita en el primer chorro. Brillaba como una gota con sol. Nadie me creyó.",
+      "respuestas": [
+        { "texto": "Yo sí le creo, abuela.", "tono": "amable", "replica": "Ay, mija. Es la primera vez en la vida que alguien me lo dice así." },
+        { "texto": "¿Y cómo era? ¿Se movía?", "tono": "curiosa", "replica": "Bailaba sobre el agua. Como una luciérnaga que se mojó." },
+        { "texto": "¿Y no sería el reflejo del sol en el agua?", "tono": "seria", "replica": "Eso dijeron todos, mija. Pero el sol no se esconde cuando uno lo mira." }
+      ] },
+    { "id": "ines_charla_chorritas_2", "tipo": "charla", "tema": "recuerdo", "texto": "Las Chorritas solo vuelven donde cuidan el agua. Eso decía mi abuela, y ella no decía mentiras.", "cond": { "corazones_min": 9 } },
+    { "id": "ines_charla_ruperta", "tipo": "charla", "tema": "chisme", "texto": "¿Fue donde Ruperta? Ella dirá que su arequipe es mejor. Pues que diga, que hablar es gratis.",
+      "respuestas": [
+        { "texto": "Las dos hacen un arequipe delicioso, abuela.", "tono": "amable", "replica": "Diplomática como su abuelo. Pero el mío tiene más punto, ¿sí o no?" },
+        { "texto": "Ella dice que al suyo le falta punto.", "tono": "chistosa", "replica": "¿Eso dijo esa? ¡Ave María! Ya va a ver en el festival." }
+      ] },
+    { "id": "ines_charla_gloria", "tipo": "charla", "tema": "recuerdo", "texto": "Su mamá de niña les ponía nombre a todas las gallinas. Y lloraba cuando se las comíamos.", "cond": { "corazones_min": 9 },
+      "respuestas": [
+        { "texto": "Mi mamá nunca me contó eso.", "tono": "amable", "replica": "Le da pena, mija. Pregúntele por la gallina Clotilde y verá." },
+        { "texto": "Con razón yo les pongo nombre a todos los animales.", "tono": "chistosa", "replica": "Igualitas. Ya me imagino quién va a llorar en el próximo sancocho." }
+      ] },
+    { "id": "ines_charla_ramon", "tipo": "charla", "tema": "recuerdo", "texto": "Ramón me enamoró con un ternero. Me lo regaló y dijo: 'Para que tenga algo mío que crezca'.", "cond": { "corazones_min": 9, "bandera": "ines_foto_ramon_vista" },
+      "respuestas": [
+        { "texto": "Qué romántico era el abuelo.", "tono": "amable", "replica": "Era un bobo, mija. Un bobo bueno." },
+        { "texto": "¿Y qué pasó con ese ternero?", "tono": "curiosa", "replica": "Creció y nos dio leche quince años. Así es el amor, mija: se cuida." }
+      ] },
+    { "id": "ines_charla_rodillas", "tipo": "charla", "tema": "queja", "texto": "Las rodillas ya no me dan para subir al potrero. Por eso la llamé. Bueno, por eso y porque la extrañaba.",
+      "respuestas": [
+        { "texto": "Para eso estoy yo, abuela. Yo subo por las dos.", "tono": "amable", "replica": "Dios me la bendiga. Pero me cuenta todo lo que ve allá arriba." },
+        { "texto": "Ya sabía yo que lo de las rodillas era excusa.", "tono": "chistosa", "replica": "Ja. No me desenmascare, mija, que me da pena." }
+      ] },
+    { "id": "ines_charla_cerca", "tipo": "charla", "tema": "consejo", "texto": "¿Y la cerca del corral? Amárrela con fique bien templado. Así la amarraba su abuelo y aguantaba años.", "cond": { "bandera": "mision_cerca_corral_abierta", "sin_bandera": "corral_arreglado" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Ya voy en eso, abuela. Me faltan unos tramos.", "tono": "amable", "replica": "Despacio y bien templada, mija, que una vaca recostada tumba cualquier cerca floja." },
+        { "texto": "¿Fique? ¿No es mejor el alambre?", "tono": "curiosa", "replica": "El alambre se oxida y corta. El fique bien templado aguanta, y no lastima." }
+      ] },
+    { "id": "ines_charla_lucero", "tipo": "charla", "tema": "pregunta", "texto": "¿Y Lucero cómo va? Esa vaca es noble. Cuídela, que está preñada y la quiero como a una hija.", "cond": { "bandera": "lucero_regalada", "sin_bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Va muy bien, abuela. Come bien y está tranquila.", "tono": "amable", "replica": "Así me gusta. Háblele bonito, que las vacas entienden." },
+        { "texto": "¿Cómo sabe uno que ya le falta poquito?", "tono": "curiosa", "replica": "Se aparta de las otras y se le llena la ubre. Ahí ya viene, mija." },
+        { "texto": "Le estoy vigilando la ubre todos los días.", "tono": "seria", "replica": "Eso es. Y si la ve inquieta de noche, me avisa." }
+      ] },
+    { "id": "ines_charla_aurora", "tipo": "charla", "tema": "agradece", "texto": "¡Aurora! Qué nombre tan bonito le puso a la ternera. Su abuelo estaría orgulloso de usted.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Se lo puse por el amanecer de ese día.", "tono": "amable", "replica": "Qué bonito, mija. Una Aurora en La Esperanza. Suena a cuento." },
+        { "texto": "¿Usted qué nombre le habría puesto?", "tono": "curiosa", "replica": "Ramona, por su abuelo. Pero Aurora está más bonito, no le diga a nadie." }
+      ] },
+    { "id": "ines_charla_altamira", "tipo": "charla", "tema": "opinion", "texto": "Esos de Altamira quieren sembrar pinos. El pino es bonito en tarjeta de Navidad, mija, no en el nacimiento.", "cond": { "bandera": "altamira_llego" },
+      "respuestas": [
+        { "texto": "Tiene razón, abuela. El pino se chupa el agua.", "tono": "amable", "replica": "Eso lo sabía su abuelo sin libros. Donde hay pino, la quebrada se muere." },
+        { "texto": "¿Y qué sembraría usted en el nacimiento?", "tono": "curiosa", "replica": "Lo que ya estaba: aliso, encenillo y monte. Lo que Dios puso." },
+        { "texto": "Hay que hablarlo en la Junta con don Efraín.", "tono": "seria", "replica": "Hable, mija. A usted la escuchan más que a una vieja." }
+      ] },
+    { "id": "ines_charla_chorritas_vistas", "tipo": "charla", "tema": "carino", "texto": "Usted también las vio. Setenta años esperando que alguien me creyera, y vino a ser mi nieta.", "cond": { "bandera": "chorritas_vistas" },
+      "respuestas": [
+        { "texto": "Ahora somos dos, abuela.", "tono": "amable", "replica": "Dos locas, mija. Pero dos." },
+        { "texto": "Perdone que no le creí desde el principio.", "tono": "seria", "replica": "Usted me creyó con los ojos, mija. Eso vale más." }
+      ] },
+    { "id": "ines_charla_rotacion", "tipo": "charla", "tema": "consejo", "texto": "La tierra se cansa como uno, mija. Después del maíz siémbrele fríjol, que el fríjol le devuelve lo que el maíz se lleva." },
+    { "id": "ines_charla_rotacion_ramon", "tipo": "charla", "tema": "recuerdo", "texto": "Su abuelo nunca sembraba lo mismo dos veces seguidas en el mismo pedazo. Decía que la tierra también se aburre." },
+    { "id": "ines_charla_rotacion_cansada", "tipo": "charla", "tema": "pregunta", "texto": "¿Tiene un pedazo de tierra pálida? Eso es cansancio, mija. Fríjol o compost, y en una temporada se repone.", "cond": { "bandera": "tierra_cansada" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Sí, abuela. Le voy a sembrar fríjol.", "tono": "amable", "replica": "Eso. Y no le eche maíz hasta que se reponga." },
+        { "texto": "Le voy a echar compost de la compostera.", "tono": "seria", "replica": "Bien hecho. Tierra agradecida da el doble." }
+      ] },
+    { "id": "ines_charla_compostera", "tipo": "charla", "tema": "consejo", "texto": "Lo que la tierra da, a la tierra vuelve. Hasta la boñiga de Lucero, mija, que eso es oro. Pero compostada.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "ines_charla_compostera_fresca", "tipo": "charla", "tema": "consejo", "texto": "La boñiga fresca no se le echa a la huerta, que quema las matas. Primero a la compostera, con maleza y hojas secas." },
+    { "id": "ines_charla_compostera_voltear", "tipo": "charla", "tema": "consejo", "texto": "Al compost hay que voltearlo cada semana. Si no le entra aire se pudre y huele a diablo. Bien hecho, huele a monte.", "cond": { "bandera": "compostera_hecha" } },
+    { "id": "ines_charla_minimo", "tipo": "charla", "tema": "molesto", "texto": "Estoy brava con usted, pero eso no quita que la quiera. Coma algo antes de irse.", "cond": { "corazones_max": 4 }, "peso": 3,
+      "respuestas": [
+        { "texto": "Perdóneme, abuela. Yo también la quiero.", "tono": "amable", "replica": "Ya sé, mija. Coma, que eso se arregla con comida." },
+        { "texto": "Tiene razón en estar brava conmigo.", "tono": "seria", "replica": "Brava sí. Pero brava con usted no me dura." }
+      ] },
+    { "id": "ines_charla_desmayo", "tipo": "charla", "tema": "consejo", "texto": "Usted trabaja como su abuelo: hasta que el cuerpo dice basta. Y el cuerpo no avisa dos veces, mija.", "cond": { "animo": "preocupada", "bandera": "diana_se_desmayo" }, "peso": 2,
+      "respuestas": [
+        { "texto": "Le prometo que me voy a cuidar, abuela.", "tono": "amable", "replica": "No me prometa, mija. Cúmplame." },
+        { "texto": "¿El abuelo también se desmayó alguna vez?", "tono": "curiosa", "replica": "Dos veces, cortando caña. Y las dos dijo que fue el sol. Terco." }
+      ] },
+    { "id": "ines_charla_operada", "tipo": "charla", "tema": "carino", "texto": "Ahora veo hasta las hormigas, mija. Y usted tiene la misma cara de su abuelo. No me había fijado.", "cond": { "bandera": "ines_operada" }, "peso": 3,
+      "respuestas": [
+        { "texto": "Qué alegría que ya vea bien, abuela.", "tono": "amable", "replica": "Y lo primero que vi bien fue a usted. No pido más." },
+        { "texto": "Ahora sí no le puedo esconder la maleza.", "tono": "chistosa", "replica": "Ja. Ya la vi desde aquí, mija. Póngase a desyerbar." }
+      ] },
+    { "id": "ines_charla_miel_ramon", "tipo": "charla", "tema": "recuerdo", "texto": "Su abuelo sacaba miel con humo de boñiga seca y nunca mató una abeja. Decía: abeja muerta, durazno sin flor.", "cond": { "bandera": "receta_ahumador" } },
+    { "id": "ines_charla_picadura", "tipo": "charla", "tema": "consejo", "texto": "Pa' la picadura de abeja, raspar el aguijón y un trapo con agua fría. Mi mamá ponía barro… la doctora dirá que no.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "¿Y el barro sí le servía?", "tono": "curiosa", "replica": "Pues a mí se me quitaba. Pero hágale caso a la doctora, mija." },
+        { "texto": "Lo del trapo frío está bien. El barro mejor no.", "tono": "seria", "replica": "Ya ve, la ciencia. Bueno, a mí nadie me quita mi barro." }
+      ] },
 
-    { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar." },
-    { "id": "ines_regalo_ama", "tipo": "regalo_ama", "texto": "¡Esto sí es un regalo! Usted sí sabe lo que le gusta a esta vieja." },
-    { "id": "ines_regalo_gusta", "tipo": "regalo_gusta", "texto": "Gracias, mi niña. Con esto le hago algo rico el domingo." },
-    { "id": "ines_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Qué belleza. Se nota que la finca está volviendo a dar." },
-    { "id": "ines_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, mija. Lo que importa es la intención." },
-    { "id": "ines_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ay, mija, cosas de paquete. Eso no alimenta. Pero gracias, se lo doy a los niños de la vecina." },
-    { "id": "ines_regalo_odia", "tipo": "regalo_odia", "texto": "¿Un pino? ¿Usted también? No, mija. Esto se lo devuelve a quien se lo dio." },
-    { "id": "ines_cumpleanos", "tipo": "cumpleanos", "texto": "¡Se acordó! Setenta y cinco… no, setenta y cuatro. Ya ni sé. Venga le doy un abrazo." },
+    { "id": "ines_regalo_ama_cafe", "tipo": "regalo_ama", "tema": "agradece", "texto": "¿Café de la finca? Ay, mija, huele a mi cocina de antes. Me va a hacer llorar.",
+      "respuestas": [
+        { "texto": "Es del cafetal de la finca, abuela. Volvió a dar.", "tono": "amable", "replica": "Ay, mija… Ramón estaría feliz. Huela, huela nada más." },
+        { "texto": "Pero no llore, que se le aguanta el tinto.", "tono": "chistosa", "replica": "Ja. Lloro y me lo tomo, las dos cosas." }
+      ] },
+    { "id": "ines_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Esto sí es un regalo! Usted sí sabe lo que le gusta a esta vieja." },
+    { "id": "ines_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Gracias, mi niña. Con esto le hago algo rico el domingo." },
+    { "id": "ines_regalo_gusta_2", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Qué belleza. Se nota que la finca está volviendo a dar." },
+    { "id": "ines_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias, mija. Lo que importa es la intención." },
+    { "id": "ines_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ay, mija, cosas de paquete. Eso no alimenta. Pero gracias, se lo doy a los niños de la vecina." },
+    { "id": "ines_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "¿Un pino? ¿Usted también? No, mija. Esto se lo devuelve a quien se lo dio.",
+      "respuestas": [
+        { "texto": "Perdón, abuela. Me lo dieron los de Altamira.", "tono": "amable", "replica": "Ya sabía yo. Esa gente regala lo que le sobra." },
+        { "texto": "¿Y si lo sembramos lejos del agua?", "tono": "curiosa", "replica": "Ni lejos ni cerca, mija. Al fogón, que pa' leña sí sirve." }
+      ] },
+    { "id": "ines_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¡Se acordó! Setenta y cinco… no, setenta y cuatro. Ya ni sé. Venga le doy un abrazo.",
+      "respuestas": [
+        { "texto": "Setenta y cuatro, abuela, y bien llevados.", "tono": "amable", "replica": "Bien llevados por usted, que me los alegra." },
+        { "texto": "Yo le llevo la cuenta, no se preocupe.", "tono": "chistosa", "replica": "Ja. Lléveme la cuenta, pero no se la cuente a nadie." }
+      ] },
 
-    { "id": "ines_favor_pide_huevos", "tipo": "favor_pide", "texto": "Mija, ¿me trae seis huevos de la finca? Los de la tienda no saben a nada.", "cond": { "confianza_max": 59 } },
-    { "id": "ines_favor_pide_ruperta", "tipo": "favor_pide", "texto": "¿Me hace un favor? Llévele esta razón a Ruperta. Y no la lea, que es cosa de viejas.", "cond": { "confianza_max": 59 } },
-    { "id": "ines_favor_pide_misa", "tipo": "favor_pide", "texto": "El domingo, ¿me acompaña a misa? Las escaleras de la iglesia me tienen cansada.", "cond": { "confianza_min": 60 } },
-    { "id": "ines_favor_pide_remedio", "tipo": "favor_pide", "texto": "Tengo un remedio para la tos de los terneros. ¿Me lo prueba y me cuenta si sirvió?", "cond": { "confianza_min": 60 } },
-    { "id": "ines_favor_gracias", "tipo": "favor_gracias", "texto": "Dios se lo pague, mija. Usted es la alegría de esta casa." },
-    { "id": "ines_favor_gracias_2", "tipo": "favor_gracias", "texto": "Eso es tener palabra. Igualita a su abuelo." },
-    { "id": "ines_favor_vencido", "tipo": "favor_vencido", "texto": "No importa, mija. Usted tiene mucho trabajo. Pero si dice que sí, cumpla, ¿oyó?" },
+    { "id": "ines_favor_pide_huevos", "tipo": "favor_pide", "tema": "pedido", "texto": "Mija, ¿me trae seis huevos de la finca? Los de la tienda no saben a nada.", "cond": { "confianza_max": 59 } },
+    { "id": "ines_favor_pide_ruperta", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me hace un favor? Llévele esta razón a Ruperta. Y no la lea, que es cosa de viejas.", "cond": { "confianza_max": 59 } },
+    { "id": "ines_favor_pide_misa", "tipo": "favor_pide", "tema": "pedido", "texto": "El domingo, ¿me acompaña a misa? Las escaleras de la iglesia me tienen cansada.", "cond": { "confianza_min": 60 } },
+    { "id": "ines_favor_pide_remedio", "tipo": "favor_pide", "tema": "pedido", "texto": "Tengo un remedio para la tos de los terneros. ¿Me lo prueba y me cuenta si sirvió?", "cond": { "confianza_min": 60 } },
+    { "id": "ines_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Dios se lo pague, mija. Usted es la alegría de esta casa." },
+    { "id": "ines_favor_gracias_2", "tipo": "favor_gracias", "tema": "agradece", "texto": "Eso es tener palabra. Igualita a su abuelo." },
+    { "id": "ines_favor_vencido", "tipo": "favor_vencido", "tema": "molesto", "texto": "No importa, mija. Usted tiene mucho trabajo. Pero si dice que sí, cumpla, ¿oyó?" },
 
-    { "id": "ines_extrana", "tipo": "extrana", "texto": "¡Por fin! Una semana sin verla. Ya le iba a mandar razón con Yeison. Venga, déjeme mirarla." },
-    { "id": "ines_celos_camila", "tipo": "celos", "texto": "Ya supe que llevó la vaca donde la doctora sin preguntarme. Bueno. Yo qué voy a saber, una vieja." }
+    { "id": "ines_extrana", "tipo": "extrana", "tema": "carino", "texto": "¡Por fin! Una semana sin verla. Ya le iba a mandar razón con Yeison. Venga, déjeme mirarla." },
+    { "id": "ines_celos_camila", "tipo": "celos", "tema": "celos", "texto": "Ya supe que llevó la vaca donde la doctora sin preguntarme. Bueno. Yo qué voy a saber, una vieja." },
+
+    { "id": "ines_reencuentro_hambre", "tipo": "reencuentro", "texto": "¿Otra vez por aquí, mija? Eso es que tiene hambre." },
+    { "id": "ines_reencuentro_extrano", "tipo": "reencuentro", "texto": "¡Volvió! ¿Se le quedó algo, o es que me extrañó?" },
+    { "id": "ines_reencuentro_noche", "tipo": "reencuentro", "texto": "¿Todavía despierta? Ya debería estar acostada, mija.", "cond": { "hora": [19, 24] } },
+    { "id": "ines_replica_chistosa", "tipo": "replica", "texto": "¡Ave María, esta muchacha! Igualita a su abuelo.", "cond": { "tono": "chistosa" } },
+    { "id": "ines_replica_chistosa_2", "tipo": "replica", "texto": "Ja. Usted me va a matar de la risa, mija.", "cond": { "tono": "chistosa" } },
+    { "id": "ines_replica_seria", "tipo": "replica", "texto": "Así es, mija. Usted piensa las cosas. Eso es de Ramón.", "cond": { "tono": "seria" } },
+    { "id": "ines_replica_consejo", "tipo": "replica", "texto": "Para eso estoy, mija. Lo que yo sé es suyo.", "cond": { "tono": "amable", "tema": "consejo" } },
+    { "id": "ines_reaccion_amable_bendiga", "tipo": "reaccion_amable", "texto": "Ay, mi niña. Dios me la bendiga." },
+    { "id": "ines_reaccion_amable_vieja", "tipo": "reaccion_amable", "texto": "Usted sí sabe alegrarle el día a esta vieja." },
+    { "id": "ines_despedida_coma", "tipo": "despedida", "texto": "Vaya con Dios, mija. Y coma algo, ¿oyó?" },
+    { "id": "ines_despedida_vuelva", "tipo": "despedida", "texto": "Vuelva pronto. Esta casa sin usted es muy grande." },
+    { "id": "ines_despedida_noche", "tipo": "despedida", "texto": "Derechito a dormir, ¿oyó? Nada de trasnocho.", "cond": { "hora": [19, 24] } },
+    { "id": "ines_despedida_lluvia", "tipo": "despedida", "texto": "Llévese la ruana, que ese aguacero no perdona.", "cond": { "clima": "lluvia" } },
+    { "id": "ines_cierre_finca", "tipo": "cierre", "texto": "Bueno, mija, la dejo ir, que la finca la espera. Pero vuelva." },
+    { "id": "ines_cierre_entretengo", "tipo": "cierre", "texto": "Ya, ya, que la entretengo. Vaya, vaya, que se le hace tarde." }
   ],
   "escenas": [
     {
