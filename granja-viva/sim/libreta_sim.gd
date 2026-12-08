@@ -27,7 +27,9 @@ const SOBRA := 1.25
 static func estado(animal: AnimalSim, ficha: RazaData) -> String:
 	if animal.enfermo:
 		return ENFERMA
-	if not animal.comio_hoy or not animal.bebio_hoy or animal.bienestar < 0.5:
+	# La cría que lacta no bebe del bebedero: solo cuenta si le faltó leche.
+	var bebio := animal.bebio_hoy or animal.es_lactante(ficha)
+	if not animal.comio_hoy or not bebio or animal.bienestar < AnimalSim.MEDIO or animal.salud < AnimalSim.MEDIO:
 		return ATENCION
 	if ficha and animal.nutricion < ficha.nutricion_minima:
 		return ATENCION
@@ -40,11 +42,12 @@ static func estado(animal: AnimalSim, ficha: RazaData) -> String:
 static func atencion(animales: Array, buscar_raza: Callable) -> String:
 	for animal: AnimalSim in animales:
 		var ficha: RazaData = buscar_raza.call(animal.raza)
+		var lactante := animal.es_lactante(ficha)
 		if animal.enfermo:
 			return "%s está enferma" % animal.nombre
 		if not animal.comio_hoy:
-			return "%s no comió" % animal.nombre
-		if not animal.bebio_hoy:
+			return "a %s le faltó leche" % animal.nombre if lactante else "%s no comió" % animal.nombre
+		if not animal.bebio_hoy and not lactante:
 			return "%s no bebió" % animal.nombre
 		if estado(animal, ficha) == ATENCION:
 			return "%s no está bien" % animal.nombre
@@ -87,6 +90,35 @@ static func texto_edad(dias: int) -> String:
 	if dias >= 60:
 		return "%d meses" % (dias / 30)
 	return "1 día" if dias == 1 else "%d días" % dias
+
+
+## "Nació anoche", "1 día de vida", "12 días de vida", "3 meses de vida".
+static func texto_vida(dias: int) -> String:
+	return "Nació anoche" if dias <= 0 else "%s de vida" % texto_edad(dias)
+
+
+## Las líneas de la ficha de una cría (AnimalSim.es_cria): de quién es hija,
+## los días de vida, si tomó el calostro, la lactancia y cuándo empieza a producir.
+## [param madre] es el nombre de la madre ("" si no se sabe).
+static func lineas_cria(cria: AnimalSim, ficha: RazaData, madre: String) -> PackedStringArray:
+	var lineas: PackedStringArray = []
+	var de_quien := "su madre" if madre == "" else madre
+	lineas.append(("Hija de %s · " % madre if madre != "" else "") + texto_vida(cria.edad_dias))
+	lineas.append("Tomó el calostro" if cria.tomo_calostro else "No tomó el calostro")
+	var quedan := cria.dias_de_lactancia(ficha)
+	if quedan > 0:
+		lineas.append("Toma leche de %s: le %s" % [de_quien, "queda 1 día" if quedan == 1 else "quedan %d días" % quedan])
+	else:
+		lineas.append("Ya no toma leche: come del pesebre")
+	if ficha and ficha.edad_produccion_dias > cria.edad_dias and ficha.producto != &"":
+		var nombre := "leche" if ficha.producto == &"leche" else "huevos" if ficha.producto == &"huevo" else String(ficha.producto)
+		lineas.append("Dará %s en unos %s" % [nombre, texto_edad(ficha.edad_produccion_dias - cria.edad_dias)])
+	return lineas
+
+
+## "Salud: sana · Bienestar: un poco intranquila" (las palabras de AnimalSim).
+static func texto_salud_bienestar(animal: AnimalSim) -> String:
+	return "Salud: %s · Bienestar: %s" % [AnimalSim.palabra_salud(animal.salud), AnimalSim.palabra_bienestar(animal.bienestar)]
 
 
 ## La unidad de lo que produce: "L" para la leche, "huevos" para los huevos.
