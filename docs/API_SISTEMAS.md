@@ -465,4 +465,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`).
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, y vigila que no se acumulen nodos.
