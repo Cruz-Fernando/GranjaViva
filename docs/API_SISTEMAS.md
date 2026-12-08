@@ -223,7 +223,8 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 
 - **Tolva:** el comedero del gallinero cambia a `comedero_tolva.png` (`hframes = 3`, `offset = Vector2(0, -16)`): cuadro 0 vacío, 1 con menos de la mitad y 2 con la mitad o más (`Comedero.cuadro_tolva(alimento, capacidad)`). Sin tolva vuelve al dibujo de la escena.
 - **Flotador:** los bebederos (`bebedero.tscn`, gallinero y corral) cambian a `bebedero_flotador.png`: cuadro 1 con la mitad o más del agua y 0 con menos.
-- **Nidal:** el nodo `Gallinas` crea un `Sprite2D` `Nidal` (`nidal.png`, 2 cuadros: vacío y con huevos) en `posicion_nidal` (centro de la base, `Vector2(4, 13)` desde el nodo, encima de los nidos). Con el nidal los huevos no se dibujan sueltos, pero siguen ahí para recogerlos con E. Falta la manguera (`Line2D`) de la pila a los bebederos con flotador (mapas).
+- **Nidal:** el nodo `Gallinas` crea un `Sprite2D` `Nidal` (`nidal.png`, 2 cuadros: vacío y con huevos) en `posicion_nidal` (centro de la base, `Vector2(4, 13)` desde el nodo, encima de los nidos). Con el nidal los huevos no se dibujan sueltos, pero siguen ahí para recogerlos con E.
+- **Manguera:** el nodo `Manguera` de la finca (`scenes/world/objetos/manguera.gd`, clase `Manguera`, antes de `Granja` para quedar debajo) dibuja una `Line2D` de 1 px del color `CONTORNO` desde debajo de la pila (`pila`) hasta cada bebedero de `bebederos` que tenga el kit de flotador (`Manguera.con_flotador`); llega por la izquierda, donde `bebedero_flotador.png` ya trae su trozo. Se comba 3 px (`Manguera.puntos(desde, hasta, comba)`, en centros de píxel) y se redibuja con `Partida.animales.cambio`. Solo se ve.
 
 Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
 

@@ -91,6 +91,6 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [x] ~~[Fase 1] Barra de agua de la regadera en la ranura~~: hecha, con el parpadeo y el ícono de vacía · 07/12/2026
 - [x] ~~[Fase 1] Tierra rica y cansada en el `Campo`~~: `Campo.tile_de(banda, mojada)` y el mapa de la huerta de la libreta por fertilidad · 07/12/2026
-- [x] ~~[Fase 1] Sprites de las mejoras~~: el comedero con tolva, el bebedero con flotador y el nidal cambian de dibujo; falta la manguera de la pila a los bebederos (mapas) · 07/12/2026
+- [x] ~~[Fase 1] Sprites de las mejoras~~: el comedero con tolva, el bebedero con flotador y el nidal cambian de dibujo; la manguera de la pila a los bebederos con flotador ya se dibuja (`Manguera`) · 07/12/2026
 - [x] ~~[Fase 1] Pila animada y vapor de la compostera~~: la pila brilla y gotea; la compostera echa vapor en la mañana con el lote haciéndose · 07/12/2026
 - [x] ~~[Fase 1] Sonidos y efectos que ya existían pero no sonaban~~: `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito`, `chapoteo` y los efectos `llenar` y `compost` (ver "Sonidos y efectos de la granja" en [API_SISTEMAS.md](API_SISTEMAS.md)) · 07/12/2026

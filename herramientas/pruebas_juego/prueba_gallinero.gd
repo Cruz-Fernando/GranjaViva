@@ -158,6 +158,11 @@ func _ready() -> void:
 	await _pararse(Vector2i(34, 11), Vector2.LEFT)
 	await _pulsar("interactuar")
 	_ok(sim.tiene(&"kit_flotador"), "el flotador quedó puesto en el bebedero")
+	await _esperar(1)
+	var manguera: Manguera = finca.get_node("Manguera")
+	var linea := manguera.get_node_or_null("HaciaBebedero") as Line2D
+	_ok(linea != null and linea.points.size() > 2, "se dibuja la manguera de la pila al bebedero")
+	_ok(manguera.get_child_count() == 1, "solo a ese: el del corral no tiene flotador")
 
 	Partida.inventario.agregar(&"nidal", 1)
 	_con(&"nidal")
