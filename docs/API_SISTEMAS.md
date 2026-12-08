@@ -471,6 +471,20 @@ El autoload `Metas` (`autoload/metas.gd`) es lo que le da a Diana algo que hacer
 
 **Tablero de encargos:** en la tienda de Aurelio (`interiores/tienda_aurelio.tscn`, `Muebles/Tablero`, lo pone `generar_mapas.py`). La escena es `scenes/world/objetos/tablero.tscn` (`TableroAnuncios`, con `tipo` `&"encargos"` o `&"junta"` y `mostrar_sprite`): con E emite `EventBus.tablero_pedido(tipo)` y la ventana `HUD/Tablero` (`VentanaTablero`, `scenes/ui/ventana_tablero.gd`) muestra los pedidos (E los acepta) y los aceptados con lo que falta. ↑/↓ eligen, Esc o I cierran, pausa el juego. `MetasHud.agregar_a(hud)` (`scenes/ui/metas_hud.gd`) pone la ventana en el HUD; `hud.gd` lo llama con una línea.
 
+### Objetivos y panel
+
+**Objetivos de la historia:** `data/objetivos/historia.json` (`{"objetivos": [{"id", "texto", "aviso", "cuando", "hecho"}]}`, en el orden en que se muestran). `cuando` dice desde cuándo se muestra y `hecho` cuándo se cumplió, con `bandera`, `sin_bandera` (un id o una lista) y `conoce_alguno` (objetos de `Partida.conocidos`). `{tramos}` en el texto son los tramos de la cerca arreglados. No se guardan: salen de las banderas. Lógica en `ObjetivosSim` (`sim/objetivos_sim.gd`, pruebas en `tests/test_objetivos.gd`).
+
+| Miembro | Para qué |
+| --- | --- |
+| `Metas.textos_objetivos()` | los primeros 3 pendientes que ya se abrieron |
+| `Metas.quienes_piden()` | nombres de los vecinos con un pedido publicado |
+| `Metas.encargo_completo(i)` | el aceptado número `i` ya se puede entregar |
+| `Metas.pedir_revision()` | revisa los objetivos al final del cuadro (lo llaman las banderas, la mochila, los animales, las misiones, los partos y la hora) |
+| `Metas.revisar_objetivos(avisar)` | si se cumplió uno de los que estaban a la vista: `mensaje_importante` "¡Objetivo cumplido! <aviso>." y suena `lapiz`. Al cargar no avisa |
+
+**Panel:** `HUD/Objetivos` (`PanelObjetivos`, `scenes/ui/panel_objetivos.gd`, lo pone `MetasHud`), 150 px de ancho bajo el reloj (desde y = 54), por debajo de las ventanas. Muestra "Encargos" (las líneas de `lineas_encargos()`, en verde las que ya se pueden entregar), "Piden: ..." y "Historia". Con **O** (acción `objetivos`) se pliega al título "Objetivos: n (O)". `textos()` da lo que se ve, para las pruebas.
+
 ## SaveManager: guardado
 
 Guarda solo, cada mañana (en `dia_empezado`), en `user://save.json`. Al abrir el juego, `main.gd` llama `SaveManager.empezar()`, que carga la partida si existe. El archivo lleva `"version"` para poder convertir partidas viejas: `SaveManager.migrar(guardado)` lo lleva paso a paso a la versión de hoy antes de cargarlo.
@@ -517,6 +531,7 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
 | `libreta` | L | |
+| `objetivos` | O | pliega y despliega el panel de objetivos |
 | `ranura_1` … `ranura_12` | 1 a 0, - e = | |
 | `barra_siguiente`, `barra_anterior` | | rueda |
 
@@ -525,4 +540,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_encargos`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_encargos`, `prueba_objetivos`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

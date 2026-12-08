@@ -1,7 +1,9 @@
 extends Node
 ## Las metas de Diana, lo que le da algo que hacer cada día: los encargos de los
-## vecinos (EncargosSim). Junta la lógica de sim/ con la mochila, el dinero y los
-## vecinos. Se guarda con la partida (SaveManager, clave "metas").
+## vecinos (EncargosSim) y los objetivos de la historia que guían a quien empieza
+## (ObjetivosSim). Junta la lógica de sim/ con la mochila, el dinero y los
+## vecinos. Se guarda con la partida (SaveManager, clave "metas"); los objetivos
+## no se guardan: salen de las banderas.
 ##
 ## Va después de Clima y antes de SaveManager en el orden de carga: los dos
 ## escuchan dia_empezado y el guardado de la mañana tiene que llevar los
@@ -22,7 +24,17 @@ const ESCENA_RECLAMO := "encargo_reclamo"
 const GRACIAS_DE_RESPALDO := "¡Cumplió! Muchas gracias, {diana}. Así da gusto."
 const RECLAMO_DE_RESPALDO := "Me quedó mal con el encargo, {diana}. Si dice que sí, cumpla."
 
+## Lo que suena al cumplir un objetivo de la historia (se anota en la libreta).
+const SONIDO_OBJETIVO := &"lapiz"
+
 var encargos := EncargosSim.new(load(AJUSTES_ENCARGOS))
+var objetivos := ObjetivosSim.new()
+
+## Los objetivos que se ven ahora en el panel (ids) y sus textos: si uno de
+## estos se cumple, se avisa.
+var _a_la_vista: Array[String] = []
+var _textos_a_la_vista: Array[String] = []
+var _revision_pedida := false
 
 var _azar := RandomNumberGenerator.new()
 
@@ -32,6 +44,16 @@ func _ready() -> void:
 	encargos.cargar_carpeta(CARPETA_ENCARGOS)
 	encargos.cambio.connect(cambio.emit)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
+	objetivos.cargar_archivo()
+	# Lo que puede cumplir un objetivo: banderas, la mochila (y lo que Diana
+	# conoce), animales que llegan, misiones, partos y el paso del tiempo.
+	Gente.relaciones.cambio.connect(func(_vecino: StringName) -> void: pedir_revision())
+	Partida.inventario.cambio.connect(func(_id: StringName, _n: int) -> void: pedir_revision())
+	EventBus.animal_llega.connect(func(_e: StringName, _d: Dictionary) -> void: pedir_revision())
+	EventBus.mision_cumplida.connect(func(_id: StringName) -> void: pedir_revision())
+	EventBus.cria_nacida.connect(func(_e: StringName, _m: String, _c: String) -> void: pedir_revision())
+	TimeManager.hora_cambiada.connect(func(_m: int) -> void: pedir_revision())
+	revisar_objetivos.call_deferred(false)
 
 
 ## El día de hoy como número (Fecha.dia_total()).
@@ -206,6 +228,78 @@ func nuevo_dia() -> void:
 		EventBus.mensaje.emit("%s pide %s: háblele o mire el tablero de la tienda." % [Gente.nombre(nuevo.vecino), nuevo.que])
 
 
+# ---------------------------------------------------------------- objetivos
+
+## Lo que miran los objetivos: banderas de la historia y lo que Diana conoce.
+func estado_objetivos() -> Dictionary:
+	return {"banderas": Gente.relaciones.banderas, "conocidos": Partida.conocidos}
+
+
+## Los textos de los objetivos de la historia que se ven ahora (máximo 3).
+func textos_objetivos() -> Array[String]:
+	var estado := estado_objetivos()
+	var textos: Array[String] = []
+	for o in objetivos.pendientes(estado):
+		textos.append(ObjetivosSim.texto(o, estado))
+	return textos
+
+
+## Los nombres de los vecinos que están pidiendo algo (publicado, sin aceptar).
+func quienes_piden() -> Array[String]:
+	var nombres: Array[String] = []
+	for o in encargos.ofrecidos:
+		var e := encargos.encargo(StringName(o["id"]))
+		if e:
+			nombres.append(Gente.nombre(e.vecino))
+	return nombres
+
+
+## El encargo aceptado número [param indice] ya se puede entregar (Diana lleva todo).
+func encargo_completo(indice: int) -> bool:
+	if indice < 0 or indice >= encargos.activos.size():
+		return false
+	return encargos.faltan(StringName(encargos.activos[indice]["id"]), Partida.inventario.totales()) == 0
+
+
+## Pide revisar los objetivos al final del cuadro (se juntan varias peticiones en una).
+func pedir_revision() -> void:
+	if _revision_pedida:
+		return
+	_revision_pedida = true
+	_revisar_pedida.call_deferred()
+
+
+func _revisar_pedida() -> void:
+	_revision_pedida = false
+	revisar_objetivos()
+
+
+## Mira si se cumplió alguno de los objetivos que estaban a la vista: lo avisa
+## (aviso importante y sonido) si [param avisar]. Al cargar una partida no se
+## avisa nada. Emite cambio si cambió lo que se ve.
+func revisar_objetivos(avisar := true) -> void:
+	var estado := estado_objetivos()
+	var cumplidos: Array[String] = []
+	for id in _a_la_vista:
+		var o := objetivos.por_id(id)
+		if not o.is_empty() and objetivos.hecho(o, estado):
+			cumplidos.append(String(o.get("aviso", _textos_a_la_vista[_a_la_vista.find(id)])))
+	var ids: Array[String] = []
+	var textos: Array[String] = []
+	for o in objetivos.pendientes(estado):
+		ids.append(String(o["id"]))
+		textos.append(ObjetivosSim.texto(o, estado))
+	var cambio_algo := textos != _textos_a_la_vista
+	_a_la_vista = ids
+	_textos_a_la_vista = textos
+	if avisar:
+		for texto in cumplidos:
+			EventBus.mensaje_importante.emit("¡Objetivo cumplido! " + texto + ".")
+			Sonido.tocar(SONIDO_OBJETIVO)
+	if cambio_algo:
+		cambio.emit()
+
+
 # ---------------------------------------------------------------- guardado
 
 ## Para el guardado: solo tipos de JSON.
@@ -216,3 +310,5 @@ func guardar() -> Dictionary:
 ## Una partida vieja no trae "metas": empieza sin encargos.
 func cargar(datos: Dictionary) -> void:
 	encargos.cargar(datos.get("encargos", {}))
+	# Los objetivos que ya estaban cumplidos en la partida cargada no se avisan.
+	revisar_objetivos(false)

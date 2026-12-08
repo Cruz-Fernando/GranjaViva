@@ -70,7 +70,8 @@ func _ready() -> void:
 
 	await _pulsar("interactuar")
 	_ok(Partida.inventario.cantidad(&"frijol") == 3, "cosecha 3 fríjoles")
-	_ok(hud.ultimo_mensaje() == "+3 Fríjol", "mensaje de cosecha: " + hud.ultimo_mensaje())
+	# Detrás puede venir el aviso del objetivo "primera cosecha" (Metas).
+	_ok(hud.textos_en_fila().has("+3 Fríjol"), "mensaje de cosecha: " + " | ".join(hud.textos_en_fila()))
 	await _esperar(2)
 	_ok(campo.get_node("Plantas").get_child_count() == 0, "la mata desaparece al cosecharla")
 

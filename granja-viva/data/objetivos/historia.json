@@ -1,0 +1,15 @@
+{
+  "objetivos": [
+    { "id": "visitar_abuela", "texto": "Visite a la abuela Inés en su casa azul del pueblo", "aviso": "Ya saludó a la abuela Inés", "hecho": { "bandera": "prologo_visto" } },
+    { "id": "primera_cosecha", "texto": "Siembre, riegue y coseche algo en la huerta", "aviso": "La primera cosecha de la finca", "hecho": { "conoce_alguno": ["frijol", "maiz", "papa", "fresa", "pasto_corte", "platano"] } },
+    { "id": "arreglar_corral", "texto": "Arregle la cerca del corral ({tramos}/4 tramos)", "aviso": "La cerca del corral quedó arreglada", "cuando": { "bandera": "mision_cerca_corral_abierta" }, "hecho": { "bandera": "corral_arreglado" } },
+    { "id": "contar_abuela", "texto": "Cuéntele a la abuela que el corral quedó listo", "aviso": "La abuela le regaló a Lucero", "cuando": { "bandera": "corral_arreglado" }, "hecho": { "bandera": "lucero_regalada" } },
+    { "id": "ordenar_lucero", "texto": "Ordeñe a Lucero en el corral", "aviso": "Ordeñó a Lucero por primera vez", "cuando": { "bandera": "lucero_regalada" }, "hecho": { "conoce_alguno": ["leche_corriente", "leche_buena", "leche_excelente"] } },
+    { "id": "primera_gallina", "texto": "Compre su primera gallina donde Don Aurelio", "aviso": "Llegó la primera gallina al gallinero", "cuando": { "bandera": "prologo_visto" }, "hecho": { "bandera": "primera_gallina" } },
+    { "id": "conocer_junta", "texto": "Preséntese ante Don Efraín, el presidente de la Junta", "aviso": "Ya conoce a Don Efraín y el tablero de la Junta", "cuando": { "bandera": "prologo_visto" }, "hecho": { "bandera": "efrain_junta_vista" } },
+    { "id": "primer_encargo", "texto": "Cumpla el encargo de un vecino (tablero de la tienda)", "aviso": "Cumplió su primer encargo", "cuando": { "bandera": "prologo_visto" }, "hecho": { "bandera": "primer_encargo_cumplido" } },
+    { "id": "aportar_junta", "texto": "Aporte a un proyecto en el tablero de la casa comunal", "aviso": "Su primer aporte a la Junta", "cuando": { "bandera": "tablero_junta_abierto" }, "hecho": { "bandera": "junta_primer_aporte" } },
+    { "id": "parto_lucero", "texto": "Cuide a Lucero hasta el parto", "aviso": "Nació la cría de Lucero", "cuando": { "bandera": "lucero_regalada" }, "hecho": { "bandera": "primer_parto" } },
+    { "id": "puente_colgante", "texto": "Terminen el puente colgante para llegar al bosque", "aviso": "El puente colgante está listo: ya se puede ir al bosque", "cuando": { "bandera": "junta_primer_aporte" }, "hecho": { "bandera": "proyecto_puente_colgante_hecho" } }
+  ]
+}
