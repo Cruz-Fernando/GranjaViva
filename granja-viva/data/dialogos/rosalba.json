@@ -14,6 +14,7 @@
     { "id": "rosalba_saludo_celos", "tipo": "saludo", "texto": "¡Y yo enterándome por Aurelio! ¿Cómo así que a mí no me cuenta las cosas primero?", "cond": { "animo": "celos" }, "peso": 4 },
     { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_huevos", "tipo": "charla", "texto": "Con sus huevos las almojábanas me quedaron doraditas, corazón. Todo el pueblo preguntó de dónde eran.", "cond": { "bandera": "encargo_rosalba_huevos_cumplido" } },
     { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva.", "cond": { "corazones_min": 0 } },

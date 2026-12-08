@@ -99,3 +99,11 @@ El bosque y el páramo se cierran hasta que se terminen sus proyectos: era simpl
 
 - Al terminar cada proyecto queda `proyecto_<id>_hecho` (`proyecto_puente_colgante_hecho`, `proyecto_camino_real_hecho`, `proyecto_reserva_nacimiento_hecho`, `proyecto_antena_hecho`): sirve en `cond` para que los vecinos y la radio lo comenten.
 - `junta_primer_aporte` queda con el primer aporte.
+
+## Lo que se nota al cumplir
+
+Para que cumplir se sienta en el pueblo, no solo en la plata:
+
+- **Los vecinos lo comentan** en su charla (líneas con `cond` de bandera): Rosalba por los huevos (`encargo_rosalba_huevos_cumplido`), Aurelio por las papas, la abuela Inés por el primer encargo (`primer_encargo_cumplido`), Efraín por el primer aporte y por el puente, Yeison por el camino real, Julián por la Reserva y Fernando por la antena.
+- **La radio lo anuncia** como noticia: el primer encargo cumplido y cada proyecto terminado (`data/radio/radio.json`).
+- **Regalos de la Junta:** el puente colgante deja 10 semillas de maíz y la Reserva 8 de pasto de corte (Don Efraín se las da "de parte de la Junta, por ayudar"). Además cada proyecto sube +2 de cariño con todos los vecinos conocidos y +5 con Efraín.

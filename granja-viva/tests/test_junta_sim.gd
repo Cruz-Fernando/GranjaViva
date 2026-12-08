@@ -171,6 +171,8 @@ func test_metas_terminar_el_puente() -> void:
 	assert_gt(Gente.relaciones.relacion(&"efrain").carino, carino_efrain)
 	assert_signal_emitted_with_parameters(EventBus, "mensaje_importante", ["¡La Junta terminó el puente colgante! Ya se puede subir al bosque de niebla."])
 	assert_eq(Partida.dinero, 750)
+	assert_eq(Partida.inventario.cantidad(&"semilla_maiz"), 10, "la Junta le regala semilla de maíz")
+	assert_signal_emitted_with_parameters(EventBus, "mensaje", ["Don Efraín le dio 10 semillas de maíz de parte de la Junta, por ayudar."])
 	# Ahora salen el camino y la Reserva.
 	assert_eq(Metas.junta.disponibles(Gente.relaciones.banderas).size(), 2)
 	_devolver_todo()
@@ -191,3 +193,24 @@ func test_metas_camino_real_sube_el_cajon_y_se_guarda() -> void:
 	assert_almost_eq(Partida.bono_cajon, 0.1, 0.001, "al cargar vuelve el 90 %")
 	_devolver_todo()
 	assert_eq(Partida.bono_cajon, 0.0)
+
+
+# ---------------------------------------------------------------- lo que se nota
+
+func test_vecinos_y_radio_comentan_los_proyectos() -> void:
+	var vecinos := ""
+	for archivo in ResourceLoader.list_directory("res://data/dialogos/"):
+		if archivo.ends_with(".json"):
+			vecinos += FileAccess.get_file_as_string("res://data/dialogos/" + archivo)
+	var radio := FileAccess.get_file_as_string("res://data/radio/radio.json")
+	for bandera in ["proyecto_puente_colgante_hecho", "proyecto_camino_real_hecho", "proyecto_reserva_nacimiento_hecho", "proyecto_antena_hecho", "primer_encargo_cumplido"]:
+		assert_true(vecinos.contains('"tipo": "charla", "texto"') and vecinos.contains('"cond": { "bandera": "%s" }' % bandera), "algún vecino comenta %s" % bandera)
+		assert_true(radio.contains('"cond": { "bandera": "%s" }' % bandera), "la radio anuncia %s" % bandera)
+
+
+func test_efrain_comenta_el_puente_en_la_charla() -> void:
+	var guardado := Gente.guardar()
+	Gente.relaciones.banderas["proyecto_puente_colgante_hecho"] = true
+	var lineas := Gente.dialogos.lineas_que_cumplen(&"efrain", "charla", Gente.contexto(&"efrain"))
+	assert_true(lineas.any(func(l: Dictionary) -> bool: return l["id"] == "efrain_charla_puente"))
+	Gente.cargar(guardado)

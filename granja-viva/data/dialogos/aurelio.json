@@ -14,6 +14,7 @@
 
     { "id": "aurelio_charla_tienda", "tipo": "charla", "texto": "Esta tienda la abrió mi abuelo. Tres generaciones vendiendo velas y panela. Eso es historia, patrona." },
     { "id": "aurelio_charla_rosalba", "tipo": "charla", "texto": "Rosalba dice que ella sabe todo primero. Mentira. Yo leo el periódico. Ella solo oye." },
+    { "id": "aurelio_charla_papas", "tipo": "charla", "texto": "Las papas que me trajo se vendieron en dos días. Usted tiene buena mano, patrona.", "cond": { "bandera": "encargo_aurelio_papa_cumplido" } },
     { "id": "aurelio_charla_precios", "tipo": "charla", "texto": "Si me trae producto de calidad buena, le pago mejor. Lo corriente lo vendo, pero barato." },
     { "id": "aurelio_charla_tablero", "tipo": "charla", "texto": "Mire el tablero de encargos. La gente paga bien por lo que necesita rápido." },
     { "id": "aurelio_charla_semillas", "tipo": "charla", "texto": "En lluvias se vende la semilla de fríjol como pan caliente. Siembre ya, que después se acaba.", "cond": { "temporada": "primeras_lluvias" } },

@@ -12,4 +12,6 @@ aportes = {&"lena": 30, &"fibra": 20, &"piedra": 10}
 dinero = 250
 requiere_bandera = "tablero_junta_abierto"
 aviso = "Ya se puede subir al bosque de niebla."
+regalo = &"semilla_maiz"
+regalo_cantidad = 10
 notas = "Para validar con Diana. Historia: 30 tablas, 20 guaduas, 10 cuerdas de fique; como no hay tablas ni guadua ni fique en el juego, van leña, fibra y piedra. Vale unos 410 Dz (leña 4, fibra 1, piedra 2 y 250 Dz): una semana de trabajo al principio."

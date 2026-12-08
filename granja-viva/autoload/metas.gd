@@ -287,10 +287,11 @@ func terminar_proyecto(id: StringName) -> bool:
 	for vecino in LibretaSim.vecinos_conocidos(Gente.relaciones, Gente.relaciones.ids()):
 		Gente.relaciones.aplicar_efectos(StringName(vecino), {"carino": p.carino_todos})
 	Gente.relaciones.aplicar_efectos(&"efrain", {"carino": p.carino_efrain})
-	if p.regalo != &"" and p.regalo_cantidad > 0 and Partida.item(p.regalo):
-		Partida.dar(p.regalo, p.regalo_cantidad)
 	Partida.bono_cajon = junta.bono_cajon()
 	EventBus.mensaje_importante.emit(("¡La Junta terminó %s! %s" % [_con_minuscula(p.nombre), p.aviso]).strip_edges())
+	if p.regalo != &"" and p.regalo_cantidad > 0 and Partida.item(p.regalo):
+		Partida.dar(p.regalo, p.regalo_cantidad)
+		EventBus.mensaje.emit("Don Efraín le dio %d %s de parte de la Junta, por ayudar." % [p.regalo_cantidad, Partida.item(p.regalo).nombre.to_lower()])
 	Sonido.tocar(&"curar_corazon")
 	return true
 
