@@ -71,6 +71,8 @@ static func _de_semilla(item: ItemData, nombre_de: Callable) -> String:
 	var producto := String(cultivo.producto)
 	if nombre_de.is_valid() and producto != "":
 		producto = String(nombre_de.call(cultivo.producto))
+	elif ResourceLoader.exists("res://data/items/%s.tres" % producto):
+		producto = (load("res://data/items/%s.tres" % producto) as ItemData).nombre
 	var texto := "Se siembra en tierra arada y se riega cada día. Da %s en %d días." % [producto.to_lower(), cultivo.dias_a_cosecha]
 	if cultivo.rebrota_cada > 0:
 		texto += " Vuelve a dar cada %d días." % cultivo.rebrota_cada

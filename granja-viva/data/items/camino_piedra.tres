@@ -11,6 +11,7 @@ region = Rect2(112, 16, 16, 16)
 script = ExtResource("1_script")
 id = &"camino_piedra"
 nombre = "Camino de piedra"
+descripcion = "Un camino de piedra para la finca."
 tipo = 3
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 0

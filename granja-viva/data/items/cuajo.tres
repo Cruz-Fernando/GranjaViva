@@ -11,6 +11,7 @@ region = Rect2(64, 64, 16, 16)
 script = ExtResource("1_script")
 id = &"cuajo"
 nombre = "Cuajo"
+descripcion = "Para cuajar la leche y hacer cuajada, como enseñó Ruperta."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 1

@@ -12,6 +12,7 @@ region = Rect2(112, 48, 16, 16)
 script = ExtResource("1_script")
 id = &"compostera"
 nombre = "Compostera"
+descripcion = "Ocupa dos casillas. Échele fibra, pasto o boñiga y con los días da compost."
 tipo = 3
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 0

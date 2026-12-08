@@ -127,6 +127,23 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
 | `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
 
+### Tienda
+
+`Gente` emite `EventBus.tienda_pedida(tendero)` cuando Diana elige "Quiero comprar y vender." y la ventana `HUD/Tienda` (`scenes/ui/tienda.gd`) se abre y pausa el juego. Desde el 08/12/2026:
+
+- **Pestañas Comprar y Vender** (Q y E, o clic). Comprar lista lo que tiene `precio_compra` y está disponible con las banderas; Vender, lo que Diana lleva y el tendero recibe (`Gente.le_compra`). Cada fila: ícono, nombre, "tiene N" y el precio por unidad (en rojo si no le alcanza para una).
+- **Detalle** de lo elegido: ícono grande, nombre, descripción (`DescripcionItem.de(item)`, `sim/descripcion_item.gd`: usa `ItemData.descripcion` o la arma con la ficha), precio unitario, selector de cantidad (−/+, que se pueden dejar pulsados; "Todo" o T), total y la plata que queda (o la que tendrá al vender), y el botón grande "Comprar 5 por 165 Dz".
+- Si no se puede, el botón se apaga y dice por qué (`motivo()`): "No le alcanza: le faltan 8 Dz.", "No hay sitio en el gallinero.", "No cabe en la mochila." (solo fuera de un mapa). Si la compra no cabe entera en la mochila se puede igual: `advertencia()` avisa "En la mochila caben 3; los otros 2 quedan en el suelo." y `Partida.comprar` deja lo que sobra en el suelo junto a Diana (`soltar_al_suelo`).
+- **El trato** arriba: `TiendaSim.texto_trato(nombre, corazones, f)` ("Aurelio la trata como distante (1 corazón): le cobra el 110 % y le paga el 90 % de lo normal."), con `porcentaje_compra(f)` y `porcentaje_venta(f)`.
+- **Teclado:** ↑/↓ (o W/S) eligen, ←/→ (o A/D) cambian la cantidad, T pone todo, Q/E cambian de pestaña, Enter compra o vende, Esc o I salen.
+- Para las pruebas: `pestana`, `cantidad`, `cambiar_pestana(p)`, `elegir_item(id)`, `ids_en_lista()`, `poner_cantidad(n)`, `todo()`, `maximo()`, `puede_aceptar()`, `motivo()`, `aceptar() -> bool`.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.comprar(id, cantidad, precio) -> bool` | cobra y entrega; lo que no cabe en la mochila cae al suelo (si Diana está en un mapa). `false` sin cobrar si no alcanza la plata o no cabe en ningún lado |
+| `inventario.cuantos_caben(id) -> int` | cuántos más caben en la mochila (pilas a medias y espacios libres) |
+| `TiendaSim.cuantos_alcanzan(precio, dinero) -> int` | cuántos se pueden pagar |
+
 ### Lo que no cabe cae al suelo
 
 Cuando `Partida.dar()` no puede meter todo en la mochila (un regalo `da_objeto` de una escena, la leña al talar, las piedras al picar, la miel, la compostera o el portón al desarmarlos, una cosecha, los huevos, la leche...), lo que sobra cae como un montoncito en el suelo junto a Diana, en el mapa donde está, y el HUD avisa `Partida.MENSAJE_AL_SUELO`. Antes se perdía.

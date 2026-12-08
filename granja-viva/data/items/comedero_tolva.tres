@@ -12,6 +12,7 @@ region = Rect2(16, 64, 16, 16)
 script = ExtResource("1_script")
 id = &"comedero_tolva"
 nombre = "Comedero de tolva"
+descripcion = "Se pone con E en el comedero del gallinero: le cabe mucha más comida."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_compra = 300

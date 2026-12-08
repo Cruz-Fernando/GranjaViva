@@ -12,6 +12,7 @@ region = Rect2(32, 64, 16, 16)
 script = ExtResource("1_script")
 id = &"kit_flotador"
 nombre = "Kit de flotador"
+descripcion = "Se pone con E en el bebedero: se llena solo todas las mañanas."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_compra = 400

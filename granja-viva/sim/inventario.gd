@@ -78,6 +78,17 @@ func cabe(id: StringName, cuantos := 1) -> bool:
 	return false
 
 
+## Cuántos más de [param id] caben en la mochila (en sus pilas y en los espacios libres).
+func cuantos_caben(id: StringName) -> int:
+	var lugar := 0
+	for i in ESPACIOS:
+		if _ids[i] == id:
+			lugar += maxi(0, pila_de.call(id) - _cantidades[i])
+		elif _ids[i] == &"":
+			lugar += pila_de.call(id)
+	return lugar
+
+
 ## Guarda lo que quepa. Devuelve cuántos no cupieron (0 si cupo todo).
 ## [param desde]: el primer espacio libre que se prueba (los de antes se usan de
 ## último). Partida lo usa para que el regalo de la abuela no tape la barra.

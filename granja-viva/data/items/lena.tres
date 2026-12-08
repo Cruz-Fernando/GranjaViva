@@ -11,6 +11,7 @@ region = Rect2(32, 16, 16, 16)
 script = ExtResource("1_script")
 id = &"lena"
 nombre = "Leña"
+descripcion = "Sale de los árboles. Sirve para fabricar cercas, portones y la compostera."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 4

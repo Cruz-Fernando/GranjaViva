@@ -343,17 +343,21 @@ func gastar_dinero(cantidad: int) -> bool:
 
 
 ## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata
-## o no cabe en la mochila, y no cambia nada.
+## o no cabe ni en la mochila ni en el suelo (cabe_o_cae), y no cambia nada.
+## Lo que no cabe en la mochila cae al suelo junto a Diana, como con dar().
 ## Un animal no va a la mochila: se paga y llega a su instalación por
 ## EventBus.animal_llega (false si no hay sitio para él).
 func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 	if es_animal(id):
 		return _comprar_animales(item(id), cantidad, precio_unidad)
-	if cantidad <= 0 or not inventario.cabe(id, cantidad):
+	if cantidad <= 0 or not cabe_o_cae(id, cantidad):
 		return false
 	if not gastar_dinero(cantidad * precio_unidad):
 		return false
-	inventario.agregar(id, cantidad)
+	# Lo que no cabe en la mochila queda en el suelo junto a Diana (la tienda lo avisa antes).
+	var sobran := inventario.agregar(id, cantidad)
+	if sobran > 0:
+		soltar_al_suelo(id, sobran)
 	return true
 
 

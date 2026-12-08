@@ -73,3 +73,32 @@ static func texto_factor(f: float) -> String:
 	if porcentaje == 0:
 		return "precio normal"
 	return ("+%d %%" if porcentaje > 0 else "-%d %%") % absi(porcentaje)
+
+
+## Lo que Diana paga, en % del precio normal (110 si le cobran 10 % más).
+static func porcentaje_compra(f: float) -> int:
+	return roundi(f * 100)
+
+
+## Lo que el tendero paga, en % del precio de venta (entre 90 y 110).
+static func porcentaje_venta(f: float) -> int:
+	return roundi(clampf(2.0 - f, PAGO_MINIMO, PAGO_MAXIMO) * 100)
+
+
+## La explicación del trato para la tienda: "Aurelio la trata como distante
+## (1 corazón): le cobra el 110 % y le paga el 90 % de lo normal."
+static func texto_trato(nombre: String, corazones: int, f: float) -> String:
+	var cuantos := "%d corazón" % corazones if absi(corazones) == 1 else "%d corazones" % corazones
+	var cobra := porcentaje_compra(f)
+	var paga := porcentaje_venta(f)
+	var texto := "%s la trata como %s (%s): " % [nombre, nivel(corazones).to_lower(), cuantos]
+	if cobra == 100 and paga == 100:
+		return texto + "precios normales."
+	return texto + "le cobra el %d %% y le paga el %d %% de lo normal." % [cobra, paga]
+
+
+## Cuántas unidades de [param precio] alcanza a pagar con [param dinero].
+static func cuantos_alcanzan(precio: int, dinero: int) -> int:
+	if precio <= 0:
+		return 0
+	return maxi(0, floori(float(dinero) / precio))

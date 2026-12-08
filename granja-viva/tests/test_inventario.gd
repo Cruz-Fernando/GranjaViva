@@ -134,3 +134,22 @@ func test_totales_suma_los_espacios() -> void:
 	mochila.agregar(&"maiz", 120)
 	mochila.agregar(&"huevo", 2)
 	assert_eq(mochila.totales(), {"maiz": 120, "huevo": 2})
+
+
+func test_cuantos_caben() -> void:
+	var mochila := Inventario.new()
+	assert_eq(mochila.cuantos_caben(&"maiz"), Inventario.ESPACIOS * Inventario.PILA_MAXIMA)
+	for i in Inventario.ESPACIOS - 1:
+		mochila.agregar(&"piedra", Inventario.PILA_MAXIMA)
+	mochila.agregar(&"maiz", 90)
+	assert_eq(mochila.cuantos_caben(&"maiz"), 9, "solo lo que falta para llenar la pila")
+	assert_eq(mochila.cuantos_caben(&"huevo"), 0)
+
+
+func test_agregar_desde_un_espacio() -> void:
+	var mochila := Inventario.new()
+	mochila.agregar(&"azadon")
+	mochila.agregar(&"maiz", 3, Inventario.ESPACIOS_BARRA)
+	assert_eq(mochila.buscar(&"maiz"), Inventario.ESPACIOS_BARRA)
+	mochila.agregar(&"maiz", 2, 0)
+	assert_eq(mochila.cantidad_en(Inventario.ESPACIOS_BARRA), 5, "lo igual se apila donde ya está")
