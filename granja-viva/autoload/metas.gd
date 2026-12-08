@@ -20,6 +20,9 @@ const BANDERA_PRIMER_ENCARGO := "primer_encargo_cumplido"
 const ESCENA_PIDE := "encargo_pide"
 const ESCENA_ENTREGA := "encargo_entrega"
 const ESCENA_RECLAMO := "encargo_reclamo"
+const ESCENA_FERIA := "feria_premio"
+## Quién recibe lo de la feria.
+const JURADO_FERIA := &"efrain"
 ## Lo que dice el vecino si su archivo no trae favor_gracias o favor_vencido.
 const GRACIAS_DE_RESPALDO := "¡Cumplió! Muchas gracias, {diana}. Así da gusto."
 const RECLAMO_DE_RESPALDO := "Me quedó mal con el encargo, {diana}. Si dice que sí, cumpla."
@@ -153,11 +156,80 @@ static func texto_quedan(dias: int) -> String:
 func escena_entrega(vecino: StringName) -> Dictionary:
 	var e := encargos.listo_para_entregar(vecino, Partida.inventario.totales())
 	if e == null:
-		return {}
+		return escena_feria(vecino)
 	return {"id": ESCENA_ENTREGA, "pasos": [
 		{"habla": "diana", "texto": "Aquí le traigo %s, como quedamos." % e.que},
 		{"habla": String(vecino), "texto": _linea(vecino, "favor_gracias", GRACIAS_DE_RESPALDO), "efectos": {"entrega_encargo": String(e.id)}},
 	]}
+
+
+# ---------------------------------------------------------------- feria
+
+## El último día de cada temporada es la feria de Los Chorros.
+func es_dia_de_feria() -> bool:
+	return TimeManager.fecha.dia == Calendario.DIAS_POR_TEMPORADA
+
+
+## Bandera que queda al ganar la feria de esta temporada (una por feria).
+func bandera_feria() -> String:
+	return "feria_%d_%d_ganada" % [TimeManager.fecha.año, TimeManager.fecha.temporada]
+
+
+## Lo que Diana puede llevar a la feria: el producto que más vale del que tenga
+## al menos feria_cantidad. Vacío si no tiene nada o ya ganó.
+func producto_para_feria() -> StringName:
+	if not es_dia_de_feria() or Gente.relaciones.banderas.has(bandera_feria()):
+		return &""
+	var mejor := &""
+	for id in encargos.datos.feria_productos:
+		if Partida.inventario.cantidad(id) >= encargos.datos.feria_cantidad and Partida.item(id):
+			if mejor == &"" or Partida.precio_de(id) > Partida.precio_de(mejor):
+				mejor = id
+	return mejor
+
+
+## Lo que paga la Junta por lo de la feria.
+func premio_feria(producto: StringName) -> int:
+	return roundi(Partida.precio_de(producto) * encargos.datos.feria_cantidad * encargos.datos.feria_premio)
+
+
+func escena_feria(vecino: StringName) -> Dictionary:
+	if vecino != JURADO_FERIA:
+		return {}
+	var producto := producto_para_feria()
+	if producto == &"":
+		return {}
+	var nombre := Partida.item(producto).nombre.to_lower()
+	return {"id": ESCENA_FERIA, "pasos": [
+		{"habla": String(vecino), "texto": Gente.preparar("¡Hoy es la feria, {diana}! ¿Qué trajo de La Esperanza para el concurso?")},
+		{"habla": "diana", "texto": "Traje %d de %s, lo mejor de la finca." % [encargos.datos.feria_cantidad, nombre]},
+		{"habla": String(vecino), "texto": "Eso sí es trabajo bien hecho. Primer puesto: la Junta se los compra por %s." % Partida.formatear_dinero(premio_feria(producto)), "efectos": {"premio_feria": String(producto)}},
+	]}
+
+
+## Diana gana la feria con [param producto]: se lo lleva Efraín, paga el premio y
+## sube el cariño. Devuelve false si ya no lo tiene o ya ganó.
+func ganar_feria(producto: StringName) -> bool:
+	var cuantos := encargos.datos.feria_cantidad
+	if Gente.relaciones.banderas.has(bandera_feria()) or Partida.inventario.cantidad(producto) < cuantos:
+		return false
+	var premio := premio_feria(producto)
+	Partida.inventario.quitar(producto, cuantos)
+	Partida.ganar_dinero(premio)
+	Gente.relaciones.banderas[bandera_feria()] = true
+	Gente.relaciones.banderas["feria_ganada"] = true
+	Gente.relaciones.aplicar_efectos(JURADO_FERIA, {"carino": encargos.datos.feria_carino})
+	EventBus.mensaje_importante.emit("¡Primer puesto en la feria con %s! +%s" % [Partida.item(producto).nombre.to_lower(), Partida.formatear_dinero(premio)])
+	Sonido.tocar(&"monedas")
+	cambio.emit()
+	return true
+
+
+## Para el panel y la radio: lo que hay que hacer hoy en la feria, o "".
+func texto_feria() -> String:
+	if not es_dia_de_feria() or Gente.relaciones.banderas.has(bandera_feria()):
+		return ""
+	return "Hoy es la feria: lleve %d de un producto de su finca a Don Efraín." % encargos.datos.feria_cantidad
 
 
 func escena_reclamo(vecino: StringName) -> Dictionary:
@@ -196,11 +268,17 @@ func aplicar_efectos(vecino: StringName, efectos: Dictionary) -> void:
 			r.escena_hoy = false
 	if efectos.has("olvida_reclamo"):
 		encargos.olvidar_reclamo(vecino)
+	if efectos.has("premio_feria") and ganar_feria(StringName(efectos["premio_feria"])):
+		var r := Gente.relaciones.relacion(vecino)
+		if r:
+			r.escena_hoy = false
 
 
 ## Lo que anuncia la radio de los pedidos publicados, una línea por cada uno.
 func avisos_radio() -> Array[String]:
 	var avisos: Array[String] = []
+	if texto_feria() != "":
+		avisos.append("Y no se olviden: hoy es la feria de fin de temporada. Don Efraín premia lo mejor de cada finca.")
 	for o in encargos.ofrecidos:
 		var e := encargos.encargo(StringName(o["id"]))
 		if e:
@@ -233,6 +311,8 @@ func nuevo_dia() -> void:
 		var molestia := maxf(1.0, float(r.animos.get("molestia", 0.0))) if r else 1.0
 		Gente.relaciones.aplicar_efectos(e.vecino, {"carino": e.carino_vencido, "confianza": e.confianza_vencido, "animo": {"molestia": molestia}})
 		EventBus.mensaje_importante.emit("Venció el encargo de %s (%s): se quedó esperando." % [Gente.nombre(e.vecino), e.que])
+	if texto_feria() != "":
+		EventBus.mensaje_importante.emit(texto_feria())
 	var nuevo := encargos.pedir_del_dia(Gente.relaciones.banderas, dia, _azar)
 	if nuevo:
 		EventBus.mensaje.emit("%s pide %s: háblele o mire el tablero de la tienda." % [Gente.nombre(nuevo.vecino), nuevo.que])

@@ -8,9 +8,14 @@ notas = "Ver docs/diseno/encargos_y_junta.md. Todo para validar con Diana.
 - Máximo 3 encargos aceptados a la vez (pedido del usuario, 08/12/2026).
 - Cada mañana llega un pedido nuevo con probabilidad 0,7 si hay menos de 2 publicados; un pedido sigue publicado 3 días.
 - Un vecino espera 5 días para volver a pedir lo mismo.
-- Lo de cada encargo (qué, cuántos, plazo, pago) está en data/encargos/pedidos/."
+- Lo de cada encargo (qué, cuántos, plazo, pago) está en data/encargos/pedidos/.
+- Feria del último día de la temporada: 5 de un mismo producto a Don Efraín, que los compra al 150 % (una vez por feria), +3 de cariño."
 maximo_activos = 3
 maximo_ofrecidos = 2
 probabilidad_pedido = 0.7
 dias_publicado = 3
 dias_para_repetir = 5
+feria_cantidad = 5
+feria_premio = 1.5
+feria_carino = 3
+feria_productos = Array[StringName]([&"huevo", &"leche_corriente", &"leche_buena", &"leche_excelente", &"cuajada", &"frijol", &"maiz", &"papa", &"fresa", &"platano", &"miel", &"trucha"])

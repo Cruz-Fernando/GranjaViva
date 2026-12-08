@@ -107,3 +107,9 @@ Para que cumplir se sienta en el pueblo, no solo en la plata:
 - **Los vecinos lo comentan** en su charla (líneas con `cond` de bandera): Rosalba por los huevos (`encargo_rosalba_huevos_cumplido`), Aurelio por las papas, la abuela Inés por el primer encargo (`primer_encargo_cumplido`), Efraín por el primer aporte y por el puente, Yeison por el camino real, Julián por la Reserva y Fernando por la antena.
 - **La radio lo anuncia** como noticia: el primer encargo cumplido y cada proyecto terminado (`data/radio/radio.json`).
 - **Regalos de la Junta:** el puente colgante deja 10 semillas de maíz y la Reserva 8 de pasto de corte (Don Efraín se las da "de parte de la Junta, por ayudar"). Además cada proyecto sube +2 de cariño con todos los vecinos conocidos y +5 con Efraín.
+
+## La feria de fin de temporada
+
+El último día de cada temporada (el 28) hay feria en Los Chorros. Esa mañana el HUD lo avisa, la radio lo recuerda y el panel de objetivos dice "Hoy es la feria: lleve 5 de un producto de su finca a Don Efraín". Si Diana le habla a Efraín con 5 de un mismo producto de su finca (huevos, leche, cuajada, fríjol, maíz, papa, fresa, plátano, miel o trucha), él la premia: la Junta se los compra al **150 %** del precio de la tienda (con varios, se lleva el que más vale), sube +3 de cariño con él y quedan las banderas `feria_<año>_<temporada>_ganada` y `feria_ganada`. Una vez por feria. Números en `data/encargos/encargos.tres` (grupo "Feria de fin de temporada"), para validar con Diana.
+
+Es la versión pequeña de las fiestas de la historia (San Isidro, la Feria ganadera, la de la trucha): un solo jurado y un solo premio, sin puestos ni concurso entre vecinos. Pruebas en `tests/test_feria.gd`.

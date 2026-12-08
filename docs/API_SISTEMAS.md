@@ -490,6 +490,10 @@ El primer aporte deja la bandera `junta_primer_aporte`. La ventana es la misma `
 
 **Las zonas altas:** `Puerta.requiere_bandera` y `Puerta.aviso_cerrada`. La salida del bosque de la finca y la del nacimiento piden `proyecto_puente_colgante_hecho`; la del páramo, `proyecto_reserva_nacimiento_hecho`. Las de regreso están siempre abiertas. `generar_mapas.py` las pone (`CERRADA_BOSQUE`, `CERRADA_PARAMO`); la de la finca está a mano en `finca.tscn`.
 
+### Feria de fin de temporada
+
+El último día de cada temporada (`Metas.es_dia_de_feria()`): `Metas.texto_feria()` (para el panel; "" si no hay o ya ganó), `producto_para_feria()` (el producto de `EncargosData.feria_productos` que más vale con al menos `feria_cantidad`), `premio_feria(producto)` y `ganar_feria(producto)`. La escena `feria_premio` la arma `Metas.escena_feria(&"efrain")` (sale antes que las de la historia, como la entrega de un encargo; efecto `premio_feria`). Queda la bandera `Metas.bandera_feria()` (`feria_<año>_<temporada>_ganada`) y `feria_ganada`. `nuevo_dia()` lo avisa en la mañana y `avisos_radio()` lo suma.
+
 ### Objetivos y panel
 
 **Objetivos de la historia:** `data/objetivos/historia.json` (`{"objetivos": [{"id", "texto", "aviso", "cuando", "hecho"}]}`, en el orden en que se muestran). `cuando` dice desde cuándo se muestra y `hecho` cuándo se cumplió, con `bandera`, `sin_bandera` (un id o una lista) y `conoce_alguno` (objetos de `Partida.conocidos`). `{tramos}` en el texto son los tramos de la cerca arreglados. No se guardan: salen de las banderas. Lógica en `ObjetivosSim` (`sim/objetivos_sim.gd`, pruebas en `tests/test_objetivos.gd`).

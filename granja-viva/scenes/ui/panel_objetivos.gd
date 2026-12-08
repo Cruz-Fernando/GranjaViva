@@ -62,7 +62,7 @@ func actualizar() -> void:
 	var historia := Metas.textos_objetivos()
 	var piden := Metas.quienes_piden()
 	var junta := Metas.lineas_junta()
-	var cuantos := encargos.size() + historia.size()
+	var cuantos := encargos.size() + historia.size() + (1 if Metas.texto_feria() != "" else 0)
 	_titulo.text = "Objetivos (O)" if cuantos == 0 else "Objetivos: %d (O)" % cuantos
 	_lista.visible = not plegado
 	if not plegado:
@@ -70,6 +70,8 @@ func actualizar() -> void:
 			_linea("Encargos", MADERA)
 			for i in encargos.size():
 				_linea(encargos[i], VERDE if Metas.encargo_completo(i) else TINTA)
+		if Metas.texto_feria() != "":
+			_linea(Metas.texto_feria(), VERDE)
 		if not piden.is_empty():
 			_linea("Piden: " + ", ".join(piden), GRIS)
 		if not junta.is_empty():

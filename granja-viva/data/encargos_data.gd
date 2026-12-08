@@ -20,3 +20,16 @@ extends Resource
 ## Días que espera un vecino para volver a pedir lo mismo después de que se
 ## cumplió, venció o Diana le dijo que no.
 @export_range(0, 56) var dias_para_repetir: int = 5
+
+@export_group("Feria de fin de temporada")
+## El último día de cada temporada hay feria: Diana le lleva a Don Efraín
+## [member feria_cantidad] de un mismo producto de su finca y la Junta se los
+## compra a [member feria_premio] veces el precio de la tienda (primer puesto).
+## Se gana una vez por feria.
+@export_range(1, 99) var feria_cantidad: int = 5
+@export_range(1.0, 3.0, 0.05) var feria_premio: float = 1.5
+## Cariño que sube con Don Efraín al ganar.
+@export var feria_carino: int = 3
+## Los productos que se pueden llevar (id de data/items/). Si lleva varios, se
+## lleva el que más vale.
+@export var feria_productos: Array[StringName] = []
