@@ -470,6 +470,86 @@ def corazones():
     return tira(cuadros)
 
 
+# ---------------------------------------------------------------- Aurora, la ternera
+# Mismos 10 cuadros que la vaca (POSES_VACA en arte_temporal.py), cada uno de 32x32
+# con las patas abajo, pero la ternera es más chica: cuerpo corto, patas largas
+# de cría, cabeza grande sin cuernos, orejas y hocico negros (blanco orejinegro).
+# (paso de las patas, cabeza (x, y), cola al lado, cuánto baja el cuerpo, ¿echada?)
+POSES_TERNERA = (
+    ((0, 0), (21, 16), False, 0, False),    # 0 quieta
+    ((1, -1), (21, 15), False, 0, False),   # 1 paso
+    ((0, 0), (22, 25), False, 0, False),    # 2 come pasto
+    ((-1, 1), (21, 15), False, 0, False),   # 3 paso, la otra pata
+    ((0, 0), (21, 16), True, 0, False),     # 4 quieta, mueve la cola
+    ((0, 0), (22, 24), True, 0, False),     # 5 come mascando, cola al lado
+    ((0, 0), (21, 21), False, 4, True),     # 6 echada
+    ((0, 0), (21, 20), True, 4, True),      # 7 echada rumiando
+    ((0, 0), (22, 18), False, 0, False),    # 8 come en el pesebre
+    ((0, 0), (22, 17), True, 0, False),     # 9 come en el pesebre mascando
+)
+
+
+def dibujar_ternera(lz, cuadro):
+    from arte_temporal import VACA, VACA_OSC, VACA_CLA, VACA_NEGRO, VACA_HOCICO, PEZUNA, elipse_simple, PASTO_OSC
+    adelante, (hx, hy), cola_lado, baja, echada = POSES_TERNERA[cuadro]
+    come = hy >= 22
+    for i, x in enumerate((10, 12, 17, 19)):
+        dx = adelante[i % 2]
+        color = VACA_OSC if i % 2 else VACA
+        if echada:
+            lz.rect(x - 1, 28, x + 1, 29, color)
+            lz.p(x + 1, 29, PEZUNA)
+            continue
+        lz.rect(x + dx, 24, x + dx, 29, color)
+        lz.p(x + dx, 30, PEZUNA)
+    # Cola cortica: colgando o espantando moscas
+    if cola_lado:
+        linea(lz, 7, 19 + baja, 5, 23 + baja, VACA_OSC)
+        lz.rect(4, 23 + baja, 5, 24 + baja, VACA_NEGRO)
+    else:
+        fin = min(24 + baja, 28)
+        lz.rect(7, 19 + baja, 7, fin, VACA_OSC)
+        lz.rect(7, fin, 7, fin + 1, VACA_NEGRO)
+    # Cuerpo
+    elipse_simple(lz, 14.5, 21.0 + baja, 6.5, 3.8, VACA_OSC, VACA)
+    lz.rect(11, 18 + baja, 17, 18 + baja, VACA_CLA)
+    # Cuello y cabeza
+    if not come:
+        lz.rect(18, hy + 1, 20, 20 + baja, VACA)
+    else:
+        lz.rect(18, 19, 21, hy - 1, VACA)
+    elipse_simple(lz, hx, hy, 2.5, 2.7, VACA_OSC, VACA)
+    lz.rect(hx + 1, hy + 1, hx + 3, hy + 2, VACA_HOCICO)
+    lz.p(hx + 3, hy + 1, VACA_NEGRO)
+    lz.p(hx + 1, hy - 1, VACA_NEGRO)  # ojo grande de cría
+    lz.p(hx + 1, hy - 2, VACA_NEGRO)
+    # Orejas negras, caídas hacia atrás
+    lz.rect(hx - 4, hy - 1, hx - 2, hy - 1, VACA_NEGRO)
+    lz.p(hx - 3, hy, VACA_NEGRO)
+    if cuadro in (2, 5):
+        for x, y in ((hx + 3, hy + 3), (hx + 4, hy + 2)):
+            lz.p(x, y, PASTO_CLA)
+    elif cuadro in (8, 9):
+        for dx, dy in ((1, 3), (2, 4), (3, 3)):
+            lz.p(hx + dx, hy + dy, PASTO_CLA if dx != 2 else PASTO_OSC)
+
+
+def ternera():
+    """Hoja de Aurora, 10 cuadros de 32x32 en el mismo orden que vaca.png."""
+    cuadros = []
+    for cuadro in range(len(POSES_TERNERA)):
+        sub = Lienzo(32, 32)
+        dibujar_ternera(sub, cuadro)
+        sub.contorno()
+        cuadros.append(sub)
+    return tira(cuadros)
+
+
+def retrato_ternera(hoja):
+    """Retrato de 16x16 para la libreta: la cabeza y el cuello del cuadro quieta."""
+    return hoja.img.crop((12, 8, 28, 24))
+
+
 # ---------------------------------------------------------------- HUD
 # Madera de la finca con clavitos, crema de la libreta y la tela de la ruana de
 # Diana (rojo con la franja amarilla). Son "nueve partes": las esquinas quedan y
@@ -572,6 +652,9 @@ def main():
     culebra().img.save(ENEMIGOS / "culebra.png")
     rata().img.save(ENEMIGOS / "rata.png")
     zorro().img.save(ENEMIGOS / "zorro.png")
+    aurora = ternera()
+    aurora.img.save(SPRITES / "ternera.png")
+    retrato_ternera(aurora).save(SPRITES / "retratos" / "aurora.png")
     UI.mkdir(parents=True, exist_ok=True)
     corazones().img.save(UI / "corazones.png")
     hud_marco().img.save(UI / "hud_marco.png")

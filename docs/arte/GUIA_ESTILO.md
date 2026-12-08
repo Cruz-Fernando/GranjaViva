@@ -112,6 +112,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `gallinas.png` | 16x16 | 6 columnas (quieta, paso, picotea, paso con patas juntas, picotea a medio bajar, echada dormida) x 3 filas (colorada, negra, blanca) | `gallinas()` (`POSES_GALLINA`) | `scenes/animals/gallina.tscn` (`hframes=6`, `vframes=3`) |
 | `vaca.png` | 32x32 | 10 columnas: quieta, paso, come pasto, paso (otra pata), quieta con la cola al lado, come mascando, echada, echada rumiando, come en el pesebre, come en el pesebre mascando | `vaca()` (`POSES_VACA`) | `scenes/animals/vaca.tscn` (`hframes=10`) |
 | `comedero.png`, `bebedero.png` | 16x16 | 2 columnas (vacío, lleno) | `comedero()`, `bebedero()` | `scenes/world/objetos/` |
+| `ternera.png` | 32x32 | Aurora, la ternera blanco orejinegro: los mismos 10 cuadros que `vaca.png`, más chica y sin cuernos. Su retrato: `retratos/aurora.png` | `arte_vida.py` `ternera()` | `corral_animales.gd` (por conectar) |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
 | `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py`. Ronda 3: ahumador en (5, 4) = `Rect2(80, 64, 16, 16)` y miel en (6, 4) = `Rect2(96, 64, 16, 16)`; queda libre (7, 4) | `iconos()` | `data/items/*.tres` |
@@ -132,6 +133,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `lluvia_gota.png`, `lluvia_gota_lejos.png`, `lluvia_salpicadura.png` | 2x7, 1x4, 5x3 | 1 cuadro, con transparencia | `arte_objetos.py` | `scenes/world/lluvia.tscn` (tres capas de `CPUParticles2D`) |
 | `radio.png` | 16x16 | 1 cuadro | `arte_objetos.py` | `radio.tscn` |
 | Lo nuevo de la ronda 2 | varios | Ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md) | `arte_objetos.py` | fichas de `docs/diseno/` |
+| Lo nuevo de la ronda 3 | varios | Ver [ENTREGAS_RONDA3.md](ENTREGAS_RONDA3.md) | `arte_vida.py` | qué quedó conectado y qué falta |
 | `tiles/temporal/finca_temporal.png` | 16x16 | Atlas 8 x 10; ver `atlas_tiles()`. Fila 6, columnas 4 a 7: tierra rica (seca, mojada) y cansada (seca, mojada). Fila 9 (ronda 3): pasto variado, se ara como el pasto: margaritas, botoncillos, trébol, piedritas, parche de sol, hojarasca, pasto alto y flores de monte | `arte_temporal.py` | `finca_temporal.tres`; la fila 9 la riegan `Mapa.variar_pasto()` de `generar_mapas.py` y `vida_escenas.py` (finca), al 13 % del pasto liso |
 | `sombras/<cual>.png` | `persona` 12x5, `gallina` 10x4, `vaca` 26x6, `objeto` 16x5, `edificio` 32x8 | 1 cuadro, semitransparente | `arte_vida.py` | Nodo `Sombra` de jugador, vecino, gallina, vaca, cajón, compostera y casa de la abuela (`vida_escenas.py`) y de los objetos y edificios del mundo (`generar_mapas.py`, estirada a lo ancho) |
 | `tiles/temporal/mundo_temporal.png` | 16x16 | Atlas 8 x 6; ver `atlas_mundo()` | `arte_mundo.py` | `mundo_temporal.tres` |
