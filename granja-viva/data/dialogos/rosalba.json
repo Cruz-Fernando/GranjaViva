@@ -1,60 +1,150 @@
 {
   "personaje": "rosalba",
   "lineas": [
-    { "id": "rosalba_saludo_manana", "tipo": "saludo", "texto": "¡Mi amor, buenos días! Llegue, que el pan acaba de salir. ¿Supo lo de anoche?", "cond": { "hora": [5, 12] } },
-    { "id": "rosalba_saludo_tarde", "tipo": "saludo", "texto": "Corazón, siéntese, que tengo mogollas calientes y una noticia que no le va a creer.", "cond": { "hora": [12, 19] } },
-    { "id": "rosalba_saludo_noche", "tipo": "saludo", "texto": "Mamita, ya cerré, pero para usted siempre queda un pancito.", "cond": { "hora": [19, 24] } },
-    { "id": "rosalba_saludo_distante", "tipo": "saludo", "texto": "¡Usted es la nieta de doña Inés! Ay, venga le cuento cómo es todo aquí.", "cond": { "corazones_max": 1} },
-    { "id": "rosalba_saludo_cercana", "tipo": "saludo", "texto": "Mi amor, usted ya es de la casa. Siéntese donde quiera.", "cond": { "corazones_min": 4} },
-    { "id": "rosalba_saludo_mercado", "tipo": "saludo", "texto": "¡Corazón, pan de domingo! Lleve para la abuela, que a ella le gusta el blandito.", "cond": { "lugar": "mercado" } },
-    { "id": "rosalba_saludo_tejo", "tipo": "saludo", "texto": "Aquí acompañando a Hernán. Yo no juego, mi amor: yo miro quién le pierde a quién y lo cuento.", "cond": { "lugar": "cancha_tejo" } },
-    { "id": "rosalba_saludo_misa", "tipo": "saludo", "texto": "Shh, mi amor, que el padre ya me regañó dos veces por hablar en misa. Después le cuento.", "cond": { "lugar": "iglesia" } },
-    { "id": "rosalba_saludo_lluvia", "tipo": "saludo", "texto": "¡Entre, entre, que se moja! Con este aguacero nadie sale, y yo aquí con tanto pan y tanto chisme.", "cond": { "clima": "lluvia" } },
-    { "id": "rosalba_saludo_molestia", "tipo": "saludo", "texto": "Ah, Diana. Buenas. ¿Pan? Ahí está.", "cond": { "animo": "molestia" }, "peso": 4 },
-    { "id": "rosalba_saludo_celos", "tipo": "saludo", "texto": "¡Y yo enterándome por Aurelio! ¿Cómo así que a mí no me cuenta las cosas primero?", "cond": { "animo": "celos" }, "peso": 4 },
-    { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_colegio", "tipo": "charla", "texto": "Yuli sale del colegio a las tres y se viene derechito a ayudarme. Bueno, derechito por la casa de las amigas.", "cond": { "corazones_min": 0 } },
-    { "id": "rosalba_charla_cuidar", "tipo": "charla", "texto": "La gente cree que yo chismoseo. No, mamita: yo cuido. Si uno no sabe quién está enfermo, ¿cómo lo ayuda?", "cond": { "corazones_min": 4} },
-    { "id": "rosalba_charla_que_se_dice", "tipo": "charla", "texto": "Le digo algo, corazón: usted le cae bien a casi todo el pueblo. Casi. Otro día le cuento quién.", "cond": { "corazones_min": 6 } },
-    { "id": "rosalba_charla_madrugada", "tipo": "charla", "texto": "A esta hora vienen los que bajan a ordeñar y los que suben a trabajar. Todos me cuentan algo con el tinto.", "cond": { "hora": [5, 8] } },
-    { "id": "rosalba_charla_tarde", "tipo": "charla", "texto": "Por la tarde el pan se vende menos y el chisme más. Siéntese, que hay tinto.", "cond": { "hora": [14, 19] } },
-    { "id": "rosalba_charla_verano", "tipo": "charla", "texto": "Ya viene el Festival del Durazno. Doña Ruperta y su abuela andan afilando la cuchara para el arequipe.", "cond": { "temporada": "verano_grande" } },
-    { "id": "rosalba_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias, mi amor: la gente se encierra y compra más pan. Con aguacero yo vendo el doble.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "rosalba_charla_veranillo", "tipo": "charla", "texto": "En veranillo vienen las cometas y la Feria ganadera. Se vende pan como si lo regalaran.", "cond": { "temporada": "veranillo" } },
-    { "id": "rosalba_charla_segundas", "tipo": "charla", "texto": "Con las segundas lluvias se cae el camino y Yeison no sube. Me toca guardar el pan de la vereda aquí atrás.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "rosalba_charla_gallinas", "tipo": "charla", "texto": "Mamita, ¿ya le ponen las gallinas? Cuando le sobren huevos, tráigamelos. El pan bueno sale de huevo bueno.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "rosalba_charla_huevo_sucio", "tipo": "charla", "texto": "Un consejo: el huevo sucio límpielo en seco, no lo lave. Mi mamá decía que lavado se daña más rápido.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "rosalba_charla_lucero", "tipo": "charla", "texto": "¡Ya supe lo de Lucero! Me lo contó Ruperta, que se lo contó Yeison. Mejor dicho, ya lo sabe todo el mundo.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "rosalba_charla_leche", "tipo": "charla", "texto": "Cuando le sobre leche de Lucero, véndame un poquito para el pan de leche. Le pago bien, mi amor, palabra.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "rosalba_charla_aurora", "tipo": "charla", "texto": "¡Nació la ternera! Medio pueblo ya lo sabe y el otro medio lo sabe esta tarde. Aurora… ¡qué nombre tan lindo!", "cond": { "bandera": "primer_parto" } },
-    { "id": "rosalba_charla_saldana", "tipo": "charla", "texto": "El ingeniero de los pinos duerme arriba. Pide el tinto sin azúcar, ¿usted cree? Algo raro tiene ese señor.", "cond": { "bandera": "altamira_llego" } },
-    { "id": "rosalba_charla_fernando", "tipo": "charla", "texto": "¿Ya vio al muchacho de la antena? Bien buen mozo, ¿no? Yo no digo nada. Pero bien buen mozo.", "cond": { "bandera": "fernando_llego" } },
-    { "id": "rosalba_charla_secreto", "tipo": "charla", "texto": "Lo de Yuli queda entre las dos, mi amor. Primera vez en la vida que le pido a alguien que no cuente nada.", "cond": { "bandera": "rosalba_secreto_contado" } },
-    { "id": "rosalba_charla_avispero", "tipo": "charla", "texto": "¿Supo que Don Aurelio tumbó un avispero con la escoba? Quedó con un ojo cerrado. Pero no le diga que le conté, mamita.", "cond": { "temporada": "verano_grande" } },
-    { "id": "rosalba_charla_zorro", "tipo": "charla", "texto": "Dicen que el zorro se comió las gallinas de doña Fanny. La nuera dice que fue el cuñado, otro zorro. Yo no digo nada.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "rosalba_saludo_manana", "tipo": "saludo", "tema": "pregunta", "texto": "¡Mi amor, buenos días! Llegue, que el pan acaba de salir. ¿Supo lo de anoche?", "cond": { "hora": [5, 12] },
+      "respuestas": [
+        { "texto": "No, Rosalba. Cuénteme.", "tono": "amable", "replica": "Que el perro de doña Fanny se volvió a meter a la iglesia. ¡En plena novena!" },
+        { "texto": "No, pero seguro usted ya sabe hasta lo de mañana.", "tono": "chistosa", "replica": "Ja. Lo de mañana lo sé a las cinco, cuando prendo el horno." },
+        { "texto": "No, y casi prefiero no saber.", "tono": "seria", "replica": "Ay, mamita, qué aburrida. Bueno, se lo guardo pa' cuando quiera." }
+      ] },
+    { "id": "rosalba_saludo_tarde", "tipo": "saludo", "tema": "noticia", "texto": "Corazón, siéntese, que tengo mogollas calientes y una noticia que no le va a creer.", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "A ver, Rosalba. Cuénteme esa noticia.", "tono": "amable", "replica": "¡Que Yuli sacó cinco en matemáticas! Bueno, en una tarea. Pero cinco." },
+        { "texto": "¿Buena o mala?", "tono": "curiosa", "replica": "Depende, corazón. Para Aurelio, mala. Para mí, buenísima." }
+      ] },
+    { "id": "rosalba_saludo_noche", "tipo": "saludo", "tema": "saludo", "texto": "Mamita, ya cerré, pero para usted siempre queda un pancito.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Gracias, Rosalba. Usted es un ángel.", "tono": "amable", "replica": "Un ángel con harina, mi amor. Tome, que está tibiecito." },
+        { "texto": "Yo vine fue por el chisme, pero el pan también.", "tono": "chistosa", "replica": "Ja. Las dos cosas salen calientes, corazón. Siéntese." }
+      ] },
+    { "id": "rosalba_saludo_distante", "tipo": "saludo", "tema": "noticia", "texto": "¡Usted es la nieta de doña Inés! Ay, venga le cuento cómo es todo aquí.", "cond": { "corazones_max": 1 },
+      "respuestas": [
+        { "texto": "Sí, la nieta de Inés. Mucho gusto, Rosalba.", "tono": "amable", "replica": "¡El gusto es mío! Aquí tiene casa, pan y chisme. En ese orden." },
+        { "texto": "¿Me cuenta todo, todo?", "tono": "chistosa", "replica": "Todo lo que se puede. Y lo que no, bajito." }
+      ] },
+    { "id": "rosalba_saludo_cercana", "tipo": "saludo", "tema": "carino", "texto": "Mi amor, usted ya es de la casa. Siéntese donde quiera.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Gracias, Rosalba. Aquí me siento como en casa.", "tono": "amable", "replica": "Porque es su casa, corazón. Siéntese, que ya le traigo el tinto." },
+        { "texto": "Entonces me siento al lado del horno.", "tono": "chistosa", "replica": "Ahí no, que se me come las mogollas. Al lado mío, que es mejor." }
+      ] },
+    { "id": "rosalba_saludo_mercado", "tipo": "saludo", "tema": "pedido", "texto": "¡Corazón, pan de domingo! Lleve para la abuela, que a ella le gusta el blandito.", "cond": { "lugar": "mercado" },
+      "respuestas": [
+        { "texto": "Sí, Rosalba. Deme dos del blandito.", "tono": "amable", "replica": "Dos, y le encimo uno pa' usted. No me diga que no." },
+        { "texto": "¿Y usted cómo sabe qué le gusta a la abuela?", "tono": "curiosa", "replica": "Mi amor, yo sé qué pan come cada casa de este pueblo." }
+      ] },
+    { "id": "rosalba_saludo_tejo", "tipo": "saludo", "tema": "broma", "texto": "Aquí acompañando a Hernán. Yo no juego, mi amor: yo miro quién le pierde a quién y lo cuento.", "cond": { "lugar": "cancha_tejo" } },
+    { "id": "rosalba_saludo_misa", "tipo": "saludo", "tema": "saludo", "texto": "Shh, mi amor, que el padre ya me regañó dos veces por hablar en misa. Después le cuento.", "cond": { "lugar": "iglesia" },
+      "respuestas": [
+        { "texto": "Shh. Después me cuenta todo.", "tono": "amable", "replica": "Todo, mi amor. Hay mucho." },
+        { "texto": "¿Tres regaños y seguimos?", "tono": "chistosa", "replica": "Shh… a la salida, corazón. A la salida." }
+      ] },
+    { "id": "rosalba_saludo_lluvia", "tipo": "saludo", "tema": "chisme", "texto": "¡Entre, entre, que se moja! Con este aguacero nadie sale, y yo aquí con tanto pan y tanto chisme.", "cond": { "clima": "lluvia" } },
+    { "id": "rosalba_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Ah, Diana. Buenas. ¿Pan? Ahí está.", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "rosalba_saludo_celos", "tipo": "saludo", "tema": "celos", "texto": "¡Y yo enterándome por Aurelio! ¿Cómo así que a mí no me cuenta las cosas primero?", "cond": { "animo": "celos" }, "peso": 4,
+      "respuestas": [
+        { "texto": "Perdón, Rosalba. Usted siempre es la primera.", "tono": "amable", "replica": "Bueno… la perdono. Pero la próxima me cuenta a mí primero." },
+        { "texto": "Fue sin querer. No pensé que importara.", "tono": "seria", "replica": "Todo importa, corazón. Por eso existo yo." }
+      ] },
+    { "id": "rosalba_charla_chisme", "tipo": "charla", "tema": "pregunta", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Cuénteme, Rosalba. No le digo a nadie.", "tono": "amable", "replica": "Que el muchacho de la antena le pidió a Yuli la receta de la mogolla. ¡A Yuli!" },
+        { "texto": "Si no le digo a nadie, ¿pa' qué me cuenta?", "tono": "chistosa", "replica": "Ja. Porque usted es de confianza, mamita. Los demás no." }
+      ] },
+    { "id": "rosalba_charla_aurelio", "tipo": "charla", "tema": "chisme", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_madrugar", "tipo": "charla", "tema": "recuerdo", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_hernan", "tipo": "charla", "tema": "broma", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_yuli", "tipo": "charla", "tema": "opinion", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Va a volver, Rosalba. Uno siempre vuelve.", "tono": "amable", "replica": "Usted volvió, ¿cierto? Eso me da esperanza." },
+        { "texto": "¿Y qué quiere estudiar Yuli?", "tono": "curiosa", "replica": "Dice que medicina. Con lo que le da miedo la sangre, mi amor." }
+      ] },
+    { "id": "rosalba_charla_colegio", "tipo": "charla", "tema": "broma", "texto": "Yuli sale del colegio a las tres y se viene derechito a ayudarme. Bueno, derechito por la casa de las amigas.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_cuidar", "tipo": "charla", "tema": "opinion", "texto": "La gente cree que yo chismoseo. No, mamita: yo cuido. Si uno no sabe quién está enfermo, ¿cómo lo ayuda?", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Tiene razón. Usted sabe quién necesita ayuda.", "tono": "amable", "replica": "¡Eso! Por fin alguien que me entiende." },
+        { "texto": "Usted cuida a todo el pueblo… en voz alta.", "tono": "chistosa", "replica": "Ja. Bajito no se cuida a nadie, corazón." }
+      ] },
+    { "id": "rosalba_charla_que_se_dice", "tipo": "charla", "tema": "chisme", "texto": "Le digo algo, corazón: usted le cae bien a casi todo el pueblo. Casi. Otro día le cuento quién.", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "Gracias, Rosalba. Me alegra.", "tono": "amable", "replica": "Y a mí. Usted se lo ganó, mi amor." },
+        { "texto": "¿Casi? ¿Y quién no?", "tono": "curiosa", "replica": "Ah, no. Eso vale una mogolla y un tinto. Otro día." }
+      ] },
+    { "id": "rosalba_charla_madrugada", "tipo": "charla", "tema": "noticia", "texto": "A esta hora vienen los que bajan a ordeñar y los que suben a trabajar. Todos me cuentan algo con el tinto.", "cond": { "hora": [5, 8] } },
+    { "id": "rosalba_charla_tarde", "tipo": "charla", "tema": "chisme", "texto": "Por la tarde el pan se vende menos y el chisme más. Siéntese, que hay tinto.", "cond": { "hora": [14, 19] } },
+    { "id": "rosalba_charla_verano", "tipo": "charla", "tema": "chisme", "texto": "Ya viene el Festival del Durazno. Doña Ruperta y su abuela andan afilando la cuchara para el arequipe.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "Ojalá ganen las dos, Rosalba.", "tono": "amable", "replica": "Ay, usted tan diplomática. Eso no se puede, mamita." },
+        { "texto": "Yo no me meto en esa guerra.", "tono": "chistosa", "replica": "Le toca, mi amor. Usted es la jurado." }
+      ] },
+    { "id": "rosalba_charla_lluvias", "tipo": "charla", "tema": "noticia", "texto": "Primeras lluvias, mi amor: la gente se encierra y compra más pan. Con aguacero yo vendo el doble.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "rosalba_charla_veranillo", "tipo": "charla", "tema": "noticia", "texto": "En veranillo vienen las cometas y la Feria ganadera. Se vende pan como si lo regalaran.", "cond": { "temporada": "veranillo" } },
+    { "id": "rosalba_charla_segundas", "tipo": "charla", "tema": "queja", "texto": "Con las segundas lluvias se cae el camino y Yeison no sube. Me toca guardar el pan de la vereda aquí atrás.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "rosalba_charla_gallinas", "tipo": "charla", "tema": "pregunta", "texto": "Mamita, ¿ya le ponen las gallinas? Cuando le sobren huevos, tráigamelos. El pan bueno sale de huevo bueno.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Sí, Rosalba. Cuando me sobren, se los traigo.", "tono": "amable", "replica": "¡Eso! Y yo le pago con pan. Mejor negocio no hay." },
+        { "texto": "Todavía ponen poquito, pero ya van.", "tono": "seria", "replica": "Paciencia, mi amor. Gallina bien comida pone bonito." }
+      ] },
+    { "id": "rosalba_charla_huevo_sucio", "tipo": "charla", "tema": "consejo", "texto": "Un consejo: el huevo sucio límpielo en seco, no lo lave. Mi mamá decía que lavado se daña más rápido.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "rosalba_charla_lucero", "tipo": "charla", "tema": "chisme", "texto": "¡Ya supe lo de Lucero! Me lo contó Ruperta, que se lo contó Yeison. Mejor dicho, ya lo sabe todo el mundo.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "rosalba_charla_leche", "tipo": "charla", "tema": "pedido", "texto": "Cuando le sobre leche de Lucero, véndame un poquito para el pan de leche. Le pago bien, mi amor, palabra.", "cond": { "bandera": "lucero_regalada" } },
+    { "id": "rosalba_charla_aurora", "tipo": "charla", "tema": "noticia", "texto": "¡Nació la ternera! Medio pueblo ya lo sabe y el otro medio lo sabe esta tarde. Aurora… ¡qué nombre tan lindo!", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Gracias, Rosalba. Estoy feliz.", "tono": "amable", "replica": "¡Y yo! Hoy le regalo el tinto, por la ternera." },
+        { "texto": "¿Y quién le contó primero?", "tono": "curiosa", "replica": "Yeison, a las seis. Él se enteró por Ruperta. Así funciona esto, corazón." }
+      ] },
+    { "id": "rosalba_charla_saldana", "tipo": "charla", "tema": "chisme", "texto": "El ingeniero de los pinos duerme arriba. Pide el tinto sin azúcar, ¿usted cree? Algo raro tiene ese señor.", "cond": { "bandera": "altamira_llego" },
+      "respuestas": [
+        { "texto": "A lo mejor es que se cuida, Rosalba.", "tono": "amable", "replica": "¿Se cuida? Mi amor, el que se cuida no anda comprando montañas." },
+        { "texto": "¿Y qué más sabe de él?", "tono": "curiosa", "replica": "Que llama a Bogotá todas las noches y habla bajito. Yo no digo nada." }
+      ] },
+    { "id": "rosalba_charla_fernando", "tipo": "charla", "tema": "chisme", "texto": "¿Ya vio al muchacho de la antena? Bien buen mozo, ¿no? Yo no digo nada. Pero bien buen mozo.", "cond": { "bandera": "fernando_llego" },
+      "respuestas": [
+        { "texto": "Es buena gente, Rosalba.", "tono": "amable", "replica": "Buena gente y buen mozo. Yo no digo nada. Ahí le dejo eso." },
+        { "texto": "Usted no dice nada, pero lo dice todo.", "tono": "chistosa", "replica": "Ja. Ese es mi oficio, corazón." }
+      ] },
+    { "id": "rosalba_charla_secreto", "tipo": "charla", "tema": "carino", "texto": "Lo de Yuli queda entre las dos, mi amor. Primera vez en la vida que le pido a alguien que no cuente nada.", "cond": { "bandera": "rosalba_secreto_contado" },
+      "respuestas": [
+        { "texto": "Se lo prometo. Queda entre las dos.", "tono": "amable", "replica": "Ay, mi amor. Qué rico tener a quién contarle sin que se riegue." },
+        { "texto": "¿Y usted cómo va a aguantar sin contarlo?", "tono": "chistosa", "replica": "Comiendo pan, mamita. Mucho pan." }
+      ] },
+    { "id": "rosalba_charla_avispero", "tipo": "charla", "tema": "chisme", "texto": "¿Supo que Don Aurelio tumbó un avispero con la escoba? Quedó con un ojo cerrado. Pero no le diga que le conté, mamita.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "Pobre don Aurelio. ¿Y ya está bien?", "tono": "amable", "replica": "Ya ve por los dos ojos. Y ya cuenta la plata por los dos. Está bien." },
+        { "texto": "Tranquila, que yo no le digo. Se lo digo a él.", "tono": "chistosa", "replica": "¡Ay, mamita! Usted sí es tremenda." }
+      ] },
+    { "id": "rosalba_charla_zorro", "tipo": "charla", "tema": "chisme", "texto": "Dicen que el zorro se comió las gallinas de doña Fanny. La nuera dice que fue el cuñado, otro zorro. Yo no digo nada.", "cond": { "bandera": "primera_gallina" } },
     { "id": "rosalba_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "¡Ay, mi amor, qué querida! Venga le doy un pandeyuca por eso." },
     { "id": "rosalba_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Usted sí es de las buenas, corazón. Eso lo voy a contar, ¿ah? Pero bonito." },
     { "id": "rosalba_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Ay, mamita, me alegró la mañana. Y eso que ya venía alegre." },
     { "id": "rosalba_despedida_1", "tipo": "despedida", "texto": "Vaya, mi amor, y me saluda a la abuela. Dígale que el pan blandito sale el jueves." },
     { "id": "rosalba_despedida_2", "tipo": "despedida", "texto": "Chao, corazón. Y si se entera de algo, me cuenta primero a mí, ¿oyó?" },
     { "id": "rosalba_cierre", "tipo": "cierre", "texto": "¡Ay, el horno! Corazón, me voy que se me queman las mogollas. Después terminamos." },
-    { "id": "rosalba_resentido", "tipo": "resentido", "texto": "Ah, buenas. Ahí tiene el pan. Hoy no tengo noticias para usted.", "cond": { "corazones_max": -1} },
-    { "id": "rosalba_extrana", "tipo": "extrana", "texto": "¡Mi amor, apareció! Una semana sin pasar por aquí. Ya estaba por mandarle razón con Yeison." },
-    { "id": "rosalba_celos", "tipo": "celos", "texto": "Muy bonito, Diana. Todo el pueblo sabía y yo de última. ¡Yo, de última!" },
-    { "id": "rosalba_favor_pide_huevos", "tipo": "favor_pide", "texto": "Corazón, ¿me consigue una docena de huevos para mañana? Los míos no llegaron y sin huevo no hay mogolla.", "cond": { "confianza_max": 29 } },
-    { "id": "rosalba_favor_pide_horno", "tipo": "favor_pide", "texto": "Mi amor, cuídeme el horno media hora, que tengo que llevarle pan a la profe Marleny. Nada más no lo abra.", "cond": { "confianza_min": 30 } },
-    { "id": "rosalba_favor_gracias", "tipo": "favor_gracias", "texto": "¡Me salvó, mi amor! Tome, una mogolla calientica. Y no me la rechace." },
-    { "id": "rosalba_regalo_ama", "tipo": "regalo_ama", "texto": "¡Ay, corazón! ¿Para mí? Con esto le hago algo rico. Venga mañana a probar." },
-    { "id": "rosalba_regalo_ama_2", "tipo": "regalo_ama", "texto": "¡Mamita, esto es una joya! Ya mismo le cuento a todo el mundo lo bien que escoge." },
-    { "id": "rosalba_regalo_gusta", "tipo": "regalo_gusta", "texto": "Mi amor, qué detalle. Gracias." },
-    { "id": "rosalba_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias, mamita. Lo guardo aquí atrás." },
-    { "id": "rosalba_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ay… bueno, la intención es lo que cuenta, ¿cierto?" },
-    { "id": "rosalba_regalo_odia", "tipo": "regalo_odia", "texto": "Uy no, mi amor. Eso no me lo traiga más, ¿sí?" },
-    { "id": "rosalba_cumpleanos", "tipo": "cumpleanos", "texto": "¡Se acordó de mi cumpleaños! Ya mismo le cuento a todo el pueblo que usted se acordó." }
+    { "id": "rosalba_resentido", "tipo": "resentido", "tema": "molesto", "texto": "Ah, buenas. Ahí tiene el pan. Hoy no tengo noticias para usted.", "cond": { "corazones_max": -1 } },
+    { "id": "rosalba_extrana", "tipo": "extrana", "tema": "carino", "texto": "¡Mi amor, apareció! Una semana sin pasar por aquí. Ya estaba por mandarle razón con Yeison." },
+    { "id": "rosalba_celos", "tipo": "celos", "tema": "celos", "texto": "Muy bonito, Diana. Todo el pueblo sabía y yo de última. ¡Yo, de última!" },
+    { "id": "rosalba_favor_pide_huevos", "tipo": "favor_pide", "tema": "pedido", "texto": "Corazón, ¿me consigue una docena de huevos para mañana? Los míos no llegaron y sin huevo no hay mogolla.", "cond": { "confianza_max": 29 } },
+    { "id": "rosalba_favor_pide_horno", "tipo": "favor_pide", "tema": "pedido", "texto": "Mi amor, cuídeme el horno media hora, que tengo que llevarle pan a la profe Marleny. Nada más no lo abra.", "cond": { "confianza_min": 30 } },
+    { "id": "rosalba_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "¡Me salvó, mi amor! Tome, una mogolla calientica. Y no me la rechace." },
+    { "id": "rosalba_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Ay, corazón! ¿Para mí? Con esto le hago algo rico. Venga mañana a probar." },
+    { "id": "rosalba_regalo_ama_2", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Mamita, esto es una joya! Ya mismo le cuento a todo el mundo lo bien que escoge." },
+    { "id": "rosalba_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Mi amor, qué detalle. Gracias." },
+    { "id": "rosalba_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias, mamita. Lo guardo aquí atrás." },
+    { "id": "rosalba_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ay… bueno, la intención es lo que cuenta, ¿cierto?" },
+    { "id": "rosalba_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "Uy no, mi amor. Eso no me lo traiga más, ¿sí?" },
+    { "id": "rosalba_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¡Se acordó de mi cumpleaños! Ya mismo le cuento a todo el pueblo que usted se acordó.",
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, Rosalba!", "tono": "amable", "replica": "¡Gracias, mi amor! Hoy el pan es gratis. Bueno, el suyo." },
+        { "texto": "Cuénteselo a todos, que así quedo bien.", "tono": "chistosa", "replica": "Ja. Eso ya está hecho, corazón. Ya lo sabe media plaza." }
+      ] },
+
+    { "id": "rosalba_reencuentro_noticia", "tipo": "reencuentro", "texto": "¡Volvió, mi amor! ¿Se le olvidó algo o hay noticia nueva?" },
+    { "id": "rosalba_reencuentro_cuente", "tipo": "reencuentro", "texto": "Corazón, dos veces en un día. ¿Qué pasó? Cuente, cuente." },
+    { "id": "rosalba_replica_chistosa", "tipo": "replica", "texto": "¡Ja! Usted me hace reír, mamita. Tome un pandeyuca.", "cond": { "tono": "chistosa" } },
+    { "id": "rosalba_replica_seria", "tipo": "replica", "texto": "Ay, tiene razón, corazón. Usted siempre tan sensata.", "cond": { "tono": "seria" } },
+    { "id": "rosalba_replica_chisme", "tipo": "replica", "texto": "Y eso no es nada, mi amor. Pero lo demás se lo cuento con tinto.", "cond": { "tono": "curiosa", "tema": "chisme" } },
+    { "id": "rosalba_despedida_noche", "tipo": "despedida", "texto": "Que duerma rico, mi amor. Mañana a las cinco hay pan.", "cond": { "hora": [19, 24] } },
+    { "id": "rosalba_despedida_lluvia", "tipo": "despedida", "texto": "Tape el pan con la ruana, que mojado no sirve. Y usted tampoco se moje.", "cond": { "clima": "lluvia" } },
+    { "id": "rosalba_cierre_gente", "tipo": "cierre", "texto": "Mamita, llegó gente. Siga, que después le termino de contar." }
   ],
   "escenas": [
     {
