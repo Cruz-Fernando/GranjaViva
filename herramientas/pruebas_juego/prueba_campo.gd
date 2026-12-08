@@ -27,8 +27,14 @@ func _ready() -> void:
 	var hud: Node = main.get_node("HUD")
 	var campo: Node = main.get_node("Mundo").get_child(0).get_node("Campo")
 	var ranura := func(id: StringName) -> String: return "ranura_%d" % (Partida.inventario.buscar(id) + 1)
-	var barra: HBoxContainer = hud.get_node("Barra")
-	_ok(barra.get_child_count() == 12, "la barra tiene 12 ranuras")
+	var barra: Control = hud.get_node("Barra")
+	_ok(barra.get_child_count() == 5, "la barra tiene 5 ranuras")
+	_ok(Partida.inventario.esta_vacio(4), "la ranura 5 empieza libre")
+	_ok(Partida.inventario.buscar(&"semilla_frijol") >= 5, "las semillas empiezan en la mochila")
+	# Como haría Diana en la mochila: pasa las semillas de fríjol a la ranura 5.
+	Partida.inventario.mover(Partida.inventario.buscar(&"semilla_frijol"), 4)
+	await _esperar(1)
+	_ok(barra.get_child(4).get_node("Tecla").text == "5", "cada ranura muestra su tecla")
 	_ok(barra.get_child(Partida.inventario.buscar(&"semilla_frijol")).get_node("Cantidad").text == "15", "muestra 15 semillas de fríjol")
 	_ok(hud.get_node("%Energia").value == 100, "energía llena en el HUD")
 
@@ -84,7 +90,7 @@ func _ready() -> void:
 
 	# Fuera del lote no pasa nada
 	Partida.elegir_ranura(-1)
-	Partida.inventario.agregar(&"frijol"); Partida.elegir_ranura(Partida.inventario.buscar(&"frijol"))
+	Partida.inventario.agregar(&"frijol"); Partida.elegir_objeto(&"frijol")
 	await _esperar(2)
 	_ok(not campo.get_node("Cursor").visible, "con un producto en la mano no hay cursor")
 	Partida.inventario.quitar(&"frijol")

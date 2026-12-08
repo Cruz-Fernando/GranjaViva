@@ -103,7 +103,11 @@ Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar
 
 ### Mochila y barra
 
-La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tiene **36 espacios**; los **12 primeros son la barra** de abajo. Lo igual se apila hasta 99 en un espacio y las herramientas van de a una. Al recibir algo, primero se completan las pilas que ya hay y después se usa el primer espacio libre.
+La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tiene **36 espacios**; los **5 primeros son la barra** de abajo (`Inventario.ESPACIOS_BARRA`, teclas 1 a 5). Lo igual se apila hasta 99 en un espacio y las herramientas van de a una. Al recibir algo, primero se completan las pilas que ya hay y después se usa el primer espacio libre (`agregar(id, cuantos, desde)` puede empezar a buscar hueco desde otro espacio).
+
+**Al empezar** (`Partida.llenar_mochila_inicial()`): azadón, regadera, hacha y pico en las ranuras 1 a 4; la 5 queda libre para lo primero que Diana recoja o saque de la mochila. El regalo de la abuela (las semillas) va a la mochila, desde el espacio 6.
+
+**La barra en pantalla** (`scenes/ui/barra.gd`, un `Control` cuyos hijos son solo las 5 ranuras, en orden): ranuras de 30x30 con el número de tecla arriba a la izquierda, la cantidad abajo a la derecha y la barrita de agua de las regaderas; la elegida lleva la tela de ruana, el número en amarillo y sube 3 px. Un clic en una ranura la elige; el botón de la bolsa a la derecha (`mochila_pedida`) abre la mochila. Al cambiar de ranura, el nombre de lo elegido sale encima como aviso "de paso".
 
 | Miembro | Para qué |
 | --- | --- |
@@ -117,7 +121,8 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | señal `inventario.cambio(id, cantidad)` | cambió el total de un objeto |
 | señal `inventario.espacio_cambiado(indice)` | cambió un espacio (para redibujar) |
 | `item_en_mano() -> ItemData` | lo que Diana tiene en la mano: lo sacado de la mochila o el de la ranura elegida. Puede ser `null` si la ranura está vacía |
-| `ranura: int`, `elegir_ranura(i)`, `mover_ranura(paso)` | ranura elegida de la barra (0 a 11) |
+| `ranura: int`, `elegir_ranura(i)`, `mover_ranura(paso)` | ranura elegida de la barra (0 a 4). La rueda da la vuelta. Una partida guardada con la barra vieja de 12 y la ranura en 5 o más carga en la 0 |
+| `elegir_objeto(id) -> bool` | pone ese objeto en la mano: si está en la barra elige su ranura; si está en la mochila lo pasa al primer hueco de la barra (o a la ranura 5, y lo de ahí va a la mochila). Las pruebas lo usan en vez de `elegir_ranura(buscar(id))` |
 | señal `ranura_cambiada(indice)` | cambió lo que hay en la mano (`-1` si se sacó algo de la mochila) |
 | `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
 | `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
@@ -489,8 +494,10 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
 | `libreta` | L | |
-| `ranura_1` … `ranura_12` | 1 a 0, - e = | |
+| `ranura_1` … `ranura_5` | 1 a 5 | clic en la ranura |
 | `barra_siguiente`, `barra_anterior` | | rueda |
+
+Las acciones `ranura_6` a `ranura_12` (6 a 0, - e =) se quitaron el 08/12/2026 con la barra de 5. El diálogo sigue eligiendo respuestas con `ranura_1` a `ranura_4`.
 
 Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/objetos/cercania.gd`) para que solo responda el más cercano, y marcar el evento como atendido. El cajón de envío y los recolectables son buenos ejemplos.
 

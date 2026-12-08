@@ -28,11 +28,18 @@ func _ready() -> void:
 	_actualizar_reloj()
 	_al_cambiar_energia(Partida.energia.actual, Partida.energia.maximo)
 	_mensaje.modulate.a = 0.0
+	# El botón de la mochila de la barra abre la mochila como la tecla I.
+	$Barra.mochila_pedida.connect(_abrir_mochila)
 	# Los corazones de Diana, arriba a la izquierda (debajo de las ventanas).
 	var corazones := CorazonesHud.new()
 	corazones.name = "Corazones"
 	add_child(corazones)
 	move_child(corazones, 0)
+
+
+func _abrir_mochila() -> void:
+	if not get_tree().paused:
+		$Mochila.alternar()
 
 
 ## Pone un aviso en la fila. [param importante]: no se descarta y dura completo.

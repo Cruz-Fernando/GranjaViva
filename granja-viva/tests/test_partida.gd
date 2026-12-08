@@ -32,8 +32,21 @@ func test_todo_lo_inicial_existe() -> void:
 		assert_not_null(partida.item(id), "Diana empieza con %s pero no existe en data/items" % id)
 
 
-func test_lo_inicial_cabe_en_la_barra() -> void:
-	assert_true(partida.HERRAMIENTAS_INICIALES.size() + partida.REGALO_DE_LA_ABUELA.size() <= Inventario.ESPACIOS_BARRA)
+func test_las_herramientas_iniciales_caben_en_la_barra_con_un_espacio_libre() -> void:
+	partida.inventario.pila_de = partida._pila_de
+	partida.llenar_mochila_inicial()
+	assert_lt(partida.HERRAMIENTAS_INICIALES.size(), Inventario.ESPACIOS_BARRA)
+	for i in partida.HERRAMIENTAS_INICIALES.size():
+		assert_eq(partida.inventario.id_en(i), partida.HERRAMIENTAS_INICIALES[i], "la herramienta %d va en su ranura" % i)
+	assert_true(partida.inventario.esta_vacio(Inventario.ESPACIOS_BARRA - 1), "la última ranura de la barra queda libre")
+
+
+func test_el_regalo_de_la_abuela_va_a_la_mochila() -> void:
+	partida.inventario.pila_de = partida._pila_de
+	partida.llenar_mochila_inicial()
+	for id in partida.REGALO_DE_LA_ABUELA:
+		assert_eq(partida.inventario.cantidad(id), partida.REGALO_DE_LA_ABUELA[id], "llegan todas: %s" % id)
+		assert_gte(partida.inventario.buscar(id), Inventario.ESPACIOS_BARRA, "%s no tapa la barra" % id)
 
 
 func test_las_herramientas_no_se_apilan() -> void:
@@ -327,3 +340,29 @@ func test_aurelio_no_compra_lo_que_pide_una_bandera_que_falta() -> void:
 	if not habia:
 		banderas.erase(miel.requiere_bandera)
 	assert_true(Gente.le_compra(&"aurelio", partida.item(&"huevo")), "lo que no pide bandera, siempre")
+
+
+func test_elegir_objeto_lo_pasa_de_la_mochila_a_la_barra() -> void:
+	partida.inventario.pila_de = partida._pila_de
+	partida.llenar_mochila_inicial()
+	assert_true(partida.elegir_objeto(&"semilla_maiz"))
+	assert_eq(partida.inventario.id_en(Inventario.ESPACIOS_BARRA - 1), &"semilla_maiz", "va al espacio libre de la barra")
+	assert_eq(partida.ranura, Inventario.ESPACIOS_BARRA - 1)
+	assert_eq(partida.item_en_mano().id, &"semilla_maiz")
+	# Con la barra llena va a la última ranura y lo que había ahí pasa a la mochila.
+	assert_true(partida.elegir_objeto(&"semilla_papa"))
+	assert_eq(partida.inventario.id_en(Inventario.ESPACIOS_BARRA - 1), &"semilla_papa")
+	assert_gte(partida.inventario.buscar(&"semilla_maiz"), Inventario.ESPACIOS_BARRA)
+	assert_eq(partida.inventario.cantidad(&"semilla_maiz"), 10, "no se pierde nada")
+	# Lo que ya está en la barra solo se elige.
+	assert_true(partida.elegir_objeto(&"hacha"))
+	assert_eq(partida.ranura, partida.inventario.buscar(&"hacha"))
+	assert_false(partida.elegir_objeto(&"miel"), "lo que no tiene no se elige")
+
+
+func test_la_ranura_no_pasa_de_la_barra() -> void:
+	partida.elegir_ranura(Inventario.ESPACIOS_BARRA + 3)
+	assert_eq(partida.ranura, Inventario.ESPACIOS_BARRA - 1)
+	partida.elegir_ranura(Inventario.ESPACIOS_BARRA - 1)
+	partida.mover_ranura(1)
+	assert_eq(partida.ranura, 0, "la rueda da la vuelta")

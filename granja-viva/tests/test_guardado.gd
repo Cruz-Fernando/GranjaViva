@@ -194,3 +194,15 @@ func test_migrar_la_version_de_hoy_no_cambia_los_animales() -> void:
 	}
 	var nuevo: Dictionary = GUARDADO.migrar(hoy)
 	assert_eq(nuevo["partida"]["animales"], hoy["partida"]["animales"])
+
+
+func test_una_ranura_de_la_barra_vieja_carga_en_la_primera() -> void:
+	var antes := Partida.guardar()
+	var vieja: Dictionary = _por_json(antes)
+	vieja["ranura"] = 9  # cuando la barra tenía 12 ranuras
+	Partida.cargar(vieja)
+	assert_eq(Partida.ranura, 0, "la ranura 10 ya no existe: queda la 1")
+	vieja["ranura"] = Inventario.ESPACIOS_BARRA - 1
+	Partida.cargar(vieja)
+	assert_eq(Partida.ranura, Inventario.ESPACIOS_BARRA - 1, "la 5 sí se respeta")
+	Partida.cargar(_por_json(antes))

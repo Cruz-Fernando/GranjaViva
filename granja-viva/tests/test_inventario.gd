@@ -1,5 +1,5 @@
 extends GutTest
-## Pruebas de la mochila: 36 espacios, los 12 primeros son la barra.
+## Pruebas de la mochila: 36 espacios, los 5 primeros son la barra.
 
 var inventario: Inventario
 

@@ -59,10 +59,10 @@ func _ready() -> void:
 	jugador.global_position = culebra.global_position + Vector2(0, 2)
 	await _esperar(6)
 	_ok(Partida.vida.actual == 4, "pisarla: la culebra pica (%d corazones)" % Partida.vida.actual)
-	Partida.elegir_ranura(Partida.inventario.buscar(&"azadon"))
+	Partida.elegir_objeto(&"azadon")
 	EventBus.accion_en_celda.emit(_celda(culebra), &"usar")
 	_ok(culebra.sim.estado != EnemigoSim.Estado.HUYE, "el azadón no la espanta")
-	Partida.elegir_ranura(Partida.inventario.buscar(&"hacha"))
+	Partida.elegir_objeto(&"hacha")
 	EventBus.accion_en_celda.emit(_celda(culebra), &"usar")
 	_ok(culebra.sim.estado == EnemigoSim.Estado.HUYE, "un hachazo la espanta")
 	jugador.global_position += Vector2(0, -80)
@@ -85,7 +85,7 @@ func _ready() -> void:
 	_ok(_bichos(main, &"zorro").size() == 1, "llegó el zorro")
 
 	# Diana ahuyenta las ratas con el azadón (de lejos para que no la muerdan)
-	Partida.elegir_ranura(Partida.inventario.buscar(&"azadon"))
+	Partida.elegir_objeto(&"azadon")
 	jugador.global_position = ratas[0].global_position + Vector2(0, 60)
 	for rata in ratas:
 		EventBus.accion_en_celda.emit(_celda(rata), &"usar")

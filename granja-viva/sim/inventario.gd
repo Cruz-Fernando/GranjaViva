@@ -1,6 +1,6 @@
 class_name Inventario
 extends RefCounted
-## La mochila de Diana: 36 espacios y los 12 primeros son la barra de abajo.
+## La mochila de Diana: 36 espacios y los 5 primeros son la barra de abajo (teclas 1 a 5).
 ##
 ## Cada espacio guarda un objeto (su id) y cuántos hay. Lo igual se apila en el
 ## mismo espacio hasta llenarlo. Al recibir algo, primero completa las pilas que
@@ -13,7 +13,7 @@ signal cambio(id: StringName, cantidad: int)
 signal espacio_cambiado(indice: int)
 
 const ESPACIOS := 36
-const ESPACIOS_BARRA := 12
+const ESPACIOS_BARRA := 5
 const PILA_MAXIMA := 99
 
 ## Cuántos caben en un espacio de cada objeto. Partida lo cambia para que las
@@ -79,13 +79,16 @@ func cabe(id: StringName, cuantos := 1) -> bool:
 
 
 ## Guarda lo que quepa. Devuelve cuántos no cupieron (0 si cupo todo).
-func agregar(id: StringName, cuantos := 1) -> int:
+## [param desde]: el primer espacio libre que se prueba (los de antes se usan de
+## último). Partida lo usa para que el regalo de la abuela no tape la barra.
+func agregar(id: StringName, cuantos := 1, desde := 0) -> int:
 	var faltan := cuantos
 	var pila: int = pila_de.call(id)
 	for i in ESPACIOS:
 		if faltan > 0 and _ids[i] == id and _cantidades[i] < pila:
 			faltan -= _poner(i, id, mini(faltan, pila - _cantidades[i]))
-	for i in ESPACIOS:
+	for k in ESPACIOS:
+		var i := (k + clampi(desde, 0, ESPACIOS - 1)) % ESPACIOS
 		if faltan > 0 and _ids[i] == &"":
 			faltan -= _poner(i, id, mini(faltan, pila))
 	if faltan < cuantos:

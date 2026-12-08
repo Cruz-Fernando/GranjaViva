@@ -239,9 +239,9 @@ func _armar() -> void:
 	add_child(filas)
 
 	var arriba := VBoxContainer.new()
-	arriba.add_child(_titulo("Lo que llevas (la primera fila es la barra)"))
+	arriba.add_child(_titulo("Lo que llevas (los 5 primeros, más oscuros, son la barra)"))
 	_rejilla = GridContainer.new()
-	_rejilla.columns = Inventario.ESPACIOS_BARRA
+	_rejilla.columns = 9
 	_rejilla.add_theme_constant_override("h_separation", 2)
 	_rejilla.add_theme_constant_override("v_separation", 2)
 	for i in Inventario.ESPACIOS:

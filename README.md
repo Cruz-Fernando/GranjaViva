@@ -39,7 +39,7 @@ granja-viva/     proyecto de Godot
 | Moverse | WASD o flechas | |
 | Usar lo que está en la mano (arar, regar, sembrar, talar, picar, construir) | C o espacio | clic izquierdo |
 | Interactuar (cosechar, arrancar maleza, abrir portones, comprar terrenos, dormir, abrir el cajón de envío) | E | clic derecho |
-| Elegir objeto de la barra | 1 a 0, - e = | rueda |
+| Elegir objeto de la barra (5 ranuras) | 1 a 5 | rueda o clic en la ranura |
 | Mochila: 36 espacios (la primera fila es la barra) y fabricar | I o Tab | clic para mover, clic derecho para llevar en la mano |
 | Cajón de envío: dejar lo que se vende esa noche | E junto al cajón | clic en un espacio |
 | Hablar con un vecino / regalarle lo que llevas en la mano | E | clic derecho |

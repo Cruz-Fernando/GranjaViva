@@ -34,7 +34,7 @@ func _pararse(pies: Vector2i, mirando: Vector2) -> void:
 	await _esperar(3)
 
 func _con(id: StringName) -> void:
-	Partida.elegir_ranura(Partida.inventario.buscar(id))
+	Partida.elegir_objeto(id)
 
 func _ready() -> void:
 	TimeManager.corriendo = false
@@ -188,7 +188,12 @@ func _ready() -> void:
 	var puerta: PuertaGallinero = finca.get_node("Granja/Gallinero/Puerta")
 	_ok(not sim.puerta_cerrada and puerta.get_node("Sprite2D").frame == 0, "la puerta empieza abierta")
 	_ok(aviso.texto.contains("Puerta abierta"), "el aviso lo dice: " + aviso.texto)
-	Partida.elegir_ranura(11)
+	# Con la mano vacía: lo de la ranura 5 pasa a un espacio libre de la mochila.
+	for k in range(Inventario.ESPACIOS_BARRA, Inventario.ESPACIOS):
+		if Partida.inventario.esta_vacio(k):
+			Partida.inventario.mover(Inventario.ESPACIOS_BARRA - 1, k)
+			break
+	Partida.elegir_ranura(Inventario.ESPACIOS_BARRA - 1)
 	j.global_position = puerta.global_position + Vector2(0, 14)
 	j.mirando = Vector2.DOWN
 	await _esperar(3)

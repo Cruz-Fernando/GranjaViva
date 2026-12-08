@@ -36,7 +36,7 @@ func _ready() -> void:
 	_ok(Partida.vida.actual == 4, "la rata mordió a Diana: le quedan %d corazones" % Partida.vida.actual)
 
 	# --- Diana le pega con el azadón y sale corriendo
-	Partida.elegir_ranura(Partida.inventario.buscar(&"azadon"))
+	Partida.elegir_objeto(&"azadon")
 	jugador.mirando = (rata.global_position - jugador.global_position).normalized()
 	EventBus.accion_en_celda.emit(Vector2i((rata.global_position / 16.0).floor()), &"usar")
 	_ok(rata.sim.estado == EnemigoSim.Estado.HUYE and rata.ahuyentado, "un azadonazo la ahuyenta")

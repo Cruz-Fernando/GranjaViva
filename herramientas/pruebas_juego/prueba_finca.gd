@@ -32,7 +32,7 @@ func _pararse(pies: Vector2i, mirando: Vector2) -> void:
 	await _esperar(3)
 
 func _con(id: StringName) -> void:
-	Partida.elegir_ranura(Partida.inventario.buscar(id))
+	Partida.elegir_objeto(id)
 
 func _ready() -> void:
 	main = load("res://scenes/main.tscn").instantiate()
@@ -45,7 +45,7 @@ func _ready() -> void:
 	_ok(finca is MapaFinca, "la finca carga con su script")
 	_ok(j.global_position == Vector2(232, 200), "Diana aparece frente a la casa")
 	_ok(hud.get_node("%Dinero").text == "500 Dz", "el HUD muestra 500 Dz")
-	_ok(hud.get_node("Barra").get_child_count() == 12, "barra de 12 ranuras")
+	_ok(hud.get_node("Barra").get_child_count() == 5, "barra de 5 ranuras")
 
 	# --- Arar donde sea
 	_con(&"azadon")

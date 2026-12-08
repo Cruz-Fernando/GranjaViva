@@ -129,20 +129,19 @@ theme_override_font_sizes/font_size = 10
 text = "E"
 horizontal_alignment = 1
 
-[node name="Barra" type="HBoxContainer" parent="."]
+[node name="Barra" type="Control" parent="."]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -155.0
-offset_top = -32.0
-offset_right = 155.0
-offset_bottom = -6.0
+offset_left = -96.0
+offset_top = -38.0
+offset_right = 96.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 2
-alignment = 1
+mouse_filter = 2
 script = ExtResource("2_barra")
 
 [node name="Mensaje" type="Label" parent="."]
@@ -152,10 +151,10 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -48.0
-offset_right = 120.0
-offset_bottom = -36.0
+offset_left = -160.0
+offset_top = -54.0
+offset_right = 160.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
