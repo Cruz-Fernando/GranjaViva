@@ -51,6 +51,8 @@ Todos quitan 1 corazón por picadura o mordisco y esperan 1 a 1,5 s antes del si
 - Se va si Diana se aleja lo suficiente, si se cansa de perseguirla o si ella llega al agua (las casillas con el custom data `agua` no se pueden pisar, así que cuenta pararse en la orilla: su casilla o una vecina). Después el panal descansa 10 s.
 - **Ahumador** (receta: 3 leña + 2 fibra de fique; la enseña Efraín con la bandera `receta_ahumador`): usado a menos de unos 40 px del panal, lo deja tranquilo 120 minutos de juego (unos 90 s reales) y espanta al enjambre que esté afuera. Gasta 2 de energía.
 - Talar el árbol con el panal calmado da **3 frascos de miel** (`miel`, 70 Dz). El avispero no da nada.
+- **Miel sin talar:** con el panal calmado, E con el ahumador en la mano saca **1 frasco** y el panal se queda; se puede repetir cada **3 días** por panal (`miel_sin_talar` y `dias_entre_miel` en `enemigos.tres`, para validar con Diana).
+- Los hachazos que no tumban el árbol a veces sueltan hojas de la copa (40 %, solo se ve).
 - Cada amanecer hay 15 % de que llegue un enjambre nuevo a un árbol del monte (lista `arboles_monte`), hasta 4 panales por mapa.
 
 ### La noche en el gallinero
@@ -89,7 +91,7 @@ Archivos con estos nombres exactos (el código ya los busca; mientras no estén 
 
 - Con Diana: la velocidad y el aguante de cada bicho, el 15 % de enjambres nuevos, la probabilidad de ratas y zorro, cuánto comen las ratas y cuánto asusta el zorro.
 - Si la culebra debería ser venenosa (hoy solo quita 1 corazón).
-- Si la miel debería salir también sin talar el árbol (cosechar el panal con humo), para no acabar con los árboles.
+- La miel sin talar (1 frasco cada 3 días por panal) frente a talar (3 de una vez): ¿cuánto y cada cuánto?
 - El agua: hoy basta con pararse en la orilla; ¿hace falta un vado o un charco que se pueda pisar?
 - **Machete** (Aurelio, 250 Dz): espanta a la culebra de un golpe, como el hacha, y además limpia la maleza de a tres casillas y tumba el plátano de un machetazo.
 - Falta: los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).

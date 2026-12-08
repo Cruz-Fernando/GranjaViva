@@ -44,6 +44,11 @@ extends Resource
 @export_range(0.0, 120.0, 1.0) var segundos_reposo: float = 10.0
 ## Frascos de miel que da talar un árbol con el panal calmado.
 @export_range(0, 20) var miel_por_panal: int = 3
+## Sin talar: con el panal calmado y el ahumador en la mano, E saca estos frascos
+## (cosechar el panal con humo, sin acabar con el árbol)...
+@export_range(0, 20) var miel_sin_talar: int = 1
+## ...una vez cada tantos días por panal. Para validar con Diana.
+@export_range(1, 56) var dias_entre_miel: int = 3
 
 @export_group("Ahumador")
 ## Id del objeto que echa humo (data/items/ahumador.tres).

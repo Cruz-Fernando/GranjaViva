@@ -249,3 +249,35 @@ func test_las_casas_de_los_aleros_existen_en_su_mapa() -> void:
 		for nodo: String in DATOS.avisperos_aleros[ruta]:
 			assert_true(mapa.has_node(nodo), "%s no tiene %s" % [ruta, nodo])
 		mapa.free()
+
+
+func test_la_miel_sin_talar_sale_una_vez_cada_tantos_dias() -> void:
+	bichos.iniciar(DATOS)
+	var c := EnemigosSim.clave(FINCA, "Arboles/Arbol97")
+	assert_eq(bichos.dias_para_miel(c, 10, DATOS), 0, "nunca se le ha sacado")
+	assert_eq(bichos.sacar_miel(c, 10, DATOS), DATOS.miel_sin_talar)
+	assert_eq(bichos.sacar_miel(c, 10, DATOS), 0, "el mismo día no")
+	assert_eq(bichos.dias_para_miel(c, 11, DATOS), DATOS.dias_entre_miel - 1)
+	assert_eq(bichos.sacar_miel(c, 10 + DATOS.dias_entre_miel, DATOS), DATOS.miel_sin_talar, "a los días vuelve a dar")
+	assert_true(bichos.tiene(c), "el panal sigue ahí")
+
+
+func test_el_avispero_no_da_miel() -> void:
+	bichos.iniciar(DATOS)
+	var c := EnemigosSim.clave(FINCA, "Arboles/Arbol22")
+	assert_eq(bichos.dias_para_miel(c, 5, DATOS), -1)
+	assert_eq(bichos.sacar_miel(c, 5, DATOS), 0)
+
+
+func test_la_ultima_miel_se_guarda() -> void:
+	bichos.iniciar(DATOS)
+	var c := EnemigosSim.clave(FINCA, "Arboles/Arbol97")
+	bichos.sacar_miel(c, 7, DATOS)
+	var otro := EnemigosSim.new()
+	otro.cargar(JSON.parse_string(JSON.stringify(bichos.guardar())))
+	assert_eq(otro.dias_para_miel(c, 8, DATOS), DATOS.dias_entre_miel - 1)
+
+
+func test_la_miel_sin_talar_es_menos_que_talar() -> void:
+	assert_gt(DATOS.miel_sin_talar, 0)
+	assert_lt(DATOS.miel_sin_talar, DATOS.miel_por_panal, "talar da más de una vez, pero se acaba el árbol")

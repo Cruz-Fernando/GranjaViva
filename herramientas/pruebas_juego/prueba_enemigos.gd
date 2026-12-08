@@ -131,7 +131,14 @@ func _abejas(main: Node, jugador: Jugador, enemigos: EnemigosEnMapa) -> void:
 	_ok(panal.esta_calmado(), "el ahumador calmó el panal")
 	await _esperar(60)
 	_ok(panal.enjambre == null, "calmado, no sale aunque Diana esté cerca")
+	# Con E y el ahumador en la mano se saca miel sin talar, una vez cada tantos días
 	var miel_antes := Partida.inventario.cantidad(&"miel")
+	EventBus.accion_en_celda.emit(jugador.celda_objetivo(), &"interactuar")
+	_ok(Partida.inventario.cantidad(&"miel") == miel_antes + datos.miel_sin_talar, "E con el ahumador sacó miel sin talar")
+	EventBus.accion_en_celda.emit(jugador.celda_objetivo(), &"interactuar")
+	_ok(Partida.inventario.cantidad(&"miel") == miel_antes + datos.miel_sin_talar, "el mismo día no da más")
+	_ok(Partida.enemigos.tiene(panal.clave), "el panal sigue en su árbol")
+	miel_antes = Partida.inventario.cantidad(&"miel")
 	var arbol: Arbol = panal.arbol
 	for i in Arbol.GOLPES_PARA_TALAR:
 		arbol.golpear()

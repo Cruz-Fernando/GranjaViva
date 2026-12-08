@@ -15,6 +15,8 @@ const TEXTURAS := {
 
 const GOLPES_PARA_TALAR := 4
 const LENA_POR_ARBOL := 5
+## Con un hachazo que no lo tumba, a veces la copa suelta unas hojas (solo adorno).
+const PROBABILIDAD_HOJAS := 0.4
 
 ## Los árboles del borde del mapa no se talan: son el límite de la finca.
 @export var talable := true
@@ -54,6 +56,9 @@ func golpear() -> void:
 		queue_free()
 		return
 	EventBus.arbol_golpeado.emit(self, false)
+	# A veces, con la sacudida, caen hojas de la copa
+	if randf() < PROBABILIDAD_HOJAS:
+		Efectos.en(self, &"hojas", global_position + Vector2(randi_range(-8, 8), -28))
 	# Se sacude con cada golpe
 	var sprite: Sprite2D = $Sprite2D
 	var tween := create_tween()

@@ -63,6 +63,9 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo~~: hecho con la fórmula provisional, para validar con Diana · 06/12/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
+- [x] ~~[Fase 1] Miel sin talar el árbol~~: E con el ahumador en un panal calmado da 1 frasco cada 3 días (para validar con Diana); y talar a veces suelta hojas de la copa · 07/12/2026
+- [x] ~~[Fase 1] Machete~~: lo vende Aurelio; maleza de a tres, plátano de un golpe, espanta a la culebra · 07/12/2026
+- [x] ~~[Fase 1] Avisperos en los aleros de las casas~~: 2 en el pueblo y 1 en la vereda · 07/12/2026
 - [x] ~~[Fase 1] La tienda le compraba a Diana lo que pide una bandera que falta (la miel sin `receta_ahumador`)~~: `Gente.le_compra` mira `item.disponible(banderas)` · 07/12/2026
 - [x] ~~[Fase 1] Puerta del gallinero~~: E la abre y la cierra; cerrada pone `gallinero_cerrado` (el zorro no hace daño) y las gallinas quedan adentro; un día entero encerradas baja 0,05 el bienestar (para validar con Diana); se guarda · 07/12/2026
 - [Fase 2] Las gallinas se entran solas al gallinero de noche (hoy se entran solo si Diana cierra la puerta) y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
