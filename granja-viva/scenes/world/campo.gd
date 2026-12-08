@@ -34,6 +34,8 @@ static func tile_de(banda: SueloData.Banda, mojada: bool) -> Vector2i:
 
 
 func _ready() -> void:
+	# El indicador de acción del HUD dice qué hace C en la casilla marcada.
+	_cursor.add_to_group(IndicadorAccion.GRUPO_CURSOR)
 	Partida.cultivos.cambio.connect(_dibujar_celda)
 	for celda in Partida.cultivos.celdas():
 		_dibujar_celda(celda)

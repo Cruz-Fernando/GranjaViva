@@ -16,6 +16,9 @@ enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 @export var nombre: String
 @export var tipo: Tipo = Tipo.PRODUCTO
 @export var icono: Texture2D
+## Lo que dice la tienda y la mochila de este objeto. Vacío: se arma con los datos
+## de la ficha (DescripcionItem).
+@export_multiline var descripcion: String = ""
 ## Precio al vender en la tienda, en Duraznos.
 @export var precio_venta: int = 0
 ## Precio normal al comprarlo en la tienda, en Duraznos. 0: la tienda no lo vende.

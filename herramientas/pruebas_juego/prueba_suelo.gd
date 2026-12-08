@@ -42,14 +42,14 @@ func _ready() -> void:
 
 	tierra.arar(celda)
 	_ok(tierra.fertilidad(celda) == 65, "la tierra recién arada está en 65")
-	Partida.elegir_ranura(Partida.inventario.buscar(&"azadon"))
+	Partida.elegir_objeto(&"azadon")
 	await _pararse(Vector2i(22, 5), Vector2.DOWN)
 	await _pulsar("interactuar")
 	_ok(mensaje.call() == "Tierra buena.", "E dice cómo está: " + mensaje.call())
 
 	# --- Compost: +25, gasta uno, sin energía
 	Partida.dar(&"compost", 2)
-	Partida.elegir_ranura(Partida.inventario.buscar(&"compost"))
+	Partida.elegir_objeto(&"compost")
 	await _esperar(2)
 	_ok(main.get_node("Mundo").get_child(0).get_node("Campo/Cursor").visible, "con compost en la mano se ve el cursor")
 	var energia := Partida.energia.actual

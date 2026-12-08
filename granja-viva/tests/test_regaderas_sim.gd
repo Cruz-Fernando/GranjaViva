@@ -97,7 +97,7 @@ func test_la_regadera_vacia_cambia_de_icono() -> void:
 
 
 func test_la_barra_muestra_el_agua_de_la_regadera() -> void:
-	var barra: HBoxContainer = load("res://scenes/ui/barra.gd").new()
+	var barra: Control = load("res://scenes/ui/barra.gd").new()
 	add_child_autofree(barra)
 	var i := Partida.inventario.buscar(LATA.id)
 	if i < 0 or i >= Inventario.ESPACIOS_BARRA:

@@ -30,7 +30,7 @@ func _pararse(pies: Vector2i, mirando: Vector2) -> void:
 	await _esperar(3)
 
 func _con(id: StringName) -> void:
-	Partida.elegir_ranura(Partida.inventario.buscar(id))
+	Partida.elegir_objeto(id)
 
 ## Dos casillas libres de lado con otra libre debajo para pararse.
 func _sitio(finca: MapaFinca) -> Vector2i:

@@ -56,3 +56,42 @@ func test_nivel_y_texto() -> void:
 	assert_eq(TiendaSim.texto_factor(1.0), "precio normal")
 	assert_eq(TiendaSim.texto_factor(1.1), "+10 %")
 	assert_eq(TiendaSim.texto_factor(0.95), "-5 %")
+
+
+func test_porcentajes_que_se_muestran_en_la_tienda() -> void:
+	assert_eq(TiendaSim.porcentaje_compra(1.10), 110)
+	assert_eq(TiendaSim.porcentaje_venta(1.10), 90)
+	assert_eq(TiendaSim.porcentaje_compra(0.90), 90)
+	assert_eq(TiendaSim.porcentaje_venta(0.90), 110)
+	assert_eq(TiendaSim.porcentaje_venta(1.35), 90, "resentido y molesto: nunca menos del 90 %")
+
+
+func test_texto_del_trato() -> void:
+	var texto := TiendaSim.texto_trato("Aurelio", 1, TiendaSim.factor(1))
+	assert_string_contains(texto, "distante")
+	assert_string_contains(texto, "1 corazón)")
+	assert_string_contains(texto, "le cobra el 110 %")
+	assert_string_contains(texto, "le paga el 90 %")
+	assert_string_contains(TiendaSim.texto_trato("Aurelio", 2, 1.0), "precios normales")
+	assert_string_contains(TiendaSim.texto_trato("Aurelio", 6, TiendaSim.factor(6)), "6 corazones")
+
+
+func test_cuantos_alcanzan() -> void:
+	assert_eq(TiendaSim.cuantos_alcanzan(33, 165), 5)
+	assert_eq(TiendaSim.cuantos_alcanzan(33, 164), 4)
+	assert_eq(TiendaSim.cuantos_alcanzan(33, 0), 0)
+	assert_eq(TiendaSim.cuantos_alcanzan(0, 100), 0, "sin precio no se compra")
+
+
+func test_descripcion_de_los_objetos() -> void:
+	var semilla: ItemData = load("res://data/items/semilla_maiz.tres")
+	var texto := DescripcionItem.de(semilla, func(id: StringName) -> String: return "Mazorca" if id == &"maiz" else String(id))
+	assert_string_contains(texto, "mazorca")
+	assert_string_contains(texto, "%d días" % semilla.cultivo.dias_a_cosecha)
+	assert_string_contains(DescripcionItem.de(load("res://data/items/azadon.tres")), "Ara la tierra")
+	assert_string_contains(DescripcionItem.de(load("res://data/items/gallina.tres")), "gallinero")
+	assert_eq(DescripcionItem.de(null), "")
+	for archivo in DirAccess.get_files_at("res://data/items/"):
+		if archivo.ends_with(".tres"):
+			var item: ItemData = load("res://data/items/" + archivo)
+			assert_gt(DescripcionItem.de(item).length(), 10, "%s tiene descripción" % item.id)

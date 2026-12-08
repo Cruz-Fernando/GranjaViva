@@ -81,7 +81,7 @@ func _ready() -> void:
 	for a in finca.get_node("Arboles").get_children():
 		if a.position == Vector2(500, 300): arbol = a
 	_ok(arbol != null, "hay un árbol talable en el claro")
-	Partida.elegir_ranura(Partida.inventario.buscar(&"hacha"))
+	Partida.elegir_objeto(&"hacha")
 	_llenar_mochila()
 	_ok(not Partida.inventario.cabe(&"lena"), "la mochila está llena")
 	await _pararse(Vector2i(31, 19), Vector2.UP)

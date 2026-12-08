@@ -11,6 +11,7 @@ region = Rect2(128, 0, 16, 16)
 script = ExtResource("1_script")
 id = &"trucha"
 nombre = "Trucha"
+descripcion = "Trucha de la quebrada. No todos los tenderos la reciben; el cajón de envío sí."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 40

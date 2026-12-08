@@ -83,7 +83,7 @@ var enemigos := EnemigosSim.new()
 var datos_enemigos: EnemigosData = load(ENEMIGOS)
 ## Duraznos (Dz), la moneda de Pueblo Chitaga.
 var dinero := DINERO_INICIAL
-## Espacio elegido de la barra: los primeros 12 de la mochila (teclas 1 a 0, - e =).
+## Espacio elegido de la barra: los primeros 5 de la mochila (teclas 1 a 5, rueda o clic).
 var ranura := 0
 var recetas: Array[RecetaData] = []
 ## Objeto que Diana sacó de la mochila para llevar en la mano (para regalarlo).
@@ -118,10 +118,7 @@ func _ready() -> void:
 	cultivos.tierra_cansada.connect(_al_cansarse_la_tierra)
 	composteras.datos = load(COMPOSTERA)
 	composteras.construida.connect(_al_construir_compostera)
-	for id in HERRAMIENTAS_INICIALES:
-		inventario.agregar(id)
-	for id in REGALO_DE_LA_ABUELA:
-		inventario.agregar(id, REGALO_DE_LA_ABUELA[id])
+	llenar_mochila_inicial()
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
@@ -212,6 +209,16 @@ func items() -> Array:
 	return _items.values()
 
 
+
+## Lo que Diana trae al empezar: las herramientas en la barra (1 a 4) y el regalo
+## de la abuela en la mochila, para que la ranura 5 quede libre para lo que recoja
+## o saque de la mochila.
+func llenar_mochila_inicial() -> void:
+	for id in HERRAMIENTAS_INICIALES:
+		inventario.agregar(id)
+	for id in REGALO_DE_LA_ABUELA:
+		inventario.agregar(id, REGALO_DE_LA_ABUELA[id], Inventario.ESPACIOS_BARRA)
+
 ## Lo que Diana tiene en la mano: lo sacado de la mochila o la ranura elegida.
 func item_en_mano() -> ItemData:
 	if sostenido != &"":
@@ -235,6 +242,25 @@ func sostener(id: StringName) -> void:
 
 func mover_ranura(paso: int) -> void:
 	elegir_ranura(posmod(ranura + paso, Inventario.ESPACIOS_BARRA))
+
+
+## Pone [param id] en la mano: si está en la barra elige su ranura; si está en la
+## mochila lo pasa a la barra (al primer espacio libre o, si no hay, al último)
+## y lo elige. Devuelve false si Diana no lo tiene.
+func elegir_objeto(id: StringName) -> bool:
+	var i := inventario.buscar(id)
+	if i < 0:
+		return false
+	if i >= Inventario.ESPACIOS_BARRA:
+		var hueco := Inventario.ESPACIOS_BARRA - 1
+		for j in Inventario.ESPACIOS_BARRA:
+			if inventario.esta_vacio(j):
+				hueco = j
+				break
+		inventario.mover(i, hueco)
+		i = hueco
+	elegir_ranura(i)
+	return true
 
 
 ## Le da algo a Diana. Lo que no cabe en la mochila cae al suelo junto a ella
@@ -317,17 +343,21 @@ func gastar_dinero(cantidad: int) -> bool:
 
 
 ## Compra en una tienda: paga y recibe. Devuelve false si no alcanza la plata
-## o no cabe en la mochila, y no cambia nada.
+## o no cabe ni en la mochila ni en el suelo (cabe_o_cae), y no cambia nada.
+## Lo que no cabe en la mochila cae al suelo junto a Diana, como con dar().
 ## Un animal no va a la mochila: se paga y llega a su instalación por
 ## EventBus.animal_llega (false si no hay sitio para él).
 func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 	if es_animal(id):
 		return _comprar_animales(item(id), cantidad, precio_unidad)
-	if cantidad <= 0 or not inventario.cabe(id, cantidad):
+	if cantidad <= 0 or not cabe_o_cae(id, cantidad):
 		return false
 	if not gastar_dinero(cantidad * precio_unidad):
 		return false
-	inventario.agregar(id, cantidad)
+	# Lo que no cabe en la mochila queda en el suelo junto a Diana (la tienda lo avisa antes).
+	var sobran := inventario.agregar(id, cantidad)
+	if sobran > 0:
+		soltar_al_suelo(id, sobran)
 	return true
 
 
@@ -500,7 +530,9 @@ func cargar(datos: Dictionary) -> void:
 	_enfermos_de_anoche.clear()
 	_desmayo_pendiente = false
 	vida.llenar()
-	elegir_ranura(int(datos.get("ranura", 0)))
+	# Una partida de cuando la barra tenía 12 puede traer una ranura que ya no existe.
+	var guardada := int(datos.get("ranura", 0))
+	elegir_ranura(guardada if guardada >= 0 and guardada < Inventario.ESPACIOS_BARRA else 0)
 
 
 ## Los objetos que Diana conoce. Una partida vieja no los trae: se toma lo que

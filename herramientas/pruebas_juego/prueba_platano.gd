@@ -29,7 +29,7 @@ func _pararse(pies: Vector2i, mirando: Vector2) -> void:
 	await _esperar(3)
 
 func _con(id: StringName) -> void:
-	Partida.elegir_ranura(Partida.inventario.buscar(id))
+	Partida.elegir_objeto(id)
 
 func _ready() -> void:
 	TimeManager.corriendo = false

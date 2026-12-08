@@ -11,6 +11,7 @@ region = Rect2(80, 32, 16, 16)
 script = ExtResource("1_script")
 id = &"huevo"
 nombre = "Huevo"
+descripcion = "Huevo de gallina criolla. Se vende o se regala."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 12

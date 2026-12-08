@@ -103,7 +103,11 @@ Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar
 
 ### Mochila y barra
 
-La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tiene **36 espacios**; los **12 primeros son la barra** de abajo. Lo igual se apila hasta 99 en un espacio y las herramientas van de a una. Al recibir algo, primero se completan las pilas que ya hay y después se usa el primer espacio libre.
+La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tiene **36 espacios**; los **5 primeros son la barra** de abajo (`Inventario.ESPACIOS_BARRA`, teclas 1 a 5). Lo igual se apila hasta 99 en un espacio y las herramientas van de a una. Al recibir algo, primero se completan las pilas que ya hay y después se usa el primer espacio libre (`agregar(id, cuantos, desde)` puede empezar a buscar hueco desde otro espacio).
+
+**Al empezar** (`Partida.llenar_mochila_inicial()`): azadón, regadera, hacha y pico en las ranuras 1 a 4; la 5 queda libre para lo primero que Diana recoja o saque de la mochila. El regalo de la abuela (las semillas) va a la mochila, desde el espacio 6.
+
+**La barra en pantalla** (`scenes/ui/barra.gd`, un `Control` cuyos hijos son solo las 5 ranuras, en orden): ranuras de 30x30 con el número de tecla arriba a la izquierda, la cantidad abajo a la derecha y la barrita de agua de las regaderas; la elegida lleva la tela de ruana, el número en amarillo y sube 3 px. Un clic en una ranura la elige; el botón de la bolsa a la derecha (`mochila_pedida`) abre la mochila. Al cambiar de ranura, el nombre de lo elegido sale encima como aviso "de paso".
 
 | Miembro | Para qué |
 | --- | --- |
@@ -117,10 +121,28 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | señal `inventario.cambio(id, cantidad)` | cambió el total de un objeto |
 | señal `inventario.espacio_cambiado(indice)` | cambió un espacio (para redibujar) |
 | `item_en_mano() -> ItemData` | lo que Diana tiene en la mano: lo sacado de la mochila o el de la ranura elegida. Puede ser `null` si la ranura está vacía |
-| `ranura: int`, `elegir_ranura(i)`, `mover_ranura(paso)` | ranura elegida de la barra (0 a 11) |
+| `ranura: int`, `elegir_ranura(i)`, `mover_ranura(paso)` | ranura elegida de la barra (0 a 4). La rueda da la vuelta. Una partida guardada con la barra vieja de 12 y la ranura en 5 o más carga en la 0 |
+| `elegir_objeto(id) -> bool` | pone ese objeto en la mano: si está en la barra elige su ranura; si está en la mochila lo pasa al primer hueco de la barra (o a la ranura 5, y lo de ahí va a la mochila). Las pruebas lo usan en vez de `elegir_ranura(buscar(id))` |
 | señal `ranura_cambiada(indice)` | cambió lo que hay en la mano (`-1` si se sacó algo de la mochila) |
 | `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
 | `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
+
+### Tienda
+
+`Gente` emite `EventBus.tienda_pedida(tendero)` cuando Diana elige "Quiero comprar y vender." y la ventana `HUD/Tienda` (`scenes/ui/tienda.gd`) se abre y pausa el juego. Desde el 08/12/2026:
+
+- **Pestañas Comprar y Vender** (Q y E, o clic). Comprar lista lo que tiene `precio_compra` y está disponible con las banderas; Vender, lo que Diana lleva y el tendero recibe (`Gente.le_compra`). Cada fila: ícono, nombre, "tiene N" y el precio por unidad (en rojo si no le alcanza para una).
+- **Detalle** de lo elegido: ícono grande, nombre, descripción (`DescripcionItem.de(item)`, `sim/descripcion_item.gd`: usa `ItemData.descripcion` o la arma con la ficha), precio unitario, selector de cantidad (−/+, que se pueden dejar pulsados; "Todo" o T), total y la plata que queda (o la que tendrá al vender), y el botón grande "Comprar 5 por 165 Dz".
+- Si no se puede, el botón se apaga y dice por qué (`motivo()`): "No le alcanza: le faltan 8 Dz.", "No hay sitio en el gallinero.", "No cabe en la mochila." (solo fuera de un mapa). Si la compra no cabe entera en la mochila se puede igual: `advertencia()` avisa "En la mochila caben 3; los otros 2 quedan en el suelo." y `Partida.comprar` deja lo que sobra en el suelo junto a Diana (`soltar_al_suelo`).
+- **El trato** arriba: `TiendaSim.texto_trato(nombre, corazones, f)` ("Aurelio la trata como distante (1 corazón): le cobra el 110 % y le paga el 90 % de lo normal."), con `porcentaje_compra(f)` y `porcentaje_venta(f)`.
+- **Teclado:** ↑/↓ (o W/S) eligen, ←/→ (o A/D) cambian la cantidad, T pone todo, Q/E cambian de pestaña, Enter compra o vende, Esc o I salen.
+- Para las pruebas: `pestana`, `cantidad`, `cambiar_pestana(p)`, `elegir_item(id)`, `ids_en_lista()`, `poner_cantidad(n)`, `todo()`, `maximo()`, `puede_aceptar()`, `motivo()`, `aceptar() -> bool`.
+
+| Miembro | Para qué |
+| --- | --- |
+| `Partida.comprar(id, cantidad, precio) -> bool` | cobra y entrega; lo que no cabe en la mochila cae al suelo (si Diana está en un mapa). `false` sin cobrar si no alcanza la plata o no cabe en ningún lado |
+| `inventario.cuantos_caben(id) -> int` | cuántos más caben en la mochila (pilas a medias y espacios libres) |
+| `TiendaSim.cuantos_alcanzan(precio, dinero) -> int` | cuántos se pueden pagar |
 
 ### Lo que no cabe cae al suelo
 
@@ -489,12 +511,19 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `inventario` | I o Tab | |
 | `pausa` | Esc | |
 | `libreta` | L | |
-| `ranura_1` … `ranura_12` | 1 a 0, - e = | |
+| `ranura_1` … `ranura_5` | 1 a 5 | clic en la ranura |
 | `barra_siguiente`, `barra_anterior` | | rueda |
+| `ayuda` | H o F1 | |
+
+Las acciones `ranura_6` a `ranura_12` (6 a 0, - e =) se quitaron el 08/12/2026 con la barra de 5. El diálogo sigue eligiendo respuestas con `ranura_1` a `ranura_4`.
+
+**El aviso de lo que se puede hacer** (`HUD/Indicador`, clase `IndicadorAccion`, `scenes/ui/indicador_accion.gd`). Cada objeto sigue teniendo su `Label` hijo llamado `Aviso` (o en el grupo `aviso_accion`) con un texto como `"E: hablar con Aurelio"` y lo prende o apaga según Diana esté cerca; el indicador los recoge al entrar al árbol (`SceneTree.node_added`), los deja transparentes (`self_modulate.a = 0`, así `visible` sigue diciendo si hay algo que hacer y las pruebas que lo miran siguen igual) y muestra **uno solo**: el del objeto más cercano a Diana (con `cercania_extra`), en una plaquita oscura con la tecla en un cuadrito crema y la acción con mayúscula ("E  Hablar con Aurelio"), donde salía el cartel. Si no hay ninguno y el cursor de casilla del campo está visible (grupo `cursor_herramienta`, lo pone `campo.gd`), dice qué hace C con lo de la mano (`IndicadorAccion.verbo_herramienta(item)`: Arar, Regar, Hachar, Picar, Machetear, Sembrar, Poner..., Echar compost). Se esconde con una ventana abierta (pausa) o si Diana está desmayada. `texto_actual` es lo que muestra (para las pruebas). Un objeto nuevo solo tiene que traer su `Label` `Aviso` con `"E: ..."`.
+
+**La ayuda de teclas** (`HUD/Ayuda`, clase `AyudaTeclas`): abajo a la izquierda siempre está la tira "H Controles"; H o F1 (acción `ayuda`) abren o cierran el panel con todos los controles (`FILAS`). No pausa ni toma el ratón. La primera vez que se juega se abre solo 9 s y queda anotado en `user://ajustes.cfg` (`[ayuda] vista=true`, no es parte de la partida); sin ventana (pruebas) no se abre solo ni escribe nada. `alternar()`, `mostrar_por(segundos)`, `esta_abierta()`.
 
 Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/objetos/cercania.gd`) para que solo responda el más cercano, y marcar el evento como atendido. El cajón de envío y los recolectables son buenos ejemplos.
 
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_interfaz` (indicador de acción, barra con el ratón, mochila, ayuda y que todo quepa en 640x360), `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

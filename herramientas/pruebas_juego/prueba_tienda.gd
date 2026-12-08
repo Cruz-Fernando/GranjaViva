@@ -33,20 +33,14 @@ func _terminar(dialogo: Node) -> void:
 		await _pulsar("ranura_1" if dialogo._eligiendo else "interactuar")
 		vueltas += 1
 
-## Botón de una fila de la tienda cuyo texto empieza por [param nombre].
-func _boton(lista: Node, nombre: String, texto: String) -> Button:
-	for fila in lista.get_children():
-		if fila is HBoxContainer and fila.get_child(1).text.begins_with(nombre):
-			for hijo in fila.get_children():
-				if hijo is Button and hijo.text == texto:
-					return hijo
-	return null
-
-func _tiene_fila(lista: Node, nombre: String) -> bool:
-	for fila in lista.get_children():
-		if fila is HBoxContainer and fila.get_child(1).text.begins_with(nombre):
-			return true
-	return false
+## Una tecla de verdad (Q, E, T), como las lee la tienda.
+func _tecla(tecla: Key) -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = tecla; ev.pressed = true
+	Input.parse_input_event(ev)
+	await _esperar(2)
+	var suelta := InputEventKey.new(); suelta.physical_keycode = tecla; suelta.pressed = false
+	Input.parse_input_event(suelta)
+	await _esperar(1)
 
 func _ready() -> void:
 	TimeManager.corriendo = false
@@ -98,54 +92,112 @@ func _ready() -> void:
 	_ok(tienda._nombre.text == "Tienda de Don Aurelio", "letrero: " + tienda._nombre.text)
 	_ok(tienda._dice.text.length() > 4, "Aurelio dice algo: " + tienda._dice.text)
 	# 1 corazón al empezar + 2 por hablar + 3 de la escena = 15 puntos: distante, +10 %
-	_ok(tienda._trato.text.contains("distante (+10 %)") and tienda._trato.text.contains("+10 %"), tienda._trato.text)
+	_ok(tienda._trato.text.contains("distante") and tienda._trato.text.contains("110 %") and tienda._trato.text.contains("90 %"), "el trato se explica: " + tienda._trato.text)
+	await _esperar(3)
+	var vista := Rect2(Vector2.ZERO, tienda.get_viewport_rect().size)
+	_ok(vista.encloses(tienda.get_global_rect()), "la ventana cabe en la pantalla: %s" % tienda.get_global_rect())
+	_ok(tienda.pestana == tienda.Pestana.COMPRAR, "abre en Comprar")
+	var en_venta: Array = tienda.ids_en_lista()
+	_ok(&"semilla_maiz" in en_venta and &"gallina" in en_venta and &"concentrado" in en_venta, "vende semillas, gallinas y concentrado")
+	_ok(not &"cuajo" in en_venta, "el cuajo no se vende antes de que Ruperta enseñe la cuajada")
 
-	# --- Comprar 5 semillas de maíz a 33 (30 + 10 %)
-	await _esperar(2)
-	var cinco := _boton(tienda._comprar, "Semillas de maíz", "×5")
-	_ok(cinco != null and not cinco.disabled, "hay botón para comprar 5 semillas de maíz")
+	# --- Comprar 5 semillas de maíz a 33 (30 + 10 %) con el selector
+	_ok(tienda.elegir_item(&"semilla_maiz"), "se elige la semilla de maíz")
+	_ok(tienda._descripcion.text.contains("días"), "el detalle explica la semilla: " + tienda._descripcion.text)
+	_ok(tienda._precio.text.begins_with("33 Dz"), "precio unitario: " + tienda._precio.text)
+	tienda.poner_cantidad(5)
+	_ok(tienda._total.text == "Total: 165 Dz" and tienda._queda.text == "Le queda: 335 Dz", "%s / %s" % [tienda._total.text, tienda._queda.text])
+	_ok(tienda._accion.text == "Comprar 5 por 165 Dz" and not tienda._accion.disabled, "botón: " + tienda._accion.text)
 	var semillas := Partida.inventario.cantidad(&"semilla_maiz")
-	cinco.pressed.emit()
+	tienda._accion.pressed.emit()
 	_ok(Partida.dinero == 500 - 165, "cuestan 165 Dz: queda con %d" % Partida.dinero)
 	_ok(Partida.inventario.cantidad(&"semilla_maiz") == semillas + 5, "llegan 5 semillas a la mochila")
+	_ok(tienda.cantidad == 1, "la cantidad vuelve a 1")
 
-	# --- Vender 4 mazorcas a 45 (50 − 10 %). La trucha no se la compra.
+	# --- Comprar varios con el teclado: 3 de fríjol (22 c/u) con → → y Enter
+	tienda.elegir_item(&"semilla_frijol")
+	await _pulsar("mover_derecha")
+	await _pulsar("ui_right")
+	_ok(tienda.cantidad == 3, "→ sube la cantidad: %d" % tienda.cantidad)
+	await _pulsar("mover_izquierda")
+	await _pulsar("mover_derecha")
+	var frijol := Partida.inventario.cantidad(&"semilla_frijol")
+	await _pulsar("ui_accept")
+	_ok(Partida.dinero == 335 - 66 and Partida.inventario.cantidad(&"semilla_frijol") == frijol + 3, "Enter compra 3 por 66 Dz: queda con %d" % Partida.dinero)
+
+	# --- Mantener pulsado + sigue subiendo
+	tienda.elegir_item(&"semilla_pasto")
+	tienda._mas.button_down.emit()
+	await get_tree().create_timer(0.6, true).timeout
+	tienda._mas.button_up.emit()
+	_ok(tienda.cantidad > 3, "dejar pulsado + sube varias: %d" % tienda.cantidad)
+	tienda.poner_cantidad(1)
+
+	# --- No alcanza: el botón se apaga y dice cuánto falta
+	var plata := Partida.dinero
+	Partida.gastar_dinero(plata - 25)
+	await _esperar(2)
+	tienda.elegir_item(&"semilla_maiz")
+	_ok(not tienda.puede_aceptar() and tienda._accion.disabled, "con 25 Dz no alcanza para una de 33")
+	_ok(tienda._motivo.text == "No le alcanza: le faltan 8 Dz.", "dice por qué: " + tienda._motivo.text)
+	_ok(not tienda.aceptar() and Partida.dinero == 25, "aceptar no cobra nada")
+	tienda.elegir_item(&"semilla_frijol")
+	_ok(tienda.puede_aceptar() and tienda._motivo.text == "", "pero sí para una de fríjol (22)")
+	tienda.todo()
+	_ok(tienda.cantidad == 1, "Todo: lo que alcanza (1)")
+	Partida.ganar_dinero(plata - 25)
+
+	# --- La mochila llena: lo que no cabe queda en el suelo y se avisa antes
+	var antes_espacios := Partida.inventario.guardar()
+	for i in Inventario.ESPACIOS:
+		if Partida.inventario.esta_vacio(i):
+			Partida.inventario.agregar(&"piedra", Inventario.PILA_MAXIMA)
+	await _esperar(2)
+	tienda.elegir_item(&"concentrado")
+	tienda.poner_cantidad(2)
+	_ok(tienda.puede_aceptar() and tienda.advertencia().contains("suelo"), "avisa que caerá al suelo: " + tienda._motivo.text)
+	var suelo_antes := Partida.caidos.cantidad(&"concentrado")
+	_ok(tienda.aceptar(), "igual se puede comprar")
+	_ok(Partida.caidos.cantidad(&"concentrado") == suelo_antes + 2, "los 2 bultos quedan en el suelo de la tienda")
+	Partida.inventario.cargar(antes_espacios)
+	await _esperar(2)
+
+	# --- Vender: E cambia de pestaña. 4 mazorcas a 45 (50 − 10 %). La trucha no se la compra.
 	Partida.inventario.agregar(&"maiz", 4)
 	Partida.inventario.agregar(&"trucha", 1)
-	await _esperar(2)
-	_ok(_tiene_fila(tienda._vender, "Mazorca"), "las mazorcas aparecen para vender")
-	_ok(not _tiene_fila(tienda._vender, "Trucha"), "la trucha no (Aurelio la odia)")
-	_ok(not _tiene_fila(tienda._vender, "Semillas"), "las semillas no se venden de vuelta")
-	_boton(tienda._vender, "Mazorca", "Todo").pressed.emit()
-	_ok(Partida.dinero == 335 + 180, "4 mazorcas dan 180 Dz: queda con %d" % Partida.dinero)
-	_ok(Partida.inventario.cantidad(&"maiz") == 0, "ya no quedan mazorcas")
+	await _tecla(KEY_E)
+	_ok(tienda.pestana == tienda.Pestana.VENDER, "E pasa a Vender")
+	var en_compra: Array = tienda.ids_en_lista()
+	_ok(&"maiz" in en_compra, "las mazorcas aparecen para vender")
+	_ok(not &"trucha" in en_compra, "la trucha no (Aurelio la odia)")
+	_ok(not &"semilla_maiz" in en_compra, "las semillas no se venden de vuelta")
+	tienda.elegir_item(&"maiz")
+	_ok(tienda._precio.text.begins_with("Le paga 45 Dz"), tienda._precio.text)
+	var antes_venta := Partida.dinero
+	await _tecla(KEY_T)
+	_ok(tienda.cantidad == 4 and tienda._total.text == "Recibe: 180 Dz", "T: vender todo (%d, %s)" % [tienda.cantidad, tienda._total.text])
+	tienda._accion.pressed.emit()
+	_ok(Partida.dinero == antes_venta + 180, "4 mazorcas dan 180 Dz")
+	_ok(Partida.inventario.cantidad(&"maiz") == 0 and not &"maiz" in tienda.ids_en_lista(), "ya no quedan mazorcas ni salen en la lista")
 
-	# --- Una gallina: se compra de a una y llega al gallinero, no a la mochila
-	await _esperar(2)
-	var una_gallina := _boton(tienda._comprar, "Gallina criolla", "1")
-	_ok(una_gallina != null and not una_gallina.disabled, "Aurelio vende gallinas criollas")
-	_ok(_boton(tienda._comprar, "Gallina criolla", "×5") == null, "los animales van de a uno")
-	_ok(_tiene_fila(tienda._comprar, "Concentrado de postura"), "y concentrado de postura")
+	# --- Una gallina: Q vuelve a Comprar; llega al gallinero, no a la mochila
+	await _tecla(KEY_Q)
+	_ok(tienda.pestana == tienda.Pestana.COMPRAR, "Q vuelve a Comprar")
+	_ok(tienda.elegir_item(&"gallina"), "Aurelio vende gallinas criollas")
+	_ok(tienda._descripcion.text.contains("gallinero"), "el detalle dice que va al gallinero: " + tienda._descripcion.text)
 	var precio_gallina := TiendaSim.precio_compra(Partida.item(&"gallina").precio_compra, Gente.factor_tienda(&"aurelio"))
 	var antes_gallina := Partida.dinero
-	una_gallina.pressed.emit()
+	_ok(tienda.aceptar(), "compra una")
 	_ok(Partida.dinero == antes_gallina - precio_gallina, "la gallina cuesta %d Dz: queda con %d" % [precio_gallina, Partida.dinero])
 	_ok(Partida.inventario.cantidad(&"gallina") == 0, "la gallina no entra a la mochila")
 	_ok(Partida.animales.gallinero.gallinas.size() == 1, "llega al gallinero")
 	_ok(Gente.relaciones.banderas.get("primera_gallina", false), "queda puesta la bandera primera_gallina")
-	await _esperar(2)
-	_ok(not _tiene_fila(tienda._vender, "Gallina"), "las gallinas no se venden en la tienda")
-	_ok(not _tiene_fila(tienda._comprar, "Cuajo"), "el cuajo no se vende antes de que Ruperta enseñe la cuajada")
+	tienda.cambiar_pestana(tienda.Pestana.VENDER)
+	_ok(not &"gallina" in tienda.ids_en_lista(), "las gallinas no se venden en la tienda")
+	tienda.cambiar_pestana(tienda.Pestana.COMPRAR)
 	Gente.relaciones.banderas["receta_cuajada"] = true
 	tienda._actualizar()
-	await _esperar(2)
-	_ok(_tiene_fila(tienda._comprar, "Cuajo"), "con receta_cuajada Aurelio vende cuajo")
-
-	# --- Sin plata, los botones se apagan
-	Partida.gastar_dinero(Partida.dinero - 25)
-	await _esperar(2)
-	_ok(_boton(tienda._comprar, "Semillas de maíz", "1").disabled, "con 25 Dz no alcanza para una de 33")
-	_ok(not _boton(tienda._comprar, "Semillas de fríjol", "1").disabled, "pero sí para una de fríjol (22)")
+	_ok(&"cuajo" in tienda.ids_en_lista(), "con receta_cuajada Aurelio vende cuajo")
 
 	# --- Esc cierra
 	await _pulsar("pausa")

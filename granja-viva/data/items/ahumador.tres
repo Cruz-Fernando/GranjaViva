@@ -11,6 +11,7 @@ region = Rect2(80, 64, 16, 16)
 script = ExtResource("1_script")
 id = &"ahumador"
 nombre = "Ahumador"
+descripcion = "Calma a las abejas con humo para sacar la miel del panal sin que piquen."
 tipo = 0
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 0

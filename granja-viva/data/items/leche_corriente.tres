@@ -11,6 +11,7 @@ region = Rect2(0, 0, 16, 16)
 script = ExtResource("1_script")
 id = &"leche_corriente"
 nombre = "Leche corriente"
+descripcion = "Leche de Lucero. Con mejor comida sale de mejor calidad."
 tipo = 2
 icono = SubResource("AtlasTexture_icono")
 precio_venta = 15

@@ -57,7 +57,7 @@ func _ready() -> void:
 	# --- Riega 12 casillas aradas: se vacía
 	for x in 13:
 		Partida.cultivos.arar(Vector2i(14 + x, 20))
-	Partida.elegir_ranura(Partida.inventario.buscar(&"regadera"))
+	Partida.elegir_objeto(&"regadera")
 	for x in 12:
 		await _pararse(Vector2i(14 + x, 19), Vector2.DOWN)
 		await _pulsar("usar_herramienta")
