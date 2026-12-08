@@ -47,7 +47,8 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | --- | --- |
 | `cambio_de_mapa_pedido(ruta, llegada)` | una puerta pide llevar a Diana a otro mapa, al `Marker2D` `Llegadas/<llegada>` |
 | `accion_en_celda(celda: Vector2i, accion: StringName)` | Diana usa la herramienta (`&"usar"`) o interactúa (`&"interactuar"`) con la casilla de enfrente |
-| `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol" |
+| `mensaje(texto: String)` | texto corto en el HUD, como "+3 Fríjol". Van en fila: los que llegan juntos se ven uno tras otro (ver abajo) |
+| `mensaje_importante(texto: String)` | igual, pero no se descarta aunque la fila esté llena y dura completo. Lo usan el parto, el desmayo y los animales que amanecen enfermos |
 | `conversacion_pedida(personaje, regalo: ItemData)` | Diana le habla a un vecino (con un regalo en la mano o `null`) |
 | `cajon_envio_abierto` | Diana abrió el cajón de envío; la mochila se abre en modo cajón |
 | `animal_llega(especie: StringName, datos: Dictionary)` | llega un animal a la finca, comprado o regalado. `especie` es `&"gallina"` o `&"vaca"`; `datos` puede traer `"raza"` (id de `data/breeds/`), `"nombre"`, `"edad_dias"` y `"dias_prenez"`. Partida lo mete en su instalación (ver [Animales](#animales)). Lucero llega así (ver abajo) |
@@ -59,6 +60,15 @@ Un día va de 6:00 a. m. a medianoche en unos 14 minutos reales. El reloj avanza
 | `diana_golpeada(origen: Vector2, fuente: StringName)` | un bicho le quitó un corazón (no se emite en la invulnerabilidad ni con el golpe que la desmaya). `origen` es dónde estaba quien la golpeó (el retroceso va al revés) y `fuente` qué fue (`&"abeja"`, `&"rata"`...) |
 | `diana_desmayada` | se quedó sin corazones. Enseguida pasa a la mañana siguiente en la cama de la abuela. Los bichos se van |
 | `arbol_golpeado(arbol: Node2D, talado: bool)` | Diana le dio un hachazo a un `Arbol`; `talado` si con ese cayó. Lo escuchan los panales |
+
+**La fila de avisos del HUD** (`ColaMensajes`, `sim/cola_mensajes.gd`; la usa `hud.gd`). Antes el último aviso borraba a los demás y al amanecer se perdía, por ejemplo, "Nació Aurora" si esa noche también se vendió el cajón o entraron ratas. Ahora:
+
+- Cada aviso dura `DURACION` (2,5 s), un poco más si es largo (`duracion_de(texto)`: 0,03 s por letra después de 50, hasta 6 s). Solo el último de la fila se desvanece al final.
+- Si hay otros esperando, uno normal se acorta a `DURACION_CON_COLA` (1,3 s); uno importante dura completo.
+- En la fila esperan hasta `MAXIMO_EN_COLA` (4) normales: si llega otro, se descarta el normal más viejo. Los importantes nunca se descartan.
+- El mismo texto dos veces seguidas no se repite. El nombre de lo que Diana tiene en la mano (al cambiar de ranura) es "de paso": lo reemplaza el siguiente aviso y no hace fila.
+- `HUD.mostrar_mensaje(texto, importante = false, de_paso = false)`. Para las pruebas: `HUD.ultimo_mensaje()` (el último que llegó) y `HUD.textos_en_fila()` (el de ahora y los que esperan); no lean el `Label` directamente, porque puede estar mostrando uno anterior.
+- Al amanecer Partida avisa con `mensaje_importante` el parto, el desmayo y los animales que enfermaron anoche (`Partida.texto_enfermos(enfermos, sin_calostro)`: "Pinta amaneció enferma...", "Amanecieron enfermas: Pinta y Rosita...", la mastitis o la cría que no tomó calostro).
 
 ## Partida: dinero, mochila, tierra, finca y cajón
 

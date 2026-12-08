@@ -51,7 +51,7 @@ func _ready() -> void:
 	var mundo: Node = main.get_node("Mundo")
 	var hud: Node = main.get_node("HUD")
 	var finca: MapaFinca = mundo.get_child(mundo.get_child_count() - 1)
-	var mensaje := func() -> String: return hud.get_node("%Mensaje").text
+	var mensaje := func() -> String: return hud.ultimo_mensaje()
 	Gente.relaciones.banderas.erase(Partida.BANDERA_COMPOSTERA_HECHA)
 
 	# --- Fabricarla y ponerla

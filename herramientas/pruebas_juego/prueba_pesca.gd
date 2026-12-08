@@ -53,7 +53,7 @@ func _ready() -> void:
 	await _pulsar("interactuar")
 	_ok(pozo._pesca == null, "el tercer lance no sale: el pozo ya no da más hoy")
 	_ok(Partida.energia.actual == energia_lleno, "y no gasta energía")
-	_ok(main.get_node("HUD/%Mensaje").text.contains("ya no da más"), "el HUD lo avisa: " + main.get_node("HUD/%Mensaje").text)
+	_ok(" | ".join(main.get_node("HUD").textos_en_fila()).contains("ya no da más"), "el HUD lo avisa: " + " | ".join(main.get_node("HUD").textos_en_fila()))
 
 	TimeManager.dormir()
 	await _esperar(2)

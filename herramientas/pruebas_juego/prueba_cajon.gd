@@ -67,7 +67,7 @@ func _ready() -> void:
 	await _esperar(2)
 	_ok(Partida.dinero == dinero_antes + 112, "al despertar le pagaron 112 Dz, el 80 %% (tiene %d)" % Partida.dinero)
 	_ok(Partida.cajon.esta_vacio(), "el cajón quedó vacío")
-	_ok(main.get_node("HUD/%Mensaje").text.contains("chiva de Yeison"), "el HUD avisa la venta")
+	_ok(" | ".join(main.get_node("HUD").textos_en_fila()).contains("chiva de Yeison"), "el HUD avisa la venta")
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

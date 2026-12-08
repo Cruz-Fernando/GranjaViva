@@ -116,7 +116,7 @@ func _ready() -> void:
 	j.mirando = Vector2.DOWN  # de espaldas a la puerta del gallinero
 	await _esperar(1)
 	await _pulsar("interactuar")
-	var mensaje: String = hud.get_node("%Mensaje").text
+	var mensaje: String = hud.ultimo_mensaje()
 	_ok(mensaje.begins_with(ficha.nombre), "dice cómo está: " + mensaje)
 
 	# --- Camina sin salirse de su corralito

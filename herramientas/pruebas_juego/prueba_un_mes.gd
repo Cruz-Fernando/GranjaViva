@@ -366,7 +366,7 @@ func _compost(dia: int) -> void:
 	await _pararse(celda + Vector2i.DOWN, Vector2.UP)
 	if lote.esta_lista():
 		await _pulsar("interactuar")
-		_ok(lote.cargas == 0, "saca el compost: " + hud.get_node("%Mensaje").text)
+		_ok(lote.cargas == 0, "saca el compost: " + hud.ultimo_mensaje())
 		_contar("compost sacado")
 	elif not lote.tapada:
 		for id in [&"boniga", &"fibra", &"pasto_corte"]:

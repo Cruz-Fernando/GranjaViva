@@ -2,9 +2,11 @@ extends CanvasLayer
 ## Interfaz fija en pantalla: reloj, energía, corazones (CorazonesHud), barra de objetos, mensajes y el fundido al dormir.
 
 const DURACION_FUNDIDO := 1.2
-const DURACION_MENSAJE := 2.5
+## Lo que tarda en desvanecerse el último aviso de la fila.
+const DESVANECER_MENSAJE := 0.5
 
-var _tween_mensaje: Tween
+## Los avisos que llegan juntos se ven uno tras otro (ver ColaMensajes).
+var cola := ColaMensajes.new()
 
 @onready var _fecha: Label = %Fecha
 @onready var _hora: Label = %Hora
@@ -20,6 +22,7 @@ func _ready() -> void:
 	Partida.energia.cambio.connect(_al_cambiar_energia)
 	Partida.ranura_cambiada.connect(_al_cambiar_ranura)
 	EventBus.mensaje.connect(mostrar_mensaje)
+	EventBus.mensaje_importante.connect(mostrar_mensaje.bind(true))
 	Partida.dinero_cambiado.connect(_al_cambiar_dinero)
 	_al_cambiar_dinero(Partida.dinero)
 	_actualizar_reloj()
@@ -32,14 +35,45 @@ func _ready() -> void:
 	move_child(corazones, 0)
 
 
-func mostrar_mensaje(texto: String) -> void:
-	_mensaje.text = texto
-	if _tween_mensaje:
-		_tween_mensaje.kill()
-	_mensaje.modulate.a = 1.0
-	_tween_mensaje = create_tween()
-	_tween_mensaje.tween_interval(DURACION_MENSAJE)
-	_tween_mensaje.tween_property(_mensaje, "modulate:a", 0.0, 0.5)
+## Pone un aviso en la fila. [param importante]: no se descarta y dura completo.
+## [param de_paso]: lo reemplaza el siguiente que llegue (el nombre de lo que hay en la mano).
+func mostrar_mensaje(texto: String, importante := false, de_paso := false) -> void:
+	cola.agregar(texto, importante, de_paso)
+	_dibujar_mensaje()
+
+
+## El último aviso que llegó (el que se verá de último). Para las pruebas.
+func ultimo_mensaje() -> String:
+	if not cola.pendientes.is_empty():
+		return String(cola.pendientes.back()["texto"])
+	return cola.texto_actual()
+
+
+## El aviso de ahora y los que esperan, en orden. Para las pruebas.
+func textos_en_fila() -> PackedStringArray:
+	var textos: PackedStringArray = []
+	if cola.hay_aviso():
+		textos.append(cola.texto_actual())
+	for p in cola.pendientes:
+		textos.append(String(p["texto"]))
+	return textos
+
+
+func _process(delta: float) -> void:
+	if cola.hay_aviso():
+		cola.avanzar(delta)
+		_dibujar_mensaje()
+
+
+## El aviso de la fila en el Label; el último se desvanece al final.
+func _dibujar_mensaje() -> void:
+	_mensaje.text = cola.texto_actual()
+	if not cola.hay_aviso():
+		_mensaje.modulate.a = 0.0
+	elif cola.pendientes.is_empty():
+		_mensaje.modulate.a = clampf(cola.restante() / DESVANECER_MENSAJE, 0.0, 1.0)
+	else:
+		_mensaje.modulate.a = 1.0
 
 
 func _al_cambiar_hora(_minuto: int) -> void:
@@ -65,7 +99,7 @@ func _al_cambiar_dinero(dinero: int) -> void:
 func _al_cambiar_ranura(_indice: int) -> void:
 	var item := Partida.item_en_mano()
 	if item:
-		mostrar_mensaje(item.nombre)
+		mostrar_mensaje(item.nombre, false, true)
 
 
 func _actualizar_reloj() -> void:

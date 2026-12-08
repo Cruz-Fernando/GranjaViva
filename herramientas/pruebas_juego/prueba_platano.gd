@@ -41,7 +41,7 @@ func _ready() -> void:
 	var hud: Node = main.get_node("HUD")
 	var finca: MapaFinca = mundo.get_child(mundo.get_child_count() - 1)
 	var campo: Campo = finca.get_node("Campo")
-	var mensaje := func() -> String: return hud.get_node("%Mensaje").text
+	var mensaje := func() -> String: return hud.ultimo_mensaje()
 	var celda := Vector2i(22, 6)
 	var vecina := Vector2i(23, 6)
 

@@ -15,8 +15,13 @@ signal cambio_de_mapa_pedido(ruta: String, llegada: String)
 ## que tiene enfrente. Quien maneje esa casilla (por ejemplo el Campo) responde.
 signal accion_en_celda(celda: Vector2i, accion: StringName)
 
-## Texto corto para mostrar en pantalla, como "+3 Fríjol".
+## Texto corto para mostrar en pantalla, como "+3 Fríjol". El HUD los pone en fila:
+## si llegan varios juntos se ven uno tras otro (ver ColaMensajes).
 signal mensaje(texto: String)
+
+## Como [signal mensaje], pero no se descarta aunque la fila esté llena y dura
+## completo: el parto, el desmayo, un animal que amaneció enfermo.
+signal mensaje_importante(texto: String)
 
 ## Diana abrió el cajón de envío: la mochila se abre para dejar o sacar cosas.
 signal cajon_envio_abierto

@@ -48,7 +48,7 @@ func _ready() -> void:
 	TimeManager.dormir()
 	await _esperar(3)
 	_ok(corral.crias().size() == 1 and corral.crias()[0].nombre == "Aurora", "en la noche nació Aurora")
-	_ok(main.get_node("HUD/%Mensaje").text.contains("Aurora"), "el HUD lo cuenta: " + main.get_node("HUD/%Mensaje").text)
+	_ok(" | ".join(main.get_node("HUD").textos_en_fila()).contains("Aurora"), "el HUD lo cuenta: " + " | ".join(main.get_node("HUD").textos_en_fila()))
 	_ok(Gente.relaciones.banderas.get("primer_parto", false), "queda la bandera primer_parto")
 	_ok(dibujo.cria() != null and dibujo.vaca() != null, "se ven Lucero y Aurora en el corral")
 

@@ -85,6 +85,8 @@ var _cultivos := {}
 var _venta_de_anoche := 0
 ## Partos de anoche para avisar al amanecer: [cria, madre] (AnimalSim).
 var _partos_de_anoche: Array = []
+## Animales que enfermaron anoche (AnimalSim), para el aviso importante del amanecer.
+var _enfermos_de_anoche: Array[AnimalSim] = []
 ## Diana se desmayó: al amanecer despierta con media energía y paga a la Dra. Camila.
 var _desmayo_pendiente := false
 ## Lo que pasó anoche con los bichos (ratas, zorro), para avisar al amanecer.
@@ -430,6 +432,7 @@ func cargar(datos: Dictionary) -> void:
 	_avisos_enemigos.clear()
 	_venta_de_anoche = 0
 	_partos_de_anoche.clear()
+	_enfermos_de_anoche.clear()
 	_desmayo_pendiente = false
 	vida.llenar()
 	elegir_ranura(int(datos.get("ranura", 0)))
@@ -511,7 +514,9 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	# Las ratas comen del comedero antes que las gallinas; el zorro las asusta.
 	if enemigos_activos:
 		_avisos_enemigos = enemigos.pasar_noche(datos_enemigos, animales.gallinero, animales.gallinero.puerta_cerrada)
+	var sanos := animales.todos().filter(func(a: AnimalSim) -> bool: return not a.enfermo)
 	animales.nuevo_dia()
+	_enfermos_de_anoche.assign(sanos.filter(func(a: AnimalSim) -> bool: return a.enfermo))
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
 	composteras.nuevo_dia(fecha.dia_total() if fecha else 0)
@@ -528,9 +533,12 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 	for parto in _partos_de_anoche:
 		var cria: AnimalSim = parto[0]
 		var madre: AnimalSim = parto[1]
-		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
+		EventBus.mensaje_importante.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
 		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
 	_partos_de_anoche.clear()
+	if not _enfermos_de_anoche.is_empty():
+		EventBus.mensaje_importante.emit(texto_enfermos(_enfermos_de_anoche, animales.corral.cria_sin_calostro_anoche))
+		_enfermos_de_anoche.clear()
 	if animales.gallinero.encerradas_anoche:
 		EventBus.mensaje.emit(MENSAJE_ENCERRADAS)
 	if enemigos_activos:
@@ -582,7 +590,27 @@ func _despertar_del_desmayo() -> void:
 	# Después del fundido del amanecer, para que se alcance a leer.
 	if is_inside_tree():
 		await get_tree().create_timer(1.0, false).timeout
-	EventBus.mensaje.emit(aviso)
+	EventBus.mensaje_importante.emit(aviso)
+
+
+## El aviso de los animales que amanecieron enfermos: "Pinta amaneció enferma: ...",
+## "Amanecieron enfermas: Pinta y Rosita. ..." o el de la mastitis y el calostro.
+static func texto_enfermos(enfermos: Array[AnimalSim], sin_calostro := false) -> String:
+	if enfermos.is_empty():
+		return ""
+	if enfermos.size() == 1:
+		var animal := enfermos[0]
+		if animal.enfermedad == &"mastitis":
+			return "%s amaneció con mastitis por no ordeñarla: hay que ordeñarla y cuidarla unos días." % animal.nombre
+		if sin_calostro and animal.madre != "":
+			return "%s amaneció débil y enferma: no tomó el calostro. Necesita unos días de cuidado." % animal.nombre
+		return "%s amaneció enferma: necesita comida, agua y unos días de cuidado." % animal.nombre
+	var nombres: PackedStringArray = []
+	for animal in enfermos:
+		nombres.append(animal.nombre)
+	var ultimo := nombres[nombres.size() - 1]
+	nombres.remove_at(nombres.size() - 1)
+	return "Amanecieron enfermas: %s y %s. Necesitan comida, agua y unos días de cuidado." % [", ".join(nombres), ultimo]
 
 
 ## "Diana se desmayó. La Dra. Camila la atendió: 50 Dz. Amaneció en la cama de la abuela."
