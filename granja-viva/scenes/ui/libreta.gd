@@ -334,6 +334,7 @@ func _pagina_cultivos() -> void:
 			punto = MADERA_OSC
 		mapa.celdas[celda] = [COLOR_BANDA[Partida.cultivos.banda(celda)], punto]
 	if mapa.celdas.is_empty():
+		mapa.free()  # no se agrega a la página: si no, queda suelto cada vez
 		_texto(_izquierda, "Todavía no hay tierra arada.", TINTA, true)
 	else:
 		_izquierda.add_child(mapa)
