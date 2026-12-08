@@ -16,6 +16,7 @@
 
     { "id": "julian_charla_trucha", "tipo": "charla", "texto": "La trucha quiere agua fría y limpia. Si el agua cambia, se va. Igual que uno." },
     { "id": "julian_charla_paramo", "tipo": "charla", "texto": "En el páramo no se camina por donde uno quiere. Se camina por donde el páramo deja." },
+    { "id": "julian_charla_reserva", "tipo": "charla", "texto": "Con la Reserva el agua del nacimiento baja más clara. Si sube al páramo, vaya por el sendero.", "cond": { "bandera": "proyecto_reserva_nacimiento_hecho" } },
     { "id": "julian_charla_pinos", "tipo": "charla", "texto": "Los pinos secan el agua. Eso no lo dicen en la tableta." },
     { "id": "julian_charla_cuidado", "tipo": "charla", "texto": "Cuidado." },
     { "id": "julian_charla_antena", "tipo": "charla", "texto": "La antena del ingeniero va a traer gente. La gente no siempre cuida el río." },

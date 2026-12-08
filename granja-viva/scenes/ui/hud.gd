@@ -43,6 +43,7 @@ func _ready() -> void:
 	corazones.name = "Corazones"
 	add_child(corazones)
 	move_child(corazones, $Estado.get_index() + 1)
+	MetasHud.agregar_a(self)
 	EventBus.vida_cambio.connect(_acomodar_corazones.unbind(2))
 	_acomodar_corazones.call_deferred()
 

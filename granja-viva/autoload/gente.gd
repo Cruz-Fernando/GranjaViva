@@ -134,11 +134,16 @@ func preparar(texto: String, regalo := "") -> String:
 
 
 ## Escena que se abre ahora con ese vecino (o vacío). Máximo una por vecino al día.
+## Primero los encargos (entregar lo que pidió o reclamar uno vencido), después
+## las de la historia (data/dialogos/) y al final pedir un encargo publicado (Metas).
 func escena_disponible(id: StringName) -> Dictionary:
 	var r := relaciones.relacion(id)
 	if r.escena_hoy:
 		return {}
-	return dialogos.escena_para(id, contexto(id), r.escenas_vistas)
+	for escena in [Metas.escena_entrega(id), Metas.escena_reclamo(id), dialogos.escena_para(id, contexto(id), r.escenas_vistas)]:
+		if not escena.is_empty():
+			return escena
+	return Metas.escena_pide(id)
 
 
 ## Da un regalo. Devuelve el tipo de línea que hay que decir ("regalo_ama", "cumpleanos"...)
@@ -175,6 +180,8 @@ func aplicar_efectos(id: StringName, efectos: Dictionary) -> void:
 	if aparte.has("da_animal"):
 		var animal := datos_de_animal(aparte["da_animal"])
 		EventBus.animal_llega.emit(StringName(animal.get("especie", "")), animal.get("datos", {}))
+	# Los encargos: abre_encargo, rechaza_encargo, entrega_encargo, olvida_reclamo.
+	Metas.aplicar_efectos(id, aparte)
 
 
 ## Cuántos da el efecto "da_objeto" o quita "quita_objeto": el "cantidad" que va

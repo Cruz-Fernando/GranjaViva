@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"aurelio_maiz"
+vecino = &"aurelio"
+objeto = &"maiz"
+cantidad = 6
+que = "6 mazorcas"
+plazo = 6
+pago = 360
+texto_pide = "Necesito {que} para un cliente de Pamplona. Tiene {plazo} días. Le pago {pago}, si me cumple."
+requiere_bandera = "aurelio_conocido"
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). 6 x 50 = 300 en la tienda; paga el 120 %. Sale de su favor_pide (diez de maíz para el viernes), más corto."

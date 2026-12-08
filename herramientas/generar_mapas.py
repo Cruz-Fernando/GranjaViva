@@ -31,6 +31,14 @@ RAIZ = Path(__file__).resolve().parent.parent / "granja-viva"
 MUNDO = RAIZ / "scenes" / "world"
 T = 16
 
+# Puertas de las zonas altas: se abren con los proyectos de la Junta. Las mismas
+# van en la salida del bosque de finca.tscn (que no sale de aquí).
+CERRADA_BOSQUE = dict(
+    requiere_bandera="proyecto_puente_colgante_hecho",
+    aviso_cerrada="El puente colgante de la quebrada está caído. La Junta lo quiere volver a colgar: mire el tablero de la casa comunal.")
+CERRADA_PARAMO = dict(
+    requiere_bandera="proyecto_reserva_nacimiento_hecho",
+    aviso_cerrada="Más arriba empieza la Reserva del nacimiento y no hay sendero. Es un proyecto de la Junta: mire el tablero de la casa comunal.")
 TILESET_FINCA = "res://assets/tiles/temporal/finca_temporal.tres"
 TILESET_MUNDO = "res://assets/tiles/temporal/mundo_temporal.tres"
 SPR = "res://assets/sprites/temporal/mundo/"
@@ -345,6 +353,8 @@ def escenas_base():
     CATALOGO["aviso"] = dict(textura=None, ruta="res://scenes/world/objetos/aviso.tscn")
     # La radio está hecha a mano (scenes/world/objetos/radio.tscn); aquí solo se pone.
     CATALOGO["radio"] = dict(textura=None, ruta="res://scenes/world/objetos/radio.tscn")
+    # Los tableros que se leen con E (encargos y Junta) también están hechos a mano.
+    CATALOGO["tablero"] = dict(textura=None, ruta="res://scenes/world/objetos/tablero.tscn")
     CATALOGO["arbol"] = dict(textura=RAIZ / "assets/sprites/temporal/arbol_verde.png", ancho=32, alto=48,
                              ruta="res://scenes/world/objetos/arbol.tscn")
 
@@ -531,8 +541,9 @@ class Mapa:
     def punto(self, nombre, x, y):
         self.puntos[nombre] = (round(x * T), round(y * T))
 
-    def salida(self, nombre, x, y, ancho, alto, destino, llegada):
-        self.salidas.append((nombre, x * T, y * T, ancho * T, alto * T, destino, llegada))
+    def salida(self, nombre, x, y, ancho, alto, destino, llegada, **extra):
+        """extra: más propiedades de la puerta (requiere_bandera, aviso_cerrada)."""
+        self.salidas.append((nombre, x * T, y * T, ancho * T, alto * T, destino, llegada, extra))
 
     def arboles(self, zona, densidad, tipos=(1, 1, 1, 0, 2), separacion=2):
         """Siembra árboles de la finca (arbol.tscn) en celdas libres de una zona."""
@@ -653,9 +664,9 @@ class Mapa:
         if self.salidas:
             e.nodo("Salidas", "Node2D")
             puerta = e.recurso("PackedScene", "res://scenes/world/puerta.tscn")
-            for nombre, x, y, w, h, destino, llegada in self.salidas:
+            for nombre, x, y, w, h, destino, llegada, extra in self.salidas:
                 e.nodo(nombre, None, padre="Salidas", instancia=puerta,
-                       position=(x + w / 2, y + h / 2), mapa_destino=destino, punto_llegada=llegada)
+                       position=(x + w / 2, y + h / 2), mapa_destino=destino, punto_llegada=llegada, **extra)
                 e.nodo("CollisionShape2D", None, padre=f"Salidas/{nombre}", indice=0, shape=e.rect(w, h))
 
         # El suelo vivo (agua que brilla, maleza y pasto alto que se mecen) va al
@@ -1009,8 +1020,9 @@ def nacimiento():
     m.llegadas["DesdeParamo"] = (2 * T, 9 * T)
     m.llegadas["DesdeBosque"] = (45 * T, 21 * T)
     m.salida("HaciaVereda", 17, 35.5, 3, 0.5, ruta_mapa("vereda"), "DesdeNacimiento")
-    m.salida("HaciaParamo", 0, 7, 0.5, 3, ruta_mapa("paramo"), "DesdeNacimiento")
-    m.salida("HaciaBosque", 47.5, 19, 0.5, 3, ruta_mapa("bosque_niebla"), "DesdeNacimiento")
+    # Las zonas altas se abren con los proyectos de la Junta (docs/diseno/encargos_y_junta.md).
+    m.salida("HaciaParamo", 0, 7, 0.5, 3, ruta_mapa("paramo"), "DesdeNacimiento", **CERRADA_PARAMO)
+    m.salida("HaciaBosque", 47.5, 19, 0.5, 3, ruta_mapa("bosque_niebla"), "DesdeNacimiento", **CERRADA_BOSQUE)
     return m
 
 
@@ -1181,6 +1193,8 @@ def interiores():
     m.punto("tienda_aurelio_mostrador", 10, 5.75)
     m.aviso(10, 8.2, "Don Aurelio atiende de 7:00 a 19:00. Háblele para comprar y vender")
     m.poner("Muebles", "matera_decorado", 1.6, 8.6)
+    # El tablero de encargos de los vecinos, de pie junto a la pared de la derecha.
+    m.poner("Muebles", "tablero", 222 / T, 140 / T, tipo=Nombre("encargos"))
     lista.append(m)
 
     m = interior("panaderia_mogolla", "PanaderiaMogolla", 14, 10, 7, (2, 2), "blanca", "pueblo",
@@ -1212,6 +1226,8 @@ def interiores():
     m.poner("Muebles", "equipos_antena", 3, 3.6)
     # La radio que suena va sobre la cabina, sin su dibujo: la cabina ya tiene el suyo.
     m.poner("Muebles", "radio", 15, 59 / T, mostrar_sprite=False)
+    # El tablero de la Junta que se lee con E va sobre el corcho de la pared, sin su dibujo.
+    m.poner("Muebles", "tablero", 9, 46 / T, tipo=Nombre("junta"), mostrar_sprite=False)
     m.punto("casa_comunal_radio", 15, 4.6)
     m.punto("casa_comunal_equipos", 3, 4.6)
     lista.append(m)

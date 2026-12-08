@@ -393,14 +393,24 @@ func precio_de(id: StringName) -> int:
 
 
 ## Lo que paga el cajón de envío por una unidad: una parte del precio de venta
-## (EconomiaData.pago_cajon, el 80 %), porque la chiva de Yeison cobra el flete.
+## (EconomiaData.pago_cajon, el 80 %, más el bono_cajon de la Junta), porque la
+## chiva de Yeison cobra el flete.
 func precio_cajon(id: StringName) -> int:
-	return roundi(precio_de(id) * economia.pago_cajon)
+	return roundi(precio_de(id) * parte_cajon())
+
+
+## La parte del precio que paga el cajón: la de EconomiaData más el bono de los
+## proyectos de la Junta terminados (el camino real arreglado: +0,10). No se
+## guarda: Metas lo pone al cargar y al terminar un proyecto.
+var bono_cajon := 0.0
+
+func parte_cajon() -> float:
+	return economia.pago_cajon + bono_cajon
 
 
 ## "La chiva de Yeison paga el 80 %", para la ventana del cajón.
 func texto_pago_cajon() -> String:
-	return "La chiva de Yeison paga el %d %%" % roundi(economia.pago_cajon * 100)
+	return "La chiva de Yeison paga el %d %%" % roundi(parte_cajon() * 100)
 
 
 ## Pasa al cajón de envío todo lo que hay en un espacio de la mochila.

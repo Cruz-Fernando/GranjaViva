@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mostrador.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/matera_decorado.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/tablero.tscn" id="8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(16.0, 192.0)
@@ -75,6 +76,10 @@ texto = "Don Aurelio atiende de 7:00 a 19:00. Háblele para comprar y vender"
 
 [node name="MateraDecorado" parent="Muebles" instance=ExtResource("7")]
 position = Vector2(26.0, 138.0)
+
+[node name="Tablero" parent="Muebles" instance=ExtResource("8")]
+position = Vector2(222.0, 140.0)
+tipo = &"encargos"
 
 [node name="Llegadas" type="Node2D" parent="."]
 

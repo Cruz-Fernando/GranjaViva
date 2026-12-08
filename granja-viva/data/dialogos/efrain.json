@@ -16,6 +16,8 @@
 
     { "id": "efrain_charla_pala", "tipo": "charla", "texto": "Eso no se arregla hablando, se arregla con pala." },
     { "id": "efrain_charla_tablero", "tipo": "charla", "texto": "El Tablero de la Junta no es de adorno. Lo que se pone ahí es lo que la vereda necesita." },
+    { "id": "efrain_charla_primer_aporte", "tipo": "charla", "texto": "Vi su aporte en el tablero. Poquito o mucho, lo que cuenta es que alguien empezó.", "cond": { "bandera": "junta_primer_aporte" } },
+    { "id": "efrain_charla_puente", "tipo": "charla", "texto": "Ese puente lo colgamos entre todos. Pero la primera tabla la puso usted, señorita. Eso queda en el acta.", "cond": { "bandera": "proyecto_puente_colgante_hecho" } },
     { "id": "efrain_charla_ganado", "tipo": "charla", "texto": "El ganado de la loma no necesita mucho: agua limpia, sal mineralizada y que nadie lo afane." },
     { "id": "efrain_charla_veinte_anos", "tipo": "charla", "texto": "Veinte años de presidente. No porque sea bueno: porque nadie más se le mide." },
     { "id": "efrain_charla_tarzana", "tipo": "charla", "texto": "Tarzana ya está vieja, pero todavía me avisa cuando un ternero se sale. Mejor que cualquier vecino." },

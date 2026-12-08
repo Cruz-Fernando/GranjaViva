@@ -16,6 +16,7 @@
 
     { "id": "fernando_charla_gallinas", "tipo": "charla", "texto": "Ayer una gallina me miró fijo. Yo me fui despacito. No sé quién le tenía más miedo a quién." },
     { "id": "fernando_charla_internet", "tipo": "charla", "texto": "La idea es que la vereda tenga internet comunitario. Para la escuela, para vender, para llamar a la familia." },
+    { "id": "fernando_charla_antena", "tipo": "charla", "texto": "¡Quedó la antena! Ya puedo pedir cosas a la ciudad. Y ellos a mí. Le aviso si necesito huevos.", "cond": { "bandera": "proyecto_antena_hecho" } },
     { "id": "fernando_charla_reiniciar", "tipo": "charla", "texto": "A veces uno tiene que reiniciarse… digo, descansar. Eso aprendí aquí." },
     { "id": "fernando_charla_contrato", "tipo": "charla", "texto": "Me contrataron por seis meses. Pero no sé, este lugar no cabe en un contrato." },
     { "id": "fernando_charla_si_a_todo", "tipo": "charla", "texto": "Le dije que sí a don Efraín, a la profe y a Yeison. Para el mismo día. Otra vez." },

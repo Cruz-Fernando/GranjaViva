@@ -20,7 +20,7 @@ flowchart TB
   PC -- "río arriba (borde este)" --- R["Río Chitaga"]
 ```
 
-**Las zonas altas están abiertas desde el principio.** La historia dice que el bosque se abre con el puente colgante y el páramo con la Reserva, dos Proyectos de la Junta. Como todavía no hay Tablero de la Junta, por ahora se puede ir a todas; cuando exista, se pueden volver a cerrar con un lindero o un aviso como los de la finca. Sigue cerrado el camino al cerro de la antena, que es parte de la misión de Fernando.
+**Las zonas altas se abren con los Proyectos de la Junta** (desde el 08/12/2026). El bosque de niebla se abre con el puente colgante (salidas `SalidaBosque` de la finca y `Salidas/HaciaBosque` del nacimiento) y el páramo con la Reserva del nacimiento (`Salidas/HaciaParamo`). Mientras tanto la puerta no deja pasar y el HUD dice por qué (`Puerta.requiere_bandera` y `aviso_cerrada`); el sendero de la vereda al nacimiento y los regresos siguen abiertos. Ver [encargos y Junta](diseno/encargos_y_junta.md). Sigue cerrado el camino al cerro de la antena, que es parte de la misión de Fernando.
 
 ## Finca La Esperanza
 

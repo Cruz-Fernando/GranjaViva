@@ -16,6 +16,7 @@
 
     { "id": "ines_charla_finca_1", "tipo": "charla", "texto": "Su abuelo decía que la tierra le devuelve a uno lo que uno le da. Ni más, ni menos.", "cond": { "corazones_max": 8 } },
     { "id": "ines_charla_finca_2", "tipo": "charla", "texto": "No se mate trabajando el primer mes. La finca lleva años esperando; puede esperar un día más.", "cond": { "corazones_max": 8 } },
+    { "id": "ines_charla_encargo", "tipo": "charla", "texto": "Me contaron que le cumplió a un vecino. Así se hace, mija: en una vereda la palabra vale más que la plata.", "cond": { "bandera": "primer_encargo_cumplido" } },
     { "id": "ines_charla_libreta", "tipo": "charla", "texto": "Esa libreta tiene cuarenta años de notas. Léala despacio, que ahí está todo lo que aprendí a las malas." },
     { "id": "ines_charla_remedio", "tipo": "charla", "texto": "Para la diarrea de los terneros, agua de arroz con sal. Eso me lo enseñó mi mamá. La doctora dirá otra cosa." },
     { "id": "ines_charla_lluvias", "tipo": "charla", "texto": "En lluvias suben los parásitos. Mueva el ganado de potrero, mija, que el barro trae de todo.", "cond": { "temporada": "primeras_lluvias" } },

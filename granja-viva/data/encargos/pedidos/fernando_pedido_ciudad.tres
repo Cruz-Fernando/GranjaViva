@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"fernando_pedido_ciudad"
+vecino = &"fernando"
+objeto = &"huevo"
+cantidad = 24
+que = "dos docenas de huevos"
+plazo = 5
+pago = 340
+texto_pide = "Con la antena me llegan pedidos de Pamplona. Piden {que}. ¿Me ayuda? {plazo} días, {pago} Duraznos."
+requiere_bandera = "proyecto_antena_hecho"
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). 24 x 12 = 288 en la tienda; paga el 118 %. Solo con la antena comunitaria (proyecto de la Junta)."

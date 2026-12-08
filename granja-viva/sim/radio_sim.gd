@@ -1,7 +1,8 @@
 class_name RadioSim
 extends RefCounted
 ## La radio comunitaria Los Chorros: arma la transmisión del día, línea por línea.
-## Saludo, pronóstico de mañana, 2 o 3 precios, una noticia de la vereda y el cierre.
+## Saludo, pronóstico de mañana, 2 o 3 precios, una noticia de la vereda, los
+## encargos que piden los vecinos y el cierre.
 ##
 ## Los textos salen de data/radio/radio.json (lo escribe el chat de personajes):
 ##   {"lineas": [{"id": "...", "tipo": "saludo|pronostico|precios|noticia|cierre",
@@ -81,7 +82,9 @@ func tiene_tipo(tipo: String, ctx: Dictionary) -> bool:
 ## "dia" y "temporada" para los textos.
 ## Con [param dia] (Fecha.dia_total()) usa la rotación: elige lo que hace más
 ## tiempo no suena y anota lo dicho en escuchadas. Sin él (-1) no recuerda nada.
-func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator, dia := -1) -> Array[String]:
+## [param avisos] son frases ya armadas que van después de la noticia: los
+## encargos que piden los vecinos (Metas.avisos_radio()).
+func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator, dia := -1, avisos: Array[String] = []) -> Array[String]:
 	var dichas: Array = []
 	var lineas: Array[String] = []
 	for tipo in ORDEN:
@@ -94,14 +97,16 @@ func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: Rand
 				lineas.append(_decir(tipo, ctx, con_precio, dichas, azar, dia))
 		else:
 			lineas.append(_decir(tipo, ctx, marcas, dichas, azar, dia))
+		if tipo == "noticia":
+			lineas.append_array(avisos)
 	return lineas
 
 
 ## La emisión del día [param dia]: la primera vez la arma con transmision() y
 ## las siguientes devuelve la misma, aunque cambie algo en el día.
-func emision_del_dia(dia: int, ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator) -> Array[String]:
+func emision_del_dia(dia: int, ctx: Dictionary, precios: Array, marcas: Dictionary, azar: RandomNumberGenerator, avisos: Array[String] = []) -> Array[String]:
 	if dia != _dia_emision:
-		_emision = transmision(ctx, precios, marcas, azar, dia)
+		_emision = transmision(ctx, precios, marcas, azar, dia, avisos)
 		_dia_emision = dia
 	return _emision.duplicate()
 

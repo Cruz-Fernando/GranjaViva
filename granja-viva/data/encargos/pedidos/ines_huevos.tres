@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EncargoData" format=3]
+
+[ext_resource type="Script" path="res://data/encargo_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"ines_huevos"
+vecino = &"ines"
+objeto = &"huevo"
+cantidad = 6
+que = "seis huevos"
+plazo = 4
+pago = 0
+texto_pide = "Mija, ¿me trae {que} de la finca? Los de la tienda no saben a nada. Tiene {plazo} días."
+requiere_bandera = "primera_gallina"
+regalo = &"semilla_fresa"
+regalo_cantidad = 3
+notas = "Para validar con Diana: plazo, pago y cantidad. El pago sale de la regla de docs/diseno/economia.md (entre el 110 y el 125 % de la tienda). La abuela no paga: da 3 plántulas de fresa (105 Dz en la tienda). Sale de su favor_pide."

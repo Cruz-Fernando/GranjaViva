@@ -59,7 +59,7 @@ static func emision_de_hoy(radio: RadioSim) -> Array[String]:
 	for p: Dictionary in RadioSim.elegir_precios(Partida.items(), azar, Partida.conocidos, Partida.economia.precio_minimo_radio):
 		precios.append({"producto": p["producto"], "precio": Partida.formatear_dinero(p["precio"]).trim_suffix(" Dz")})
 	var marcas := {"dia": fecha.dia, "temporada": Calendario.nombre_temporada(fecha.temporada)}
-	return radio.emision_del_dia(fecha.dia_total(), Gente.contexto_general(), precios, marcas, azar)
+	return radio.emision_del_dia(fecha.dia_total(), Gente.contexto_general(), precios, marcas, azar, Metas.avisos_radio())
 
 
 func cerrar() -> void:

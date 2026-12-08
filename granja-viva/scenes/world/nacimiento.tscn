@@ -379,6 +379,8 @@ shape = SubResource("RectangleShape2D_1")
 position = Vector2(4.0, 136.0)
 mapa_destino = "res://scenes/world/paramo.tscn"
 punto_llegada = "DesdeNacimiento"
+requiere_bandera = "proyecto_reserva_nacimiento_hecho"
+aviso_cerrada = "Más arriba empieza la Reserva del nacimiento y no hay sendero. Es un proyecto de la Junta: mire el tablero de la casa comunal."
 
 [node name="CollisionShape2D" parent="Salidas/HaciaParamo" index="0"]
 shape = SubResource("RectangleShape2D_2")
@@ -387,6 +389,8 @@ shape = SubResource("RectangleShape2D_2")
 position = Vector2(764.0, 328.0)
 mapa_destino = "res://scenes/world/bosque_niebla.tscn"
 punto_llegada = "DesdeNacimiento"
+requiere_bandera = "proyecto_puente_colgante_hecho"
+aviso_cerrada = "El puente colgante de la quebrada está caído. La Junta lo quiere volver a colgar: mire el tablero de la casa comunal."
 
 [node name="CollisionShape2D" parent="Salidas/HaciaBosque" index="0"]
 shape = SubResource("RectangleShape2D_3")

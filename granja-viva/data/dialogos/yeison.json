@@ -14,6 +14,7 @@
     { "id": "yeison_saludo_molestia", "tipo": "saludo", "texto": "Buenas, doña Diana. Hoy voy de afán, ¿sí?", "cond": { "animo": "molestia" }, "peso": 4 },
     { "id": "yeison_charla_bulto", "tipo": "charla", "texto": "Hoy subí un bulto de concentrado que pesaba como trescientos kilos. Bueno, cuarenta. Pero se sentía como trescientos.", "cond": { "corazones_min": 0 } },
     { "id": "yeison_charla_encargos", "tipo": "charla", "texto": "Si necesita algo del pueblo, me dice y se lo subo. Gallinas, bultos, razones… lo que sea.", "cond": { "corazones_min": 0 } },
+    { "id": "yeison_charla_camino", "tipo": "charla", "texto": "¡Con el camino empedrado la chiva ya no brinca! Por eso le pago mejor lo del cajón, doña Diana.", "cond": { "bandera": "proyecto_camino_real_hecho" } },
     { "id": "yeison_charla_tio", "tipo": "charla", "texto": "La Consentida era de mi tío. Él la pintó así de amarillo, rojo y azul. Dice que para que la vieran llegar.", "cond": { "corazones_min": 0 } },
     { "id": "yeison_charla_vega", "tipo": "charla", "texto": "Los jueves voy hasta Vega Caliente. Allá hace un calor que uno suda hasta las ideas.", "cond": { "corazones_min": 0 } },
     { "id": "yeison_charla_gallinas", "tipo": "charla", "texto": "Una vez se me soltaron seis gallinas en plena curva. Todavía hay una por ahí, viviendo libre.", "cond": { "corazones_min": 0 } },

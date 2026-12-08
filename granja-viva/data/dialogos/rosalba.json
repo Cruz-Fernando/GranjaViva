@@ -14,6 +14,7 @@
     { "id": "rosalba_saludo_celos", "tipo": "saludo", "texto": "¡Y yo enterándome por Aurelio! ¿Cómo así que a mí no me cuenta las cosas primero?", "cond": { "animo": "celos" }, "peso": 4 },
     { "id": "rosalba_charla_chisme", "tipo": "charla", "texto": "¿Supo? No, ¿cómo va a saber? Venga le cuento… pero no le diga a nadie, ¿ah? Cójase un pandeyuca.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_aurelio", "tipo": "charla", "texto": "Don Aurelio dice que él se entera de todo primero. Mentira, corazón. Todo pasa por esta panadería.", "cond": { "corazones_min": 0 } },
+    { "id": "rosalba_charla_huevos", "tipo": "charla", "texto": "Con sus huevos las almojábanas me quedaron doraditas, corazón. Todo el pueblo preguntó de dónde eran.", "cond": { "bandera": "encargo_rosalba_huevos_cumplido" } },
     { "id": "rosalba_charla_madrugar", "tipo": "charla", "texto": "Yo prendo el horno a las cuatro. A las cinco ya huele a pan en toda la plaza. Así sabe la gente que ya amaneció.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_hernan", "tipo": "charla", "texto": "Hernán anda en los huertos de durazno desde antes que yo. Ese hombre huele a durazno hasta los domingos.", "cond": { "corazones_min": 0 } },
     { "id": "rosalba_charla_yuli", "tipo": "charla", "texto": "Mi Yuli dice que se quiere ir a estudiar lejos. Yo le digo que sí, mi amor, pero que vuelva.", "cond": { "corazones_min": 0 } },
@@ -76,6 +77,18 @@
       "id": "rosalba_bienvenida_de_mi",
       "pasos": [
         { "habla": "rosalba", "texto": "¿De usted? Que es bonita, que viene de la ciudad y que no va a aguantar. Demuéstreles lo contrario, mamita." }
+      ]
+    },
+    {
+      "id": "rosalba_primer_encargo",
+      "cond": { "bandera": "primera_gallina", "sin_bandera": "rosalba_primer_encargo_visto" },
+      "pasos": [
+        { "habla": "rosalba", "texto": "¡Mi amor! Supe que ya tiene gallinas. Los huevos que me traen de Pamplona llegan todos rotos." },
+        { "habla": "rosalba", "texto": "¿Me consigue una docena en tres días? Le pago 150 Duraznos. Y le cuento a todo el pueblo, corazón." },
+        { "opciones": [
+          { "texto": "Trato hecho, Rosalba.", "efectos": { "abre_encargo": "rosalba_huevos", "bandera": "rosalba_primer_encargo_visto" } },
+          { "texto": "Todavía ponen poquito. Más adelante.", "efectos": { "bandera": "rosalba_primer_encargo_visto" } }
+        ] }
       ]
     },
     {

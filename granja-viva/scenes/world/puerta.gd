@@ -6,6 +6,11 @@ extends Area2D
 @export_file("*.tscn") var mapa_destino: String
 ## Nombre del Marker2D, dentro de "Llegadas" del mapa destino, donde aparece el jugador.
 @export var punto_llegada: String = ""
+## Bandera de la historia que hace falta para pasar (un proyecto de la Junta
+## terminado, por ejemplo). Vacía: siempre abierta.
+@export var requiere_bandera: String = ""
+## Lo que dice el HUD si Diana la pisa y todavía está cerrada.
+@export_multiline var aviso_cerrada: String = ""
 
 
 func _ready() -> void:
@@ -18,6 +23,15 @@ func _ready() -> void:
 		body_entered.connect(_al_entrar_cuerpo)
 
 
+## Se puede pasar: no pide bandera o ya está.
+func abierta() -> bool:
+	return requiere_bandera == "" or Gente.relaciones.banderas.has(requiere_bandera)
+
+
 func _al_entrar_cuerpo(cuerpo: Node2D) -> void:
 	if cuerpo is Jugador:
+		if not abierta():
+			if aviso_cerrada != "":
+				EventBus.mensaje.emit(aviso_cerrada)
+			return
 		EventBus.cambio_de_mapa_pedido.emit(mapa_destino, punto_llegada)

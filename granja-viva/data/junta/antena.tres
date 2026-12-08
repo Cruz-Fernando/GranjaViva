@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ProyectoData" format=3]
+
+[ext_resource type="Script" path="res://data/proyecto_data.gd" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"antena"
+nombre = "La antena de Fernando"
+descripcion = "Fernando quiere poner la antena de internet en el cerro. Hace falta plata para el cable, piedra para la base y almuerzo para los que la suben."
+orden = 4
+aportes = {&"piedra": 20, &"huevo": 12, &"lena": 10}
+dinero = 500
+requiere_bandera = "proyecto_camino_real_hecho"
+aviso = "Fernando ya puede pedir cosas a la ciudad: escuche la radio."
+notas = "Para validar con Diana. Historia: la señal para la vereda es una misión de Fernando; aquí es un proyecto de la Junta para que su encargo (24 huevos para la ciudad) tenga un comienzo. Vale unos 720 Dz."
