@@ -46,6 +46,8 @@ const REGALO_DE_LA_ABUELA := {
 const DINERO_INICIAL := 500
 ## Lo que dice el juego al querer regar o llenar un bebedero sin agua.
 const MENSAJE_SIN_AGUA := "La regadera está vacía. Hay agua en la quebrada o en la pila."
+## Lo que dice el juego cuando algo no cupo en la mochila y quedó en el suelo.
+const MENSAJE_AL_SUELO := "La mochila está llena: lo dejé en el suelo."
 ## El aviso del amanecer después de un día entero con la puerta del gallinero cerrada.
 const MENSAJE_ENCERRADAS := "Las gallinas pasaron todo el día encerradas: amanecieron aburridas."
 
@@ -61,6 +63,11 @@ var regaderas := RegaderasSim.new()
 var composteras := ComposterasSim.new()
 ## Peces sacados hoy de cada pozo del río (el límite por pozo).
 var pozos := PozosSim.new()
+## Lo que no cupo en la mochila y quedó en el suelo de algún mapa (CaidosEnMapa lo dibuja).
+var caidos := CaidosSim.new()
+## La escena del mapa donde está Diana (la avisa main con EventBus.mapa_cargado).
+## Vacía fuera del juego (en las pruebas de lógica): ahí lo que no cabe se pierde.
+var mapa_actual := ""
 var economia: EconomiaData = load(ECONOMIA)
 ## Los corazones de Diana: los golpes de los enemigos los bajan y se curan solos.
 var vida := VidaSim.new(load(VIDA))
@@ -115,6 +122,7 @@ func _ready() -> void:
 	TimeManager.dia_terminado.connect(_al_terminar_dia)
 	TimeManager.dia_empezado.connect(_al_empezar_dia)
 	EventBus.animal_llega.connect(_al_llegar_animal)
+	EventBus.mapa_cargado.connect(func(ruta: String) -> void: mapa_actual = ruta)
 	animales.nacio.connect(func(cria: AnimalSim, madre: AnimalSim) -> void: _partos_de_anoche.append([cria, madre]))
 	vida.cambio.connect(func(actual: int, maximo: int) -> void: EventBus.vida_cambio.emit(actual, maximo))
 	vida.desmayada.connect(_al_desmayarse)
@@ -226,10 +234,10 @@ func mover_ranura(paso: int) -> void:
 	elegir_ranura(posmod(ranura + paso, Inventario.ESPACIOS_BARRA))
 
 
-## Le da algo a Diana. Si la mochila se llena, avisa y lo que no cupo se pierde:
-## antes de cosechar o recoger conviene preguntar inventario.cabe().
-## Devuelve cuántos no cupieron. Un animal no entra a la mochila: llega a su
-## instalación mientras haya sitio.
+## Le da algo a Diana. Lo que no cabe en la mochila cae al suelo junto a ella
+## (caidos) y avisa MENSAJE_AL_SUELO; fuera de un mapa se pierde.
+## Devuelve cuántos no cupieron en la mochila. Un animal no entra a la mochila:
+## llega a su instalación mientras haya sitio.
 func dar(id: StringName, cuantos := 1) -> int:
 	if es_animal(id):
 		var ficha := item(id)
@@ -241,8 +249,46 @@ func dar(id: StringName, cuantos := 1) -> int:
 		return cuantos - llegan
 	var sobran := inventario.agregar(id, cuantos)
 	if sobran > 0:
-		EventBus.mensaje.emit("La mochila está llena.")
+		soltar_al_suelo(id, sobran)
 	return sobran
+
+
+## Si se le puede dar esto a Diana sin perder nada: cabe en la mochila o hay
+## suelo donde dejarlo (está en un mapa). Para lo que se perdería si no se toma
+## ya, como los huevos o la leche: con la mochila llena igual se toma y cae al suelo.
+func cabe_o_cae(id: StringName, cuantos := 1) -> bool:
+	return inventario.cabe(id, cuantos) or _diana_en_mapa() != null
+
+
+## Deja [param cuantos] de [param id] en el suelo junto a Diana y avisa.
+## Devuelve false si no está en un mapa (fuera del juego): ahí se pierde.
+func soltar_al_suelo(id: StringName, cuantos: int) -> bool:
+	var diana := _diana_en_mapa()
+	if diana == null:
+		EventBus.mensaje.emit("La mochila está llena.")
+		return false
+	caidos.soltar(mapa_actual, diana.global_position, id, cuantos)
+	EventBus.mensaje.emit(MENSAJE_AL_SUELO)
+	return true
+
+
+## Diana recoge un montoncito del suelo: lo que quepa va a la mochila y el resto
+## se queda. Devuelve cuántos recogió (0 si no cupo nada).
+func recoger_del_suelo(uid: int) -> int:
+	var monton := caidos.buscar(uid)
+	if monton.is_empty():
+		return 0
+	var id := StringName(monton["item"])
+	var cuantos := int(monton["cantidad"])
+	var recogidos := cuantos - inventario.agregar(id, cuantos)
+	return caidos.recoger(uid, recogidos)
+
+
+## Diana, si está en un mapa del juego (para soltar cosas junto a ella).
+func _diana_en_mapa() -> Node2D:
+	if mapa_actual == "" or not is_inside_tree():
+		return null
+	return get_tree().get_first_node_in_group(&"jugador") as Node2D
 
 
 func ganar_dinero(cantidad: int) -> void:
@@ -410,6 +456,7 @@ func guardar() -> Dictionary:
 		"composteras": composteras.guardar(),
 		"pozos": pozos.guardar(),
 		"enemigos": enemigos.guardar(),
+		"caidos": caidos.guardar(),
 	}
 
 
@@ -427,6 +474,7 @@ func cargar(datos: Dictionary) -> void:
 	composteras.cargar(datos.get("composteras", []))
 	pozos.cargar(datos.get("pozos", {}))
 	enemigos.cargar(datos.get("enemigos", {}))
+	caidos.cargar(datos.get("caidos", []))
 	if enemigos_activos:
 		enemigos.iniciar(datos_enemigos, arbol_talado)
 	_avisos_enemigos.clear()

@@ -414,6 +414,37 @@ func _vender(dia: int) -> void:
 			_contar("ventas en la tienda")
 
 
+## El día 4 se llena la mochila y una cosecha de miel cae al suelo; se queda ahí
+## (pasa por dormir y por guardar y cargar el día 5) y el día 6 la recoge al pasar.
+func _mochila_llena(dia: int) -> void:
+	if dia == 4:
+		var libres := 0
+		for i in Inventario.ESPACIOS:
+			if Partida.inventario.esta_vacio(i):
+				libres += 1
+		Partida.inventario.agregar(&"piedra", libres * Inventario.PILA_MAXIMA)
+		await _pararse(Vector2i(24, 16), Vector2.DOWN)
+		Partida.dar(&"miel", 3)
+		Partida.inventario.quitar(&"piedra", libres * Inventario.PILA_MAXIMA)
+		_ok(Partida.caidos.cantidad(&"miel") == 3, "con la mochila llena la miel cae al suelo")
+		var caidos: CaidosEnMapa = _mapa().get_node("Caidos")
+		_ok(caidos.objetos().size() == 1, "y se ve en el mapa")
+		_contar("cosas caídas al suelo")
+	elif dia == 5:
+		_ok(Partida.caidos.cantidad(&"miel") == 3, "la miel sigue en el suelo al otro día")
+	elif dia == 6:
+		var caidos: CaidosEnMapa = _mapa().get_node("Caidos")
+		_ok(caidos.objetos().size() == 1, "después de guardar y cargar se sigue viendo")
+		if caidos.objetos().size() == 1:
+			var antes := Partida.inventario.cantidad(&"miel")
+			await _pararse(Vector2i(24, 12), Vector2.DOWN)
+			j.global_position = caidos.objetos()[0].global_position
+			await _esperar(4)
+			_ok(Partida.inventario.cantidad(&"miel") == antes + 3, "al pasar encima la recoge")
+			_ok(Partida.caidos.cantidad(&"miel") == 0, "y el suelo queda limpio")
+			_contar("cosas recogidas del suelo")
+
+
 func _libreta_y_radio() -> void:
 	var libreta: Node = hud.get_node("Libreta")
 	await _pulsar("libreta")
@@ -511,6 +542,7 @@ func _ready() -> void:
 		await _regar()
 		await _animales(dia)
 		await _compost(dia)
+		await _mochila_llena(dia)
 		_vender(dia)
 		_revisar("día %d, tarde" % dia)
 		if dia % 7 == 0:

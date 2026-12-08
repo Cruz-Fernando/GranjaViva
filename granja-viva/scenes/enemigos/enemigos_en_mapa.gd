@@ -267,7 +267,7 @@ func _sacar_miel() -> void:
 	if faltan > 0:
 		EventBus.mensaje.emit("Este panal ya dio miel. Hay que dejarlo %d %s más." % [faltan, "día" if faltan == 1 else "días"])
 		return
-	if not Partida.inventario.cabe(&"miel", datos().miel_sin_talar):
+	if not Partida.cabe_o_cae(&"miel", datos().miel_sin_talar):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return
 	var frascos := Partida.enemigos.sacar_miel(cercano.clave, hoy, datos())

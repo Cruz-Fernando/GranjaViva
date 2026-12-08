@@ -107,8 +107,9 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 
 | Miembro | Para qué |
 | --- | --- |
-| `Partida.dar(id, cuantos) -> int` | **la forma de darle algo a Diana.** Devuelve cuántos no cupieron y avisa "La mochila está llena" |
-| `inventario.cabe(id, cuantos) -> bool` | pregúntalo antes de cosechar o recoger, para no perder nada |
+| `Partida.dar(id, cuantos) -> int` | **la forma de darle algo a Diana.** Lo que no cabe cae al suelo junto a ella (ver abajo) y avisa "La mochila está llena: lo dejé en el suelo". Devuelve cuántos no cupieron en la mochila |
+| `Partida.cabe_o_cae(id, cuantos) -> bool` | cabe en la mochila o hay suelo donde dejarlo (Diana está en un mapa). Para lo que se perdería si no se toma ya (huevos, leche, cosecha, miel, compost, frutas) |
+| `inventario.cabe(id, cuantos) -> bool` | si cabe en la mochila. La boñiga lo usa: ya está en el suelo, así que con la mochila llena se queda donde está |
 | `inventario.cantidad(id) -> int` | total de un objeto sumando todos sus espacios |
 | `inventario.quitar(id, cuantos) -> bool` | gasta si alcanza (empieza por el espacio de más a la izquierda) |
 | `inventario.id_en(i)`, `cantidad_en(i)`, `esta_vacio(i)`, `buscar(id)` | leer espacio por espacio |
@@ -120,6 +121,15 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | señal `ranura_cambiada(indice)` | cambió lo que hay en la mano (`-1` si se sacó algo de la mochila) |
 | `sostener(id)`, `sostenido` | sacar un objeto de la mochila para llevarlo en la mano (para regalar) |
 | `puede_fabricar(receta)`, `fabricar(receta) -> bool` | recetas de `data/recetas/` |
+
+### Lo que no cabe cae al suelo
+
+Cuando `Partida.dar()` no puede meter todo en la mochila (un regalo `da_objeto` de una escena, la leña al talar, las piedras al picar, la miel, la compostera o el portón al desarmarlos, una cosecha, los huevos, la leche...), lo que sobra cae como un montoncito en el suelo junto a Diana, en el mapa donde está, y el HUD avisa `Partida.MENSAJE_AL_SUELO`. Antes se perdía.
+
+- **La lógica:** `Partida.caidos` (clase `CaidosSim`, `sim/caidos_sim.gd`). Cada montoncito es `{"uid", "mapa", "x", "y", "item", "cantidad"}`. `soltar(mapa, junto_a, item, cantidad) -> uid` lo pone en el primer sitio libre de `ALREDEDOR` (a unos 12 px de los pies de Diana, sin encimarse a otro: `SEPARACION`); si ya hay uno del mismo objeto a menos de `RADIO_JUNTAR` (26 px), se suma a ese. `recoger(uid, cuantos) -> int`, `buscar(uid)`, `en_mapa(mapa)`, `todos()`, `cantidad(item)`. Señales `cambio(uid)`, `recogido(uid)` y `recargado` (al cargar).
+- **Partida:** `mapa_actual` (lo pone `EventBus.mapa_cargado`), `soltar_al_suelo(id, cuantos) -> bool`, `recoger_del_suelo(uid) -> int` (mete lo que quepa; el resto se queda) y `cabe_o_cae(id, cuantos)`. Fuera de un mapa (pruebas de lógica sin Diana) no hay suelo: lo que no cabe se pierde como antes y `cabe_o_cae` es `cabe`.
+- **En el mapa:** `main` agrega a cada mapa un nodo `Caidos` (`CaidosEnMapa`, `scenes/world/objetos/caidos_en_mapa.gd`), como `Gente` y `Enemigos`, que dibuja un `ObjetoCaido` (`objeto_caido.gd`, armado en código, sin escena) por montoncito: el ícono del objeto (`Partida.icono_de`), una sombrita, un brillito que destella cada 1,6 s, la cantidad si es más de 1 y "E: recoger ..." al acercarse. Se recoge **al pasar por encima** si cabe algo, o **con E** (si no cabe nada: "La mochila está llena."). Lo que acaba de caer junto a Diana no se recoge solo hasta que ella se aleje (`ObjetoCaido.armado`).
+- **No desaparecen:** ni al dormir ni al cambiar de mapa; se quedan hasta que Diana los recoja. Se guardan en `"partida"` → `"caidos"` (lista con `mapa`, `x`, `y`, `item`, `cantidad`), sin cambiar la versión: una partida vieja carga con el suelo limpio.
 
 ### Tierra y cultivos
 
@@ -451,7 +461,7 @@ Para empezar de cero: `godot --path granja-viva -- --nueva-partida`.
 
 **Si tu sistema tiene estado que debe sobrevivir:** dale `guardar() -> Dictionary` y `cargar(datos)` que usen solo tipos de JSON (texto, números, listas, diccionarios con claves de texto; los `Vector2i` como `x` e `y`) y pide que se agregue en `SaveManager.datos()` y `aplicar()` (y que se suba la versión con su paso en `migrar()`). Recuerda que JSON devuelve todos los números como decimales: conviértelos con `int()` al cargar.
 
-Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
+Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero, la mochila espacio por espacio, la ranura, el agua de las regaderas (`"partida"` → `"regaderas"`, sin cambiar la versión: si no está, llegan llenas), la tierra (con la fertilidad y el último cultivo de cada casilla, y las desaradas que se recuerdan con `"arada": false`; sin fertilidad carga en 65), las composteras (`"partida"` → `"composteras"`), los cambios de la finca, el cajón, los peces sacados hoy de cada pozo (`"partida"` → `"pozos"`), lo que quedó en el suelo de cada mapa (`"partida"` → `"caidos"`, sin cambiar la versión: si no está, el suelo queda limpio), los panales y avisperos con su calma y las culebras espantadas hoy (`"partida"` → `"enemigos"`, sin cambiar la versión: si no está, se ponen los iniciales), los animales (gallinas, Lucero, comederos, bebederos, boñigas del corral y las recogidas desde el principio, mejoras de cada instalación, huevos por noche, calostro, la madre de cada cría, huevos y leche por recoger, y el registro de las últimas 28 noches de cada uno), los vecinos (cariño, confianza, ánimos, regalos de la temporada, regalos descubiertos, escenas vistas, últimas líneas, banderas, entre ellas el avance de la cerca del corral y `lucero_regalada`), las líneas de la radio que ya sonaron y lo recogido en los mapas (`Recolectable.registro`). No se guarda el mapa donde estaba Diana: al abrir el juego aparece frente a la casa.
 
 ## Historia: efectos de las escenas y banderas corral_arreglado y primera_gallina
 
@@ -482,4 +492,4 @@ Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/ob
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

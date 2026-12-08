@@ -64,7 +64,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _cosechar() -> void:
 	var cuantos := randi_range(cantidad_minima, cantidad_maxima)
-	if not Partida.inventario.cabe(item_id, cuantos):
+	if not Partida.cabe_o_cae(item_id, cuantos):
 		EventBus.mensaje.emit("La mochila está llena.")
 		return
 	registro.cosechar(_clave(), TimeManager.fecha.dia_total())
