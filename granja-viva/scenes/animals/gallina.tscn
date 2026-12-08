@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/animals/gallina.gd" id="1_gallina"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/gallinas.png" id="2_hoja"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/gallina.png" id="r3_gallina"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pies"]
 size = Vector2(8, 4)
@@ -12,6 +13,10 @@ radius = 14.0
 [node name="Gallina" type="CharacterBody2D"]
 motion_mode = 1
 script = ExtResource("1_gallina")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("r3_gallina")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_hoja")

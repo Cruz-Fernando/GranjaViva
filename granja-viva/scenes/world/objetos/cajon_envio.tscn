@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/world/objetos/cajon_envio.gd" id="1_cajon"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/cajon_envio.png" id="2_textura"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/objeto.png" id="r3_objeto"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cajon"]
 size = Vector2(14, 10)
@@ -11,6 +12,10 @@ size = Vector2(40, 40)
 
 [node name="CajonEnvio" type="StaticBody2D"]
 script = ExtResource("1_cajon")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(1, -1)
+texture = ExtResource("r3_objeto")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_textura")

@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/mundo/quesera_ruperta.png" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/edificio.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/aviso.tscn" id="3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(46.0, 30.0)
@@ -11,6 +12,11 @@ offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.9, 0.9, 0.88, 0.75, 0.9, 0.9, 0.88, 0)
 
 [node name="QueseraRuperta" type="StaticBody2D"]
+
+[node name="Sombra" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(4.0, 1.0)
+scale = Vector2(1.94, 1.0)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1")
@@ -34,6 +40,6 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 color_ramp = SubResource("Gradient_2")
 
-[node name="Aviso" parent="." instance=ExtResource("2")]
+[node name="Aviso" parent="." instance=ExtResource("3")]
 position = Vector2(0.0, 6.0)
 texto = "Quesera de Doña Ruperta"

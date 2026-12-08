@@ -249,11 +249,14 @@ static func leer(nota: Dictionary, banderas: Dictionary) -> bool:
 
 
 ## El nombre del retrato de un animal: el pelaje de la gallina (el mismo que usa
-## gallina.gd para su color) o "lucero" para la vaca y su cría.
+## gallina.gd para su color), "lucero" para la vaca y el nombre de la cría si tiene retrato.
 static func retrato_animal(animal: AnimalSim) -> String:
 	if animal.especie == &"gallina":
 		return PELAJES_GALLINA[posmod(hash(animal.id), PELAJES_GALLINA.size())]
 	if animal.especie == &"vaca":
+		# La cría tiene su retrato (aurora.png); si no existe, usa el de la madre.
+		if animal.madre != "" and ruta_retrato(String(animal.nombre).to_lower()) != "":
+			return String(animal.nombre).to_lower()
 		return "lucero"
 	return ""
 

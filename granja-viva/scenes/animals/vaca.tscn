@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/animals/vaca.gd" id="1_vaca"]
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/vaca.png" id="2_hoja"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/vaca.png" id="r3_vaca"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_patas"]
 size = Vector2(20, 6)
@@ -12,6 +13,10 @@ radius = 22.0
 [node name="Vaca" type="CharacterBody2D"]
 motion_mode = 1
 script = ExtResource("1_vaca")
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, -1)
+texture = ExtResource("r3_vaca")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_hoja")

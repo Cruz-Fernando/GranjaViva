@@ -13,6 +13,7 @@ Después hay que correr herramientas/importar_arte_temporal.gd para que Godot
 arme el TileSet y las animaciones.
 """
 
+import colorsys
 import random
 from pathlib import Path
 
@@ -23,50 +24,86 @@ SALIDA = Path(__file__).resolve().parent.parent / "granja-viva" / "assets"
 
 # ---------------------------------------------------------------- paleta
 CONTORNO = (42, 29, 20)
-PASTO = (95, 154, 60)
-PASTO_OSC = (74, 125, 48)
-PASTO_CLA = (124, 184, 74)
-PASTO_BRILLO = (156, 204, 90)
-TIERRA = (185, 138, 86)
-TIERRA_OSC = (154, 110, 66)
-TIERRA_CLA = (208, 163, 108)
-ARADA = (110, 74, 48)
-ARADA_OSC = (85, 55, 34)
-ARADA_CLA = (132, 92, 60)
-MOJADA = (74, 50, 34)
-MOJADA_OSC = (56, 37, 25)
-MOJADA_CLA = (92, 64, 44)
-AGUA = (63, 127, 179)
-AGUA_OSC = (47, 98, 144)
-AGUA_CLA = (111, 168, 214)
-ESPUMA = (205, 230, 242)
-ORILLA = (120, 96, 60)
-BLANCO = (239, 233, 218)
-BLANCO_SOMBRA = (214, 205, 184)
-TEJA = (181, 73, 47)
-TEJA_OSC = (138, 51, 34)
-TEJA_CLA = (208, 101, 63)
-MADERA = (138, 90, 52)
-MADERA_OSC = (106, 66, 38)
-MADERA_CLA = (168, 116, 63)
-VERDE_PUERTA = (63, 125, 95)
-VERDE_PUERTA_OSC = (44, 94, 70)
-AZUL_PUERTA = (59, 110, 165)
-AZUL_PUERTA_OSC = (44, 84, 130)
-VIDRIO = (54, 66, 82)
-VIDRIO_BRILLO = (120, 150, 176)
-GUADUA = (196, 186, 104)
-GUADUA_OSC = (150, 140, 70)
-GUADUA_NUDO = (120, 110, 52)
-GUADUA_CLA = (220, 212, 140)
-ROJO = (204, 62, 56)
-ROSADO = (232, 120, 150)
-AMARILLO = (240, 204, 70)
-LILA = (176, 132, 214)
-NARANJA = (240, 140, 40)
+# Verdes andinos: la luz tira al amarillo (sol de páramo) y la sombra al azul.
+PASTO = (98, 156, 60)
+PASTO_OSC = (62, 124, 62)
+PASTO_CLA = (138, 186, 64)
+PASTO_BRILLO = (184, 212, 92)
+PASTO_SOMBRA = (44, 98, 70)  # matas hondas y sombra fresca debajo de lo alto
+# Tierra cálida, como el barro de la cordillera
+TIERRA = (186, 140, 90)
+TIERRA_OSC = (150, 106, 70)
+TIERRA_CLA = (212, 172, 116)
+ARADA = (110, 72, 50)
+ARADA_OSC = (82, 52, 38)
+ARADA_CLA = (136, 92, 62)
+MOJADA = (72, 46, 38)
+MOJADA_OSC = (52, 33, 30)
+MOJADA_CLA = (96, 64, 52)
+AGUA = (56, 132, 190)
+AGUA_OSC = (40, 96, 156)
+AGUA_CLA = (104, 180, 220)
+ESPUMA = (216, 240, 248)
+ORILLA = (124, 94, 56)
+BLANCO = (241, 235, 218)
+BLANCO_SOMBRA = (214, 204, 186)
+TEJA = (190, 72, 44)
+TEJA_OSC = (140, 48, 34)
+TEJA_CLA = (220, 106, 62)
+MADERA = (142, 90, 50)
+MADERA_OSC = (104, 62, 38)
+MADERA_CLA = (176, 120, 64)
+VERDE_PUERTA = (50, 132, 98)
+VERDE_PUERTA_OSC = (34, 98, 74)
+AZUL_PUERTA = (52, 112, 178)
+AZUL_PUERTA_OSC = (38, 82, 140)
+VIDRIO = (50, 64, 86)
+VIDRIO_BRILLO = (124, 158, 188)
+GUADUA = (200, 188, 100)
+GUADUA_OSC = (152, 140, 66)
+GUADUA_NUDO = (120, 108, 50)
+GUADUA_CLA = (226, 216, 138)
+ROJO = (212, 56, 52)
+ROSADO = (238, 116, 156)
+AMARILLO = (246, 208, 66)
+LILA = (172, 124, 222)
+NARANJA = (244, 138, 36)
 PARED_INT = (214, 190, 150)
 PARED_INT_OSC = (190, 164, 124)
+SOMBRA_SUELO = (20, 42, 46, 100)  # sombra semitransparente en el suelo, fresca y azulada
 BELLOTA = (122, 42, 72)  # flor morada del plátano (con brillo TEJA_OSC)
+
+
+_VIVOS = {}
+
+
+def vivo(c):
+    """La curva de color del juego: todo lo que se pinta pasa por aquí.
+
+    Sube un poco el contraste y la saturación (más a lo que ya tiene color; los
+    blancos, grises y el contorno casi no cambian) y corre el matiz según la luz:
+    en los verdes lo claro se va al amarillo y lo oscuro al azul, en las tierras y
+    maderas lo claro se dora y lo oscuro se enrojece, y el agua clara tira a
+    turquesa. Así cada rampa de tres tonos tiene temperatura y no solo brillo.
+    """
+    clave = c[:3]
+    if clave not in _VIVOS:
+        r, g, b = (v / 255 for v in clave)
+        h, l, s = colorsys.rgb_to_hls(r, g, b)
+        grados = h * 360
+        luz = 0.5 + (l - 0.5) * 1.08
+        peso = min(1.0, max(0.0, (s - 0.06) / 0.25))
+        # Las tierras y maderas suben menos: si no, el camino se vuelve naranja.
+        sat = min(1.0, s * (1.0 + (0.12 if 5 <= grados < 55 else 0.25) * peso))
+        if 55 <= grados <= 170:
+            grados -= max(-1.0, min(1.0, (l - 0.42) / 0.16)) * 12 * peso
+        elif 5 <= grados < 55:
+            grados += max(-1.0, min(1.0, (l - 0.45) / 0.2)) * 5 * peso
+        elif 185 <= grados <= 240:
+            grados -= max(-1.0, min(1.0, (l - 0.5) / 0.2)) * 6 * peso
+        r, g, b = colorsys.hls_to_rgb((grados % 360) / 360, max(0.0, min(1.0, luz)), sat)
+        _VIVOS[clave] = (round(r * 255), round(g * 255), round(b * 255))
+    return _VIVOS[clave] + tuple(c[3:])
 
 
 class Lienzo:
@@ -79,7 +116,9 @@ class Lienzo:
         self.azar = random.Random(semilla)
 
     def p(self, x, y, c):
+        """Pinta un píxel; el color pasa por vivo() (ver arriba)."""
         if 0 <= x < self.ancho and 0 <= y < self.alto:
+            c = vivo(c)
             self.px[x, y] = c if len(c) == 4 else c + (255,)
 
     def get(self, x, y):
@@ -104,20 +143,117 @@ class Lienzo:
                 if v not in lleno and 0 <= v[0] < self.ancho and 0 <= v[1] < self.alto and self.px[v][3] == 0:
                     self.p(v[0], v[1], color)
 
+    def contorno_tenido(self, color=CONTORNO, mezcla=0.45):
+        """Como contorno(), pero cada píxel del borde toma algo del color de adentro
+        (oscurecido): el follaje queda con borde verde oscuro y no café."""
+        lleno = {(x, y) for y in range(self.alto) for x in range(self.ancho) if self.px[x, y][3] > 200}
+        borde = {}
+        for x, y in lleno:
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                v = (x + dx, y + dy)
+                if v not in lleno and 0 <= v[0] < self.ancho and 0 <= v[1] < self.alto and self.px[v][3] == 0:
+                    borde.setdefault(v, []).append(self.px[x, y][:3])
+        for (x, y), adentro in borde.items():
+            media = [sum(c[i] for c in adentro) / len(adentro) for i in range(3)]
+            c = tuple(round(color[i] * (1 - mezcla) + media[i] * 0.4 * mezcla) for i in range(3))
+            self.px[x, y] = c + (255,)
+
     def pegar(self, otro, x, y):
         self.img.alpha_composite(otro.img, (x, y))
 
 
 # ---------------------------------------------------------------- tiles
 def pasto(lz, ox, oy, variante):
-    lz.ruido(ox, oy, ox + 15, oy + 15, PASTO, (PASTO_OSC, PASTO_CLA), 0.12)
-    # Matitas en forma de "v"
-    for _ in range(3 + variante):
+    """Pasto de 16x16. Las tres variantes tienen el mismo brillo medio (cambian de
+    sitio las matas, no cuántas hay) para que el suelo no se vea a cuadros."""
+    lz.ruido(ox, oy, ox + 15, oy + 15, PASTO, (PASTO_OSC, PASTO_CLA, PASTO), 0.1)
+    # Matitas oscuras en forma de "v" (sombra fresca) y briznas con luz
+    for _ in range(2):
         x, y = ox + lz.azar.randint(1, 14), oy + lz.azar.randint(2, 14)
-        c = lz.azar.choice((PASTO_OSC, PASTO_CLA, PASTO_BRILLO))
+        c = lz.azar.choice((PASTO_OSC, PASTO_OSC, PASTO_SOMBRA))
         lz.p(x, y, c)
         lz.p(x - 1, y - 1, c)
         lz.p(x + 1, y - 1, c)
+        lz.p(x, y - 1, PASTO_CLA)
+    for _ in range(2 + variante % 2):
+        x, y = ox + lz.azar.randint(0, 15), oy + lz.azar.randint(1, 15)
+        lz.p(x, y, PASTO_BRILLO)
+        lz.p(x, y - 1, PASTO_CLA)
+
+
+def pasto_variado(lz, ox, oy, cual):
+    """Casillas de pasto para romper la repetición (fila 9 del atlas). Se pueden
+    arar como el pasto normal. [cual]: 0 margaritas, 1 botoncillos, 2 trébol,
+    3 piedritas, 4 parche de sol, 5 hojarasca, 6 pasto alto (se mece), 7 flores
+    de monte lila y rosadas."""
+    pasto(lz, ox, oy, cual)
+    az = lz.azar
+
+    def sitio(margen=2):
+        return ox + az.randint(margen, 15 - margen), oy + az.randint(margen, 15 - margen)
+
+    if cual == 0:
+        for _ in range(3):
+            x, y = sitio()
+            lz.p(x - 1, y, BLANCO)
+            lz.p(x + 1, y, BLANCO_SOMBRA)
+            lz.p(x, y - 1, BLANCO)
+            lz.p(x, y, AMARILLO)
+            lz.p(x, y + 1, PASTO_SOMBRA)
+    elif cual == 1:
+        for _ in range(4):
+            x, y = sitio()
+            lz.p(x, y, AMARILLO)
+            lz.p(x + 1, y, NARANJA)
+            lz.p(x, y + 1, PASTO_OSC)
+    elif cual == 2:
+        for _ in range(3):
+            x, y = sitio(3)
+            for dx, dy in ((0, 0), (-1, -1), (1, -1), (0, -2)):
+                lz.p(x + dx, y + dy, PASTO_SOMBRA)
+            lz.p(x - 1, y - 2, PASTO_OSC)
+            lz.p(x + 1, y - 2, PASTO_OSC)
+            lz.p(x, y - 1, PASTO_CLA)
+    elif cual == 3:
+        for i in range(3):
+            x, y = sitio(3)
+            ancho = 2 if i else 3
+            lz.rect(x, y, x + ancho - 1, y, (178, 172, 160))
+            lz.rect(x, y + 1, x + ancho - 1, y + 1, (130, 124, 116))
+            lz.p(x, y, (206, 200, 188))
+            lz.p(x + ancho, y + 1, PASTO_SOMBRA)
+    elif cual == 4:
+        # Parche de sol: briznas claras sueltas, más juntas al centro
+        for _ in range(14):
+            x = ox + round(7.5 + az.gauss(0, 3.2))
+            y = oy + round(8 + az.gauss(0, 3.0))
+            if ox <= x <= ox + 15 and oy + 1 <= y <= oy + 15:
+                lz.p(x, y, PASTO_CLA)
+                lz.p(x, y - 1, PASTO_BRILLO if az.random() < 0.4 else PASTO_CLA)
+    elif cual == 5:
+        for _ in range(4):
+            x, y = sitio()
+            c = az.choice((TIERRA_CLA, (214, 150, 70), MADERA_CLA))
+            lz.p(x, y, c)
+            lz.p(x + 1, y, c)
+            lz.p(x + 1, y + 1, MADERA)
+    elif cual == 6:
+        # Dos matas de pasto alto: briznas de distinto alto, abiertas hacia los lados
+        for mx, my in ((4, 12), (11, 15)):
+            for inclina in (-2, -1, 0, 1, 2):
+                alto = az.randint(5, 8) - abs(inclina)
+                for j in range(alto + 1):
+                    x = ox + mx + round(inclina * (j / alto) ** 1.5 * 2)
+                    c = PASTO_SOMBRA if j < 2 else (PASTO_OSC if j < alto * 0.6 else PASTO_CLA)
+                    lz.p(x, oy + my - j, c)
+    elif cual == 7:
+        for _ in range(4):
+            x, y = sitio()
+            c = az.choice((LILA, ROSADO))
+            lz.p(x, y, c)
+            lz.p(x + 1, y - 1, c)
+            lz.p(x - 1, y - 1, c)
+            lz.p(x, y + 1, PASTO_SOMBRA)
 
 
 def flores(lz, ox, oy):
@@ -366,7 +502,7 @@ def cerca_union(lz, ox, oy, mascara):
 
 
 def atlas_tiles():
-    lz = Lienzo(8 * T, 9 * T, 7)
+    lz = Lienzo(8 * T, 10 * T, 7)
     pasto(lz, 0, 0, 0)
     pasto(lz, 16, 0, 1)
     pasto(lz, 32, 0, 2)
@@ -403,6 +539,9 @@ def atlas_tiles():
     arada_rica(lz, 80, 96, True)
     arada_cansada(lz, 96, 96, False)
     arada_cansada(lz, 112, 96, True)
+    # Fila 9 (ronda 3): pasto variado para romper la repetición
+    for i in range(8):
+        pasto_variado(lz, i * 16, 144, i)
     return lz
 
 
@@ -529,23 +668,55 @@ def dibujar_texto(lz, ox, oy, texto, paleta):
                 lz.p(ox + x, oy + y, paleta[ch])
 
 
+# Ojos de cada cuerpo (fila 9): al parpadear se pintan de piel en sombra
+OJOS = {"abajo": ((5, 9), (10, 9)), "arriba": (), "lado": ((9, 9),)}
+# Manos que se balancean al caminar: (cuadro de paso A, cuadro de paso B), cada uno
+# con los píxeles que pasan a ser mano (S) o ruana (R) respecto al cuerpo quieto.
+BRAZOS = {
+    "abajo": ({(2, 16): "S", (2, 15): "R", (13, 14): "S", (13, 15): "R"},
+              {(13, 16): "S", (13, 15): "R", (2, 14): "S", (2, 15): "R"}),
+    "arriba": ({}, {}),
+    "lado": ({(13, 15): "S", (11, 15): "R"}, {(10, 15): "S", (12, 15): "R"}),
+}
+
+
+def cerrar_ojos(lz, ox, oy, lado, paleta=None):
+    for x, y in OJOS[lado]:
+        lz.p(ox + x, oy + y, (paleta or PALETA_DIANA)["s"])
+
+
+def mover_brazos(lz, ox, oy, lado, paso, paleta=None):
+    """En los pasos las manos asoman por delante o por detrás de la ruana."""
+    pal = paleta or PALETA_DIANA
+    for (x, y), ch in BRAZOS[lado][paso].items():
+        lz.p(ox + x, oy + y, pal[ch])
+    for (x, y), ch in BRAZOS[lado][paso].items():
+        if ch == "S" and lz.get(ox + x, oy + y + 1)[3] == 0:
+            lz.p(ox + x, oy + y + 1, CONTORNO)
+
+
 def diana():
-    """Hoja de 5 columnas x 3 filas (abajo, arriba, lado) de 16x24. Columnas 0 a 3:
-    caminar (quieta, paso, quieta, paso). Columna 4: respirar (el cuerpo baja 1 px
-    con las piernas quietas); con la 0 hace la animación de quieta."""
-    lz = Lienzo(5 * 16, 3 * 24)
+    """Hoja de 6 columnas x 3 filas (abajo, arriba, lado) de 16x24. Columnas 0 a 3:
+    caminar (quieta, paso, quieta, paso), con las manos que se balancean. Columna 4:
+    respirar (el cuerpo baja 1 px con las piernas quietas); con la 0 hace la
+    animación de quieta. Columna 5: parpadeo (como la 0 con los ojos cerrados)."""
+    lz = Lienzo(6 * 16, 3 * 24)
     filas = (
-        (CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta")),
-        (CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta")),
-        (CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta")),
+        ("abajo", CUERPO_ABAJO, ("frente_quieta", "frente_paso_a", "frente_quieta", "frente_paso_b", "frente_quieta", "frente_quieta")),
+        ("arriba", CUERPO_ARRIBA, ("frente_quieta", "frente_paso_b", "frente_quieta", "frente_paso_a", "frente_quieta", "frente_quieta")),
+        ("lado", CUERPO_LADO, ("lado_quieta", "lado_paso", "lado_quieta", "lado_paso", "lado_quieta", "lado_quieta")),
     )
-    for fila, (cuerpo, piernas) in enumerate(filas):
+    for fila, (lado, cuerpo, piernas) in enumerate(filas):
         for cuadro, nombre in enumerate(piernas):
             ox, oy = cuadro * 16, fila * 24
             # En los pasos (y al respirar) el cuerpo baja 1 px: se ve el rebote
             rebote = 1 if "paso" in nombre or cuadro == 4 else 0
             dibujar_texto(lz, ox, oy + rebote, cuerpo, PALETA_DIANA)
             dibujar_texto(lz, ox, oy + 18, PIERNAS[nombre], PALETA_DIANA)
+            if cuadro in (1, 3):
+                mover_brazos(lz, ox, oy + rebote, lado, cuadro // 2)
+            if cuadro == 5:
+                cerrar_ojos(lz, ox, oy, lado)
     return lz
 
 
@@ -660,19 +831,19 @@ GOLPES = {
     "abajo": (
         (0, (15, 15), (15, 1), "abajo", False),
         (1, (15, 20), (15, 29), "abajo", True),
-        (0, (15, 20), (15, 29), "abajo", True),
+        (1, (15, 20), (15, 29), "abajo", True),
         (0, (12, 19), (6, 10), "atras", True),
     ),
     "arriba": (
         (0, (15, 16), (15, 0), "arriba", True),
         (1, (15, 14), (15, 3), "abajo", False),
-        (0, (15, 14), (15, 4), "abajo", False),
+        (1, (15, 14), (15, 4), "abajo", False),
         (0, (19, 16), (25, 7), "arriba", False),
     ),
     "lado": (
         (0, (15, 15), (8, 2), "atras", False),
         (1, (20, 19), (28, 26), "abajo", True),
-        (0, (20, 19), (28, 26), "abajo", True),
+        (1, (20, 19), (28, 26), "abajo", True),
         (0, (19, 17), (26, 9), "adelante", True),
     ),
 }
@@ -787,6 +958,80 @@ def diana_acciones():
     return lz
 
 
+# ---------------------------------------------------------------- Diana herida y desmayada
+def _diana_suelta(lado="abajo", baja=0, ojos_cerrados=False, sin_sombrero=False):
+    """Diana sola en un cuadro de 32x32 (igual que en diana_acciones.png)."""
+    sub = Lienzo(ACCION, ACCION)
+    cuerpo_diana(sub, 0, 0, lado, baja)
+    if ojos_cerrados:
+        cerrar_ojos(sub, DIANA_X, DIANA_Y + baja, lado)
+    if sin_sombrero:
+        # Se le cae el sombrero: queda el pelo
+        for y in range(0, 7):
+            for x in range(16):
+                if sub.get(DIANA_X + x, DIANA_Y + baja + y)[3]:
+                    sub.px[DIANA_X + x, DIANA_Y + baja + y] = (0, 0, 0, 0)
+        for x in range(4, 12):
+            sub.p(DIANA_X + x, DIANA_Y + baja + 6, PALETA_DIANA["H"])
+        for x in (3, 12):
+            sub.p(DIANA_X + x, DIANA_Y + baja + 6, CONTORNO)
+        sub.rect(DIANA_X + 4, DIANA_Y + baja + 5, DIANA_X + 11, DIANA_Y + baja + 5, CONTORNO)
+    return sub
+
+
+def _sombrero_caido(lz, x, y):
+    """El sombrero aguadeño tirado en el suelo, de lado."""
+    lz.rect(x, y + 2, x + 9, y + 3, PALETA_DIANA["W"])
+    lz.rect(x + 1, y + 3, x + 8, y + 3, PALETA_DIANA["w"])
+    lz.rect(x + 3, y, x + 6, y + 1, PALETA_DIANA["W"])
+    lz.rect(x + 3, y + 1, x + 6, y + 1, PALETA_DIANA["B"])
+    lz.contorno()
+
+
+def diana_herida():
+    """Hoja de 7 cuadros de 32x32 (Diana en el mismo sitio que en diana_acciones):
+    0-2 herida (se encoge con los ojos apretados, se dobla, se repone) y 3-6
+    desmayo (se tambalea, cae de rodillas, se va de lado y queda tendida con el
+    sombrero al lado). Mira hacia abajo."""
+    lz = Lienzo(7 * ACCION, ACCION)
+    # Herida: el golpe la echa 1 px atrás (arriba) con los ojos apretados...
+    a = _diana_suelta("abajo", 0, ojos_cerrados=True)
+    golpe_ = Lienzo(ACCION, ACCION)
+    golpe_.pegar(a, 0, -1)
+    lz.pegar(golpe_, 0, 0)
+    # ...se dobla (baja 2) y se repone (baja 1, ojos abiertos)
+    lz.pegar(_diana_suelta("abajo", 2, ojos_cerrados=True), ACCION, 0)
+    # Chispitas de dolor junto a la cabeza en los dos primeros cuadros
+    for cx, cy in ((4, 6), (26, 8), (ACCION + 5, 8), (ACCION + 26, 6)):
+        lz.p(cx, cy, BLANCO)
+        lz.p(cx - 1, cy + 1, AMARILLO)
+        lz.p(cx + 1, cy + 1, AMARILLO)
+        lz.p(cx, cy + 2, BLANCO)
+    lz.pegar(_diana_suelta("abajo", 1), 2 * ACCION, 0)
+    # Desmayo 0: se tambalea, la parte de arriba corrida a un lado
+    tambalea = _diana_suelta("abajo", 1, ojos_cerrados=True)
+    corrida = Lienzo(ACCION, ACCION)
+    corrida.img.paste(tambalea.img.crop((0, 0, ACCION, 18)), (-1, 0))
+    corrida.img.paste(tambalea.img.crop((0, 18, ACCION, ACCION)), (0, 18))
+    lz.pegar(corrida, 3 * ACCION, 0)
+    # Desmayo 1: de rodillas
+    lz.pegar(_diana_suelta("abajo", 3, ojos_cerrados=True), 4 * ACCION, 0)
+    # Desmayo 2: se va de lado (girada con los pies como eje)
+    from PIL import Image
+    rodillas = _diana_suelta("abajo", 3, ojos_cerrados=True, sin_sombrero=True).img
+    cae = rodillas.rotate(-50, resample=Image.NEAREST, center=(16, 27))
+    lz.img.alpha_composite(cae, (5 * ACCION, 0))
+    _sombrero_caido(sub_s := Lienzo(ACCION, ACCION), 20, 22)
+    lz.pegar(sub_s, 5 * ACCION, 0)
+    # Desmayo 3: tendida en el suelo, la cabeza a la izquierda
+    tendida = _diana_suelta("abajo", 0, ojos_cerrados=True, sin_sombrero=True).img
+    tendida = tendida.crop((DIANA_X, DIANA_Y + 5, DIANA_X + 16, DIANA_Y + 24)).rotate(90, expand=True, resample=Image.NEAREST)
+    lz.img.alpha_composite(tendida, (6 * ACCION + 3, 28 - tendida.height))
+    _sombrero_caido(sub_t := Lienzo(ACCION, ACCION), 21, 22)
+    lz.pegar(sub_t, 6 * ACCION, 0)
+    return lz
+
+
 # ---------------------------------------------------------------- objetos
 def casa_abuela():
     """Casa de la abuela vista de frente: 112x96, la base de la pared abajo."""
@@ -847,6 +1092,16 @@ def casa_abuela():
                 c = TEJA
             lz.p(x, y, c)
     lz.rect(10, 0, 101, 1, (110, 40, 28))  # caballete
+    # Chimenea de ladrillo del fogón de leña (de ahí sale el humo)
+    lz.rect(83, 0, 91, 15, CONTORNO)
+    lz.rect(84, 2, 90, 14, (164, 92, 60))
+    lz.rect(84, 2, 85, 14, (190, 116, 74))
+    lz.rect(89, 2, 90, 14, (128, 70, 48))
+    for y in range(4, 14, 3):
+        lz.rect(84, y, 90, y, (128, 70, 48))
+        lz.p(87 if y % 2 else 86, y + 1, (128, 70, 48))
+    lz.rect(83, 0, 91, 1, (106, 60, 42))
+    lz.rect(85, 0, 89, 0, (30, 22, 20))  # la boca, tiznada
     lz.rect(0, 36, 111, 37, CONTORNO)  # borde del alero
     # Macetas de geranios colgadas del alero
     for mx in (14, 36, 72, 94):
@@ -860,37 +1115,67 @@ def casa_abuela():
     return lz
 
 
+def copa_frondosa(lz, circulos, base, osc, cla, centro, honda=None, tam_mata=3.2):
+    """Copa de árbol hecha de matas de hojas: cada mata tiene su luz arriba a la
+    izquierda y la copa entera también, así se ve tupida y no como una bola lisa.
+    [honda] es la sombra más profunda (verde azulado) entre mata y mata."""
+    cx0, cy0 = centro
+    dentro = [(x, y) for y in range(lz.alto) for x in range(lz.ancho)
+              if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos)]
+    if not dentro:
+        return
+    radio = max(r for _, _, r in circulos)
+    tam_mata = max(tam_mata, radio / 4.5)
+    # Centros de las matas: una rejilla movida al azar sobre la copa
+    matas = []
+    paso = tam_mata * 1.6
+    xs = [x for x, _ in dentro]
+    ys = [y for _, y in dentro]
+    y = min(ys)
+    while y <= max(ys):
+        x = min(xs) + (paso / 2 if int(y / paso) % 2 else 0)
+        while x <= max(xs):
+            matas.append((x + lz.azar.uniform(-1, 1), y + lz.azar.uniform(-1, 1)))
+            x += paso
+        y += paso
+    for x, y in dentro:
+        mx, my = min(matas, key=lambda m: (m[0] - x) ** 2 + (m[1] - y) ** 2)
+        local = ((x - mx) * 0.8 + (y - my)) / tam_mata  # -1 arriba-izq de la mata, +1 abajo-der
+        general = ((x - cx0) * 0.6 + (y - cy0)) / radio
+        luz = general * 0.9 + local * 0.55 + lz.azar.uniform(-0.12, 0.12)
+        if luz < -0.75:
+            c = cla
+        elif luz < 0.15:
+            c = base
+        elif luz < 0.85 or honda is None:
+            c = osc
+        else:
+            c = honda
+        lz.p(x, y, c)
+
+
 def arbol(tipo, semilla):
     """Árbol de 32x48 con la base del tronco abajo al centro."""
     lz = Lienzo(32, 48, semilla)
     colores = {
-        "guayacan": ((232, 190, 52), (198, 150, 36), (252, 226, 112)),
-        "verde": ((70, 128, 58), (50, 98, 44), (100, 160, 74)),
-        "naranjo": ((62, 120, 54), (44, 92, 40), (92, 150, 68)),
+        "guayacan": ((240, 192, 44), (206, 140, 34), (255, 232, 116)),
+        "verde": ((62, 134, 60), (36, 94, 68), (122, 174, 66)),
+        "naranjo": ((54, 122, 58), (32, 86, 64), (104, 158, 62)),
     }[tipo]
     base, osc, cla = colores
     # Sombra en el suelo
     for y in range(42, 48):
         for x in range(6, 26):
             if ((x - 15.5) / 10) ** 2 + ((y - 45) / 3) ** 2 <= 1:
-                lz.p(x, y, (30, 50, 20, 90))
+                lz.p(x, y, SOMBRA_SUELO)
     # Tronco
     lz.rect(13, 28, 18, 46, MADERA_OSC)
     lz.rect(14, 28, 15, 46, MADERA)
     lz.rect(12, 45, 19, 46, MADERA_OSC)
-    # Copa: varios círculos con luz arriba a la izquierda
+    # Copa: matas de hojas con luz arriba a la izquierda
     circulos = ((16, 14, 12), (8, 21, 7.5), (24, 21, 7.5), (16, 24, 8))
-    for y in range(0, 34):
-        for x in range(32):
-            if any(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 <= r for cx, cy, r in circulos):
-                luz = (x - 16) * 0.6 + (y - 16)
-                if luz < -8 + lz.azar.random() * 4:
-                    c = cla
-                elif luz > 6 + lz.azar.random() * 4:
-                    c = osc
-                else:
-                    c = base
-                lz.p(x, y, c)
+    honda = {"guayacan": (176, 108, 40), "verde": (26, 70, 64), "naranjo": (24, 66, 60)}[tipo]
+    copa_frondosa(lz, circulos, base, osc, cla, (16, 16), honda)
     if tipo == "guayacan":
         for _ in range(14):
             x, y = lz.azar.randint(4, 27), lz.azar.randint(4, 28)
@@ -902,7 +1187,7 @@ def arbol(tipo, semilla):
             if lz.get(x, y)[3] and lz.get(x + 1, y + 1)[3]:
                 lz.rect(x, y, x + 1, y + 1, NARANJA)
                 lz.p(x, y, (255, 190, 90))
-    lz.contorno()
+    lz.contorno_tenido()
     return lz
 
 
@@ -1649,6 +1934,7 @@ def main():
     atlas_tiles().img.save(tiles / "finca_temporal.png")
     diana().img.save(sprites / "diana.png")
     diana_acciones().img.save(sprites / "diana_acciones.png")
+    diana_herida().img.save(sprites / "diana_herida.png")
     casa_abuela().img.save(sprites / "casa_abuela.png")
     for i, tipo in enumerate(("guayacan", "verde", "naranjo")):
         arbol(tipo, 20 + i).img.save(sprites / f"arbol_{tipo}.png")
@@ -1674,6 +1960,9 @@ def main():
     # Lo nuevo de las fichas de diseño, y las filas de íconos que agrega a iconos.png
     import arte_objetos
     arte_objetos.main()
+    # Lo de la ronda 3 (sombras, ambiente, enemigos, HUD) y sus íconos en iconos.png
+    import arte_vida
+    arte_vida.main()
 
 
 if __name__ == "__main__":

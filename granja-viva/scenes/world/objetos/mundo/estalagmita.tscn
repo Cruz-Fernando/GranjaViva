@@ -1,11 +1,17 @@
 [gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/temporal/mundo/estalagmita.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/temporal/sombras/objeto.png" id="2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(8.0, 6.0)
 
 [node name="Estalagmita" type="StaticBody2D"]
+
+[node name="Sombra" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+position = Vector2(1.0, -1.0)
+scale = Vector2(0.9, 1.0)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1")

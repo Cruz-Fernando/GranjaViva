@@ -654,6 +654,48 @@ def icono_cuajo(lz, ox, oy):
     lz.p(ox + 6, oy + 6, BLANCO)
 
 
+def icono_ahumador(lz, ox, oy):
+    """Ahumador de apicultor: tarro de lata con pico, fuelle de cuero y humito."""
+    # Fuelle de cuero (atrás, a la izquierda)
+    lz.rect(ox + 1, oy + 8, ox + 4, oy + 14, MADERA)
+    lz.rect(ox + 2, oy + 9, ox + 3, oy + 13, (176, 110, 64))
+    for y in (10, 12):
+        lz.p(ox + 2, oy + y, MADERA_OSC)
+    # Tarro de lata
+    lz.rect(ox + 5, oy + 6, ox + 11, oy + 14, (170, 176, 184))
+    lz.rect(ox + 10, oy + 6, ox + 11, oy + 14, (130, 136, 146))
+    lz.rect(ox + 6, oy + 7, ox + 6, oy + 13, (220, 224, 230))
+    lz.rect(ox + 5, oy + 10, ox + 11, oy + 10, (130, 136, 146))
+    # Tapa con pico
+    lz.rect(ox + 6, oy + 4, ox + 10, oy + 5, (130, 136, 146))
+    lz.rect(ox + 9, oy + 2, ox + 10, oy + 3, (170, 176, 184))
+    # Humo
+    for x, y in ((11, 1), (12, 0), (13, 1), (13, 0)):
+        lz.p(ox + x, oy + y, (226, 226, 222))
+
+
+def icono_miel(lz, ox, oy):
+    """Frasco de miel de abejas con tapa de tela a cuadros y un chorrito."""
+    MIEL, MIEL_OSC, MIEL_CLA = (232, 150, 30), (184, 100, 26), (252, 204, 90)
+    lz.rect(ox + 3, oy + 6, ox + 12, oy + 14, MIEL)
+    lz.rect(ox + 10, oy + 7, ox + 12, oy + 14, MIEL_OSC)
+    lz.rect(ox + 4, oy + 7, ox + 5, oy + 12, MIEL_CLA)
+    lz.p(ox + 4, oy + 7, BLANCO)
+    # Tapa de tela roja a cuadros, amarrada
+    lz.rect(ox + 2, oy + 3, ox + 13, oy + 5, (200, 50, 50))
+    for x in range(2, 14, 2):
+        lz.p(ox + x, oy + 4, BLANCO)
+    lz.rect(ox + 3, oy + 5, ox + 12, oy + 5, MADERA_OSC)
+    lz.p(ox + 2, oy + 6, (200, 50, 50))
+    lz.p(ox + 13, oy + 6, (200, 50, 50))
+    # Etiqueta con una abejita
+    lz.rect(ox + 6, oy + 9, ox + 9, oy + 12, BLANCO)
+    lz.p(ox + 7, oy + 10, (40, 32, 30))
+    lz.p(ox + 8, oy + 10, AMARILLO)
+    lz.p(ox + 7, oy + 11, AMARILLO)
+    lz.p(ox + 8, oy + 11, (40, 32, 30))
+
+
 # ---------------------------------------------------------------- libreta de campo
 CREMA = (239, 226, 195)  # el de la tienda (tienda.gd) y las hojas de la libreta
 ANCHO_LIBRETA, ALTO_LIBRETA = 432, 280  # abierta; cada página de 208x272
@@ -1070,6 +1112,8 @@ ICONOS_NUEVOS = [
     (2, 4, icono_flotador),
     (3, 4, icono_cuajada),
     (4, 4, icono_cuajo),
+    (5, 4, icono_ahumador),  # ronda 3: Rect2(80, 64, 16, 16)
+    (6, 4, icono_miel),  # ronda 3: Rect2(96, 64, 16, 16)
 ]
 FILAS_ICONOS = 5
 

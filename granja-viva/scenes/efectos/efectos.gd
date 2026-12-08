@@ -18,15 +18,15 @@ extends RefCounted
 const TAMANO_TILE := 16
 
 ## Colores de la paleta (docs/arte/GUIA_ESTILO.md).
-const ARADA := [Color8(110, 74, 48), Color8(85, 55, 34), Color8(132, 92, 60), Color8(154, 110, 66)]
-const AGUA := [Color8(111, 168, 214), Color8(205, 230, 242), Color8(63, 127, 179)]
-const MADERA := [Color8(168, 116, 63), Color8(138, 90, 52), Color8(214, 176, 120)]
-const PIEDRA := [Color8(184, 180, 168), Color8(150, 146, 136), Color8(214, 205, 184)]
-const CHISPAS := [Color8(240, 204, 70), Color8(240, 140, 40), Color8(250, 244, 230)]
-const HOJAS := [Color8(96, 160, 64), Color8(142, 198, 92), Color8(128, 146, 52), Color8(150, 160, 64)]
-const BRILLO := [Color8(240, 204, 70), Color8(255, 244, 180), Color8(250, 248, 242)]
-const COMPOST := [Color8(85, 55, 34), Color8(56, 37, 25), Color8(92, 64, 44)]
-const POLVO := [Color8(208, 163, 108), Color8(185, 138, 86)]
+const ARADA := [Color8(108, 64, 44), Color8(77, 43, 32), Color8(137, 87, 56), Color8(153, 103, 64)]
+const AGUA := [Color8(94, 196, 235), Color8(228, 249, 253), Color8(39, 132, 206)]
+const MADERA := [Color8(182, 120, 57), Color8(144, 84, 43), Color8(221, 188, 119)]
+const PIEDRA := [Color8(188, 184, 172), Color8(151, 147, 137), Color8(219, 211, 192)]
+const CHISPAS := [Color8(255, 227, 62), Color8(255, 148, 27), Color8(253, 252, 245)]
+const HOJAS := [Color8(94, 170, 51), Color8(167, 212, 81), Color8(128, 154, 39), Color8(161, 170, 51)]
+const BRILLO := [Color8(255, 227, 62), Color8(255, 251, 194), Color8(255, 255, 255)]
+const COMPOST := [Color8(77, 43, 32), Color8(44, 25, 24), Color8(93, 56, 47)]
+const POLVO := [Color8(219, 184, 115), Color8(192, 145, 85)]
 
 ## Cada efecto: cuántas partículas, vida (s), colores, velocidad mínima y máxima,
 ## dispersión (grados alrededor de "arriba"), gravedad, freno, tamaño máximo (px)

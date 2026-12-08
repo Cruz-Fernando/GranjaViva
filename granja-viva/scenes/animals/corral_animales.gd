@@ -23,6 +23,9 @@ const TAMANO := Vector2i(240, 176)
 @export var puerta := Vector2(72, 148)
 ## Tamaño de la cría frente a la madre (temporal, hasta que haya sprite de ternera).
 @export var escala_cria := 0.6
+## Hoja de la ternera: los mismos 10 cuadros que vaca.png, más pequeña. Si no está,
+## la cría se dibuja con la hoja de la vaca a escala_cria.
+const HOJA_TERNERA := "res://assets/sprites/temporal/ternera.png"
 
 
 func _ready() -> void:
@@ -73,7 +76,10 @@ func _actualizar(al_cargar := false) -> void:
 		nueva.id = animal.id
 		nueva.zona = Rect2(global_position + zona.position, zona.size)
 		if animal.madre != "":
-			nueva.scale = Vector2(escala_cria, escala_cria)
+			if ResourceLoader.exists(HOJA_TERNERA):
+				(nueva.get_node("Sprite2D") as Sprite2D).texture = load(HOJA_TERNERA)
+			else:
+				nueva.scale = Vector2(escala_cria, escala_cria)
 		# Al cargar el mapa ya anda por ahí; si acaba de llegar, entra por la puerta.
 		# La cría nace junto a la madre.
 		var madre: Node2D = en_mapa.get(animal.madre)

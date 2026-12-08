@@ -16,10 +16,13 @@ const POCA_AGUA := 3
 const PARPADEO := 0.25
 ## Dónde va la barrita de 12x2 dentro de la ranura: centrada, justo debajo del ícono.
 const POSICION_AGUA := Vector2(6, 20)
+## Las ranuras dibujadas (madera; la elegida con tela de ruana). Si no están, cuadros lisos.
+const RANURA := "res://assets/sprites/ui/hud_ranura.png"
+const RANURA_ELEGIDA := "res://assets/sprites/ui/hud_ranura_elegida.png"
 
-var _estilo_normal := _estilo(MADERA, 1)
-var _estilo_elegida := _estilo(ELEGIDA, 2)
 var _parpadeo_claro := false
+var _estilo_normal := _estilo_dibujado(RANURA, MADERA, 1)
+var _estilo_elegida := _estilo_dibujado(RANURA_ELEGIDA, ELEGIDA, 2)
 
 
 func _ready() -> void:
@@ -111,6 +114,16 @@ func _crear_ranura() -> PanelContainer:
 	agua.visible = false
 	capa.add_child(agua)
 	return ranura
+
+
+func _estilo_dibujado(ruta: String, borde: Color, grosor: int) -> StyleBox:
+	if not ResourceLoader.exists(ruta):
+		return _estilo(borde, grosor)
+	var estilo := StyleBoxTexture.new()
+	estilo.texture = load(ruta)
+	estilo.set_texture_margin_all(5)
+	estilo.set_content_margin_all(1)
+	return estilo
 
 
 func _estilo(borde: Color, grosor: int) -> StyleBoxFlat:
