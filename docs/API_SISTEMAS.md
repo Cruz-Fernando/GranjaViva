@@ -227,7 +227,7 @@ Para poner otro cajón en otro mapa basta con instanciar la escena: todos compar
 
 Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huevos_por_noche"` (los de anoche primero). Una partida vieja carga sin mejoras y con todos los huevos de anoche. `GallineroSim.recoger_huevos(cuantos) -> int` recoge varios de una vez, primero los más viejos.
 
-**Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`).
+**Lo que pide una bandera.** `RecetaData.requiere_bandera` y `ItemData.requiere_bandera` (texto; vacío: siempre). La mochila solo muestra la receta y la tienda solo vende el objeto si la bandera está en `Gente.relaciones.banderas` (`receta.disponible(banderas)`, `item.disponible(banderas)`). Tampoco se lo compra a Diana: `Gente.le_compra(tendero, item)` mira `item.disponible(banderas)` (Aurelio no recibe miel sin `receta_ahumador`).
 
 **Cuajada** (`docs/diseno/objetos/cuajada.md`): se aprende con la escena `ruperta_cuajada`, que pone la bandera `receta_cuajada`. Desde ahí la mochila muestra tres recetas (`data/recetas/cuajada_leche_*.tres`: 3 leche buena, 4 corriente o 3 excelente, cada una con 1 cuajo → 1 cuajada) y Aurelio vende el cuajo (`cuajo`, compra 5, venta 1). La cuajada (`cuajada`) se vende a 95.
 

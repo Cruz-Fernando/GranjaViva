@@ -223,9 +223,12 @@ func factor_tienda(id: StringName) -> float:
 
 
 ## Lo que el tendero le recibe a Diana: cosechas y lo que recoge, menos lo que odia
-## (a Don Aurelio no le entra una trucha a la tienda).
+## (a Don Aurelio no le entra una trucha a la tienda) y lo que pide una bandera de
+## la historia que todavía no está (la miel, sin receta_ahumador: ItemData.disponible).
 func le_compra(id: StringName, item: ItemData) -> bool:
 	if item.tipo != ItemData.Tipo.PRODUCTO or item.precio_venta <= 0:
+		return false
+	if not item.disponible(relaciones.banderas):
 		return false
 	var gustos: Dictionary = datos.get(String(id), {}).get("regalos", {})
 	return RelacionesSim.categoria_de(gustos, item.id) != "odia"
