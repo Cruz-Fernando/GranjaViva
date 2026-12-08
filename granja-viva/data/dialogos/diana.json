@@ -1,0 +1,444 @@
+{
+  "personaje": "diana",
+  "tratos": {
+    "ines": "abuela",
+    "efrain": "don Efraín",
+    "camila": "doctora",
+    "aurelio": "don Aurelio",
+    "ruperta": "doña Ruperta",
+    "rosalba": "Rosalba",
+    "marleny": "profe",
+    "yeison": "Yeison",
+    "fernando": "Fernando",
+    "mateo": "Mateo",
+    "lucia": "Lucía",
+    "julian": "Julián",
+    "saldana": "ingeniero"
+  },
+  "respuestas": {
+    "_": {
+      "amable": [
+        "Qué bueno hablar con usted, {trato}.",
+        "Gracias por contarme, {trato}.",
+        "Siempre aprendo algo con usted."
+      ],
+      "curiosa": [
+        {"texto": "¿Y eso cómo así?", "replica": "Así como lo oye, {diana}. Cosas de la vereda."},
+        {"texto": "¿Y usted qué piensa de eso?", "replica": "Que hay que tener paciencia, {diana}. Todo llega a su tiempo."}
+      ],
+      "chistosa": [
+        "Con usted no se aburre uno, {trato}.",
+        "Me voy a tener que traer la libreta para anotarle todo."
+      ],
+      "seria": [
+        "Tiene razón. Lo voy a pensar.",
+        "Eso me deja pensando."
+      ]
+    },
+    "saludo": {
+      "amable": [
+        "¡Buenas, {trato}! Qué alegría encontrarnos.",
+        "Bien, gracias a Dios. ¿Y usted cómo ha estado?",
+        {"texto": "Buenos días, {trato}. Que le rinda la mañana.", "cond": {"hora": [5, 12]}},
+        {"texto": "Buenas tardes, {trato}. ¿Cómo le ha ido hoy?", "cond": {"hora": [12, 18]}},
+        {"texto": "Buenas noches, {trato}. Ya casi termino el día.", "cond": {"hora": [18, 24]}}
+      ],
+      "curiosa": [
+        {"texto": "¿Y qué se cuenta hoy, {trato}?", "replica": "Pues mire, le cuento…"},
+        {"texto": "¿Qué hay de nuevo por aquí?", "replica": "De todo un poco, {diana}. Escuche esta…"}
+      ],
+      "chistosa": [
+        "Aquí, con más barro que zapatos, pero contenta.",
+        {"texto": "Bien, aunque el gallo me madruga más que yo.", "cond": {"bandera": "primera_gallina"}},
+        {"texto": "Aquí, empapada pero viva.", "cond": {"clima": "lluvia"}},
+        {"texto": "Aquí, derritiéndome con este sol.", "cond": {"clima": "sol", "temporada": "verano_grande"}}
+      ],
+      "seria": [
+        "Buenas. Aquí, con harto trabajo, pero bien.",
+        "Cansada, pero la finca va saliendo."
+      ]
+    },
+    "pregunta": {
+      "amable": [
+        "Déjeme lo pienso y le cuento, {trato}.",
+        "Pues creo que sí. Gracias por preguntar."
+      ],
+      "curiosa": [
+        {"texto": "¿Por qué me lo pregunta?", "replica": "Por nada, {diana}. Por saber cómo va."}
+      ],
+      "chistosa": [
+        "Si le respondo, ¿me gano algo?"
+      ],
+      "seria": [
+        "La verdad, todavía no sé.",
+        "Es una buena pregunta. No lo había pensado."
+      ]
+    },
+    "consejo": {
+      "amable": [
+        "Gracias, {trato}. Lo voy a tener en cuenta.",
+        "Eso no lo sabía. Gracias por decirme.",
+        "Lo anoto en la libreta, para que no se me olvide."
+      ],
+      "curiosa": [
+        {"texto": "¿Y eso quién se lo enseñó?", "replica": "La vida, {diana}. Uno aprende mirando y equivocándose."},
+        {"texto": "¿Y eso sí funciona?", "replica": "A mí siempre me ha servido. Pruebe y me cuenta."}
+      ],
+      "chistosa": [
+        "Si me sigue enseñando, le voy a tener que pagar matrícula.",
+        "Con tantos consejos voy a terminar de sabia de la vereda."
+      ],
+      "seria": [
+        "En la universidad no nos enseñaron eso. Lo voy a probar.",
+        "Tiene razón. A veces se me olvida lo más básico."
+      ]
+    },
+    "queja": {
+      "amable": [
+        "Ay, {trato}, cuente conmigo para lo que necesite.",
+        "Ánimo, que eso se arregla.",
+        "Qué pena oír eso. Si le puedo ayudar, me avisa."
+      ],
+      "curiosa": [
+        {"texto": "¿Y desde cuándo está así la cosa?", "replica": "Uy, desde hace rato. Pero uno se va acostumbrando."}
+      ],
+      "chistosa": [
+        "Si quiere nos quejamos juntos, que así rinde más.",
+        "Tranquilidad, que el Ministerio ya mandó la solución… por correo."
+      ],
+      "seria": [
+        "Tiene toda la razón. Eso no debería ser así.",
+        "Eso hay que hablarlo en la Junta."
+      ]
+    },
+    "chisme": {
+      "amable": [
+        "No sabía nada. Gracias por contarme.",
+        "Ay, ojalá todo salga bien."
+      ],
+      "curiosa": [
+        {"texto": "¿En serio? ¿Y eso quién se lo contó?", "replica": "Eso no se dice, {diana}. Pero es de buena fuente."},
+        {"texto": "¿Y eso cómo así? Cuénteme bien.", "replica": "Pues lo que oyó. Lo demás, mejor no lo repito."}
+      ],
+      "chistosa": [
+        "Con usted no necesito radio, {trato}.",
+        "En esta vereda uno no puede ni estornudar sin que se sepa."
+      ],
+      "seria": [
+        "Mejor no me meto en eso. Pero gracias por contarme.",
+        "Yo prefiero no juzgar sin saber bien."
+      ]
+    },
+    "broma": {
+      "amable": [
+        "¡Jajaja! Usted sí me hace reír, {trato}.",
+        "Ay, qué risa. Con usted se me olvida el cansancio."
+      ],
+      "curiosa": [
+        {"texto": "¿Y eso de dónde lo sacó?", "replica": "De la vida, {diana}. Aquí uno aprende a reírse de todo."}
+      ],
+      "chistosa": [
+        "Pues yo tengo una peor, pero otro día se la cuento.",
+        "No me haga reír que tengo el día cargado."
+      ],
+      "seria": [
+        "No sé si reírme o preocuparme."
+      ]
+    },
+    "noticia": {
+      "amable": [
+        "¡Qué bueno saberlo! Gracias por avisarme.",
+        "Gracias por contarme, {trato}. Uno en la finca no se entera de nada."
+      ],
+      "curiosa": [
+        {"texto": "¿Y eso cuándo fue?", "replica": "Hace poquito. Usted es de las primeras en saber."},
+        {"texto": "¿Y eso nos afecta en algo?", "replica": "Todo lo de la vereda nos toca, {diana}, de una u otra forma."}
+      ],
+      "chistosa": [
+        "Usted debería tener su propio programa en la radio."
+      ],
+      "seria": [
+        "Hay que estar pendientes, entonces.",
+        "Eso hay que pensarlo con calma."
+      ]
+    },
+    "triste": {
+      "amable": [
+        "Lo siento mucho, {trato}. Aquí estoy para lo que necesite.",
+        "Ay, no diga eso. Las cosas van a mejorar."
+      ],
+      "curiosa": [
+        {"texto": "¿Quiere contarme más? Tengo tiempo.", "replica": "Gracias, {diana}. Otro día, con un tintico."}
+      ],
+      "seria": [
+        "Esas cosas pesan. No se las guarde.",
+        "Uno no tiene que poder con todo."
+      ]
+    },
+    "recuerdo": {
+      "amable": [
+        "Qué bonito eso que me cuenta.",
+        "Me encanta cuando me cuenta esas historias."
+      ],
+      "curiosa": [
+        {"texto": "¿Y qué más pasó?", "replica": "Uy, eso es largo. Otro día se lo cuento despacio."},
+        {"texto": "¿Cómo era la vereda en ese entonces?", "replica": "Más verde, {diana}. Y con más agua en las quebradas."}
+      ],
+      "chistosa": [
+        "Con esas historias usted podría escribir un libro."
+      ],
+      "seria": [
+        "Esas cosas no se pueden perder. Hay que contarlas."
+      ]
+    },
+    "opinion": {
+      "amable": [
+        "Puede ser. Usted conoce esto mejor que yo.",
+        "Lo pienso igual, {trato}."
+      ],
+      "curiosa": [
+        {"texto": "¿Y por qué lo dice?", "replica": "Por lo que uno ha visto, {diana}. Las cosas no pasan porque sí."}
+      ],
+      "chistosa": [
+        "Si usted fuera alcalde, esto ya estaría arreglado."
+      ],
+      "seria": [
+        "Yo no estoy tan segura, la verdad.",
+        "Hay que mirar bien antes de decidir."
+      ]
+    },
+    "agradece": {
+      "amable": [
+        "Con mucho gusto, {trato}.",
+        "Me alegra que le haya gustado.",
+        "Lo que sea por usted, {trato}."
+      ],
+      "curiosa": [
+        {"texto": "¿Sí le gustó? Pensé que no le iba a atinar.", "replica": "Le atinó, {diana}. Le atinó."}
+      ],
+      "chistosa": [
+        "Ya sabe: el que da, recibe. Me guarda algo rico.",
+        "Así me voy ganando el cielo, ¿cierto?"
+      ],
+      "seria": [
+        "No es nada. Usted se lo merece."
+      ]
+    },
+    "rechazo": {
+      "amable": [
+        "Perdone, {trato}. La próxima le atino.",
+        "Uy, qué pena. Ya voy aprendiendo qué le gusta."
+      ],
+      "curiosa": [
+        {"texto": "¿Y qué es lo que más le gusta, entonces?", "replica": "Eso le toca averiguarlo a usted, {diana}."}
+      ],
+      "chistosa": [
+        "Bueno, por lo menos ya sé qué no traerle."
+      ],
+      "seria": [
+        "Tiene razón, no lo pensé bien."
+      ]
+    },
+    "molesto": {
+      "amable": [
+        "Perdóneme, {trato}. No fue con mala intención.",
+        "Le pido disculpas. Déjeme arreglarlo."
+      ],
+      "curiosa": [
+        {"texto": "¿Qué hice mal? Dígame, para no repetirlo.", "replica": "Usted sabe bien, {diana}. Piénselo."}
+      ],
+      "seria": [
+        "Entiendo. Voy a hacer las cosas mejor.",
+        "Tiene razón. Me equivoqué."
+      ]
+    },
+    "celos": {
+      "amable": [
+        "Para mí usted sigue siendo muy importante, {trato}."
+      ],
+      "curiosa": [
+        {"texto": "¿Eso le molestó? No era mi intención.", "replica": "Uno es así, {diana}. Ya se me pasará."}
+      ],
+      "seria": [
+        "No fue para hacerle un desaire. Se lo prometo."
+      ]
+    },
+    "pedido": {
+      "amable": [
+        "Claro, {trato}. Cuente conmigo.",
+        "Con mucho gusto. Déjeme y miro cómo lo consigo."
+      ],
+      "curiosa": [
+        {"texto": "¿Y para cuándo lo necesita?", "replica": "Cuando pueda, {diana}, pero que no se le olvide."}
+      ],
+      "seria": [
+        "Déjeme ver si me alcanza el tiempo y le cuento."
+      ]
+    },
+    "coqueteo": {
+      "amable": [
+        "Ay, {trato}, usted sí sabe qué decir.",
+        "Gracias. Usted también me cae muy bien."
+      ],
+      "curiosa": [
+        {"texto": "¿Y eso a qué viene?", "replica": "A que me nació decirlo, nada más."}
+      ],
+      "chistosa": [
+        {"texto": "¿Eso se lo dice a todas, o solo a mí?", "replica": "Solo a usted, {diana}. Palabra."}
+      ]
+    },
+    "carino": {
+      "amable": [
+        "Ay, {trato}, a mí también me hizo falta esta charla.",
+        "Perdone la perdida. Ya estoy aquí."
+      ],
+      "chistosa": [
+        "Es que la finca me tiene secuestrada."
+      ],
+      "seria": [
+        "Tiene razón, me he perdido mucho. Voy a venir más."
+      ]
+    }
+  },
+  "despedidas": [
+    "Bueno, {trato}, me voy yendo. Que esté bien.",
+    "Sigo con lo mío. Hasta luego.",
+    "Nos vemos, que la finca no se trabaja sola.",
+    {"texto": "Me voy, que los animales no se alimentan solos.", "cond": {"bandera": "primera_gallina"}},
+    {"texto": "Que tenga buen día, {trato}.", "cond": {"hora": [5, 12]}},
+    {"texto": "Que le vaya bien esta tarde, {trato}.", "cond": {"hora": [12, 18]}},
+    {"texto": "Que descanse, {trato}. Hasta mañana.", "cond": {"hora": [18, 24]}},
+    {"texto": "Buenas noches. Me voy a dormir, que mañana se madruga.", "cond": {"hora": [19, 24]}},
+    {"texto": "Feliz domingo, {trato}. Nos vemos.", "cond": {"dia_semana": "domingo"}},
+    {"texto": "Me voy antes de que arrecie. No se moje, {trato}.", "cond": {"clima": "lluvia"}},
+    {"texto": "Cuídese de este aguacero. Hasta luego.", "cond": {"clima": "lluvia"}},
+    {"texto": "Tómese algo fresco, que este sol está bravo.", "cond": {"clima": "sol", "temporada": "verano_grande"}}
+  ],
+  "replicas": {
+    "_": {
+      "amable": [
+        "Así da gusto hablar, {diana}.",
+        "Gracias a usted por escuchar.",
+        "Usted siempre tan atenta, {diana}."
+      ],
+      "curiosa": [
+        "Pues así son las cosas por acá, {diana}.",
+        "Uy, eso es largo de contar. Otro día con más calma.",
+        "Pregunte, que preguntando se aprende."
+      ],
+      "chistosa": [
+        "¡Ja! Usted sí sale con cada cosa.",
+        "Jajaja. Ay, {diana}, me hizo reír.",
+        "Jaja. Qué ocurrencias las suyas."
+      ],
+      "seria": [
+        "Así es. Hay que tomarse las cosas con calma.",
+        "Bien pensado, {diana}.",
+        "Mm. Puede que tenga razón."
+      ]
+    },
+    "saludo": {
+      "chistosa": ["Jaja. Así es el campo, {diana}."],
+      "seria": ["Poco a poco, {diana}, que de afán no queda sino el cansancio."]
+    },
+    "pregunta": {
+      "amable": ["Bueno, me cuenta entonces."],
+      "chistosa": ["Jaja. Usted siempre con sus cosas."],
+      "seria": ["Tranquila, no hay afán. Piénselo."]
+    },
+    "consejo": {
+      "amable": ["Para eso estamos, {diana}. Lo que uno sabe hay que pasarlo."],
+      "chistosa": ["Jaja. La primera clase es gratis."],
+      "seria": ["Pruébelo y después me cuenta cómo le fue."]
+    },
+    "queja": {
+      "amable": ["Gracias, {diana}. Con eso ya me siento mejor."],
+      "chistosa": ["Jaja. Quejarse acompañado sí rinde."],
+      "seria": ["Por lo menos alguien me da la razón."]
+    },
+    "chisme": {
+      "chistosa": ["Jaja. Aquí hasta las paredes oyen, {diana}."],
+      "seria": ["Bueno, usted verá. Yo solo le cuento."]
+    },
+    "broma": {
+      "amable": ["Jaja. Por lo menos alguien me celebra los chistes."],
+      "chistosa": ["¡Ja! Esa sí estuvo buena."],
+      "seria": ["Bueno, bueno. Tampoco era para tanto."]
+    },
+    "noticia": {
+      "amable": ["De nada, {diana}. Aquí todo se sabe."],
+      "chistosa": ["Jaja. No me tiente, que me lanzo."],
+      "seria": ["Sí. Toca estar atentos."]
+    },
+    "triste": {
+      "amable": ["Gracias, {diana}. Eso me consuela."],
+      "seria": ["Tiene razón. Uno no debe guardarse todo."]
+    },
+    "recuerdo": {
+      "amable": ["Qué bueno que le guste oír esas cosas."],
+      "chistosa": ["Jaja. Si me consigue quién lo escriba, de una."],
+      "seria": ["Sí. Lo que no se cuenta se olvida."]
+    },
+    "opinion": {
+      "amable": ["Qué bueno que estemos de acuerdo."],
+      "chistosa": ["Jaja. Pues voten por mí, entonces."],
+      "seria": ["Bueno, cada quien con su idea. Piénselo."]
+    },
+    "agradece": {
+      "amable": ["Usted siempre tan detallista, {diana}."],
+      "chistosa": ["Jaja. Trato hecho."],
+      "seria": ["Gracias, de verdad."]
+    },
+    "rechazo": {
+      "amable": ["No se preocupe. Lo que cuenta es la intención."],
+      "chistosa": ["Jaja. Pues sí, ya va aprendiendo."],
+      "seria": ["Tranquila, {diana}. No pasa nada."]
+    },
+    "molesto": {
+      "amable": ["Bueno. Veremos, {diana}."],
+      "seria": ["Eso espero."]
+    },
+    "celos": {
+      "amable": ["Bueno… si usted lo dice, le creo."],
+      "seria": ["Está bien. Ya se me pasará."]
+    },
+    "pedido": {
+      "amable": ["¡Gracias! Usted sí es una bendición."],
+      "seria": ["Bueno, me avisa entonces."]
+    },
+    "coqueteo": {
+      "amable": ["No me diga eso, que me sonrojo."],
+      "seria": ["Me alegra que lo piense."]
+    },
+    "carino": {
+      "amable": ["Así me gusta. No se me pierda tanto, ¿oyó?"],
+      "chistosa": ["Jaja. Pues que la suelten de vez en cuando."],
+      "seria": ["Eso espero, {diana}."]
+    }
+  },
+  "comunes": [
+    {"id": "comun_saludo_manana", "tipo": "saludo", "tema": "saludo", "texto": "Buenas, {diana}. ¿Cómo amaneció?"},
+    {"id": "comun_saludo_finca", "tipo": "saludo", "tema": "saludo", "texto": "¡Quiubo, {diana}! ¿Cómo va esa finca?"},
+    {"id": "comun_saludo_gusto", "tipo": "saludo", "tema": "saludo", "texto": "Buenas. Qué gusto verla por aquí."},
+    {"id": "comun_reencuentro_otra_vez", "tipo": "reencuentro", "texto": "¿Otra vez por aquí, {diana}?"},
+    {"id": "comun_reencuentro_se_le_quedo", "tipo": "reencuentro", "texto": "¿Y ahora? ¿Se le quedó algo, {diana}?"},
+    {"id": "comun_reencuentro_volvio", "tipo": "reencuentro", "texto": "Ah, volvió. ¿Qué más pues?"},
+    {"id": "comun_reencuentro_malacostumbrar", "tipo": "reencuentro", "texto": "Dos veces en un día. Me va a malacostumbrar, {diana}."},
+    {"id": "comun_charla_trabajando", "tipo": "charla", "tema": "queja", "texto": "Aquí, pues, trabajando. Como siempre."},
+    {"id": "comun_charla_lluvia", "tipo": "charla", "tema": "noticia", "texto": "Dicen que este año va a llover bonito."},
+    {"id": "comun_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Juepucha, esto me encanta! Gracias, {diana}."},
+    {"id": "comun_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Ay, qué detalle. Muchas gracias."},
+    {"id": "comun_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias, muy amable."},
+    {"id": "comun_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ehh… gracias. Bueno."},
+    {"id": "comun_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "No, eso no. Pero gracias por la intención."},
+    {"id": "comun_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¡Se acordó de mi cumpleaños! Qué alegría."},
+    {"id": "comun_reaccion_querida", "tipo": "reaccion_amable", "texto": "Ay, qué querida. Gracias, {diana}."},
+    {"id": "comun_reaccion_gusto", "tipo": "reaccion_amable", "texto": "Así da gusto hablar con alguien."},
+    {"id": "comun_reaccion_bonito", "tipo": "reaccion_amable", "texto": "Qué bonito lo que dice. Gracias."},
+    {"id": "comun_despedida_dios", "tipo": "despedida", "texto": "Vaya con Dios, {diana}."},
+    {"id": "comun_despedida_bien", "tipo": "despedida", "texto": "Bueno, que le vaya bien."},
+    {"id": "comun_despedida_cuidese", "tipo": "despedida", "texto": "Cuídese, ¿oyó?"},
+    {"id": "comun_cierre_cosas", "tipo": "cierre", "texto": "Bueno, {diana}, la dejo, que tengo cosas que hacer."},
+    {"id": "comun_cierre_otro_dia", "tipo": "cierre", "texto": "Ya me tengo que ir. Otro día seguimos."}
+  ]
+}

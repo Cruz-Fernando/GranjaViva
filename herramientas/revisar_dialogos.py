@@ -5,9 +5,13 @@ Comprueba que cada archivo siga el formato de docs/personajes/relaciones.md:
 claves conocidas, ids únicos, textos que caben en la caja de diálogo y
 condiciones con valores válidos.
 
+También revisa el archivo de Diana (diana.json): sus respuestas por tema y tono,
+sus despedidas, las réplicas generales y las líneas comunes.
+
 Uso: python3 herramientas/revisar_dialogos.py [archivo.json ...]
 Sin argumentos revisa todos los .json de la carpeta de diálogos y las notas de la
-abuela para la libreta (data/libreta/notas_abuela.json).
+abuela para la libreta (data/libreta/notas_abuela.json), y al final cuenta las
+charlas de cada vecino.
 Sale con código 1 si encuentra errores.
 """
 
@@ -28,7 +32,20 @@ TIPOS = {
     "regalo_disgusta", "regalo_odia", "cumpleanos", "favor_pide",
     "favor_gracias", "favor_vencido", "tienda", "coqueteo", "celos",
     "extrana", "resentido", "reaccion_amable", "despedida", "cierre",
+    "reencuentro", "replica",
 }
+# De qué habla una línea: con eso Diana elige qué contestar (sim/charla_sim.gd).
+TEMAS = {
+    "saludo", "pregunta", "consejo", "queja", "chisme", "broma", "noticia", "triste",
+    "recuerdo", "opinion", "agradece", "rechazo", "molesto", "celos", "pedido",
+    "coqueteo", "carino",
+}
+TONOS = {"amable", "curiosa", "chistosa", "seria"}
+# Claves que puede traer una línea de un vecino.
+CLAVES_LINEA = {"id", "tipo", "texto", "cond", "peso", "tema", "respuestas", "replica"}
+# Claves de una respuesta propia de Diana en una línea.
+CLAVES_RESPUESTA = {"texto", "tono", "replica", "efectos", "sigue", "cond"}
+ARCHIVO_DIANA = "diana.json"
 TIPOS_MINIMOS = {
     "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro",
     "regalo_disgusta", "regalo_odia", "cumpleanos",
@@ -47,6 +64,8 @@ ITEMS = Path(__file__).resolve().parent.parent / "granja-viva" / "data" / "items
 # Especies que pueden llegar con "da_animal" (EventBus.animal_llega).
 ESPECIES = {"gallina", "vaca"}
 MARCAS = {"diana", "regalo"}
+# En las frases de Diana va también {trato}: cómo le dice a ese vecino.
+MARCAS_DIANA = {"trato"}
 ID_VALIDO = re.compile(r"^[a-z0-9_]+$")
 
 
@@ -85,6 +104,12 @@ def revisar_cond(cond, donde: str, errores: list) -> None:
                     or not all(_es_entero(h) and 0 <= h <= 24 for h in valor)
                     or valor[0] >= valor[1]):
                 errores.append(f"{donde}: hora debe ser [desde, hasta] entre 0 y 24")
+        elif clave == "tono":
+            if valor not in TONOS:
+                errores.append(f"{donde}: tono desconocido '{valor}'")
+        elif clave == "tema":
+            if valor not in TEMAS:
+                errores.append(f"{donde}: tema desconocido '{valor}'")
         elif clave in ("lugar", "bandera", "sin_bandera"):
             if not isinstance(valor, str) or not ID_VALIDO.match(valor):
                 errores.append(f"{donde}: {clave} debe ser un id en minúscula")
@@ -111,12 +136,12 @@ def revisar_objeto(valor, clave: str, donde: str, errores: list) -> None:
         errores.append(f"{donde}: {clave} '{valor}' no existe en data/items/")
 
 
-def revisar_texto(texto, donde: str, errores: list) -> None:
+def revisar_texto(texto, donde: str, errores: list, marcas: set = MARCAS) -> None:
     if not isinstance(texto, str) or not texto.strip():
         errores.append(f"{donde}: falta el texto")
         return
     for marca in re.findall(r"\{(\w+)\}", texto):
-        if marca not in MARCAS:
+        if marca not in marcas:
             errores.append(f"{donde}: marca desconocida {{{marca}}}")
     if len(texto) > MAX_LETRAS:
         errores.append(f"{donde}: el texto tiene {len(texto)} letras (máximo {MAX_LETRAS})")
@@ -195,7 +220,167 @@ def revisar_animal(valor, donde: str, errores: list) -> None:
             errores.append(f"{donde}: dato desconocido en da_animal '{clave}'")
 
 
+# Tipos de línea después de los cuales Diana elige una respuesta.
+TIPOS_CON_RESPUESTA = {
+    "saludo", "charla", "regalo_ama", "regalo_gusta", "regalo_neutro", "regalo_disgusta",
+    "regalo_odia", "cumpleanos",
+}
+
+
+def revisar_linea(linea, donde: str, errores: list, ids_escenas: set) -> None:
+    """Una línea de un vecino (o común): claves, tipo, texto, tema, respuestas y réplica."""
+    for clave in linea:
+        if clave not in CLAVES_LINEA:
+            errores.append(f"{donde}: clave desconocida '{clave}'")
+    tipo = linea.get("tipo")
+    if tipo not in TIPOS:
+        errores.append(f"{donde}: tipo desconocido '{tipo}'")
+    revisar_texto(linea.get("texto"), donde, errores)
+    if "cond" in linea:
+        revisar_cond(linea["cond"], donde, errores)
+    peso = linea.get("peso", 1)
+    if not isinstance(peso, (int, float)) or isinstance(peso, bool) or peso <= 0:
+        errores.append(f"{donde}: peso debe ser un número mayor que 0")
+    if "tema" in linea and linea["tema"] not in TEMAS:
+        errores.append(f"{donde}: tema desconocido '{linea['tema']}' ({', '.join(sorted(TEMAS))})")
+    if tipo == "replica":
+        cond = linea.get("cond", {})
+        if not isinstance(cond, dict) or not ("tono" in cond or "tema" in cond):
+            errores.append(f"{donde}: una línea 'replica' necesita 'tono' o 'tema' en 'cond'")
+    if "replica" in linea:
+        revisar_replica(linea["replica"], donde, errores)
+    if "respuestas" in linea:
+        revisar_respuestas(linea["respuestas"], donde, errores, ids_escenas)
+
+
+def revisar_replica(replica, donde: str, errores: list) -> None:
+    """Lo que contesta el vecino: un texto o una lista de textos."""
+    textos = replica if isinstance(replica, list) else [replica]
+    if not textos:
+        errores.append(f"{donde}: 'replica' vacía")
+    for texto in textos:
+        revisar_texto(texto, f"{donde} (réplica)", errores)
+
+
+def revisar_respuestas(respuestas, donde: str, errores: list, ids_escenas: set) -> None:
+    """Las respuestas propias de Diana a una línea: de 2 a 3, con tonos distintos."""
+    if not isinstance(respuestas, list) or not 1 <= len(respuestas) <= 3:
+        errores.append(f"{donde}: 'respuestas' debe ser una lista de 1 a 3 respuestas")
+        return
+    tonos = []
+    for n, respuesta in enumerate(respuestas, 1):
+        donde_r = f"{donde} respuesta {n}"
+        if not isinstance(respuesta, dict):
+            errores.append(f"{donde_r}: debe ser un objeto con 'texto' y 'tono'")
+            continue
+        for clave in respuesta:
+            if clave not in CLAVES_RESPUESTA:
+                errores.append(f"{donde_r}: clave desconocida '{clave}'")
+        revisar_texto(respuesta.get("texto"), donde_r, errores)
+        tono = respuesta.get("tono")
+        if tono not in TONOS:
+            errores.append(f"{donde_r}: falta 'tono' ({', '.join(sorted(TONOS))})")
+        tonos.append(tono)
+        if "replica" in respuesta:
+            revisar_replica(respuesta["replica"], donde_r, errores)
+        if "efectos" in respuesta:
+            revisar_efectos(respuesta["efectos"], donde_r, errores)
+        if "cond" in respuesta:
+            revisar_cond(respuesta["cond"], donde_r, errores)
+        sigue = respuesta.get("sigue")
+        if sigue is not None and sigue not in ids_escenas:
+            errores.append(f"{donde_r}: 'sigue' apunta a una escena que no existe: '{sigue}'")
+    if len(set(tonos)) < len(tonos):
+        errores.append(f"{donde}: las respuestas de Diana deben tener tonos distintos")
+
+
+def revisar_frases(lista, donde: str, errores: list, claves: set) -> None:
+    """Frases del archivo de Diana: texto o {"texto", "cond", ...}."""
+    if not isinstance(lista, list) or not lista:
+        errores.append(f"{donde}: debe ser una lista con al menos una frase")
+        return
+    for frase in lista:
+        if isinstance(frase, str):
+            revisar_texto(frase, donde, errores, MARCAS | MARCAS_DIANA)
+            continue
+        if not isinstance(frase, dict):
+            errores.append(f"{donde}: cada frase es un texto o un objeto con 'texto'")
+            continue
+        for clave in frase:
+            if clave not in claves:
+                errores.append(f"{donde}: clave desconocida '{clave}'")
+        revisar_texto(frase.get("texto"), donde, errores, MARCAS | MARCAS_DIANA)
+        if "cond" in frase:
+            revisar_cond(frase["cond"], donde, errores)
+        if "replica" in frase:
+            revisar_replica(frase["replica"], donde, errores)
+
+
+def revisar_diana(ruta: Path) -> tuple[list, list]:
+    """El archivo de Diana: tratos, respuestas por tema y tono, despedidas, réplicas y comunes."""
+    try:
+        datos = json.loads(ruta.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"{ruta.name}: JSON inválido en la línea {e.lineno}: {e.msg}"], []
+    errores, avisos = [], []
+    if datos.get("personaje") != "diana":
+        errores.append(f"{ruta.name}: 'personaje' debe ser 'diana'")
+    for clave in datos:
+        if clave not in ("personaje", "tratos", "respuestas", "despedidas", "replicas", "comunes"):
+            errores.append(f"{ruta.name}: clave desconocida '{clave}'")
+    vecinos = _vecinos()
+    tratos = datos.get("tratos", {})
+    for vecino in vecinos - set(tratos):
+        avisos.append(f"{ruta.name}: falta el trato de '{vecino}'")
+    for vecino, trato in tratos.items():
+        if vecinos and vecino not in vecinos:
+            errores.append(f"{ruta.name}: trato de '{vecino}', que no está en personajes.json")
+        if not isinstance(trato, str) or not trato.strip():
+            errores.append(f"{ruta.name}: el trato de '{vecino}' debe ser un texto")
+    for seccion in ("respuestas", "replicas"):
+        grupo = datos.get(seccion, {})
+        if not isinstance(grupo, dict) or "_" not in grupo:
+            errores.append(f"{ruta.name}: '{seccion}' necesita el tema general '_'")
+            continue
+        for tema, por_tono in grupo.items():
+            donde = f"{ruta.name} {seccion} {tema}"
+            if tema != "_" and tema not in TEMAS:
+                errores.append(f"{donde}: tema desconocido")
+            if not isinstance(por_tono, dict):
+                errores.append(f"{donde}: debe ser un objeto tono -> frases")
+                continue
+            for tono, frases in por_tono.items():
+                if tono not in TONOS:
+                    errores.append(f"{donde}: tono desconocido '{tono}'")
+                claves = {"texto", "cond", "peso", "replica"} if seccion == "respuestas" else {"texto", "cond", "peso"}
+                revisar_frases(frases, f"{donde} {tono}", errores, claves)
+        if seccion == "respuestas":
+            for tema in TEMAS - set(grupo):
+                avisos.append(f"{ruta.name}: el tema '{tema}' no tiene respuestas de Diana (usa las generales)")
+            for tema, por_tono in grupo.items():
+                if isinstance(por_tono, dict) and "amable" not in por_tono:
+                    errores.append(f"{ruta.name} respuestas {tema}: falta el tono 'amable' (es la primera opción)")
+                if isinstance(por_tono, dict) and not set(por_tono) - {"amable"}:
+                    errores.append(f"{ruta.name} respuestas {tema}: necesita otro tono además de 'amable'")
+    revisar_frases(datos.get("despedidas"), f"{ruta.name} despedidas", errores, {"texto", "cond", "peso"})
+    ids = set()
+    for i, linea in enumerate(datos.get("comunes", [])):
+        donde = f"{ruta.name} común {linea.get('id', i)}"
+        id_ = linea.get("id")
+        if not isinstance(id_, str) or not id_.startswith("comun_") or not ID_VALIDO.match(id_):
+            errores.append(f"{donde}: el id debe ir en minúscula y empezar por 'comun_'")
+        elif id_ in ids:
+            errores.append(f"{donde}: id repetido '{id_}'")
+        ids.add(id_)
+        revisar_linea(linea, donde, errores, set())
+        if "respuestas" in linea or "replica" in linea:
+            errores.append(f"{donde}: las líneas comunes no traen respuestas ni réplica")
+    return errores, avisos
+
+
 def revisar_archivo(ruta: Path) -> tuple[list, list]:
+    if ruta.name == ARCHIVO_DIANA:
+        return revisar_diana(ruta)
     errores, avisos = [], []
     try:
         datos = json.loads(ruta.read_text(encoding="utf-8"))
@@ -222,29 +407,28 @@ def revisar_archivo(ruta: Path) -> tuple[list, list]:
         ids.add(id_)
 
     tipos_vistos = set()
+    charlas = 0
+    preguntas_sin_respuesta = []
+    ids_escenas = {e.get("id") for e in datos.get("escenas", [])}
     for i, linea in enumerate(datos.get("lineas", [])):
         donde = f"{ruta.name} línea {linea.get('id', i)}"
         registrar_id(linea.get("id"), donde)
-        for clave in linea:
-            if clave not in ("id", "tipo", "texto", "cond", "peso"):
-                errores.append(f"{donde}: clave desconocida '{clave}'")
         tipo = linea.get("tipo")
-        if tipo not in TIPOS:
-            errores.append(f"{donde}: tipo desconocido '{tipo}'")
         tipos_vistos.add(tipo)
-        revisar_texto(linea.get("texto"), donde, errores)
-        if "cond" in linea:
-            revisar_cond(linea["cond"], donde, errores)
-        peso = linea.get("peso", 1)
-        if not isinstance(peso, (int, float)) or isinstance(peso, bool) or peso <= 0:
-            errores.append(f"{donde}: peso debe ser un número mayor que 0")
+        revisar_linea(linea, donde, errores, ids_escenas)
+        if tipo == "charla":
+            charlas += 1
+        if "?" in str(linea.get("texto", "")) and "respuestas" not in linea and tipo in TIPOS_CON_RESPUESTA:
+            preguntas_sin_respuesta.append(linea.get("id"))
 
     faltan = TIPOS_MINIMOS - tipos_vistos
     if faltan:
         avisos.append(f"{ruta.name}: faltan líneas de tipo {', '.join(sorted(faltan))}")
+    if preguntas_sin_respuesta:
+        avisos.append(f"{ruta.name}: {len(preguntas_sin_respuesta)} líneas preguntan algo y no traen respuestas "
+                      f"de Diana ({', '.join(preguntas_sin_respuesta[:4])}{'…' if len(preguntas_sin_respuesta) > 4 else ''})")
 
     escenas = datos.get("escenas", [])
-    ids_escenas = {e.get("id") for e in escenas}
     for escena in escenas:
         donde = f"{ruta.name} escena {escena.get('id')}"
         registrar_id(escena.get("id"), donde)
@@ -325,7 +509,15 @@ def main(argumentos: list) -> int:
         total_errores += len(errores)
         if not errores:
             datos = json.loads(ruta.read_text(encoding="utf-8"))
-            print(f"OK     {ruta.name}: {len(datos.get('lineas', []))} líneas, "
+            if ruta.name == ARCHIVO_DIANA:
+                frases = sum(len(f) for por_tono in datos.get("respuestas", {}).values() for f in por_tono.values())
+                print(f"OK     {ruta.name}: {frases} respuestas, {len(datos.get('despedidas', []))} despedidas, "
+                      f"{len(datos.get('comunes', []))} líneas comunes")
+                continue
+            lineas = datos.get("lineas", [])
+            charlas = sum(1 for l in lineas if l.get("tipo") == "charla")
+            con_respuestas = sum(1 for l in lineas if "respuestas" in l)
+            print(f"OK     {ruta.name}: {len(lineas)} líneas ({charlas} charlas, {con_respuestas} con respuestas), "
                   f"{len(datos.get('escenas', []))} escenas")
     if not argumentos and NOTAS_ABUELA.exists():
         errores = revisar_notas(NOTAS_ABUELA)

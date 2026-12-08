@@ -8,15 +8,8 @@ const HORARIOS := "res://data/personajes/horarios.json"
 const DIALOGOS := "res://data/dialogos/"
 const CARPETA_SPRITES := "res://assets/sprites/temporal/personajes/"
 const NOMBRE_DIANA := "Diana"
-## Cuántas veces se puede seguir conversando antes de que el vecino cierre la charla.
-const MAX_RESPUESTAS := 4
-
-## Lo que Diana puede contestar en una charla normal. Se elige una frase de cada grupo.
-const RESPUESTAS_DIANA := {
-	"amable": ["¡Qué gusto encontrarnos!", "Gracias, siempre es bueno hablar con usted.", "Usted siempre me alegra el día.", "Me encanta conversar con usted."],
-	"mas": ["Cuénteme algo más.", "¿Y qué más hay de nuevo?", "¿Cómo ha estado todo por aquí?", "¿Y eso cómo así?"],
-	"adios": ["Bueno, me voy. ¡Que esté bien!", "Sigo con lo mío. Hasta luego.", "Nos vemos, que la finca no se trabaja sola.", "Me voy yendo. ¡Que le vaya bien!"],
-}
+## Cuántas veces responde Diana en una charla antes de que el vecino la cierre.
+const MAX_RESPUESTAS := 3
 
 ## Vecinos que atienden una tienda: el lugar de horarios.json donde atienden y el
 ## letrero. Solo venden y compran cuando están ahí (no a la hora del almuerzo).
@@ -36,6 +29,8 @@ const BANDERA_PRIMER_PARTO := "primer_parto"
 
 var relaciones := RelacionesSim.new()
 var dialogos := Dialogos.new()
+## Lo que contesta Diana en las charlas (data/dialogos/diana.json).
+var charla := CharlaSim.new()
 var horarios := Horarios.new()
 ## La radio comunitaria: sus líneas y cuáles ya sonaron (para no repetirlas).
 ## Vive aquí porque es la voz de la vereda y se guarda con los vecinos.
@@ -52,6 +47,7 @@ func _ready() -> void:
 		relaciones.agregar(StringName(id), int(d["carino_inicial"]), int(d["confianza_inicial"]), float(d["perdon"]))
 	horarios.cargar(HORARIOS)
 	dialogos.cargar_carpeta(DIALOGOS)
+	charla.cargar_archivo(DIALOGOS + Dialogos.ARCHIVO_DIANA)
 	radio.cargar_archivo()
 	TimeManager.dia_terminado.connect(func(_f: Fecha) -> void: relaciones.nuevo_dia())
 	TimeManager.temporada_cambiada.connect(func(_t: Calendario.Temporada) -> void: relaciones.nueva_temporada())
@@ -115,17 +111,34 @@ func contexto_general() -> Dictionary:
 
 ## Elige una línea y la recuerda para no repetirla pronto. Devuelve el texto listo.
 func decir(id: StringName, tipo: String, regalo := "") -> String:
+	return decir_linea(id, tipo, regalo)["texto"]
+
+
+## Como decir(), pero devuelve la línea entera: "texto" ya listo y, si los trae,
+## "tema", "respuestas" y "replica" (lo que necesita respuestas_de_diana).
+func decir_linea(id: StringName, tipo: String, regalo := "") -> Dictionary:
 	var r := relaciones.relacion(id)
-	var linea := dialogos.elegir_linea(id, tipo, contexto(id), r.ultimas_lineas, _azar)
-	var texto: String
-	if linea.is_empty():
-		texto = _linea_generica(tipo)
+	var linea: Dictionary
+	if r:
+		linea = dialogos.elegir_linea(id, tipo, contexto(id), r.ultimas_lineas, _azar, r.lineas_dichas, _hoy())
 	else:
-		texto = linea["texto"]
-		r.ultimas_lineas.append(linea["id"])
-		if r.ultimas_lineas.size() > Dialogos.NO_REPETIR:
-			r.ultimas_lineas.pop_front()
-	return preparar(texto, regalo)
+		linea = dialogos.elegir_linea(id, tipo, contexto_general(), [], _azar)
+	var dicha: Dictionary
+	if linea.is_empty():
+		dicha = {"tipo": tipo, "texto": _linea_generica(tipo)}
+	else:
+		dicha = linea.duplicate(true)
+		if r:
+			_anotar_linea(r, String(linea["id"]))
+	dicha["texto"] = preparar(String(dicha["texto"]), regalo)
+	return dicha
+
+
+func _anotar_linea(r: RelacionesSim.Relacion, linea_id: String) -> void:
+	r.ultimas_lineas.append(linea_id)
+	if r.ultimas_lineas.size() > Dialogos.NO_REPETIR:
+		r.ultimas_lineas.pop_front()
+	r.lineas_dichas[linea_id] = _hoy()
 
 
 ## Cambia {diana} y {regalo} por los nombres de verdad.
@@ -199,16 +212,69 @@ static func datos_de_animal(efecto: Dictionary) -> Dictionary:
 	return {"especie": String(efecto.get("especie", "")), "datos": del_animal}
 
 
-## Las respuestas de Diana para una charla: amable, seguir conversando y despedirse.
+## Las respuestas de Diana a lo que acaba de decir el vecino ([param linea], la de
+## decir_linea): dos con sentido según la línea (la primera amable) y despedirse.
 ## Si el vecino está atendiendo su tienda, una cuarta: comprar y vender.
-func respuestas_de_diana(id := &"") -> Array:
-	var opciones := []
-	for accion in ["amable", "mas", "adios"]:
-		var frases: Array = RESPUESTAS_DIANA[accion]
-		opciones.append({"texto": frases[_azar.randi() % frases.size()], "accion": accion})
+func respuestas_de_diana(id := &"", linea: Dictionary = {}) -> Array:
+	var r := relaciones.relacion(id)
+	var ctx := contexto(id) if r else contexto_general()
+	var evitar: Array = Array(r.frases_hoy) if r else []
+	var trato := charla.trato(id)
+	var opciones := charla.opciones(linea, ctx, evitar, _azar, trato)
+	opciones.append(charla.despedida(ctx, evitar, _azar, trato))
 	if atiende_tienda(id):
 		opciones.append(RESPUESTA_TIENDA)
 	return opciones
+
+
+## Diana eligió [param opcion] (una de respuestas_de_diana): la recuerda para no
+## repetirla hoy, suma el cariño de la amable (una vez al día) y devuelve lo que
+## contesta el vecino, ya listo. Para "adios" no hay réplica: devuelve "".
+func responder(id: StringName, opcion: Dictionary) -> String:
+	var r := relaciones.relacion(id)
+	if r == null:
+		return ""
+	r.frases_hoy.append(String(opcion.get("texto", "")))
+	if opcion.get("accion") != "responder":
+		return ""
+	if opcion.get("tono") == CharlaSim.AMABLE:
+		relaciones.responder_amable(id)
+	return replica(id, opcion)
+
+
+## Lo que contesta el vecino a la respuesta de Diana, en este orden: la réplica
+## que trae la respuesta; una línea "replica" del vecino para ese tono y tema; la
+## réplica general de ese tema; su "reaccion_amable" (si fue amable); la réplica
+## general del tono.
+func replica(id: StringName, opcion: Dictionary) -> String:
+	var r := relaciones.relacion(id)
+	var evitar: Array = Array(r.frases_hoy)
+	var propia: Variant = opcion.get("replica")
+	if propia is Array and not propia.is_empty():
+		var nuevas: Array = propia.filter(func(t: Variant) -> bool: return not String(t) in evitar)
+		var de_donde: Array = nuevas if not nuevas.is_empty() else propia
+		propia = de_donde[_azar.randi() % de_donde.size()]
+	if propia is String and propia != "":
+		r.frases_hoy.append(propia)
+		return preparar(propia)
+	var tono := String(opcion.get("tono", CharlaSim.AMABLE))
+	var tema := String(opcion.get("tema", CharlaSim.GENERAL))
+	var ctx := contexto(id)
+	ctx["tono"] = tono
+	ctx["tema"] = tema
+	var linea := dialogos.elegir_linea(id, "replica", ctx, r.ultimas_lineas, _azar, r.lineas_dichas, _hoy())
+	if not linea.is_empty():
+		_anotar_linea(r, String(linea["id"]))
+		return preparar(String(linea["texto"]))
+	var general := charla.replica_general(tema, tono, ctx, evitar, _azar, true)
+	if general == "" and tono == CharlaSim.AMABLE and not dialogos.lineas_que_cumplen(id, "reaccion_amable", ctx).is_empty():
+		return decir(id, "reaccion_amable")
+	if general == "":
+		general = charla.replica_general(CharlaSim.GENERAL, tono, ctx, evitar, _azar)
+	if general == "":
+		return decir(id, "reaccion_amable")
+	r.frases_hoy.append(general)
+	return preparar(general)
 
 
 ## Está en su tienda, a la hora en que atiende.
@@ -234,26 +300,19 @@ func le_compra(id: StringName, item: ItemData) -> bool:
 	return RelacionesSim.categoria_de(gustos, item.id) != "odia"
 
 
-func _linea_generica(tipo: String) -> String:
-	var genericas := {
-		"saludo": ["Buenas, {diana}. ¿Cómo amaneció?", "¡Quiubo, {diana}! ¿Cómo va esa finca?", "Buenas. Qué gusto verla por aquí."],
-		"charla": ["Aquí, pues, trabajando. Como siempre.", "Dicen que este año va a llover bonito.", "Salúdeme a doña Inés, ¿oyó?"],
-		"regalo_ama": ["¡Juepucha, esto me encanta! Gracias, {diana}."],
-		"regalo_gusta": ["Ay, qué detalle. Muchas gracias."],
-		"regalo_neutro": ["Gracias, muy amable."],
-		"regalo_disgusta": ["Ehh… gracias. Bueno."],
-		"regalo_odia": ["No, mija, eso no. Pero gracias por la intención."],
-		"cumpleanos": ["¡Se acordó de mi cumpleaños! Qué alegría."],
-		"reaccion_amable": ["Ay, qué querida. Gracias, {diana}.", "Usted siempre tan amable, mija.", "Así da gusto hablar con alguien.", "Qué bonito lo que dice. Gracias."],
-		"despedida": ["Vaya con Dios, {diana}.", "Bueno, que le vaya bien.", "Hasta luego. Salúdeme a la abuela.", "Cuídese, ¿oyó?"],
-		"cierre": ["Bueno, {diana}, la dejo, que tengo cosas que hacer.", "Ya me tengo que ir, mija. Otro día seguimos."],
-	}
-	var opciones: Array = genericas.get(tipo, ["…"])
-	return opciones[_azar.randi() % opciones.size()]
+## Solo si no hay ni línea del vecino ni línea común (las comunes de diana.json
+## cubren todos los tipos de una charla).
+func _linea_generica(_tipo: String) -> String:
+	return "…"
 
 
 func _hora() -> float:
 	return TimeManager.minuto_del_dia / 60.0
+
+
+## El día de hoy contado desde el principio del juego (para la memoria de líneas).
+func _hoy() -> int:
+	return TimeManager.fecha.dia_total()
 
 
 func _dia() -> String:

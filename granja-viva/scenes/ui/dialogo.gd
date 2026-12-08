@@ -3,8 +3,10 @@ extends PanelContainer
 ## con su retrato y su nombre.
 ##
 ## Después de cada cosa que dice un vecino en una charla normal, Diana elige
-## entre 3 respuestas: ser amable (suma cariño una vez al día), seguir
-## conversando o despedirse. Las escenas traen sus propias opciones.
+## entre 3 respuestas (Gente.respuestas_de_diana): una amable (suma cariño una vez
+## al día) y otra de otro tono, las dos con sentido según lo que dijo el vecino, y
+## despedirse. El vecino le contesta (Gente.responder) y sigue con otro tema hasta
+## que la charla se alarga y la cierra. Las escenas traen sus propias opciones.
 ## E (o clic) sigue; las opciones se eligen con 1 a 4 o con el ratón.
 ## Mientras está abierta el juego queda en pausa.
 
@@ -17,6 +19,11 @@ const TINTA := Color(0.24, 0.15, 0.08)
 const DIANA := preload("res://assets/sprites/temporal/diana.png")
 ## Ancho del texto y de las opciones. Con ajuste de línea, Godot necesita un ancho fijo.
 const ANCHO_TEXTO := 360.0
+## Lo que dice un vecino si Diana le quiere dar un segundo regalo el mismo día.
+const YA_RECIBIO := {"texto": "Ya me dio algo hoy, {diana}. Guárdelo para mañana.", "tema": "consejo", "respuestas": [
+	{"texto": "Tiene razón. Mañana se lo traigo.", "tono": "amable"},
+	{"texto": "Es que me emocioné con los regalos.", "tono": "chistosa", "replica": "Jaja. Guárdese la emoción también, que mañana sirve."},
+]}
 
 var _personaje: StringName
 var _pasos: Array = []
@@ -55,14 +62,18 @@ func conversar(id: StringName, regalo: ItemData = null) -> void:
 	if regalo:
 		var tipo := Gente.regalar(id, regalo)
 		if tipo == "":
-			_pasos.append({"habla": id, "texto": "Ya me dio algo hoy, {diana}. Guárdelo para mañana.", "respuestas": true})
+			_pasos.append(_paso_linea(YA_RECIBIO))
 		else:
 			Partida.inventario.quitar(regalo.id)
-			_pasos.append({"habla": id, "texto": Gente.decir(id, tipo, regalo.nombre.to_lower()), "respuestas": true})
+			_pasos.append(_paso_linea(Gente.decir_linea(id, tipo, regalo.nombre.to_lower())))
 	else:
 		var escena := Gente.escena_disponible(id)
-		if escena.is_empty():
-			_pasos.append({"habla": id, "texto": Gente.decir(id, "saludo" if primera_del_dia else "charla"), "respuestas": true})
+		if escena.is_empty() and primera_del_dia:
+			_pasos.append(_paso_linea(Gente.decir_linea(id, "saludo")))
+		elif escena.is_empty():
+			# Ya se vieron hoy: "¿Otra vez por aquí?" y otro tema.
+			_pasos.append({"habla": id, "texto": Gente.decir(id, "reencuentro")})
+			_pasos.append(_paso_linea(Gente.decir_linea(id, "charla")))
 		else:
 			Gente.relaciones.relacion(id).escena_hoy = true
 			_empezar_escena(escena)
@@ -114,8 +125,8 @@ func _siguiente() -> void:
 		Gente.aplicar_efectos(_personaje, paso["efectos"])
 	if paso.has("opciones"):
 		_pendientes = paso["opciones"]
-	elif paso.get("respuestas", false):
-		_pendientes = Gente.respuestas_de_diana(_personaje)
+	elif paso.has("linea"):
+		_pendientes = Gente.respuestas_de_diana(_personaje, paso["linea"])
 	if not paso.has("texto"):
 		_al_terminar_de_escribir()
 
@@ -192,29 +203,32 @@ func _elegir(indice: int) -> void:
 		if not siguiente.is_empty():
 			_empezar_escena(siguiente)
 	if opcion.has("accion"):
-		_responder(opcion["accion"])
+		_responder(opcion)
 
 
-## Lo que contesta el vecino a la respuesta de Diana en una charla normal.
-func _responder(accion: String) -> void:
-	_respuestas += 1
-	match accion:
-		"amable":
-			Gente.relaciones.responder_amable(_personaje)
-			_pasos.append(_paso_vecino("reaccion_amable"))
-		"mas":
-			_pasos.append(_paso_vecino("charla"))
+## Lo que pasa después de que Diana responde en una charla normal.
+func _responder(opcion: Dictionary) -> void:
+	match opcion["accion"]:
+		"responder":
+			_respuestas += 1
+			var replica := Gente.responder(_personaje, opcion)
+			if opcion.has("sigue"):
+				return  # sigue una escena: ella trae lo que dice el vecino
+			_pasos.append({"habla": _personaje, "texto": replica})
+			if _respuestas >= Gente.MAX_RESPUESTAS:
+				_pasos.append({"habla": _personaje, "texto": Gente.decir(_personaje, "cierre")})
+			else:
+				_pasos.append(_paso_linea(Gente.decir_linea(_personaje, "charla")))
 		"adios":
+			Gente.responder(_personaje, opcion)
 			_pasos.append({"habla": _personaje, "texto": Gente.decir(_personaje, "despedida")})
 		"tienda":
 			_abrir_tienda = true
 
 
-## Lo que dice el vecino y, si la charla no se ha alargado mucho, otra vez las 3 respuestas.
-func _paso_vecino(tipo: String) -> Dictionary:
-	if _respuestas >= Gente.MAX_RESPUESTAS:
-		return {"habla": _personaje, "texto": Gente.decir(_personaje, "cierre")}
-	return {"habla": _personaje, "texto": Gente.decir(_personaje, tipo), "respuestas": true}
+## Un paso del vecino que espera las respuestas de Diana a esa línea.
+func _paso_linea(linea: Dictionary) -> Dictionary:
+	return {"habla": _personaje, "texto": linea["texto"], "linea": linea}
 
 
 func _cerrar() -> void:
