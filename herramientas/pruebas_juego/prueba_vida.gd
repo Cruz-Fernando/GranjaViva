@@ -102,5 +102,19 @@ func _ready() -> void:
 	_ok(Partida.dinero == 0, "sin plata no queda en negativo")
 	_ok(Partida.texto_desmayo(0).contains("sin cobrarle"), "el aviso dice que no le cobró")
 
+	# --- Desmayo en la finca justo antes de las 2:00 a. m.: el reloj la duerme antes
+	# de que pase el segundo en el suelo, pero igual amanece en la cama de la abuela
+	EventBus.cambio_de_mapa_pedido.emit(Partida.MAPA_FINCA, "Inicio")
+	await _esperar(4)
+	TimeManager.avanzar_minutos(Calendario.MINUTO_LIMITE - Calendario.PASO_MINUTOS - TimeManager.minuto_del_dia)
+	fecha = TimeManager.fecha.dia_total()
+	_desmayar()
+	TimeManager.avanzar_minutos(Calendario.PASO_MINUTOS)
+	await get_tree().create_timer(Partida.vida.datos.segundos_desmayo + 0.3).timeout
+	await _esperar(4)
+	_ok(TimeManager.fecha.dia_total() == fecha + 1, "a las 2:00 a. m. pasó al día siguiente una sola vez")
+	_ok(_mapa(main).scene_file_path == Partida.MAPA_DESMAYO, "y amaneció en la casa de la abuela, como dice el aviso (%s)" % _mapa(main).scene_file_path.get_file())
+	_ok(not jugador.desmayada, "se puede mover")
+
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)
