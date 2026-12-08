@@ -98,6 +98,7 @@ func aplicar(guardado: Dictionary) -> void:
 	Partida.cargar(guardado["partida"])
 	Gente.cargar(guardado.get("gente", {}))
 	Gente.anotar_animales(Partida.animales)
+	Partida.anotar_puerta_gallinero()
 	Partida.anotar_receta_compostera(false)
 	Recolectable.registro.cargar(guardado.get("recolectables", {}))
 	partida_cargada.emit()

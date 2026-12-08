@@ -300,3 +300,17 @@ func test_hacer_cuajada_con_leche_buena() -> void:
 	assert_true(partida.fabricar(receta))
 	assert_eq(partida.inventario.cantidad(&"cuajada"), 1)
 	assert_eq(partida.inventario.cantidad(&"leche_buena"), 0)
+
+
+func test_la_puerta_del_gallinero_pone_y_quita_la_bandera() -> void:
+	var bandera: String = partida.datos_enemigos.bandera_gallinero_cerrado
+	var banderas := Gente.relaciones.banderas
+	var habia := banderas.has(bandera)
+	partida.animales.gallinero.cerrar_puerta()
+	partida.anotar_puerta_gallinero()
+	assert_true(banderas.get(bandera, false), "cerrada: el zorro lo sabe")
+	partida.animales.gallinero.abrir_puerta()
+	partida.anotar_puerta_gallinero()
+	assert_false(banderas.has(bandera), "abierta: sin bandera")
+	if habia:
+		banderas[bandera] = true

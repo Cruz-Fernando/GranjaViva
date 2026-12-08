@@ -15,7 +15,7 @@ notas = "Ver docs/diseno/vida_y_enemigos.md. Decidido por el usuario el 07/12/20
 - Ahumador: el humo deja el panal tranquilo 120 minutos de juego; talar el árbol así da 3 frascos de miel.
 - Culebras: 35 % por zona y por día.
 - Ratas: 8 % por noche, 35 % si el comedero quedó con comida a las 6 p. m.; se comen 2 del comedero si nadie las ahuyenta.
-- Zorro: 5 % por noche mientras el gallinero no se pueda cerrar (no hay puerta todavía); baja 0,15 el bienestar de cada gallina si nadie lo espanta.
+- Zorro: 5 % por noche con la puerta del gallinero abierta a las 6 p. m. (0 % cerrada); baja 0,15 el bienestar de cada gallina si nadie lo espanta y la puerta sigue abierta al dormir.
 - Otras zonas: 2 avisperos en árboles de la vereda (lejos de las colmenas de la loma) y una zona de culebras en la orilla del río.
 Todo para validar jugando y con Diana."
 abeja = ExtResource("2_abeja")

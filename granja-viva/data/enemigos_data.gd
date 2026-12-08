@@ -68,8 +68,9 @@ extends Resource
 ## Unidades del comedero que se comen las ratas si nadie las ahuyenta.
 @export_range(0.0, 20.0, 0.5) var comida_que_comen_ratas: float = 2.0
 ## Probabilidad del zorro esta noche: con el gallinero cerrado y sin cerrar.
-## Todavía no hay puerta del gallinero: se cuenta como cerrado con la bandera
-## bandera_gallinero_cerrado (para cuando exista).
+## El gallinero cuenta como cerrado con la bandera bandera_gallinero_cerrado, que
+## Partida pone mientras la puerta esté cerrada (Partida.cambiar_puerta_gallinero).
+## Si se sorteó el zorro pero la puerta se cierra antes de dormir, no hace daño.
 @export_range(0.0, 1.0, 0.01) var probabilidad_zorro: float = 0.0
 @export_range(0.0, 1.0, 0.01) var probabilidad_zorro_sin_cerrar: float = 0.05
 @export var bandera_gallinero_cerrado: String = "gallinero_cerrado"

@@ -22,3 +22,6 @@ extends Resource
 ## Boñigas que pueden quedar en el suelo sin recoger (sale una por noche que el
 ## animal comió). 0: no deja boñiga. Para validar con Diana.
 @export_range(0, 20) var max_bonigas: int = 0
+## Solo con puerta (el gallinero): cuánto baja el bienestar (0 a 1) de cada animal
+## la noche después de un día entero encerrado. Para validar con Diana.
+@export_range(0.0, 1.0, 0.01) var bienestar_baja_encerradas: float = 0.0

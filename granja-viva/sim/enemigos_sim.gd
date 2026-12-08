@@ -141,9 +141,11 @@ func hay_zorro() -> bool:
 
 
 ## Lo que pasa en la noche si nadie los ahuyentó: las ratas se comen parte del
-## comedero y el zorro asusta a las gallinas (baja su bienestar; no mueren).
-## Devuelve los avisos para el amanecer. Lo llama Partida antes de que coman las gallinas.
-func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim) -> Array[String]:
+## comedero y el zorro asusta a las gallinas (baja su bienestar; no mueren). Si
+## Diana cerró la puerta antes de dormir ([param cerrado]), el zorro ronda pero
+## no les hace nada. Devuelve los avisos para el amanecer. Lo llama Partida antes
+## de que coman las gallinas.
+func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim, cerrado := false) -> Array[String]:
 	var avisos: Array[String] = []
 	if hay_ratas() and gallinero:
 		var comido := minf(gallinero.alimento, datos.comida_que_comen_ratas)
@@ -151,7 +153,9 @@ func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim) -> Array[String
 			gallinero.alimento -= comido
 			gallinero.cambio.emit()
 		avisos.append("Anoche las ratas se metieron al comedero del gallinero.")
-	if hay_zorro() and gallinero and not gallinero.esta_vacio():
+	if hay_zorro() and gallinero and not gallinero.esta_vacio() and cerrado:
+		avisos.append("Anoche rondó un zorro, pero la puerta del gallinero aguantó.")
+	elif hay_zorro() and gallinero and not gallinero.esta_vacio():
 		for gallina in gallinero.animales:
 			gallina.bienestar = maxf(0.0, gallina.bienestar - datos.bienestar_que_quita_zorro)
 		gallinero.cambio.emit()

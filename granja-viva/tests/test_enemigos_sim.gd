@@ -164,6 +164,15 @@ func test_el_zorro_asusta_a_las_gallinas_pero_no_mueren() -> void:
 		assert_almost_eq(gallina.bienestar, 1.0 - DATOS.bienestar_que_quita_zorro, 0.001)
 
 
+func test_con_la_puerta_cerrada_el_zorro_no_hace_dano() -> void:
+	var gallinero := _gallinero_con_gallinas(3)
+	bichos.zorro_esta_noche = true
+	var avisos := bichos.pasar_noche(DATOS, gallinero, true)
+	for gallina in gallinero.animales:
+		assert_almost_eq(gallina.bienestar, 1.0, 0.001, "la puerta aguantó")
+	assert_eq(avisos.size(), 1, "pero se cuenta que rondó")
+
+
 func test_el_zorro_espantado_no_hace_nada() -> void:
 	var gallinero := _gallinero_con_gallinas(3)
 	bichos.zorro_esta_noche = true

@@ -113,6 +113,7 @@ func _ready() -> void:
 
 	# --- Le pregunta a la gallina cómo está
 	j.global_position = gallina.global_position + Vector2(0, 10)
+	j.mirando = Vector2.DOWN  # de espaldas a la puerta del gallinero
 	await _esperar(1)
 	await _pulsar("interactuar")
 	var mensaje: String = hud.get_node("%Mensaje").text
@@ -177,6 +178,30 @@ func _ready() -> void:
 	await _esperar(2)
 	_ok(Partida.inventario.cantidad(&"huevo") == huevos_antes + 3, "con el nidal se recogen los 3 de una vez")
 	_ok(sim.huevos == 0 and nodo_gallinas.huevos().is_empty(), "no queda ninguno en el nidal")
+
+	# --- La puerta del gallinero: E la cierra (las gallinas se entran) y la abre
+	var puerta: PuertaGallinero = finca.get_node("Granja/Gallinero/Puerta")
+	_ok(not sim.puerta_cerrada and puerta.get_node("Sprite2D").frame == 0, "la puerta empieza abierta")
+	_ok(aviso.texto.contains("Puerta abierta"), "el aviso lo dice: " + aviso.texto)
+	Partida.elegir_ranura(11)
+	j.global_position = puerta.global_position + Vector2(0, 14)
+	j.mirando = Vector2.DOWN
+	await _esperar(3)
+	await _pulsar("interactuar")
+	_ok(not sim.puerta_cerrada, "de espaldas no la cierra")
+	j.mirando = Vector2.UP
+	await _esperar(3)
+	await _pulsar("interactuar")
+	await _esperar(2)
+	_ok(sim.puerta_cerrada, "E cierra la puerta")
+	_ok(puerta.get_node("Sprite2D").frame == 1, "se ve cerrada")
+	_ok(nodo_gallinas.gallinas().is_empty(), "las gallinas se entraron")
+	_ok(Gente.relaciones.banderas.get("gallinero_cerrado", false), "queda la bandera gallinero_cerrado")
+	await _pulsar("interactuar")
+	await _esperar(2)
+	_ok(not sim.puerta_cerrada and puerta.get_node("Sprite2D").frame == 0, "E la vuelve a abrir")
+	_ok(nodo_gallinas.gallinas().size() == sim.gallinas.size(), "las gallinas salen otra vez")
+	_ok(not Gente.relaciones.banderas.has("gallinero_cerrado"), "sin la bandera")
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

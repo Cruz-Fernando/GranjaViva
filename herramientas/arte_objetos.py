@@ -8,6 +8,7 @@ corriera solo arte_temporal.py, los íconos nuevos se perderían.
 Genera en assets/sprites/temporal/ (ver docs/arte/ENTREGAS_RONDA2.md):
   - platano.png y platano_vaiven.png   el plátano, 5 etapas de 32x48
   - iconos.png                         filas 3 y 4 con los íconos nuevos
+  - puerta_gallinero.png               la puerta del gallinero, abierta y cerrada
 
 Uso (desde la raíz del repo):
     python3 herramientas/arte_objetos.py
@@ -696,6 +697,68 @@ def icono_miel(lz, ox, oy):
     lz.p(ox + 8, oy + 11, (40, 32, 30))
 
 
+# ---------------------------------------------------------------- ronda 4
+METAL, METAL_OSC, METAL_FILO = (170, 176, 184), (140, 146, 156), (220, 224, 230)
+
+
+def puerta_gallinero_cuadro(cerrada):
+    """La puertica del gallinero (gallinero() de arte_mundo.py) vista encima del
+    hueco oscuro. 20x13: el hueco va en x 9..16, y 1..11 (en el gallinero empieza
+    en (1, 26)). Abierta, la hoja queda de canto a la izquierda del hueco; cerrada,
+    tapa el hueco con sus tablas, travesaños y la aldaba de lata."""
+    lz = Lienzo(20, 13, 150 + cerrada)
+    if cerrada:
+        for x in range(9, 17):
+            lz.rect(x, 1, x, 11, MADERA_CLA if x % 3 == 0 else MADERA)
+        lz.rect(16, 1, 16, 11, MADERA_OSC)
+        lz.rect(9, 2, 16, 2, MADERA_OSC)
+        lz.rect(9, 10, 16, 10, MADERA_OSC)
+        for i in range(6):
+            lz.p(10 + i, 9 - i, MADERA_OSC)
+        lz.rect(14, 5, 15, 5, METAL)
+        lz.p(15, 6, METAL_OSC)
+    else:
+        # la hoja abierta hacia afuera, de canto: angosta y con la luz en el filo
+        lz.rect(5, 1, 8, 11, MADERA)
+        lz.rect(5, 1, 5, 11, MADERA_CLA)
+        lz.rect(8, 1, 8, 11, MADERA_OSC)
+        lz.rect(5, 2, 8, 2, MADERA_OSC)
+        lz.rect(5, 10, 8, 10, MADERA_OSC)
+        lz.p(6, 6, METAL)
+    lz.contorno()
+    return lz
+
+
+def puerta_gallinero():
+    """40x13: 2 cuadros (abierta, cerrada). La usa puerta_gallinero.tscn."""
+    lz = Lienzo(40, 13)
+    for c in range(2):
+        lz.pegar(puerta_gallinero_cuadro(c), c * 20, 0)
+    return lz
+
+
+def icono_machete(lz, ox, oy):
+    """Machete de monte: hoja larga de lata, un poco curva, con el filo claro
+    abajo y el cabo de madera con sus remaches."""
+    # hoja: de (5, 10) a la punta en (14, 1), ancha de 2 a 3 px
+    for i in range(10):
+        x, y = ox + 5 + i, oy + 10 - i
+        lz.p(x, y, METAL)
+        lz.p(x, y - 1, METAL_OSC if i > 1 else METAL)
+        lz.p(x + 1, y, METAL_FILO)
+        if 3 <= i <= 7:
+            lz.p(x - 1, y - 1, METAL_OSC)
+    lz.p(ox + 15, oy + 1, METAL_FILO)
+    lz.p(ox + 14, oy + 0, METAL)
+    # guarda y cabo
+    lz.rect(ox + 4, oy + 10, ox + 6, oy + 11, MADERA_OSC)
+    for i in range(4):
+        lz.p(ox + 1 + i, oy + 14 - i, MADERA if i % 2 else MADERA_CLA)
+        lz.p(ox + 2 + i, oy + 14 - i, MADERA_OSC)
+    lz.p(ox + 2, oy + 13, AMARILLO)
+    lz.p(ox + 4, oy + 11, AMARILLO)
+
+
 # ---------------------------------------------------------------- libreta de campo
 CREMA = (239, 226, 195)  # el de la tienda (tienda.gd) y las hojas de la libreta
 ANCHO_LIBRETA, ALTO_LIBRETA = 432, 280  # abierta; cada página de 208x272
@@ -1114,6 +1177,7 @@ ICONOS_NUEVOS = [
     (4, 4, icono_cuajo),
     (5, 4, icono_ahumador),  # ronda 3: Rect2(80, 64, 16, 16)
     (6, 4, icono_miel),  # ronda 3: Rect2(96, 64, 16, 16)
+    (7, 4, icono_machete),  # ronda 4: Rect2(112, 64, 16, 16)
 ]
 FILAS_ICONOS = 5
 
@@ -1145,6 +1209,7 @@ def main():
     nidal().img.save(SPRITES / "nidal.png")
     comedero_tolva().img.save(SPRITES / "comedero_tolva.png")
     bebedero_flotador().img.save(SPRITES / "bebedero_flotador.png")
+    puerta_gallinero().img.save(SPRITES / "puerta_gallinero.png")
     libreta_9().img.save(SPRITES / "libreta.png")
     libreta_abierta().img.save(SPRITES / "libreta_abierta.png")
     libreta_abrir().img.save(SPRITES / "libreta_abrir.png")

@@ -233,6 +233,8 @@ Se guardan con la instalación (`"mejoras"`); el gallinero guarda además `"huev
 | --- | --- |
 | `gallinas` | las mismas de `animales` |
 | `huevos`, `recoger_huevo() -> bool`, `huevos_perdidos` | huevos por recoger. Los que no se recogen se pierden la noche siguiente |
+| `puerta_cerrada`, `abrir_puerta(de_dia)`, `cerrar_puerta()`, `cambiar_puerta(de_dia) -> bool` | la puerta (empieza abierta). `de_dia` es si es antes de la noche: abrirla así cuenta como que salieron hoy |
+| `abierta_de_dia`, `pasaron_el_dia_encerradas()`, `encerradas_anoche` | si la puerta no se abrió en todo el día, esa noche cada gallina pierde `InstalacionData.bienestar_baja_encerradas` (0,05 en `gallinero.tres`, para validar con Diana) y al amanecer Partida avisa (`Partida.MENSAJE_ENCERRADAS`) |
 
 | `animales.corral` | Para qué |
 | --- | --- |
@@ -263,6 +265,8 @@ Cada animal es un `AnimalSim` (`id`, `nombre`, `especie`, `raza`, `edad_dias`, `
 - **Lactancia:** durante `RazaData.dias_lactancia` (56) la cría no come del pesebre ni bebe del bebedero (`InstalacionSim.come_del_comedero()`): le va bien si a la madre le alcanzó la comida. Se toma `leche_para_cria` (1 litro) de lo que da Lucero cada noche. No da leche hasta `edad_produccion_dias`.
 - Todos esos números están en `blanco_orejinegro.tres`, **para validar con Diana**. Se guardan `madre` y `tomo_calostro` en cada animal y `calostro` en el corral; las partidas viejas cargan sin crías, y una Lucero que se había quedado en el tope pare la noche siguiente.
 - En el mapa, `corral_animales.gd` dibuja a Aurora con la escena de la vaca a escala (`escala_cria`), al lado de la madre, hasta que el artista haga la ternera. Con E dice cómo está.
+
+**Puerta del gallinero.** En la finca, `Granja/Gallinero/Puerta` (`scenes/world/objetos/puerta_gallinero.tscn`, clase `PuertaGallinero`; `puerta_gallinero.png`, 2 cuadros de 20x13: abierta y cerrada, de `arte_objetos.py`). Con E mirándola de frente (hacia arriba) llama `Partida.cambiar_puerta_gallinero() -> bool` (devuelve si quedó cerrada), suena `puerta` y avisa en el HUD. Partida deja la bandera `gallinero_cerrado` (`EnemigosData.bandera_gallinero_cerrado`) puesta mientras esté cerrada y la quita al abrirla (`Partida.anotar_puerta_gallinero()`, que también llama el SaveManager al cargar). Con la puerta cerrada el nodo `Gallinas` no dibuja las gallinas (están adentro); al abrirla salen por la rampa a picotear en su corralito del frente. El aviso del gallinero dice si la puerta está abierta o cerrada. Se guarda con el gallinero (`"puerta_cerrada"`, `"abierta_de_dia"`); una partida vieja carga con la puerta abierta.
 
 **Contrato para que llegue Lucero** (lo emite la escena de la abuela, no los sistemas):
 
@@ -341,7 +345,7 @@ Ninguno muere. Los insectos (abejas, avispas) no se dejan pegar: se esquivan, se
 
 **Panales y avisperos.** El enjambre sale si Diana golpea o tala el árbol (`EventBus.arbol_golpeado`) o se queda cerca `segundos_cerca_*`. Con el humo del ahumador (`ahumador`, herramienta sin `Herramienta` propia: se reconoce por `EnemigosData.id_ahumador`; receta `data/recetas/ahumador.tres` con la bandera `receta_ahumador`) el panal queda calmado `minutos_calmado` y talar el árbol da `miel_por_panal` de `miel`. Cada amanecer puede llegar un enjambre nuevo a un árbol de `arboles_monte`. Solo la finca recuerda lo talado (`Partida.arbol_talado(clave)`); los árboles de los demás mapas no se talan.
 
-**Eventos de la noche.** A `minuto_noche` (6:00 p. m.) Partida sortea ratas (más fácil si el comedero del gallinero tiene comida) y zorro (más fácil si no está la bandera `gallinero_cerrado`, que todavía nada pone). Si Diana está en la finca, aparecen junto al comedero y la puerta del gallinero; al ahuyentarlos no vuelven esa noche. En `dia_terminado`, antes de que coman las gallinas, `pasar_noche()` hace que las ratas sin ahuyentar se coman `comida_que_comen_ratas` del comedero y que el zorro baje `bienestar_que_quita_zorro` a cada gallina (no mueren). Al amanecer un aviso lo cuenta y los bichos se van.
+**Eventos de la noche.** A `minuto_noche` (6:00 p. m.) Partida sortea ratas (más fácil si el comedero del gallinero tiene comida) y zorro (más fácil si no está la bandera `gallinero_cerrado`, que pone la puerta del gallinero cerrada; ver [Animales](#animales)). Si Diana está en la finca, aparecen junto al comedero y la puerta del gallinero; al ahuyentarlos no vuelven esa noche. En `dia_terminado`, antes de que coman las gallinas, `pasar_noche(datos, gallinero, cerrado)` hace que las ratas sin ahuyentar se coman `comida_que_comen_ratas` del comedero y que el zorro baje `bienestar_que_quita_zorro` a cada gallina (no mueren). Si la puerta quedó cerrada antes de dormir (`cerrado`), el zorro ronda pero no les hace nada. Al amanecer un aviso lo cuenta y los bichos se van.
 
 **Sonidos que se piden** (si no existen no pasa nada): `golpe_diana`, `desmayo`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `humo`.
 

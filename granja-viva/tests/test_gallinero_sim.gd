@@ -241,3 +241,88 @@ func test_cargar_borra_lo_que_habia() -> void:
 	gallinero.cargar({})
 	assert_true(gallinero.esta_vacio())
 	assert_eq(gallinero.huevos, 0)
+
+
+# ---------------------------------------------------------------- puerta
+
+func test_la_puerta_empieza_abierta() -> void:
+	assert_false(gallinero.puerta_cerrada)
+	assert_true(gallinero.abierta_de_dia)
+
+
+func test_cambiar_puerta_la_abre_y_la_cierra() -> void:
+	assert_true(gallinero.cambiar_puerta(), "quedó cerrada")
+	assert_false(gallinero.cerrar_puerta(), "ya estaba cerrada")
+	assert_false(gallinero.cambiar_puerta(), "quedó abierta")
+	assert_false(gallinero.abrir_puerta(), "ya estaba abierta")
+
+
+func test_todo_el_dia_encerradas_baja_el_bienestar() -> void:
+	var salieron := _nuevo_gallinero(7)
+	var encerradas := _nuevo_gallinero(7)
+	for g in [salieron, encerradas]:
+		_poner_gallinas(g, 2)
+		g.cerrar_puerta()
+	salieron.abierta_de_dia = true
+	encerradas.abierta_de_dia = false
+	salieron.nuevo_dia()
+	encerradas.nuevo_dia()
+	assert_false(salieron.encerradas_anoche)
+	assert_true(encerradas.encerradas_anoche)
+	assert_almost_eq(encerradas.gallinas[0].bienestar, salieron.gallinas[0].bienestar - INSTALACION.bienestar_baja_encerradas, 0.001,
+		"baja lo del .tres")
+
+
+func test_cerrada_al_amanecer_hay_que_abrirla_para_que_salgan() -> void:
+	_poner_gallinas(gallinero, 1)
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	assert_false(gallinero.encerradas_anoche, "ayer sí salieron")
+	assert_false(gallinero.abierta_de_dia, "hoy amaneció cerrada")
+	gallinero.nuevo_dia()
+	assert_true(gallinero.encerradas_anoche, "hoy nadie la abrió")
+
+
+func test_abrirla_de_dia_cuenta_como_que_salieron() -> void:
+	_poner_gallinas(gallinero, 1)
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	gallinero.abrir_puerta(true)
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	assert_false(gallinero.encerradas_anoche, "salieron un rato")
+
+
+func test_abrirla_de_noche_no_cuenta() -> void:
+	_poner_gallinas(gallinero, 1)
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	gallinero.abrir_puerta(false)
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	assert_true(gallinero.encerradas_anoche)
+
+
+func test_sin_gallinas_no_hay_encierro() -> void:
+	gallinero.cerrar_puerta()
+	gallinero.nuevo_dia()
+	gallinero.nuevo_dia()
+	assert_false(gallinero.encerradas_anoche)
+
+
+func test_el_bienestar_por_encierro_esta_en_el_tres() -> void:
+	assert_gt(INSTALACION.bienestar_baja_encerradas, 0.0)
+	assert_lt(INSTALACION.bienestar_baja_encerradas, 0.15, "un poco: menos que el susto del zorro")
+
+
+func test_la_puerta_se_guarda() -> void:
+	gallinero.cerrar_puerta()
+	var otro := _nuevo_gallinero(2)
+	otro.cargar(gallinero.guardar())
+	assert_true(otro.puerta_cerrada)
+	var viejo := gallinero.guardar()
+	viejo.erase("puerta_cerrada")
+	viejo.erase("abierta_de_dia")
+	otro.cargar(viejo)
+	assert_false(otro.puerta_cerrada, "una partida vieja carga con la puerta abierta")
+	assert_true(otro.abierta_de_dia)

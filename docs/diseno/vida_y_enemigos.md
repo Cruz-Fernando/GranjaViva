@@ -54,7 +54,8 @@ Todos quitan 1 corazón por picadura o mordisco y esperan 1 a 1,5 s antes del si
 
 ### La noche en el gallinero
 
-- A las 6:00 p. m. se sortea la noche. Ratas: 8 %, o 35 % si el comedero del gallinero tiene comida a esa hora. Zorro: 5 % mientras el gallinero no se pueda cerrar.
+- **La puerta del gallinero** se abre y se cierra con E (mirándola de frente). Cerrada pone la bandera `gallinero_cerrado` y las gallinas se quedan adentro; abierta salen a picotear al frente. Si no se abre en todo el día, esa noche cada gallina pierde 0,05 de bienestar (`bienestar_baja_encerradas` en `data/instalaciones/gallinero.tres`, para validar con Diana). Se guarda.
+- A las 6:00 p. m. se sortea la noche. Ratas: 8 %, o 35 % si el comedero del gallinero tiene comida a esa hora. Zorro: 5 % con la puerta abierta a esa hora y 0 % con la puerta cerrada. Si llegó el zorro pero Diana cierra la puerta antes de dormir, ronda y no les hace nada.
 - Si Diana está en la finca de noche, los ve en el gallinero (las ratas junto al comedero, el zorro rondando la puerta).
 - Si nadie los ahuyenta, en la noche las ratas se comen 2 del comedero (antes de que coman las gallinas) y el zorro baja 0,15 el bienestar de cada gallina. Ninguna gallina muere. Al amanecer un aviso cuenta lo que pasó.
 - Al amanecer se van.
@@ -89,4 +90,4 @@ Archivos con estos nombres exactos (el código ya los busca; mientras no estén 
 - Si la culebra debería ser venenosa (hoy solo quita 1 corazón).
 - Si la miel debería salir también sin talar el árbol (cosechar el panal con humo), para no acabar con los árboles.
 - El agua: hoy basta con pararse en la orilla; ¿hace falta un vado o un charco que se pueda pisar?
-- Falta: la puerta del gallinero (el zorro mira la bandera `gallinero_cerrado`, que nada pone todavía), el machete, los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).
+- Falta: el machete, los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).

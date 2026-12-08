@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://scenes/world/objetos/cerca_corral.gd" id="16_cerca_corral"]
 [ext_resource type="PackedScene" path="res://scenes/animals/corral_animales.tscn" id="17_corral_animales"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/pila.tscn" id="18_pila"]
+[ext_resource type="PackedScene" path="res://scenes/world/objetos/puerta_gallinero.tscn" id="19_puerta_gallinero"]
 [ext_resource type="Material" path="res://scenes/efectos/vida/suelo_vivo.tres" id="r3_suelo_vivo"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_amarillas.tscn" id="r3_mariposas_amarillas"]
 [ext_resource type="PackedScene" path="res://scenes/world/objetos/mundo/mariposas_blancas.tscn" id="r3_mariposas_blancas"]
@@ -68,6 +69,9 @@ y_sort_enabled = true
 
 [node name="Gallinero" parent="Granja" unique_id=1024277193 instance=ExtResource("4_qpwai")]
 position = Vector2(496, 152)
+
+[node name="Puerta" parent="Granja/Gallinero" instance=ExtResource("19_puerta_gallinero")]
+position = Vector2(-11, 0)
 
 [node name="LetreroMapa" parent="Granja" unique_id=1684301034 instance=ExtResource("5_ftk4a")]
 position = Vector2(272, 208)

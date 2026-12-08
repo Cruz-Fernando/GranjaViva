@@ -63,7 +63,8 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo~~: hecho con la fórmula provisional, para validar con Diana · 06/12/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
-- [Fase 2] Las gallinas se entran al gallinero de noche y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
+- [x] ~~[Fase 1] Puerta del gallinero~~: E la abre y la cierra; cerrada pone `gallinero_cerrado` (el zorro no hace daño) y las gallinas quedan adentro; un día entero encerradas baja 0,05 el bienestar (para validar con Diana); se guarda · 07/12/2026
+- [Fase 2] Las gallinas se entran solas al gallinero de noche (hoy se entran solo si Diana cierra la puerta) y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
 - [Fase 1] La entrada de arriba del corral viejo queda abierta (para que Diana entre): que el corral de Lucero no la deje salir por ahí o pedir un portón (ya existe) · 30/11/2026
 - [Para decidir] La cerca del corral ya arreglada se puede desarmar con el hacha como cualquier cerca construida y queda un hueco aunque `corral_arreglado` siga puesta. ¿La del corral no se tala, o Lucero se sale por el hueco? · 30/11/2026
 - [x] ~~[Para decidir] Precio del huevo frente al encargo de Rosalba~~: el encargo queda en una docena por 150 Dz (`docs/historia.md`) · 06/12/2026
