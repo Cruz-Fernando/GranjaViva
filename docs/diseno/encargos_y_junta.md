@@ -8,7 +8,7 @@ Hasta ahora Diana sembraba, criaba y vendía, pero nadie le pedía nada: el pueb
 
 ## El panel de objetivos
 
-Arriba a la derecha, bajo el reloj, hay un panelito de papel que dice qué hacer: los encargos aceptados con lo que falta ("Rosalba: Huevo 4/12 · quedan 2 días", en verde cuando ya lleva todo), quién está pidiendo algo y hasta 3 objetivos de la historia ("Arregle la cerca del corral (2/4 tramos)", "Compre su primera gallina donde Don Aurelio"...). Con **O** se pliega. Al cumplir un objetivo suena el lápiz y el HUD lo avisa ("¡Objetivo cumplido! La cerca del corral quedó arreglada.").
+Arriba a la derecha, bajo el reloj y el estado (en la zona libre de 134 x 110 px que deja el HUD), hay un panelito de papel que dice qué hacer: los encargos aceptados con lo que falta ("Rosalba: Huevo 4/12 · quedan 2 días", en verde cuando ya lleva todo), quién está pidiendo algo y hasta 3 objetivos de la historia ("Arregle la cerca del corral (2/4 tramos)", "Compre su primera gallina donde Don Aurelio"...). Con **O** se pliega. Al cumplir un objetivo suena el lápiz y el HUD lo avisa ("¡Objetivo cumplido! La cerca del corral quedó arreglada.").
 
 Los objetivos están en `data/objetivos/historia.json` y salen de las banderas que ya existen. Los puede escribir el guionista: texto de 60 letras como mucho, `aviso` al cumplirlo y las condiciones `cuando` y `hecho`.
 

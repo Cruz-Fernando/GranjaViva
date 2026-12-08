@@ -11,16 +11,20 @@ const CREMA := Color(0.937, 0.886, 0.765, 0.92)
 const TINTA := Color(0.24, 0.15, 0.08)
 const VERDE := Color(0.22, 0.42, 0.18)
 const GRIS := Color(0.45, 0.38, 0.3)
-const ANCHO := 150.0
-## Debajo del reloj del HUD (que va de 6 a 50 px desde arriba).
-const ARRIBA := 54.0
-const MARGEN_DERECHO := 6.0
+## La zona libre que deja el HUD arriba a la derecha, bajo el reloj y el estado:
+## x de 502 a 636 y y de 66 a 176 (la vigila test_interfaz). Si no cabe todo,
+## se cortan las últimas líneas y queda "…".
+const ZONA := Rect2(502, 66, 134, 110)
+const ANCHO := 134.0
+const MARCA_CORTE := "…"
 
 ## Plegado solo se ve el título.
 var plegado := false
 
 var _titulo: Label
 var _lista: VBoxContainer
+## Sube con cada actualizar(): un ajuste viejo que sigue esperando se cancela.
+var _vuelta := 0
 
 
 func _ready() -> void:
@@ -84,7 +88,7 @@ func actualizar() -> void:
 				_linea("· " + texto, TINTA)
 		if encargos.is_empty() and historia.is_empty() and piden.is_empty() and junta.is_empty():
 			_linea("Nada pendiente. Mire el tablero de la tienda.", GRIS)
-	_ubicar.call_deferred()
+	_ajustar()
 
 
 func _linea(texto: String, color: Color) -> void:
@@ -97,10 +101,29 @@ func _linea(texto: String, color: Color) -> void:
 	_lista.add_child(etiqueta)
 
 
-func _ubicar() -> void:
-	reset_size()
-	size.x = ANCHO
-	position = Vector2(get_viewport_rect().size.x - ANCHO - MARGEN_DERECHO, ARRIBA)
+## Lo pone en la zona libre y, si queda más alto, quita las últimas líneas. El
+## tamaño mínimo de los contenedores se actualiza al cuadro siguiente: por eso
+## espera un cuadro después de cada cambio.
+func _ajustar() -> void:
+	_vuelta += 1
+	var esta := _vuelta
+	position = ZONA.position
+	for i in 30:
+		await get_tree().process_frame
+		if esta != _vuelta or not is_inside_tree():
+			return
+		size = Vector2(ANCHO, 0)
+		reset_size()
+		position = ZONA.position
+		var lineas := _lista.get_child_count()
+		if size.y <= ZONA.size.y or lineas <= 1:
+			return
+		var ultima := _lista.get_child(lineas - 1)
+		_lista.remove_child(ultima)
+		ultima.queue_free()
+		var anterior: Label = _lista.get_child(lineas - 2)
+		if not anterior.text.ends_with(MARCA_CORTE):
+			anterior.text += " " + MARCA_CORTE
 
 
 func _armar() -> void:

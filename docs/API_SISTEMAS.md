@@ -506,7 +506,7 @@ El último día de cada temporada (`Metas.es_dia_de_feria()`): `Metas.texto_feri
 | `Metas.pedir_revision()` | revisa los objetivos al final del cuadro (lo llaman las banderas, la mochila, los animales, las misiones, los partos y la hora) |
 | `Metas.revisar_objetivos(avisar)` | si se cumplió uno de los que estaban a la vista: `mensaje_importante` "¡Objetivo cumplido! <aviso>." y suena `lapiz`. Al cargar no avisa |
 
-**Panel:** `HUD/Objetivos` (`PanelObjetivos`, `scenes/ui/panel_objetivos.gd`, lo pone `MetasHud`), 150 px de ancho bajo el reloj (desde y = 54), por debajo de las ventanas. Muestra "Encargos" (las líneas de `lineas_encargos()`, en verde las que ya se pueden entregar), "Piden: ..." y "Historia". Con **O** (acción `objetivos`) se pliega al título "Objetivos: n (O)". `textos()` da lo que se ve, para las pruebas.
+**Panel:** `HUD/Objetivos` (`PanelObjetivos`, `scenes/ui/panel_objetivos.gd`, lo pone `MetasHud`), en la zona libre que deja el HUD arriba a la derecha (`PanelObjetivos.ZONA`: x de 502 a 636, y de 66 a 176, la vigila `test_interfaz`), por debajo de las ventanas. Si no cabe, corta las últimas líneas y deja "…". Muestra "Encargos" (las líneas de `lineas_encargos()`, en verde las que ya se pueden entregar), "Piden: ..." y "Historia". Con **O** (acción `objetivos`) se pliega al título "Objetivos: n (O)". `textos()` da lo que se ve, para las pruebas.
 
 ## SaveManager: guardado
 

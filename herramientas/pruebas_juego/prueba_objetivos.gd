@@ -1,5 +1,6 @@
 extends Node
-## El panel de objetivos jugando: está bajo el reloj, muestra los objetivos de la
+## El panel de objetivos jugando: está en la zona libre de arriba a la derecha
+## (x 502-636, y 66-176) aunque haya muchas cosas, muestra los objetivos de la
 ## historia y los encargos con lo que falta, avisa al cumplir uno y se pliega con O.
 
 var fallos := 0
@@ -33,7 +34,6 @@ func _ready() -> void:
 	await _esperar(3)
 	hud = main.get_node("HUD")
 	var panel: PanelObjetivos = hud.get_node("Objetivos")
-	var reloj: Control = hud.get_node("Reloj")
 	Metas.encargos.cargar({})
 	Metas.encargos.datos.probabilidad_pedido = 0.0
 	# Una partida que empieza: todavía no ha visto a la abuela.
@@ -43,10 +43,7 @@ func _ready() -> void:
 
 	_ok(panel.visible and not panel.plegado, "el panel de objetivos se ve")
 	var caja := panel.get_global_rect()
-	var caja_reloj := reloj.get_global_rect()
-	var ancho := hud.get_viewport().get_visible_rect().size.x
-	_ok(caja.position.y >= caja_reloj.end.y and caja.end.x <= ancho, "está bajo el reloj, a la derecha (%s, reloj %s)" % [caja, caja_reloj])
-	_ok(caja.position.x > ancho / 2.0, "no tapa el centro de la pantalla")
+	_ok(PanelObjetivos.ZONA.encloses(caja), "cabe en la zona libre de arriba a la derecha (%s)" % caja)
 	_ok(_tiene(panel.textos(), "Visite a la abuela Inés"), "lo primero: visitar a la abuela")
 
 	# Cumple el objetivo: aviso importante.
@@ -64,6 +61,17 @@ func _ready() -> void:
 	Partida.inventario.agregar(&"pasto_corte", 4)
 	await _esperar(2)
 	_ok(_tiene(panel.textos(), "Pasto de corte 4/12 · quedan 3 días"), "el encargo con lo que falta: " + " | ".join(panel.textos()))
+
+	# Con 3 encargos, pedidos y la historia no se sale de la zona: corta con "…".
+	for id in [&"rosalba_huevos", &"efrain_lena"]:
+		Metas.encargos.publicar(id, Metas.hoy())
+		Metas.aceptar_encargo(id)
+	Metas.encargos.publicar(&"aurelio_papa", Metas.hoy())
+	await _esperar(12)
+	var llena := panel.get_global_rect()
+	_ok(PanelObjetivos.ZONA.encloses(llena), "lleno sigue en la zona (%s)" % llena)
+	_ok(_tiene(panel.textos(), "Rosalba: Huevo 0/12"), "y se ven los encargos primero")
+	caja = llena
 
 	# O lo pliega y lo despliega.
 	await _pulsar("objetivos")
