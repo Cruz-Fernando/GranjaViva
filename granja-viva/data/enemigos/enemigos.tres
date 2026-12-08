@@ -12,11 +12,12 @@ script = ExtResource("1_script")
 notas = "Ver docs/diseno/vida_y_enemigos.md. Decidido por el usuario el 07/12/2026: defensa mezcla (los insectos se esquivan, se van con el agua o el humo; a las plagas se les pega para que huyan; nadie muere).
 - Panales: 2 en el monte de la finca y 2 en el bosque de niebla; avisperos: 1 en cada uno. Cada amanecer, 15 % de que llegue un enjambre nuevo a un árbol del monte (máximo 4 por mapa).
 - El enjambre sale si Diana tala o golpea el árbol, o si se queda 6 s a menos de 36 px (el avispero: 3 s a 44 px).
-- Ahumador: el humo deja el panal tranquilo 120 minutos de juego; talar el árbol así da 3 frascos de miel.
+- Ahumador: el humo deja el panal tranquilo 120 minutos de juego; talar el árbol así da 3 frascos de miel. Sin talar: E con el ahumador en la mano junto al panal calmado da 1 frasco, una vez cada 3 días por panal.
 - Culebras: 35 % por zona y por día.
 - Ratas: 8 % por noche, 35 % si el comedero quedó con comida a las 6 p. m.; se comen 2 del comedero si nadie las ahuyenta.
-- Zorro: 5 % por noche mientras el gallinero no se pueda cerrar (no hay puerta todavía); baja 0,15 el bienestar de cada gallina si nadie lo espanta.
+- Zorro: 5 % por noche con la puerta del gallinero abierta a las 6 p. m. (0 % cerrada); baja 0,15 el bienestar de cada gallina si nadie lo espanta y la puerta sigue abierta al dormir.
 - Otras zonas: 2 avisperos en árboles de la vereda (lejos de las colmenas de la loma) y una zona de culebras en la orilla del río.
+- Aleros: 2 avisperos bajo el alero de las casas de balcón del pueblo (esquinas lejos de la puerta) y 1 en la casa de Mateo en la vereda. Se calman con humo; las casas no se tumban.
 Todo para validar jugando y con Diana."
 abeja = ExtResource("2_abeja")
 avispa = ExtResource("3_avispa")
@@ -32,6 +33,15 @@ avisperos_iniciales = {
 "res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla45"),
 "res://scenes/world/vereda.tscn": PackedStringArray("Arboles/Arbol70", "Arboles/Arbol61")
 }
+avisperos_aleros = {
+"res://scenes/world/pueblo.tscn": {
+"Edificios/CasaBalcon1": Vector2(-40, -88),
+"Edificios/CasaBalcon3": Vector2(40, -88)
+},
+"res://scenes/world/vereda.tscn": {
+"Edificios/CasaMateo": Vector2(-34, -45)
+}
+}
 arboles_monte = {
 "res://scenes/world/finca.tscn": PackedStringArray("Arboles/Arbol60", "Arboles/Arbol63", "Arboles/Arbol65", "Arboles/Arbol66", "Arboles/Arbol69", "Arboles/Arbol70", "Arboles/Arbol71", "Arboles/Arbol81", "Arboles/Arbol82", "Arboles/Arbol84", "Arboles/Arbol87", "Arboles/Arbol88", "Arboles/Arbol89", "Arboles/Arbol90", "Arboles/Arbol93", "Arboles/Arbol94", "Arboles/Arbol95", "Arboles/Arbol96", "Arboles/Arbol97", "Arboles/Arbol98", "Arboles/Arbol99", "Arboles/Arbol100", "Arboles/Arbol101", "Arboles/Arbol102", "Arboles/Arbol103"),
 "res://scenes/world/bosque_niebla.tscn": PackedStringArray("Arboles/ArbolNiebla41", "Arboles/ArbolNiebla42", "Arboles/ArbolNiebla43", "Arboles/ArbolNiebla47", "Arboles/ArbolNiebla228", "Arboles/ArbolNiebla49", "Arboles/ArbolNiebla230", "Arboles/ArbolNiebla231", "Arboles/ArbolNiebla219", "Arboles/ArbolNiebla34", "Arboles/ArbolNiebla221", "Arboles/ArbolNiebla37", "Arboles/ArbolNiebla217")
@@ -44,6 +54,8 @@ radio_cerca_avispero = 44.0
 segundos_cerca_avispero = 3.0
 segundos_reposo = 10.0
 miel_por_panal = 3
+miel_sin_talar = 1
+dias_entre_miel = 3
 id_ahumador = &"ahumador"
 radio_humo = 40.0
 minutos_calmado = 120

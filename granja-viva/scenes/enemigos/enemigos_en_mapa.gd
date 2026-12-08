@@ -53,7 +53,8 @@ func panales() -> Array[Panal]:
 	return lista
 
 
-## Cuelga los panales y avisperos guardados de los árboles de este mapa.
+## Cuelga los panales y avisperos guardados de los árboles (y de los aleros de las
+## casas) de este mapa.
 func _poner_panales() -> void:
 	var mapa := get_parent()
 	var lugares := Partida.enemigos.en_mapa(ruta_mapa)
@@ -61,7 +62,8 @@ func _poner_panales() -> void:
 		var arbol := mapa.get_node_or_null(nodo) as Node2D
 		if arbol == null or arbol.is_queued_for_deletion():
 			continue
-		add_child(Panal.crear(EnemigosSim.clave(ruta_mapa, nodo), lugares[nodo], arbol, datos()))
+		var colgado := datos().colgado_en(ruta_mapa, nodo, Panal.COLGADO)
+		add_child(Panal.crear(EnemigosSim.clave(ruta_mapa, nodo), lugares[nodo], arbol, datos(), colgado))
 
 
 ## En cada zona de pasto alto puede haber una culebra hoy (la misma todo el día,
@@ -188,6 +190,11 @@ static func _tiene_capas(nodo: Node) -> bool:
 ## Diana usa lo que tiene en la mano: si es una herramienta y hay un bicho en la
 ## casilla de enfrente, le pega.
 func _al_pedir_accion(celda: Vector2i, accion: StringName) -> void:
+	if accion == &"interactuar":
+		var en_mano := Partida.item_en_mano()
+		if en_mano and en_mano.id == datos().id_ahumador:
+			_sacar_miel()
+		return
 	if accion != &"usar":
 		return
 	var item := Partida.item_en_mano()
@@ -232,6 +239,42 @@ func _usar_ahumador(item: ItemData) -> void:
 		EventBus.mensaje.emit("El humo espantó al enjambre.")
 	else:
 		EventBus.mensaje.emit("Sale humo, pero aquí no hay panales.")
+
+
+## E con el ahumador en la mano junto a un panal: si está calmado con humo, saca
+## miel sin talar el árbol (EnemigosData.miel_sin_talar, una vez cada dias_entre_miel).
+func _sacar_miel() -> void:
+	var jugador := get_tree().get_first_node_in_group(&"jugador") as Jugador
+	if jugador == null:
+		return
+	var cercano: Panal = null
+	var distancia := datos().radio_humo + 8.0
+	for panal in panales():
+		var d := panal.punto().distance_to(jugador.global_position)
+		if d <= distancia:
+			cercano = panal
+			distancia = d
+	if cercano == null:
+		return
+	if cercano.tipo != EnemigosSim.PANAL:
+		EventBus.mensaje.emit("Las avispas no dan miel.")
+		return
+	if not cercano.esta_calmado():
+		EventBus.mensaje.emit("Primero hay que echarles humo (C con el ahumador).")
+		return
+	var hoy := TimeManager.fecha.dia_total()
+	var faltan := Partida.enemigos.dias_para_miel(cercano.clave, hoy, datos())
+	if faltan > 0:
+		EventBus.mensaje.emit("Este panal ya dio miel. Hay que dejarlo %d %s más." % [faltan, "día" if faltan == 1 else "días"])
+		return
+	if not Partida.inventario.cabe(&"miel", datos().miel_sin_talar):
+		EventBus.mensaje.emit("La mochila está llena.")
+		return
+	var frascos := Partida.enemigos.sacar_miel(cercano.clave, hoy, datos())
+	Partida.dar(&"miel", frascos)
+	Sonido.tocar(&"cosechar")
+	Efectos.en(self, &"brillo", cercano.punto())
+	EventBus.mensaje.emit("+%d %s. El panal queda vivo para otra cosecha." % [frascos, Partida.item(&"miel").nombre])
 
 
 ## Una nubecita de humo (CPUParticles2D sin textura, se borra sola).

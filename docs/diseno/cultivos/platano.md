@@ -34,10 +34,10 @@ Desde ese día Aurelio vende colinos.
 | Precio de venta del plátano | 25 Dz | 4 × 25 = 100 por racimo |
 | Colino de plátano: compra / venta | 60 / 20 Dz | Se paga con el primer racimo. La prueba de la tienda pide venta < compra: 20 < 60 |
 | Riego | como los demás: crece un día por cada noche con la tierra regada | Sin regla nueva para la Fase 1 |
-| Energía | sembrar 0, regar 1, cosechar 0, tumbar con hacha 2 por golpe | Igual que lo demás |
+| Energía | sembrar 0, regar 1, cosechar 0, tumbar con hacha 2 por golpe o con machete 1 | Igual que lo demás |
 | Separación | no se siembra en las 8 casillas alrededor de otro plátano | La mata ocupa 32 px de ancho; en la vida real van a 3 m o más. Otros cultivos sí pueden ir al lado (sombrío) |
 | Suelo | −4 de fertilidad por racimo | Ver [suelo vivo](suelo_vivo.md). No aplica la regla de "repetir cultivo": es la misma mata |
-| Tumbarla | hacha, 2 golpes | Devuelve 1 colino (el hijo de la mata), para cambiarla de sitio |
+| Tumbarla | hacha, 2 golpes; machete, 1 golpe | Devuelve 1 colino (el hijo de la mata), para cambiarla de sitio |
 
 **Cuánto gana Diana** (ver [economía](../economia.md)): 100 / 7 = **14,3 Dz por casilla
 al día** una vez en producción, el mejor cultivo por punto de energía. En la primera

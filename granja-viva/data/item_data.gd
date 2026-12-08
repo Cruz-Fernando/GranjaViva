@@ -7,7 +7,8 @@ extends Resource
 
 ## ANIMAL va al final para no cambiar el número de los tipos que ya están en los .tres.
 enum Tipo { HERRAMIENTA, SEMILLA, PRODUCTO, COLOCABLE, ANIMAL }
-enum Herramienta { NINGUNA, AZADON, REGADERA, HACHA, PICO }
+## MACHETE va al final para no cambiar el número de las que ya están en los .tres.
+enum Herramienta { NINGUNA, AZADON, REGADERA, HACHA, PICO, MACHETE }
 ## Cómo se pone en el mundo un objeto colocable.
 enum Colocacion { NINGUNA, CERCA, PISO, ESCENA }
 

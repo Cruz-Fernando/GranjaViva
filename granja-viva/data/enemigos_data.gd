@@ -23,6 +23,11 @@ extends Resource
 @export var panales_iniciales: Dictionary = {}
 ## Avisperos con que empieza la partida, igual.
 @export var avisperos_iniciales: Dictionary = {}
+## Avisperos colgados en los aleros de las casas (docs/diseno/vida_y_enemigos.md):
+## ruta del mapa -> {nodo de la casa: dónde cuelga, en px desde el pie de la casa}.
+## Se ponen al empezar la partida como los avisperos_iniciales. Las casas no se
+## talan: el avispero se queda ahí y se calma con humo.
+@export var avisperos_aleros: Dictionary = {}
 ## Árboles del monte donde puede llegar un enjambre nuevo al amanecer.
 @export var arboles_monte: Dictionary = {}
 ## Probabilidad de que llegue un enjambre nuevo a un árbol del monte cada amanecer.
@@ -39,6 +44,11 @@ extends Resource
 @export_range(0.0, 120.0, 1.0) var segundos_reposo: float = 10.0
 ## Frascos de miel que da talar un árbol con el panal calmado.
 @export_range(0, 20) var miel_por_panal: int = 3
+## Sin talar: con el panal calmado y el ahumador en la mano, E saca estos frascos
+## (cosechar el panal con humo, sin acabar con el árbol)...
+@export_range(0, 20) var miel_sin_talar: int = 1
+## ...una vez cada tantos días por panal. Para validar con Diana.
+@export_range(1, 56) var dias_entre_miel: int = 3
 
 @export_group("Ahumador")
 ## Id del objeto que echa humo (data/items/ahumador.tres).
@@ -68,11 +78,19 @@ extends Resource
 ## Unidades del comedero que se comen las ratas si nadie las ahuyenta.
 @export_range(0.0, 20.0, 0.5) var comida_que_comen_ratas: float = 2.0
 ## Probabilidad del zorro esta noche: con el gallinero cerrado y sin cerrar.
-## Todavía no hay puerta del gallinero: se cuenta como cerrado con la bandera
-## bandera_gallinero_cerrado (para cuando exista).
+## El gallinero cuenta como cerrado con la bandera bandera_gallinero_cerrado, que
+## Partida pone mientras la puerta esté cerrada (Partida.cambiar_puerta_gallinero).
+## Si se sorteó el zorro pero la puerta se cierra antes de dormir, no hace daño.
 @export_range(0.0, 1.0, 0.01) var probabilidad_zorro: float = 0.0
 @export_range(0.0, 1.0, 0.01) var probabilidad_zorro_sin_cerrar: float = 0.05
 @export var bandera_gallinero_cerrado: String = "gallinero_cerrado"
 ## Lo que baja el bienestar (0 a 1) de cada gallina si el zorro ronda toda la noche.
 ## No mueren (decisión del MVP).
 @export_range(0.0, 1.0, 0.01) var bienestar_que_quita_zorro: float = 0.15
+
+
+## Dónde cuelga el panal o avispero de ese nodo: lo de avisperos_aleros si es una
+## casa, o [param defecto] (debajo de la copa de un árbol).
+func colgado_en(ruta: String, nodo: String, defecto: Vector2) -> Vector2:
+	var casas: Dictionary = avisperos_aleros.get(ruta, {})
+	return casas.get(nodo, defecto)

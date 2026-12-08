@@ -6,7 +6,7 @@
 script = ExtResource("1_script")
 id = &"culebra"
 nombre = "La culebra"
-notas = "Vive en el pasto alto y el monte. Se arrastra despacio; pica si Diana la pisa o se le acerca de frente. Un golpe de hacha la espanta (huye y desaparece por hoy); todavía no hay machete. Para validar: si debería ser venenosa (hoy solo quita 1 corazón)."
+notas = "Vive en el pasto alto y el monte. Se arrastra despacio; pica si Diana la pisa o se le acerca de frente. Un golpe de hacha o de machete la espanta (huye y desaparece por hoy). Para validar: si debería ser venenosa (hoy solo quita 1 corazón)."
 velocidad = 30.0
 velocidad_huida = 45.0
 velocidad_ronda = 8.0
@@ -24,7 +24,7 @@ danio = 1
 radio_mordisco = 9.0
 segundos_entre_mordiscos = 1.5
 muerde_al_tocarla = true
-herramientas_que_ahuyentan = Array[int]([3])
+herramientas_que_ahuyentan = Array[int]([3, 5])
 golpes_para_ahuyentar = 1
 se_espanta_con_humo = false
 sprite = "res://assets/sprites/enemigos/culebra.png"

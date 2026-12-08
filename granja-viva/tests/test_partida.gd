@@ -300,3 +300,30 @@ func test_hacer_cuajada_con_leche_buena() -> void:
 	assert_true(partida.fabricar(receta))
 	assert_eq(partida.inventario.cantidad(&"cuajada"), 1)
 	assert_eq(partida.inventario.cantidad(&"leche_buena"), 0)
+
+
+func test_la_puerta_del_gallinero_pone_y_quita_la_bandera() -> void:
+	var bandera: String = partida.datos_enemigos.bandera_gallinero_cerrado
+	var banderas := Gente.relaciones.banderas
+	var habia := banderas.has(bandera)
+	partida.animales.gallinero.cerrar_puerta()
+	partida.anotar_puerta_gallinero()
+	assert_true(banderas.get(bandera, false), "cerrada: el zorro lo sabe")
+	partida.animales.gallinero.abrir_puerta()
+	partida.anotar_puerta_gallinero()
+	assert_false(banderas.has(bandera), "abierta: sin bandera")
+	if habia:
+		banderas[bandera] = true
+
+
+func test_aurelio_no_compra_lo_que_pide_una_bandera_que_falta() -> void:
+	var miel: ItemData = partida.item(&"miel")
+	var banderas := Gente.relaciones.banderas
+	var habia := banderas.has(miel.requiere_bandera)
+	banderas.erase(miel.requiere_bandera)
+	assert_false(Gente.le_compra(&"aurelio", miel), "sin receta_ahumador no le compra miel")
+	banderas[miel.requiere_bandera] = true
+	assert_true(Gente.le_compra(&"aurelio", miel), "con la bandera sí")
+	if not habia:
+		banderas.erase(miel.requiere_bandera)
+	assert_true(Gente.le_compra(&"aurelio", partida.item(&"huevo")), "lo que no pide bandera, siempre")

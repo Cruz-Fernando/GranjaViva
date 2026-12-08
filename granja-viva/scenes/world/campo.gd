@@ -88,9 +88,10 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 				ItemData.Herramienta.AZADON:
 					if _mapa.casilla_libre(celda) and _mapa.gastar_energia(item):
 						return _con_jugo(tierra.arar(celda), celda, &"tierra")
-				ItemData.Herramienta.HACHA:
-					if parcela and parcela.cultivo and parcela.cultivo.golpes_hacha > 0 and _mapa.gastar_energia(item):
-						_golpear_mata(celda)
+				ItemData.Herramienta.HACHA, ItemData.Herramienta.MACHETE:
+					var golpes := parcela.cultivo.golpes_para_tumbar(item.herramienta) if parcela and parcela.cultivo else 0
+					if golpes > 0 and _mapa.gastar_energia(item):
+						_golpear_mata(celda, golpes)
 						return true
 				ItemData.Herramienta.REGADERA:
 					if parcela == null or parcela.mojada:
@@ -120,14 +121,15 @@ func intentar(celda: Vector2i, item: ItemData) -> bool:
 	return false
 
 
-## Un hachazo a la mata (el plátano): con los golpes de su ficha cae, la casilla
-## queda arada y vacía y devuelve su hijo (el colino) para sembrarlo en otro lado.
-func _golpear_mata(celda: Vector2i) -> void:
+## Un hachazo o un machetazo a la mata (el plátano): con [param golpes] cae (los de
+## su ficha para esa herramienta), la casilla queda arada y vacía y devuelve su
+## hijo (el colino) para sembrarlo en otro lado.
+func _golpear_mata(celda: Vector2i, golpes: int) -> void:
 	var cultivo := Partida.cultivos.parcela(celda).cultivo
 	Efectos.en_celda(self, celda, &"hojas")
 	Sonido.tocar(&"machete")
 	_saltito(celda)
-	if not Partida.finca.golpear("mata:%d,%d" % [celda.x, celda.y], cultivo.golpes_hacha):
+	if not Partida.finca.golpear("mata:%d,%d" % [celda.x, celda.y], golpes):
 		return
 	Partida.cultivos.tumbar(celda)
 	if cultivo.al_tumbar != &"":

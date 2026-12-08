@@ -6,6 +6,8 @@ extends Node2D
 ## Con el nidal puesto se ve el nidal (nidal.png, 2 cuadros de 32x16: vacío y con
 ## huevos) sobre los nidos, y los huevos quedan adentro: no se dibujan sueltos,
 ## pero siguen ahí para recogerlos con E.
+## Con la puerta del gallinero cerrada (GallineroSim.puerta_cerrada) las gallinas
+## están adentro y no se dibujan; al abrirla salen por la rampa a picotear.
 
 const ESCENA_GALLINA := preload("res://scenes/animals/gallina.tscn")
 const ESCENA_HUEVO := preload("res://scenes/world/objetos/huevo.tscn")
@@ -84,15 +86,16 @@ func _actualizar(al_cargar := false) -> void:
 	var sim := Partida.animales.gallinero
 	var zona_mundo := Rect2(global_position + zona.position, zona.size)
 
-	# Gallinas: quita las que ya no están y pone las que llegaron.
+	# Gallinas: quita las que ya no están (o las que se entraron porque se cerró
+	# la puerta) y pone las que llegaron o salen.
 	var en_mapa := gallinas()
 	for id: String in en_mapa:
-		if sim.buscar(id) == null:
+		if sim.buscar(id) == null or sim.puerta_cerrada:
 			en_mapa[id].queue_free()
 		else:
 			en_mapa[id].actualizar()
 	for animal in sim.gallinas:
-		if en_mapa.has(animal.id):
+		if en_mapa.has(animal.id) or sim.puerta_cerrada:
 			continue
 		var gallina: Gallina = ESCENA_GALLINA.instantiate()
 		gallina.id = animal.id
@@ -134,7 +137,13 @@ func _actualizar_aviso() -> void:
 		texto = "Gallinero de la abuela: %d %s" % [cuantas, "gallina" if cuantas == 1 else "gallinas"]
 		if sim.huevos_perdidos > 0:
 			texto += ". Anoche se dañaron %d %s sin recoger" % [sim.huevos_perdidos, "huevo" if sim.huevos_perdidos == 1 else "huevos"]
+	texto += ". " + texto_puerta(sim.puerta_cerrada)
 	aviso.texto = texto
+
+
+## Lo que dice el aviso del gallinero sobre la puerta.
+static func texto_puerta(cerrada: bool) -> String:
+	return "Puerta cerrada (E: abrir)" if cerrada else "Puerta abierta (E: cerrar)"
 
 
 ## El primer nido sin huevo; si todos tienen, uno corrido al lado.

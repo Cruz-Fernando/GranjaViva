@@ -37,7 +37,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost y la tierra rica y cansada se ve en el campo y en la libreta (07/12/2026)
 - [x] Clima: lluvia que riega sola, con la radio comunitaria (pronóstico y precios)
 - [ ] Temporadas por cultivo (por ahora todo crece en cualquier temporada)
-- [ ] Animación de Diana usando herramientas y sonidos
+- [ ] Animación de Diana usando herramientas y sonidos (el machete usa por ahora la del hacha: falta su golpe en `diana_acciones.png`)
 - [x] Guardado (SaveManager): cada mañana en `user://save.json`, con los animales y el clima
 
 ## Para los otros chats (mapas y personajes)
@@ -63,7 +63,12 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] Barra de la ración (déficit, en su punto, exceso) y condición corporal de 1 a 5 en la libreta de campo~~: hecho con la fórmula provisional, para validar con Diana · 06/12/2026
 - [Fase 2] Limpiar el gallinero cada 3 días: si no, baja el bienestar (`docs/historia.md`, labores) · 30/11/2026
 - [Fase 2] El calor baja la postura (con el WeatherManager), como dice la tabla de especies · 30/11/2026
-- [Fase 2] Las gallinas se entran al gallinero de noche y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
+- [x] ~~[Fase 1] Miel sin talar el árbol~~: E con el ahumador en un panal calmado da 1 frasco cada 3 días (para validar con Diana); y talar a veces suelta hojas de la copa · 07/12/2026
+- [x] ~~[Fase 1] Machete~~: lo vende Aurelio; maleza de a tres, plátano de un golpe, espanta a la culebra · 07/12/2026
+- [x] ~~[Fase 1] Avisperos en los aleros de las casas~~: 2 en el pueblo y 1 en la vereda · 07/12/2026
+- [x] ~~[Fase 1] La tienda le compraba a Diana lo que pide una bandera que falta (la miel sin `receta_ahumador`)~~: `Gente.le_compra` mira `item.disponible(banderas)` · 07/12/2026
+- [x] ~~[Fase 1] Puerta del gallinero~~: E la abre y la cierra; cerrada pone `gallinero_cerrado` (el zorro no hace daño) y las gallinas quedan adentro; un día entero encerradas baja 0,05 el bienestar (para validar con Diana); se guarda · 07/12/2026
+- [Fase 2] Las gallinas se entran solas al gallinero de noche (hoy se entran solo si Diana cierra la puerta) y una gallina sola tiene menos bienestar (compañía de su especie) · 30/11/2026
 - [Fase 1] La entrada de arriba del corral viejo queda abierta (para que Diana entre): que el corral de Lucero no la deje salir por ahí o pedir un portón (ya existe) · 30/11/2026
 - [Para decidir] La cerca del corral ya arreglada se puede desarmar con el hacha como cualquier cerca construida y queda un hueco aunque `corral_arreglado` siga puesta. ¿La del corral no se tala, o Lucero se sale por el hueco? · 30/11/2026
 - [x] ~~[Para decidir] Precio del huevo frente al encargo de Rosalba~~: el encargo queda en una docena por 150 Dz (`docs/historia.md`) · 06/12/2026
@@ -89,6 +94,6 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] ~~[Fase 1] El colino de plátano está en la tienda desde el día 1~~: ya pide `colinos_regalados` · 06/12/2026
 - [x] ~~[Fase 1] Barra de agua de la regadera en la ranura~~: hecha, con el parpadeo y el ícono de vacía · 07/12/2026
 - [x] ~~[Fase 1] Tierra rica y cansada en el `Campo`~~: `Campo.tile_de(banda, mojada)` y el mapa de la huerta de la libreta por fertilidad · 07/12/2026
-- [x] ~~[Fase 1] Sprites de las mejoras~~: el comedero con tolva, el bebedero con flotador y el nidal cambian de dibujo; falta la manguera de la pila a los bebederos (mapas) · 07/12/2026
+- [x] ~~[Fase 1] Sprites de las mejoras~~: el comedero con tolva, el bebedero con flotador y el nidal cambian de dibujo; la manguera de la pila a los bebederos con flotador ya se dibuja (`Manguera`) · 07/12/2026
 - [x] ~~[Fase 1] Pila animada y vapor de la compostera~~: la pila brilla y gotea; la compostera echa vapor en la mañana con el lote haciéndose · 07/12/2026
 - [x] ~~[Fase 1] Sonidos y efectos que ya existían pero no sonaban~~: `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito`, `chapoteo` y los efectos `llenar` y `compost` (ver "Sonidos y efectos de la granja" en [API_SISTEMAS.md](API_SISTEMAS.md)) · 07/12/2026

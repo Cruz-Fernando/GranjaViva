@@ -27,8 +27,22 @@ extends Resource
 @export_range(-50, 50) var efecto_suelo: int = 0
 ## Golpes de hacha para tumbar la mata (0: el hacha no le hace nada).
 @export var golpes_hacha: int = 0
+## Golpes de machete para tumbarla (0: el machete no le hace nada). El plátano se
+## tumba de un machetazo, más rápido que con el hacha.
+@export var golpes_machete: int = 0
 ## Lo que devuelve la mata tumbada (id de un ItemData; el colino del plátano).
 @export var al_tumbar: StringName = &""
+
+
+## Golpes que hacen falta para tumbar la mata con esa herramienta
+## (ItemData.Herramienta). 0: con esa no se tumba.
+func golpes_para_tumbar(herramienta: int) -> int:
+	match herramienta:
+		ItemData.Herramienta.HACHA:
+			return golpes_hacha
+		ItemData.Herramienta.MACHETE:
+			return golpes_machete
+	return 0
 
 
 ## Etapa que se dibuja según los días que lleva creciendo.

@@ -115,7 +115,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `ternera.png` | 32x32 | Aurora, la ternera blanco orejinegro: los mismos 10 cuadros que `vaca.png`, más chica y sin cuernos. Su retrato: `retratos/aurora.png` | `arte_vida.py` `ternera()` | `corral_animales.gd` (por conectar) |
 | `pesebre.png` | 32x16 | 2 columnas (vacío, con pasto) | `pesebre()` | `pesebre.tscn` |
 | `cultivos.png` | 16x32 | 5 columnas (semilla y 4 etapas) x 5 filas (fríjol, maíz, pasto de corte, papa, fresa) | `cultivos()` | `CultivoData.etapas` y `fila_en_hoja` |
-| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py`. Ronda 3: ahumador en (5, 4) = `Rect2(80, 64, 16, 16)` y miel en (6, 4) = `Rect2(96, 64, 16, 16)`; queda libre (7, 4) | `iconos()` | `data/items/*.tres` |
+| `iconos.png` | 16x16 | 8 x 5: las filas 0 a 2 en el docstring de `iconos()`, las 3 y 4 en `ICONOS_NUEVOS` de `arte_objetos.py`. Ronda 3: ahumador en (5, 4) = `Rect2(80, 64, 16, 16)` y miel en (6, 4) = `Rect2(96, 64, 16, 16)`. Ronda 4: machete en (7, 4) = `Rect2(112, 64, 16, 16)`; la fila 4 queda llena | `iconos()` | `data/items/*.tres` |
 | `leche.png` | 16x16 | 3 columnas (corriente, buena, excelente) | `iconos_leche()` | ítems de leche |
 | `huevo.png`, `cerca_rota.png`, `cursor.png` | 16x16 | 1 cuadro | `arte_temporal.py` | objetos del mundo |
 | `cama.png`, `letrero.png`, `cajon_envio.png`, `matera.png`, `porton_*.png` | 16x24 | 1 cuadro, base abajo | `arte_temporal.py` | objetos |
@@ -261,7 +261,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `dialogo` | Cada 4 letras mientras se escribe un diálogo | `dialogo.gd` |
 | `puerta` | Al cambiar de mapa | `Sonido` (señal `EventBus.cambio_de_mapa_pedido`) |
 | `dormir` | Al terminar el día | `Sonido` (señal `TimeManager.dia_terminado`) |
-| `machete` | Cosechar el plátano y cada golpe al tumbarlo | por conectar (ver [ENTREGAS_RONDA2.md](ENTREGAS_RONDA2.md)) |
+| `machete` | Cada golpe al tumbar el plátano y cada uso del machete | `campo.gd`, `jugador.gd` (`SONIDO_HERRAMIENTA`) |
 | `llenar_regadera`, `regadera_vacia` | Llenar la regadera; querer regar sin agua | por conectar |
 | `echar_compost` | Echar compost en una casilla | por conectar |
 | `voltear_compost`, `recoger_boniga` | Voltear la compostera; recoger una boñiga | por conectar |

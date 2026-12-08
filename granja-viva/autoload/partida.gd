@@ -46,6 +46,8 @@ const REGALO_DE_LA_ABUELA := {
 const DINERO_INICIAL := 500
 ## Lo que dice el juego al querer regar o llenar un bebedero sin agua.
 const MENSAJE_SIN_AGUA := "La regadera está vacía. Hay agua en la quebrada o en la pila."
+## El aviso del amanecer después de un día entero con la puerta del gallinero cerrada.
+const MENSAJE_ENCERRADAS := "Las gallinas pasaron todo el día encerradas: amanecieron aburridas."
 
 var energia := Energia.new()
 var inventario := Inventario.new()
@@ -156,6 +158,27 @@ func _al_cambiar_hora(minuto: int) -> void:
 		return
 	var cerrado := bool(Gente.relaciones.banderas.get(datos_enemigos.bandera_gallinero_cerrado, false))
 	enemigos.sortear_noche(datos_enemigos, _azar_enemigos, animales.gallinero.alimento > 0.0, cerrado)
+
+
+## Abre o cierra la puerta del gallinero (E en la puerta) y deja la bandera
+## gallinero_cerrado (EnemigosData.bandera_gallinero_cerrado) como está la puerta:
+## la mira el sorteo del zorro. Abrirla antes de la noche cuenta como que las
+## gallinas salieron hoy. Devuelve si quedó cerrada.
+func cambiar_puerta_gallinero() -> bool:
+	var de_dia := TimeManager.minuto_del_dia < datos_enemigos.minuto_noche
+	animales.gallinero.cambiar_puerta(de_dia)
+	anotar_puerta_gallinero()
+	return animales.gallinero.puerta_cerrada
+
+
+## Pone o quita la bandera gallinero_cerrado según la puerta. La llama también el
+## SaveManager al cargar, después de los vecinos (que traen las banderas).
+func anotar_puerta_gallinero() -> void:
+	var bandera := datos_enemigos.bandera_gallinero_cerrado
+	if animales.gallinero.puerta_cerrada:
+		Gente.relaciones.banderas[bandera] = true
+	else:
+		Gente.relaciones.banderas.erase(bandera)
 
 
 ## Lo que cobra la Dra. Camila por atender un desmayo: lo de VidaData o lo que
@@ -487,7 +510,7 @@ func _al_terminar_dia(fecha: Fecha) -> void:
 	cultivos.nuevo_dia(Clima.llueve_manana())
 	# Las ratas comen del comedero antes que las gallinas; el zorro las asusta.
 	if enemigos_activos:
-		_avisos_enemigos = enemigos.pasar_noche(datos_enemigos, animales.gallinero)
+		_avisos_enemigos = enemigos.pasar_noche(datos_enemigos, animales.gallinero, animales.gallinero.puerta_cerrada)
 	animales.nuevo_dia()
 	if fecha:
 		animales.anotar_noche(fecha.dia_total())
@@ -508,6 +531,8 @@ func _al_empezar_dia(_fecha: Fecha) -> void:
 		EventBus.mensaje.emit("¡%s parió anoche! Nació %s. Hoy necesita el calostro: ordeñe a %s y déselo." % [madre.nombre, cria.nombre, madre.nombre])
 		EventBus.cria_nacida.emit(cria.especie, madre.nombre, cria.nombre)
 	_partos_de_anoche.clear()
+	if animales.gallinero.encerradas_anoche:
+		EventBus.mensaje.emit(MENSAJE_ENCERRADAS)
 	if enemigos_activos:
 		_amanecer_de_los_bichos()
 	if _desmayo_pendiente:

@@ -37,7 +37,7 @@ Cada uno tiene su ficha en `data/enemigos/<id>.tres` (`EnemigoData`). Diana cami
 | --- | --- | --- | --- | --- |
 | Abejas (enjambre de 5) | panales en árboles del monte de la finca y del bosque de niebla | correr lejos, meterse al agua, humo | 52 | 110 px o 25 s |
 | Avispas (enjambre de 4) | avisperos en árboles | igual, pero son más bravas | 64 | 150 px o 35 s |
-| Culebra | zonas de pasto alto en el monte de la finca y del bosque | esquivarla; un golpe de hacha la espanta por hoy | 8 (30 al tirarse) | se tira 1,5 s |
+| Culebra | zonas de pasto alto en el monte de la finca y del bosque | esquivarla; un golpe de hacha o de machete la espanta por hoy | 8 (30 al tirarse) | se tira 1,5 s |
 | Ratas (2) | gallinero, de noche | un golpe de azadón, hacha o pico | 45 | 3 s |
 | Zorro | gallinero, de noche | dos golpes de azadón, hacha o pico | 55 | 4 s |
 
@@ -46,15 +46,19 @@ Todos quitan 1 corazón por picadura o mordisco y esperan 1 a 1,5 s antes del si
 ### Panales y avisperos
 
 - Empiezan 2 panales y 1 avispero en la finca (árboles 97, 84 y 22) y 2 panales y 1 avispero en el bosque de niebla. Están en `data/enemigos/enemigos.tres` (`EnemigosData`).
+- **Avisperos en los aleros:** uno bajo el alero de cada casa de balcón del pueblo (`CasaBalcon1`, esquina izquierda, y `CasaBalcon3`, esquina derecha, lejos de las puertas) y uno en la casa de Mateo en la vereda (`avisperos_aleros`). Se portan como los de los árboles: se alborotan si Diana se queda cerca y se calman con humo; las casas no se tumban, así que se quedan.
 - El enjambre sale si Diana le da un hachazo al árbol, lo tala o se queda cerca: 6 s a menos de 36 px del panal; el avispero, 3 s a menos de 44 px. Antes de salir el panal tiembla.
 - Se va si Diana se aleja lo suficiente, si se cansa de perseguirla o si ella llega al agua (las casillas con el custom data `agua` no se pueden pisar, así que cuenta pararse en la orilla: su casilla o una vecina). Después el panal descansa 10 s.
 - **Ahumador** (receta: 3 leña + 2 fibra de fique; la enseña Efraín con la bandera `receta_ahumador`): usado a menos de unos 40 px del panal, lo deja tranquilo 120 minutos de juego (unos 90 s reales) y espanta al enjambre que esté afuera. Gasta 2 de energía.
 - Talar el árbol con el panal calmado da **3 frascos de miel** (`miel`, 70 Dz). El avispero no da nada.
+- **Miel sin talar:** con el panal calmado, E con el ahumador en la mano saca **1 frasco** y el panal se queda; se puede repetir cada **3 días** por panal (`miel_sin_talar` y `dias_entre_miel` en `enemigos.tres`, para validar con Diana).
+- Los hachazos que no tumban el árbol a veces sueltan hojas de la copa (40 %, solo se ve).
 - Cada amanecer hay 15 % de que llegue un enjambre nuevo a un árbol del monte (lista `arboles_monte`), hasta 4 panales por mapa.
 
 ### La noche en el gallinero
 
-- A las 6:00 p. m. se sortea la noche. Ratas: 8 %, o 35 % si el comedero del gallinero tiene comida a esa hora. Zorro: 5 % mientras el gallinero no se pueda cerrar.
+- **La puerta del gallinero** se abre y se cierra con E (mirándola de frente). Cerrada pone la bandera `gallinero_cerrado` y las gallinas se quedan adentro; abierta salen a picotear al frente. Si no se abre en todo el día, esa noche cada gallina pierde 0,05 de bienestar (`bienestar_baja_encerradas` en `data/instalaciones/gallinero.tres`, para validar con Diana). Se guarda.
+- A las 6:00 p. m. se sortea la noche. Ratas: 8 %, o 35 % si el comedero del gallinero tiene comida a esa hora. Zorro: 5 % con la puerta abierta a esa hora y 0 % con la puerta cerrada. Si llegó el zorro pero Diana cierra la puerta antes de dormir, ronda y no les hace nada.
 - Si Diana está en la finca de noche, los ve en el gallinero (las ratas junto al comedero, el zorro rondando la puerta).
 - Si nadie los ahuyenta, en la noche las ratas se comen 2 del comedero (antes de que coman las gallinas) y el zorro baja 0,15 el bienestar de cada gallina. Ninguna gallina muere. Al amanecer un aviso cuenta lo que pasó.
 - Al amanecer se van.
@@ -87,6 +91,7 @@ Archivos con estos nombres exactos (el código ya los busca; mientras no estén 
 
 - Con Diana: la velocidad y el aguante de cada bicho, el 15 % de enjambres nuevos, la probabilidad de ratas y zorro, cuánto comen las ratas y cuánto asusta el zorro.
 - Si la culebra debería ser venenosa (hoy solo quita 1 corazón).
-- Si la miel debería salir también sin talar el árbol (cosechar el panal con humo), para no acabar con los árboles.
+- La miel sin talar (1 frasco cada 3 días por panal) frente a talar (3 de una vez): ¿cuánto y cada cuánto?
 - El agua: hoy basta con pararse en la orilla; ¿hace falta un vado o un charco que se pueda pisar?
-- Falta: la puerta del gallinero (el zorro mira la bandera `gallinero_cerrado`, que nada pone todavía), el machete, los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).
+- **Machete** (Aurelio, 250 Dz): espanta a la culebra de un golpe, como el hacha, y además limpia la maleza de a tres casillas y tumba el plátano de un machetazo.
+- Falta: los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).

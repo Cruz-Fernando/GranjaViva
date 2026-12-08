@@ -87,5 +87,33 @@ func _ready() -> void:
 	await _esperar(2)
 	_ok(not campo._plantas.has(celda), "la mata desaparece")
 
+	# Con el machete: un solo golpe y 1 de energía
+	_con(&"colino_platano")
+	await _pulsar("usar_herramienta")
+	_ok(Partida.cultivos.parcela(celda).cultivo != null, "vuelve a sembrar el colino")
+	Partida.dar(&"machete")
+	Partida.sostener(&"machete")
+	energia = Partida.energia.actual
+	await _esperar(20)
+	await _pulsar("usar_herramienta")
+	_ok(Partida.cultivos.parcela(celda).cultivo == null, "un machetazo la tumba")
+	_ok(Partida.energia.actual == energia - 1, "1 de energía (%d)" % (energia - Partida.energia.actual))
+
+	# El machete corta la maleza de a tres casillas, de través
+	var objetos: TileMapLayer = finca.objetos
+	var fila := Vector2i(24, 8)
+	for x in 3:
+		objetos.set_cell(fila + Vector2i(x, 0), 0, MapaFinca.MALEZA)
+	var fibra := Partida.inventario.cantidad(&"fibra")
+	await _pararse(Vector2i(25, 7), Vector2.DOWN)
+	await _esperar(20)
+	await _pulsar("usar_herramienta")
+	var quedan := 0
+	for x in 3:
+		if objetos.get_cell_atlas_coords(fila + Vector2i(x, 0)) == MapaFinca.MALEZA:
+			quedan += 1
+	_ok(quedan == 0, "un machetazo limpia las 3 (quedan %d)" % quedan)
+	_ok(Partida.inventario.cantidad(&"fibra") == fibra + 3, "da una fibra por cada una")
+
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)

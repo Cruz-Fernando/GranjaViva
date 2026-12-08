@@ -13,7 +13,8 @@ const AVISPERO := "avispero"
 ## Minutos de un día, para contar el tiempo de calma en "minutos totales".
 const MINUTOS_DIA := 1440
 
-## clave -> {"tipo": "panal" | "avispero", "calmado_hasta": minuto total (0: no)}
+## clave -> {"tipo": "panal" | "avispero", "calmado_hasta": minuto total (0: no),
+## "ultima_miel": día (Fecha.dia_total) en que se le sacó miel sin talar (-1: nunca)}
 var panales := {}
 ## Ya se pusieron los panales con que empieza la partida.
 var iniciado := false
@@ -39,12 +40,12 @@ static func minuto_total(dia_total: int, minuto_del_dia: int) -> int:
 	return dia_total * MINUTOS_DIA + minuto_del_dia
 
 
-## Pone los panales y avisperos con que empieza la partida (cada lugar una sola
-## vez: uno que se taló no vuelve). [param talado] dice si un árbol ya no está:
+## Pone los panales y avisperos con que empieza la partida, también los de los
+## aleros de las casas (cada lugar una sola vez: uno que se taló no vuelve). [param talado] dice si un árbol ya no está:
 ## recibe "ruta|nodo" y devuelve bool.
 func iniciar(datos: EnemigosData, talado := Callable()) -> void:
 	iniciado = true
-	for tipo_y_lugares in [[PANAL, datos.panales_iniciales], [AVISPERO, datos.avisperos_iniciales]]:
+	for tipo_y_lugares in [[PANAL, datos.panales_iniciales], [AVISPERO, datos.avisperos_iniciales], [AVISPERO, datos.avisperos_aleros]]:
 		var lugares: Dictionary = tipo_y_lugares[1]
 		for ruta in lugares:
 			for nodo in lugares[ruta]:
@@ -58,7 +59,7 @@ func iniciar(datos: EnemigosData, talado := Callable()) -> void:
 
 
 func poner(c: String, tipo: String) -> void:
-	panales[c] = {"tipo": tipo, "calmado_hasta": 0}
+	panales[c] = {"tipo": tipo, "calmado_hasta": 0, "ultima_miel": -1}
 
 
 func quitar(c: String) -> void:
@@ -91,6 +92,26 @@ func calmar(c: String, hasta: int) -> void:
 
 func esta_calmado(c: String, ahora: int) -> bool:
 	return panales.has(c) and int(panales[c]["calmado_hasta"]) > ahora
+
+
+## Días que le faltan al panal para volver a dar miel sin talar (0: ya puede).
+## Los avisperos no dan miel: -1.
+func dias_para_miel(c: String, dia: int, datos: EnemigosData) -> int:
+	if tipo(c) != PANAL:
+		return -1
+	var ultima := int(panales[c].get("ultima_miel", -1))
+	if ultima < 0:
+		return 0
+	return maxi(0, ultima + datos.dias_entre_miel - dia)
+
+
+## Saca miel del panal sin talar el árbol (con humo: quien llama revisa que esté
+## calmado). Devuelve los frascos (0 si no es un panal o todavía no le toca).
+func sacar_miel(c: String, dia: int, datos: EnemigosData) -> int:
+	if dias_para_miel(c, dia, datos) != 0:
+		return 0
+	panales[c]["ultima_miel"] = dia
+	return datos.miel_sin_talar
 
 
 ## El amanecer: a veces llega un enjambre nuevo a un árbol del monte. Devuelve la
@@ -141,9 +162,11 @@ func hay_zorro() -> bool:
 
 
 ## Lo que pasa en la noche si nadie los ahuyentó: las ratas se comen parte del
-## comedero y el zorro asusta a las gallinas (baja su bienestar; no mueren).
-## Devuelve los avisos para el amanecer. Lo llama Partida antes de que coman las gallinas.
-func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim) -> Array[String]:
+## comedero y el zorro asusta a las gallinas (baja su bienestar; no mueren). Si
+## Diana cerró la puerta antes de dormir ([param cerrado]), el zorro ronda pero
+## no les hace nada. Devuelve los avisos para el amanecer. Lo llama Partida antes
+## de que coman las gallinas.
+func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim, cerrado := false) -> Array[String]:
 	var avisos: Array[String] = []
 	if hay_ratas() and gallinero:
 		var comido := minf(gallinero.alimento, datos.comida_que_comen_ratas)
@@ -151,7 +174,9 @@ func pasar_noche(datos: EnemigosData, gallinero: InstalacionSim) -> Array[String
 			gallinero.alimento -= comido
 			gallinero.cambio.emit()
 		avisos.append("Anoche las ratas se metieron al comedero del gallinero.")
-	if hay_zorro() and gallinero and not gallinero.esta_vacio():
+	if hay_zorro() and gallinero and not gallinero.esta_vacio() and cerrado:
+		avisos.append("Anoche rondó un zorro, pero la puerta del gallinero aguantó.")
+	elif hay_zorro() and gallinero and not gallinero.esta_vacio():
 		for gallina in gallinero.animales:
 			gallina.bienestar = maxf(0.0, gallina.bienestar - datos.bienestar_que_quita_zorro)
 		gallinero.cambio.emit()
@@ -179,7 +204,7 @@ func cargar(datos: Dictionary) -> void:
 	var guardados: Dictionary = datos.get("panales", {})
 	for c in guardados:
 		var p: Dictionary = guardados[c]
-		panales[String(c)] = {"tipo": String(p.get("tipo", PANAL)), "calmado_hasta": int(p.get("calmado_hasta", 0))}
+		panales[String(c)] = {"tipo": String(p.get("tipo", PANAL)), "calmado_hasta": int(p.get("calmado_hasta", 0)), "ultima_miel": int(p.get("ultima_miel", -1))}
 	espantados_hoy.clear()
 	for c in datos.get("espantados_hoy", []):
 		espantados_hoy[String(c)] = true

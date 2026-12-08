@@ -13,6 +13,9 @@ const HOJAS := {
 ## Dónde cuelga, desde el pie del tronco: debajo de la copa, un poco a un lado.
 const COLGADO := Vector2(7, -22)
 
+## Dónde cuelga desde el pie de su nodo: COLGADO en un árbol, o bajo el alero de
+## una casa (EnemigosData.avisperos_aleros).
+var colgado := COLGADO
 ## "ruta del mapa|nodo del árbol" (la clave en Partida.enemigos).
 var clave := ""
 var tipo := EnemigosSim.PANAL
@@ -28,8 +31,9 @@ var _sprite: Sprite2D
 var _humo: CPUParticles2D
 
 
-static func crear(p_clave: String, p_tipo: String, p_arbol: Node2D, p_datos: EnemigosData) -> Panal:
+static func crear(p_clave: String, p_tipo: String, p_arbol: Node2D, p_datos: EnemigosData, p_colgado := COLGADO) -> Panal:
 	var panal := Panal.new()
+	panal.colgado = p_colgado
 	panal.clave = p_clave
 	panal.tipo = p_tipo
 	panal.arbol = p_arbol
@@ -43,7 +47,7 @@ func _ready() -> void:
 	# Un píxel más abajo que el árbol, para que se dibuje encima de la copa.
 	global_position = arbol.global_position + Vector2(0, 1)
 	_sprite = Sprite2D.new()
-	_sprite.position = COLGADO - Vector2(0, 1)
+	_sprite.position = colgado - Vector2(0, 1)
 	var hojas: Array = HOJAS[tipo]
 	for ruta: String in hojas:
 		if ResourceLoader.exists(ruta):
@@ -83,7 +87,7 @@ func _process(delta: float) -> void:
 
 ## Donde está colgado (de ahí sale el enjambre).
 func punto() -> Vector2:
-	return global_position + COLGADO
+	return global_position + colgado
 
 
 func radio_cerca() -> float:
@@ -158,7 +162,7 @@ func _caer_calmado() -> void:
 ## Un hilito de humo mientras está calmado.
 func _crear_humo() -> CPUParticles2D:
 	var humo_nodo := CPUParticles2D.new()
-	humo_nodo.position = COLGADO + Vector2(0, -6)
+	humo_nodo.position = colgado + Vector2(0, -6)
 	humo_nodo.amount = 6
 	humo_nodo.lifetime = 1.2
 	humo_nodo.emitting = false
