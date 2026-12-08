@@ -460,6 +460,18 @@ func _libreta_y_radio() -> void:
 	EventBus.radio_pedida.emit()
 	await _esperar(2)
 	_ok(radio.visible and get_tree().paused, "la radio suena y pausa")
+	# Solo anuncia precios de lo que Diana conoce y que vale al menos el mínimo.
+	var anunciables := []
+	for ficha: ItemData in Partida.items():
+		if ficha.tipo == ItemData.Tipo.PRODUCTO and ficha.precio_venta > 0:
+			var vale := ficha.precio_venta >= Partida.economia.precio_minimo_radio
+			if not (Partida.conocidos.has(String(ficha.id)) and vale):
+				for linea: String in radio.lineas:
+					_ok(not linea.contains(ficha.nombre + ", a ") and not linea.contains(ficha.nombre + ": "), "la radio no anuncia %s: %s" % [ficha.id, linea])
+			else:
+				anunciables.append(ficha.id)
+	if not anunciables.is_empty():
+		_contar("radios con precios")
 	for k in 40:
 		if not radio.visible:
 			break

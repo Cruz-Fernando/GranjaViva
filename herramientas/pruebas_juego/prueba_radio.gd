@@ -53,7 +53,10 @@ func _ready() -> void:
 	await _pulsar("interactuar")
 	_ok(ventana.visible and get_tree().paused, "E prende la radio y pausa el juego")
 	var lineas: Array[String] = ventana.lineas
-	_ok(lineas.size() >= 6 and lineas.size() <= 7, "la emisión tiene %d líneas" % lineas.size())
+	# Partida nueva: Diana todavía no ha cosechado ni vendido nada, así que no hay
+	# precios que anunciar y la radio dice una línea de relleno en su lugar.
+	_ok(Partida.conocidos.is_empty() and lineas.size() == 5, "sin conocer nada, no da precios: %d líneas" % lineas.size())
+	_ok(not lineas.any(func(l: String) -> bool: return l.contains("Dz Duraznos")), "no dice 'Dz Duraznos'")
 	for linea in lineas:
 		print("       > " + linea)
 	_ok(not lineas.any(func(l: String) -> bool: return l.is_empty() or l.contains("{")), "ninguna línea vacía ni con marcas sin cambiar")

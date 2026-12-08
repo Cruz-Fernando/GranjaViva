@@ -65,6 +65,9 @@ var composteras := ComposterasSim.new()
 var pozos := PozosSim.new()
 ## Lo que no cupo en la mochila y quedó en el suelo de algún mapa (CaidosEnMapa lo dibuja).
 var caidos := CaidosSim.new()
+## Lo que Diana ya cosechó, produjo, recibió o vendió alguna vez (id en texto -> true).
+## La radio solo anuncia precios de esto (ver conocer()).
+var conocidos := {}
 ## La escena del mapa donde está Diana (la avisa main con EventBus.mapa_cargado).
 ## Vacía fuera del juego (en las pruebas de lógica): ahí lo que no cabe se pierde.
 var mapa_actual := ""
@@ -247,10 +250,18 @@ func dar(id: StringName, cuantos := 1) -> int:
 		for i in llegan:
 			EventBus.animal_llega.emit(ficha.raza.especie, {"raza": String(ficha.raza.id)})
 		return cuantos - llegan
+	conocer(id)
 	var sobran := inventario.agregar(id, cuantos)
 	if sobran > 0:
 		soltar_al_suelo(id, sobran)
 	return sobran
+
+
+## Anota que Diana ya conoce este objeto (lo cosechó, lo produjo, se lo dieron o
+## lo vendió): desde ahí la radio puede anunciar su precio.
+func conocer(id: StringName) -> void:
+	if id != &"":
+		conocidos[String(id)] = true
 
 
 ## Si se le puede dar esto a Diana sin perder nada: cabe en la mochila o hay
@@ -324,6 +335,7 @@ func comprar(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 func vender(id: StringName, cantidad: int, precio_unidad: int) -> bool:
 	if cantidad <= 0 or not inventario.quitar(id, cantidad):
 		return false
+	conocer(id)
 	ganar_dinero(cantidad * precio_unidad)
 	return true
 
@@ -386,6 +398,8 @@ func sacar_del_cajon(id: StringName) -> bool:
 ## Vende lo del cajón a precio_cajon() y suma los Duraznos. La llama el fin del día.
 func vender_cajon() -> Dictionary:
 	var venta := cajon.vender(precio_cajon)
+	for id in venta["vendido"]:
+		conocer(StringName(id))
 	if venta["total"] > 0:
 		ganar_dinero(venta["total"])
 		envio_vendido.emit(venta["total"], venta["vendido"])
@@ -438,6 +452,7 @@ func fabricar(receta: RecetaData) -> bool:
 	for id in receta.ingredientes:
 		inventario.quitar(id, receta.ingredientes[id])
 	inventario.agregar(receta.resultado, receta.cantidad)
+	conocer(receta.resultado)
 	return true
 
 
@@ -457,6 +472,7 @@ func guardar() -> Dictionary:
 		"pozos": pozos.guardar(),
 		"enemigos": enemigos.guardar(),
 		"caidos": caidos.guardar(),
+		"conocidos": conocidos.keys(),
 	}
 
 
@@ -475,6 +491,7 @@ func cargar(datos: Dictionary) -> void:
 	pozos.cargar(datos.get("pozos", {}))
 	enemigos.cargar(datos.get("enemigos", {}))
 	caidos.cargar(datos.get("caidos", []))
+	cargar_conocidos(datos.get("conocidos", null))
 	if enemigos_activos:
 		enemigos.iniciar(datos_enemigos, arbol_talado)
 	_avisos_enemigos.clear()
@@ -484,6 +501,18 @@ func cargar(datos: Dictionary) -> void:
 	_desmayo_pendiente = false
 	vida.llenar()
 	elegir_ranura(int(datos.get("ranura", 0)))
+
+
+## Los objetos que Diana conoce. Una partida vieja no los trae: se toma lo que
+## tenga en la mochila (por eso se llama después de cargar el inventario).
+func cargar_conocidos(datos: Variant) -> void:
+	conocidos.clear()
+	if datos is Array:
+		for id: Variant in datos:
+			conocer(StringName(str(id)))
+		return
+	for id: StringName in inventario.totales():
+		conocer(id)
 
 
 ## "1.500 Dz": separador de miles con punto, como en Colombia.

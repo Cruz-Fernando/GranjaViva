@@ -19,12 +19,16 @@ extends RefCounted
 
 const ARCHIVO := "res://data/radio/radio.json"
 const ORDEN: Array[String] = ["saludo", "pronostico", "precios", "noticia", "cierre"]
+## El tipo de la línea que se dice en vez de los precios cuando no hay ninguno que
+## anunciar (Diana todavía no conoce nada que valga la pena).
+const SIN_PRECIOS := "sin_precios"
 const MIN_PRECIOS := 2
 const MAX_PRECIOS := 3
 ## Frases que se dicen si el archivo no trae ese tipo (o no existe todavía).
 const RESPALDO := {
 	"saludo": "Buenos días, vereda Los Chorros. Esta es su radio comunitaria.",
-	"precios": "{producto}: {precio}.",
+	"precios": "{producto}: {precio} Duraznos.",
+	"sin_precios": "De precios no hay novedad hoy: la plaza sigue igualita.",
 	"noticia": "Por la vereda todo en calma. Un saludo a los que madrugan a ordeñar.",
 	"cierre": "Eso fue todo por hoy. ¡Que les rinda la jornada!",
 }
@@ -81,7 +85,9 @@ func transmision(ctx: Dictionary, precios: Array, marcas: Dictionary, azar: Rand
 	var dichas: Array = []
 	var lineas: Array[String] = []
 	for tipo in ORDEN:
-		if tipo == "precios":
+		if tipo == "precios" and precios.is_empty():
+			lineas.append(_decir(SIN_PRECIOS, ctx, marcas, dichas, azar, dia))
+		elif tipo == "precios":
 			for precio: Dictionary in precios:
 				var con_precio := marcas.duplicate()
 				con_precio.merge(precio, true)
@@ -115,10 +121,15 @@ func cargar(datos: Dictionary) -> void:
 
 
 ## De 2 a 3 productos al azar con su precio_venta: lo que paga el mercado.
-## [param items] son fichas ItemData (Partida.items()). Devuelve
-## [{"id": &"frijol", "producto": "Fríjol", "precio": 15}], sin repetir.
-static func elegir_precios(items: Array, azar: RandomNumberGenerator) -> Array:
-	var candidatos := items.filter(func(item: ItemData) -> bool: return item.tipo == ItemData.Tipo.PRODUCTO and item.precio_venta > 0)
+## [param items] son fichas ItemData (Partida.items()). Solo los que Diana conoce
+## ([param conocidos]: id -> true; null = todos) y que valen al menos
+## [param minimo] (EconomiaData.precio_minimo_radio). Devuelve
+## [{"id": &"frijol", "producto": "Fríjol", "precio": 15}], sin repetir; vacío si
+## no hay ninguno (la radio dice entonces la línea SIN_PRECIOS).
+static func elegir_precios(items: Array, azar: RandomNumberGenerator, conocidos: Variant = null, minimo := 1) -> Array:
+	var candidatos := items.filter(func(item: ItemData) -> bool:
+		return item.tipo == ItemData.Tipo.PRODUCTO and item.precio_venta >= maxi(1, minimo) \
+			and (conocidos == null or conocidos.has(String(item.id))))
 	candidatos.sort_custom(func(a: ItemData, b: ItemData) -> bool: return String(a.id) < String(b.id))
 	var elegidos := []
 	var cuantos := mini(azar.randi_range(MIN_PRECIOS, MAX_PRECIOS), candidatos.size())
