@@ -143,7 +143,33 @@
     { "id": "saldana_replica_chistosa", "tipo": "replica", "texto": "Ja. Lo voy a anotar como 'humor local'. Muy bueno.", "cond": { "tono": "chistosa" } },
     { "id": "saldana_replica_seria", "tipo": "replica", "texto": "Con todo respeto… tiene razón. Me lo llevo para pensar.", "cond": { "tono": "seria" } },
     { "id": "saldana_despedida_noche", "tipo": "despedida", "texto": "Buenas noches, Diana. Voy a dormir oyendo la quebrada. Lo poco que queda.", "cond": { "hora": [19, 24] } },
-    { "id": "saldana_despedida_lluvia", "tipo": "despedida", "texto": "Cuídese de la lluvia. Mis botas ya aprendieron; yo todavía no.", "cond": { "clima": "lluvia" } }
+    { "id": "saldana_despedida_lluvia", "tipo": "despedida", "texto": "Cuídese de la lluvia. Mis botas ya aprendieron; yo todavía no.", "cond": { "clima": "lluvia" } },
+
+    { "id": "saldana_charla_ruana", "tipo": "charla", "tema": "noticia", "texto": "Doña Rosalba me prestó una ruana. Es lo más útil que he usado en esta vereda. Incluida la tableta.",
+      "respuestas": [
+        { "texto": "Le queda muy bien, ingeniero.", "tono": "amable", "replica": "¿Usted cree? Mis hijas dicen que parezco un poncho con patas." },
+        { "texto": "¿Ya va a cambiar la tableta por una ruana?", "tono": "chistosa", "replica": "Si la ruana tuviera señal, sin dudarlo." }
+      ] },
+    { "id": "saldana_charla_mapa", "tipo": "charla", "tema": "opinion", "texto": "Mi mapa dice que aquí hay 'tierras improductivas'. Acabo de pasar por tres huertas.",
+      "respuestas": [
+        { "texto": "¿Y qué va a hacer con ese mapa?", "tono": "curiosa", "replica": "Corregirlo. A mano. La oficina no va a estar contenta." },
+        { "texto": "Los mapas los hacen los que no caminan, ingeniero.", "tono": "seria", "replica": "Eso me está quedando claro. Ahora camino. Mucho." }
+      ] },
+    { "id": "saldana_charla_tinto", "tipo": "charla", "tema": "broma", "texto": "Ya aprendí a pedir 'un tintico'. Con diminutivo sale más rico. No sé por qué.",
+      "respuestas": [
+        { "texto": "Porque aquí todo se dice con cariño, ingeniero.", "tono": "amable", "replica": "Con cariño. Ya veo. En Bogotá todo se dice con afán." },
+        { "texto": "La próxima pida 'un tintiquito'. Sale todavía mejor.", "tono": "chistosa", "replica": "Ja. Lo voy a ensayar donde doña Rosalba." }
+      ] },
+    { "id": "saldana_charla_tejo", "tipo": "charla", "tema": "noticia", "texto": "Fernando me llevó al tejo. Le pegué a la mecha. Una vez. Todavía me tiemblan las manos.",
+      "respuestas": [
+        { "texto": "¡Bien, ingeniero! Ya es de aquí.", "tono": "amable", "replica": "¿De aquí? Bueno… de aquí un poquito." },
+        { "texto": "¿Y le explotó?", "tono": "curiosa", "replica": "¡Como un cañonazo! Casi me tiro al suelo. Mateo se rió media hora." }
+      ] },
+    { "id": "saldana_charla_estrellas", "tipo": "charla", "tema": "recuerdo", "texto": "De noche aquí se ven estrellas. En Bogotá se me había olvidado que existían.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Qué bonito que las vuelva a ver, ingeniero.", "tono": "amable", "replica": "Sí. Les mandé una foto a mis hijas. No salió nada. Hay que verlas aquí." },
+        { "texto": "Debajo de un pinar tampoco se verían tanto.", "tono": "seria", "replica": "…No había pensado en eso. Tiene razón, como siempre." }
+      ] }
   ],
   "escenas": [
     {

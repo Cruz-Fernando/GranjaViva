@@ -173,7 +173,33 @@
         { "texto": "¡Feliz cumpleaños, don Aurelio!", "tono": "amable", "replica": "Gracias. Eso no cuesta y vale mucho. Anotado." },
         { "texto": "¿Dos por ciento? ¡Qué generosidad!", "tono": "chistosa", "replica": "Es mi cumpleaños, patrona. No me haga sentir culpable." }
       ] },
-    { "id": "aurelio_despedida_cansada", "tipo": "despedida", "texto": "Vaya a dormir, que el sueño es gratis. Lo único gratis en este pueblo.", "cond": { "energia_max": 0.25 } }
+    { "id": "aurelio_despedida_cansada", "tipo": "despedida", "texto": "Vaya a dormir, que el sueño es gratis. Lo único gratis en este pueblo.", "cond": { "energia_max": 0.25 } },
+
+    { "id": "aurelio_charla_fiado", "tipo": "charla", "tema": "queja", "texto": "Este cuaderno es el de los fiados. Pesa más que la caja registradora, patrona.",
+      "respuestas": [
+        { "texto": "Qué pesar, don Aurelio. Uno de buena fe y la gente no paga.", "tono": "amable", "replica": "Pagan, pagan… en diciembre. O en el siguiente diciembre." },
+        { "texto": "¿Y yo estoy en ese cuaderno?", "tono": "curiosa", "replica": "¿Usted? No. Usted está en el cuaderno bueno. Ese es más delgadito." }
+      ] },
+    { "id": "aurelio_charla_radio", "tipo": "charla", "tema": "consejo", "texto": "La radio de la tienda la pongo para que la gente se quede. El que se queda, compra.",
+      "respuestas": [
+        { "texto": "Muy inteligente, don Aurelio.", "tono": "amable", "replica": "Cuarenta años de comercio, patrona. Eso no se aprende en la universidad." },
+        { "texto": "Entonces yo vengo por la música, no por usted.", "tono": "chistosa", "replica": "Ja. Igual compra. Ya está comprobado." }
+      ] },
+    { "id": "aurelio_charla_balanza", "tipo": "charla", "tema": "broma", "texto": "Esta balanza es más honrada que muchos. Si quiere, pese usted misma.",
+      "respuestas": [
+        { "texto": "Yo le creo, don Aurelio.", "tono": "amable", "replica": "Así me gusta. La confianza es el mejor negocio." },
+        { "texto": "¿Y si pesa de más, quién pierde?", "tono": "curiosa", "replica": "Yo, patrona. Por eso la calibro cada mes. La plata no se regala." }
+      ] },
+    { "id": "aurelio_charla_vela", "tipo": "charla", "tema": "noticia", "texto": "Cuando se va la luz, vendo más velas que en todo el mes. La lluvia es buena socia.", "cond": { "clima": "lluvia" },
+      "respuestas": [
+        { "texto": "Qué bueno que tenga siempre, don Aurelio.", "tono": "amable", "replica": "Siempre. Usted me conoce: aquí no falta nada." },
+        { "texto": "Usted reza para que se vaya la luz.", "tono": "chistosa", "replica": "¡Ja! Rezar no. Pero tampoco me quejo." }
+      ] },
+    { "id": "aurelio_charla_cerrar", "tipo": "charla", "tema": "broma", "texto": "A las siete cierro. Bueno, siete y media. Si golpea fuerte, abro.", "cond": { "hora": [17, 20] },
+      "respuestas": [
+        { "texto": "Gracias, don Aurelio. Siempre me salva.", "tono": "amable", "replica": "Para eso estamos, patrona. Pero no se acostumbre." },
+        { "texto": "¿Y si golpeo suavecito?", "tono": "chistosa", "replica": "Suavecito no oigo. Es el oído de comerciante: solo oye monedas." }
+      ] }
   ],
   "escenas": [
     {

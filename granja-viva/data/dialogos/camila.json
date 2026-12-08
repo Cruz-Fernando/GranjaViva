@@ -186,7 +186,34 @@
         { "texto": "Feliz cumpleaños, doctora. Sin fiesta, prometido.", "tono": "amable", "replica": "Gracias. Un saludo así está bien." },
         { "texto": "¿Ni una velita?", "tono": "chistosa", "replica": "Una. Pequeña. Y lejos del heno." }
       ] },
-    { "id": "camila_despedida_cansada", "tipo": "despedida", "texto": "Vaya a descansar. Es una orden médica, no una sugerencia.", "cond": { "energia_max": 0.25 } }
+    { "id": "camila_despedida_cansada", "tipo": "despedida", "texto": "Vaya a descansar. Es una orden médica, no una sugerencia.", "cond": { "energia_max": 0.25 } },
+
+    { "id": "camila_charla_caso_no_come", "tipo": "charla", "tema": "pregunta", "texto": "A ver, colega: una vaca no come desde ayer. ¿Qué le revisa primero?",
+      "respuestas": [
+        { "texto": "La temperatura y que esté rumiando.", "tono": "amable", "replica": "Bien. Termómetro y oído en el flanco izquierdo. Así se empieza." },
+        { "texto": "Le pregunto qué le pasa.", "tono": "chistosa", "replica": "…Ella no le va a contestar. Revise la temperatura." },
+        { "texto": "¿Qué le revisa usted?", "tono": "curiosa", "replica": "Temperatura, rumia, ojos y lo que comió ayer. En ese orden." }
+      ] },
+    { "id": "camila_charla_bucaramanga", "tipo": "charla", "tema": "queja", "texto": "En Bucaramanga mi mamá todavía me pregunta cuándo voy a conseguir un trabajo de verdad.",
+      "respuestas": [
+        { "texto": "Este es el trabajo más de verdad que conozco, doctora.", "tono": "amable", "replica": "…Gracias. Eso no se lo voy a contar a ella, pero gracias." },
+        { "texto": "¿Y qué le contesta?", "tono": "curiosa", "replica": "Que cuando las vacas aprendan a pedir cita." }
+      ] },
+    { "id": "camila_charla_almuerzo", "tipo": "charla", "tema": "queja", "texto": "Hoy almorcé un pan. A las cuatro de la tarde. No me mire así.",
+      "respuestas": [
+        { "texto": "Tome, doctora, siéntese y coma algo.", "tono": "amable", "replica": "…Bueno. Cinco minutos. No le diga a nadie que me senté." },
+        { "texto": "Usted le exige a los animales comer bien y usted no.", "tono": "seria", "replica": "Touché. Los animales no tienen tres partos el mismo día." }
+      ] },
+    { "id": "camila_charla_vacunas", "tipo": "charla", "tema": "consejo", "texto": "El ciclo de aftosa es en mayo y noviembre. Si no vacuna, no vende. Y si no vende, no come.",
+      "respuestas": [
+        { "texto": "Gracias, doctora. Lo anoto en la libreta.", "tono": "amable", "replica": "Bien. Una libreta al día vale más que un diploma." },
+        { "texto": "¿Y quién vacuna en la vereda?", "tono": "curiosa", "replica": "El comité de ganaderos. Y yo, cuando no llegan. O sea, casi siempre yo." }
+      ] },
+    { "id": "camila_charla_noche", "tipo": "charla", "tema": "queja", "texto": "A estas horas es cuando llaman. Nadie se enferma a las diez de la mañana.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Usted necesita un ayudante, doctora.", "tono": "amable", "replica": "Necesito una colega. Usted va bien encaminada." },
+        { "texto": "Las vacas tienen mala educación.", "tono": "chistosa", "replica": "Ja. Y los dueños, peor: llaman cuando ya es tarde." }
+      ] }
   ],
   "escenas": [
     {
