@@ -198,13 +198,20 @@ func test_metas_camino_real_sube_el_cajon_y_se_guarda() -> void:
 # ---------------------------------------------------------------- lo que se nota
 
 func test_vecinos_y_radio_comentan_los_proyectos() -> void:
-	var vecinos := ""
+	# Banderas que alguna charla de un vecino pide en su condición.
+	var comentadas := {}
 	for archivo in ResourceLoader.list_directory("res://data/dialogos/"):
-		if archivo.ends_with(".json"):
-			vecinos += FileAccess.get_file_as_string("res://data/dialogos/" + archivo)
+		if not archivo.ends_with(".json"):
+			continue
+		var datos: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/dialogos/" + archivo))
+		if not datos is Dictionary:
+			continue
+		for linea: Dictionary in datos.get("lineas", []):
+			if linea.get("tipo", "") == "charla":
+				comentadas[String(linea.get("cond", {}).get("bandera", ""))] = true
 	var radio := FileAccess.get_file_as_string("res://data/radio/radio.json")
 	for bandera in ["proyecto_puente_colgante_hecho", "proyecto_camino_real_hecho", "proyecto_reserva_nacimiento_hecho", "proyecto_antena_hecho", "primer_encargo_cumplido"]:
-		assert_true(vecinos.contains('"tipo": "charla", "texto"') and vecinos.contains('"cond": { "bandera": "%s" }' % bandera), "algún vecino comenta %s" % bandera)
+		assert_true(comentadas.has(bandera), "algún vecino comenta %s" % bandera)
 		assert_true(radio.contains('"cond": { "bandera": "%s" }' % bandera), "la radio anuncia %s" % bandera)
 
 

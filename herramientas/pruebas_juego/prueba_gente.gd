@@ -33,6 +33,13 @@ func _terminar(dialogo: Node) -> void:
 		await _pulsar("ranura_1" if dialogo._eligiendo else "interactuar")
 		vueltas += 1
 
+## Sigue con E hasta que aparezcan las respuestas de Diana (o se cierre).
+func _hasta_elegir(dialogo: Node) -> void:
+	var vueltas := 0
+	while dialogo.visible and not dialogo._eligiendo and vueltas < 10:
+		await _pulsar("interactuar")
+		vueltas += 1
+
 func _ir(ruta: String, llegada: String) -> void:
 	EventBus.cambio_de_mapa_pedido.emit(ruta, llegada)
 	await _esperar(6)
@@ -80,28 +87,35 @@ func _ready() -> void:
 	await _terminar(dialogo)
 	_ok(not dialogo.visible and not get_tree().paused, "la caja se cierra y el juego sigue")
 
-	# --- Segunda vez: una sola escena al día, así que dice una charla y Diana responde
+	# --- Segunda vez: una sola escena al día, así que "¿otra vez por aquí?", otro tema y Diana responde
 	await _pulsar("interactuar")
 	_ok(not Gente.relaciones.relacion(&"ines").escenas_vistas.has("ines_receta_perdida"), "la receta perdida espera a mañana")
-	await _pulsar("interactuar")
+	_ok(Gente.relaciones.relacion(&"ines").ultimas_lineas.any(func(l: String) -> bool: return l.contains("reencuentro")),
+		"como ya se vieron hoy, saluda con un reencuentro: " + dialogo._texto.text.left(50))
+	await _hasta_elegir(dialogo)
 	_ok(dialogo._eligiendo and dialogo._opciones.get_child_count() == 3, "después de la charla hay 3 respuestas")
+	var primeras: Array = dialogo._opciones.get_meta("datos")
+	_ok(primeras[0]["tono"] == "amable" and primeras[1]["tono"] != "amable", "una amable y otra de otro tono: " + primeras[1]["texto"])
+	_ok(primeras[2]["accion"] == "adios", "la tercera es despedirse: " + primeras[2]["texto"])
 	await _pulsar("ranura_1")
 	_ok(Gente.relaciones.relacion(&"ines").carino == 88, "responder amable suma 1 (%d)" % Gente.relaciones.relacion(&"ines").carino)
 	await _pulsar("interactuar"); await _pulsar("interactuar")
+	_ok(dialogo.visible and dialogo._nombre.text == "Abuela Inés", "la abuela le contesta: " + dialogo._texto.text.left(50))
+	await _hasta_elegir(dialogo)
+	_ok(dialogo._eligiendo, "y sigue con otro tema, con respuestas nuevas")
+	var segundas: Array = dialogo._opciones.get_meta("datos")
+	_ok(segundas[0]["texto"] != primeras[0]["texto"], "Diana no repite lo que ya dijo: " + segundas[0]["texto"])
 	await _pulsar("ranura_1")
 	_ok(Gente.relaciones.relacion(&"ines").carino == 88, "ser amable otra vez el mismo día ya no suma")
-	await _pulsar("interactuar"); await _pulsar("interactuar")
-	await _pulsar("ranura_2")
-	await _pulsar("interactuar"); await _pulsar("interactuar")
-	_ok(dialogo._eligiendo or not dialogo._pendientes.is_empty(), "'seguir conversando' trae otra frase y otra vez las respuestas")
+	await _hasta_elegir(dialogo)
 	await _pulsar("ranura_3")
 	for i in 4:
 		if dialogo.visible: await _pulsar("interactuar")
 	_ok(not dialogo.visible and not get_tree().paused, "'despedirse' termina la conversación")
 	# Una charla larga se cierra sola
 	await _pulsar("interactuar")
-	for i in 6:
-		await _pulsar("ranura_2"); await _pulsar("interactuar"); await _pulsar("interactuar")
+	for i in 12:
+		await _pulsar("ranura_2" if dialogo._eligiendo else "interactuar")
 	await _terminar(dialogo)
 	_ok(not dialogo.visible, "si la charla se alarga, el vecino la cierra")
 	var carino_antes := Gente.relaciones.relacion(&"ines").carino

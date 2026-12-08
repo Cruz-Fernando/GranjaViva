@@ -1,67 +1,179 @@
 {
   "personaje": "marleny",
   "lineas": [
-    { "id": "marleny_saludo_manana", "tipo": "saludo", "texto": "¡Buenos días, Diana! A esta hora ya tengo a los niños con la tabla del siete.", "cond": { "hora": [5, 12] } },
-    { "id": "marleny_saludo_tarde", "tipo": "saludo", "texto": "¡Buenas tardes! A ver, Diana, una preguntica: ¿qué aprendió hoy?", "cond": { "hora": [12, 19] } },
-    { "id": "marleny_saludo_noche", "tipo": "saludo", "texto": "Estoy corrigiendo cuadernos. Treinta cuadernos. Pero dígame, dígame.", "cond": { "hora": [19, 24] } },
-    { "id": "marleny_saludo_distante", "tipo": "saludo", "texto": "Buenas. Usted es la que llegó a la finca de doña Inés, ¿verdad? Muy bien.", "cond": { "corazones_max": 1 } },
-    { "id": "marleny_saludo_cercana", "tipo": "saludo", "texto": "¡Diana! Justo estaba anotando algo que le quería mostrar. En el cuaderno verde.", "cond": { "corazones_min": 4 } },
-    { "id": "marleny_saludo_panaderia", "tipo": "saludo", "texto": "¡Diana! Almuerzo rápido, que a la una y media tengo sociales. ¿Usted ya comió? Siéntese.", "cond": { "lugar": "panaderia_mogolla" } },
-    { "id": "marleny_saludo_casa_comunal", "tipo": "saludo", "texto": "¡Ay, Diana! ¿Usted qué hace aquí un sábado tan temprano? Yo… vine a revisar unos cuadernos. Eso.", "cond": { "lugar": "casa_comunal" } },
-    { "id": "marleny_saludo_mercado", "tipo": "saludo", "texto": "Domingo de mercado. Vengo por guayabas y a ver quién vende huevos criollos de verdad.", "cond": { "lugar": "mercado" } },
-    { "id": "marleny_saludo_lluvia", "tipo": "saludo", "texto": "¡Qué aguacero! Los niños llegaron empapados. Les puse a secar las medias en la ventana.", "cond": { "clima": "lluvia" } },
-    { "id": "marleny_saludo_molestia", "tipo": "saludo", "texto": "Buenas, Diana. Hoy estoy de afán.", "cond": { "animo": "molestia" }, "peso": 2 },
-    { "id": "marleny_saludo_gratitud", "tipo": "saludo", "texto": "¡Diana! ¡Excelente lo de ayer! Los niños no hablan de otra cosa.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "marleny_saludo_manana", "tipo": "saludo", "tema": "noticia", "texto": "¡Buenos días, Diana! A esta hora ya tengo a los niños con la tabla del siete.", "cond": { "hora": [5, 12] },
+      "respuestas": [
+        { "texto": "Buenos días, profe. ¡Qué juiciosos esos niños!", "tono": "amable", "replica": "Juiciosos a las siete. A las diez ya son otra cosa." },
+        { "texto": "Siete por siete, cuarenta y nueve. ¿Pasé?", "tono": "chistosa", "replica": "¡Excelente! Le pongo un cinco." }
+      ] },
+    { "id": "marleny_saludo_tarde", "tipo": "saludo", "tema": "pregunta", "texto": "¡Buenas tardes! A ver, Diana, una preguntica: ¿qué aprendió hoy?", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "Que la tierra se cansa si siembro siempre lo mismo.", "tono": "amable", "replica": "¡Muy bien! Rotación de cultivos. Eso va para el examen." },
+        { "texto": "Que la maleza crece más rápido que yo.", "tono": "chistosa", "replica": "Ja. Eso también es biología, Diana. Muy bien." },
+        { "texto": "Todavía nada. El día está largo.", "tono": "seria", "replica": "Entonces le dejo tarea: aprenda una cosa antes de dormir." }
+      ] },
+    { "id": "marleny_saludo_noche", "tipo": "saludo", "tema": "queja", "texto": "Estoy corrigiendo cuadernos. Treinta cuadernos. Pero dígame, dígame.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "No la interrumpo mucho, profe.", "tono": "amable", "replica": "Interrúmpame, que ya veo doble. Dígame." },
+        { "texto": "¿Y cuántos sacaron cinco?", "tono": "curiosa", "replica": "Dos. Y uno copió. Ya sé cuál." }
+      ] },
+    { "id": "marleny_saludo_distante", "tipo": "saludo", "tema": "pregunta", "texto": "Buenas. Usted es la que llegó a la finca de doña Inés, ¿verdad? Muy bien.", "cond": { "corazones_max": 1 },
+      "respuestas": [
+        { "texto": "Sí, profe. Diana, la nieta de doña Inés.", "tono": "amable", "replica": "¡Muy bien! Bienvenida. Aquí hace falta gente estudiada." },
+        { "texto": "Esa misma, pero con más barro.", "tono": "chistosa", "replica": "Ja. El barro se quita. Lo estudiado, no." }
+      ] },
+    { "id": "marleny_saludo_cercana", "tipo": "saludo", "tema": "noticia", "texto": "¡Diana! Justo estaba anotando algo que le quería mostrar. En el cuaderno verde.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "A ver, profe, muéstreme.", "tono": "amable", "replica": "Una lista de aves de la vereda. Ya vamos en treinta y dos." },
+        { "texto": "¿Qué anotó esta vez?", "tono": "curiosa", "replica": "Que el colibrí volvió a la flor del durazno. En el cuaderno verde, claro." }
+      ] },
+    { "id": "marleny_saludo_panaderia", "tipo": "saludo", "tema": "pregunta", "texto": "¡Diana! Almuerzo rápido, que a la una y media tengo sociales. ¿Usted ya comió? Siéntese.", "cond": { "lugar": "panaderia_mogolla" },
+      "respuestas": [
+        { "texto": "Sí, profe. Pero un tintico sí le acepto.", "tono": "amable", "replica": "¡Excelente! Rosalba, dos tintos, por favor." },
+        { "texto": "Todavía no. Ya voy a comer algo.", "tono": "seria", "replica": "Muy bien. Cerebro sin comida no aprende, Diana." }
+      ] },
+    { "id": "marleny_saludo_casa_comunal", "tipo": "saludo", "tema": "pregunta", "texto": "¡Ay, Diana! ¿Usted qué hace aquí un sábado tan temprano? Yo… vine a revisar unos cuadernos. Eso.", "cond": { "lugar": "casa_comunal" },
+      "respuestas": [
+        { "texto": "Vine a ayudar, profe. ¿Le colaboro?", "tono": "amable", "replica": "No, no… gracias. Bueno, de pronto. Otro día le cuento." },
+        { "texto": "¿Cuadernos un sábado? ¿Seguro, profe?", "tono": "curiosa", "replica": "…Bueno. Vine a mirar la escuela vieja. No le diga a nadie." }
+      ] },
+    { "id": "marleny_saludo_mercado", "tipo": "saludo", "tema": "noticia", "texto": "Domingo de mercado. Vengo por guayabas y a ver quién vende huevos criollos de verdad.", "cond": { "lugar": "mercado" },
+      "respuestas": [
+        { "texto": "Cuando tenga, se los traigo, profe.", "tono": "amable", "replica": "¡Excelente! Para la merienda de los niños." },
+        { "texto": "¿Cómo sabe uno si el huevo es criollo de verdad?", "tono": "curiosa", "replica": "La yema bien amarilla y la gallina que anduvo suelta. El resto es cuento." }
+      ] },
+    { "id": "marleny_saludo_lluvia", "tipo": "saludo", "tema": "queja", "texto": "¡Qué aguacero! Los niños llegaron empapados. Les puse a secar las medias en la ventana.", "cond": { "clima": "lluvia" } },
+    { "id": "marleny_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Buenas, Diana. Hoy estoy de afán.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "marleny_saludo_gratitud", "tipo": "saludo", "tema": "agradece", "texto": "¡Diana! ¡Excelente lo de ayer! Los niños no hablan de otra cosa.", "cond": { "animo": "gratitud" }, "peso": 2,
+      "respuestas": [
+        { "texto": "¡Qué bueno, profe! Me encantó ir.", "tono": "amable", "replica": "Vuelva cuando quiera. Los niños la adoran." },
+        { "texto": "¿Y me gané el cinco?", "tono": "chistosa", "replica": "¡Cinco con estrellita! Y eso que no se la pongo a nadie." }
+      ] },
 
-    { "id": "marleny_charla_aves", "tipo": "charla", "texto": "¿Ha visto el colibrí del páramo? Tiene la garganta como de esmeralda. Anótelo si lo ve." },
-    { "id": "marleny_charla_corrige", "tipo": "charla", "texto": "Se dice \"haya\", no \"haiga\". Perdón, es la costumbre. ¿Qué me decía?" },
-    { "id": "marleny_charla_historia", "tipo": "charla", "texto": "Este pueblo tiene más historia de la que la gente cree. Tengo tres cuadernos solo de eso." },
-    { "id": "marleny_charla_plantas", "tipo": "charla", "texto": "El frailejón crece un centímetro al año. Un centímetro. Por eso no se pisa, ¿cierto?" },
-    { "id": "marleny_charla_huerta", "tipo": "charla", "texto": "Los niños aprenden más con una huerta que con el tablero. Eso lo tengo comprobado." },
-    { "id": "marleny_charla_barranquero", "tipo": "charla", "texto": "El barranquero mueve la cola de lado a lado, como un péndulo. Si lo ve, anótelo en el álbum." },
-    { "id": "marleny_charla_rumia", "tipo": "charla", "texto": "Una preguntica: ¿por qué la vaca rumia? Para volver a masticar el pasto y sacarle más provecho. ¡Muy bien!" },
-    { "id": "marleny_charla_cuadernos", "tipo": "charla", "texto": "Un cuaderno por color: rojo para historia, verde para plantas, azul para el agua. Y amarillo para chismes. ¡Mentira!" },
-    { "id": "marleny_charla_golondrina", "tipo": "charla", "texto": "Los niños no se pierden a Doña Golondrina en la radio, los sábados. Dicen que cuenta bonito. ¿Usted qué opina?", "cond": { "dia_semana": "sabado" } },
-    { "id": "marleny_charla_agua_lluvia", "tipo": "charla", "texto": "En verano grande les enseño a los niños a recoger agua lluvia. Bueno, cuando llueve. Que es poco.", "cond": { "temporada": "verano_grande" } },
-    { "id": "marleny_charla_san_isidro", "tipo": "charla", "texto": "En San Isidro los niños desfilan con sus animales. El año pasado alguien llevó un sapo. Con cinta y todo.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "marleny_charla_cometas", "tipo": "charla", "texto": "¡Ya viene el festival de cometas! Los niños las hacen en artes. Bueno, yo las hago y ellos opinan.", "cond": { "temporada": "veranillo" } },
-    { "id": "marleny_charla_caminos", "tipo": "charla", "texto": "Con estas lluvias los caminos se ponen feos. Tres niños de la vereda no han podido venir esta semana.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "marleny_charla_gallinas", "tipo": "charla", "texto": "¿Me regala un huevo? Lo ponemos en vinagre y se le deshace la cáscara. ¡Es ciencia, Diana!", "cond": { "bandera": "primera_gallina" } },
-    { "id": "marleny_charla_lucero", "tipo": "charla", "texto": "¿Es verdad que tiene una Blanco Orejinegro? ¡Raza criolla colombiana! Los niños tienen que verla. Lo anoto.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "marleny_charla_aurora", "tipo": "charla", "texto": "¡Un parto! ¿Me lo cuenta despacio? Quiero hacer una clase de ciencias. Sin detalles feos, ¿sí?", "cond": { "bandera": "primer_parto" } },
-    { "id": "marleny_charla_escuela", "tipo": "charla", "texto": "La escuela de Los Chorros… quedaban cuatro niños. Cuatro. Y la cerraron igual.", "cond": { "corazones_min": 4 } },
-    { "id": "marleny_charla_yeison", "tipo": "charla", "texto": "Yeison siempre me pide que le lea los avisos porque se le quedaron las gafas. Nunca lo he visto con gafas.", "cond": { "corazones_min": 4 } },
-    { "id": "marleny_charla_llave", "tipo": "charla", "texto": "Todavía tengo la llave de la escuela de Los Chorros. No sé por qué la guardo. Bueno, sí sé.", "cond": { "corazones_min": 6 } },
-    { "id": "marleny_charla_polinizacion", "tipo": "charla", "texto": "A ver, una preguntica: ¿quién poliniza la flor del durazno? ¡Las abejas! Por eso no se matan. Eso va para el examen.", "cond": { "temporada": "verano_grande" } },
-    { "id": "marleny_charla_enjambre", "tipo": "charla", "texto": "Ayer entró un enjambre por la ventana del salón. Nunca me pusieron tanta atención en la clase de abejas.", "cond": { "temporada": "veranillo" } },
-    { "id": "marleny_charla_zorro", "tipo": "charla", "texto": "El zorro perruno es de aquí, ¿sabía? Come ratas, frutas y, si lo dejan, gallinas. Ciérrele bien la puerta.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "marleny_charla_culebra", "tipo": "charla", "texto": "Los niños me traen culebras en un frasco. Les digo que no: se dejan quietas en el monte. Y si muerde, al hospital.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "marleny_resentido", "tipo": "resentido", "texto": "Buenas, Diana. Tengo mucho que hacer.", "cond": { "corazones_max": -1 } },
+    { "id": "marleny_charla_aves", "tipo": "charla", "tema": "pregunta", "texto": "¿Ha visto el colibrí del páramo? Tiene la garganta como de esmeralda. Anótelo si lo ve.",
+      "respuestas": [
+        { "texto": "Lo vi en el páramo, profe. ¡Es precioso!", "tono": "amable", "replica": "¡Excelente! Lo anoto con su nombre en el cuaderno verde." },
+        { "texto": "¿Y si lo veo, me pone un cinco?", "tono": "chistosa", "replica": "Cinco y estrellita. Pero lo tiene que dibujar." },
+        { "texto": "Todavía no. Voy a estar pendiente.", "tono": "seria", "replica": "Madrugue. Al colibrí le gusta el sol de las siete." }
+      ] },
+    { "id": "marleny_charla_corrige", "tipo": "charla", "tema": "pregunta", "texto": "Se dice \"haya\", no \"haiga\". Perdón, es la costumbre. ¿Qué me decía?",
+      "respuestas": [
+        { "texto": "Nada, profe. Gracias por la corrección.", "tono": "amable", "replica": "Perdón, perdón. Es que no me aguanto." },
+        { "texto": "Que ojalá 'haiga' sol mañana… ¡mentira!", "tono": "chistosa", "replica": "¡Ay, Diana! Casi me da algo." }
+      ] },
+    { "id": "marleny_charla_historia", "tipo": "charla", "tema": "recuerdo", "texto": "Este pueblo tiene más historia de la que la gente cree. Tengo tres cuadernos solo de eso.",
+      "respuestas": [
+        { "texto": "Me encantaría leerlos, profe.", "tono": "amable", "replica": "¿De verdad? Nadie me los pide. Se los presto, pero me los cuida." },
+        { "texto": "¿Y cuál es la historia que más le gusta?", "tono": "curiosa", "replica": "La de las Chorritas. Aunque dicen que eso no es historia. Yo no sé." }
+      ] },
+    { "id": "marleny_charla_plantas", "tipo": "charla", "tema": "pregunta", "texto": "El frailejón crece un centímetro al año. Un centímetro. Por eso no se pisa, ¿cierto?",
+      "respuestas": [
+        { "texto": "Cierto, profe. Yo lo cuido mucho.", "tono": "amable", "replica": "¡Muy bien! Si todos fueran así, el páramo duraba mil años." },
+        { "texto": "Y además guarda el agua de las quebradas.", "tono": "seria", "replica": "¡Exacto! El páramo es una esponja. Usted sí estudió." }
+      ] },
+    { "id": "marleny_charla_huerta", "tipo": "charla", "tema": "opinion", "texto": "Los niños aprenden más con una huerta que con el tablero. Eso lo tengo comprobado." },
+    { "id": "marleny_charla_barranquero", "tipo": "charla", "tema": "noticia", "texto": "El barranquero mueve la cola de lado a lado, como un péndulo. Si lo ve, anótelo en el álbum.",
+      "respuestas": [
+        { "texto": "Lo anoto, profe. Si lo veo, le cuento.", "tono": "amable", "replica": "¡Excelente! Con fecha y hora, por favor." },
+        { "texto": "¿Y por qué mueve así la cola?", "tono": "curiosa", "replica": "Dicen que para avisar que vio algo. Yo creo que es pura elegancia." }
+      ] },
+    { "id": "marleny_charla_rumia", "tipo": "charla", "tema": "pregunta", "texto": "Una preguntica: ¿por qué la vaca rumia? Para volver a masticar el pasto y sacarle más provecho. ¡Muy bien!",
+      "respuestas": [
+        { "texto": "¡Muy bien, profe! Y el estómago tiene cuatro partes.", "tono": "amable", "replica": "¿Cuatro? ¡Excelente! Mañana lo explico en clase. Usted me salvó." },
+        { "texto": "En el rumen hay microbios que digieren la fibra.", "tono": "seria", "replica": "Microbios… ¡Diana, venga y da usted esa clase!" }
+      ] },
+    { "id": "marleny_charla_cuadernos", "tipo": "charla", "tema": "broma", "texto": "Un cuaderno por color: rojo para historia, verde para plantas, azul para el agua. Y amarillo para chismes. ¡Mentira!" },
+    { "id": "marleny_charla_golondrina", "tipo": "charla", "tema": "pregunta", "texto": "Los niños no se pierden a Doña Golondrina en la radio, los sábados. Dicen que cuenta bonito. ¿Usted qué opina?", "cond": { "dia_semana": "sabado" },
+      "respuestas": [
+        { "texto": "Cuenta muy bonito, profe.", "tono": "amable", "replica": "¿Cierto? Los niños la imitan en el recreo." },
+        { "texto": "¿Y quién será Doña Golondrina?", "tono": "curiosa", "replica": "Nadie sabe. Yo tengo una sospecha, pero no la digo." },
+        { "texto": "No la he oído. Este sábado la pongo.", "tono": "seria", "replica": "Muy bien. Después me cuenta qué le pareció." }
+      ] },
+    { "id": "marleny_charla_agua_lluvia", "tipo": "charla", "tema": "broma", "texto": "En verano grande les enseño a los niños a recoger agua lluvia. Bueno, cuando llueve. Que es poco.", "cond": { "temporada": "verano_grande" } },
+    { "id": "marleny_charla_san_isidro", "tipo": "charla", "tema": "broma", "texto": "En San Isidro los niños desfilan con sus animales. El año pasado alguien llevó un sapo. Con cinta y todo.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "marleny_charla_cometas", "tipo": "charla", "tema": "broma", "texto": "¡Ya viene el festival de cometas! Los niños las hacen en artes. Bueno, yo las hago y ellos opinan.", "cond": { "temporada": "veranillo" } },
+    { "id": "marleny_charla_caminos", "tipo": "charla", "tema": "queja", "texto": "Con estas lluvias los caminos se ponen feos. Tres niños de la vereda no han podido venir esta semana.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "marleny_charla_gallinas", "tipo": "charla", "tema": "pedido", "texto": "¿Me regala un huevo? Lo ponemos en vinagre y se le deshace la cáscara. ¡Es ciencia, Diana!", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Claro, profe. Le guardo uno.", "tono": "amable", "replica": "¡Excelente! Los niños van a quedar con la boca abierta." },
+        { "texto": "¿Y por qué se deshace la cáscara?", "tono": "curiosa", "replica": "El vinagre es ácido y la cáscara es calcio. ¡Química, Diana!" }
+      ] },
+    { "id": "marleny_charla_lucero", "tipo": "charla", "tema": "pregunta", "texto": "¿Es verdad que tiene una Blanco Orejinegro? ¡Raza criolla colombiana! Los niños tienen que verla. Lo anoto.", "cond": { "bandera": "lucero_regalada" },
+      "respuestas": [
+        { "texto": "Sí, profe. Tráigalos cuando quiera.", "tono": "amable", "replica": "¡Excelente! Lo anoto: salida pedagógica a la finca." },
+        { "texto": "Sí. Es una raza criolla que hay que conservar.", "tono": "seria", "replica": "Eso mismo les voy a decir. Con sus palabras, si me deja." }
+      ] },
+    { "id": "marleny_charla_aurora", "tipo": "charla", "tema": "pregunta", "texto": "¡Un parto! ¿Me lo cuenta despacio? Quiero hacer una clase de ciencias. Sin detalles feos, ¿sí?", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Claro, profe. Se lo cuento despacio.", "tono": "amable", "replica": "Despacio y sin sangre, por favor. Los de primero lloran." },
+        { "texto": "¿Sin detalles feos? Entonces es una clase cortica.", "tono": "chistosa", "replica": "Ja. Corta pero bonita. Como deben ser." }
+      ] },
+    { "id": "marleny_charla_escuela", "tipo": "charla", "tema": "triste", "texto": "La escuela de Los Chorros… quedaban cuatro niños. Cuatro. Y la cerraron igual.", "cond": { "corazones_min": 4 } },
+    { "id": "marleny_charla_yeison", "tipo": "charla", "tema": "chisme", "texto": "Yeison siempre me pide que le lea los avisos porque se le quedaron las gafas. Nunca lo he visto con gafas.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "A lo mejor le da pena pedir ayuda, profe.", "tono": "amable", "replica": "…Puede ser. Gracias, Diana. No lo había pensado así." },
+        { "texto": "Tendrá gafas invisibles.", "tono": "chistosa", "replica": "Ja. Invisibles como las tareas de mis niños." }
+      ] },
+    { "id": "marleny_charla_llave", "tipo": "charla", "tema": "triste", "texto": "Todavía tengo la llave de la escuela de Los Chorros. No sé por qué la guardo. Bueno, sí sé.", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "A lo mejor algún día la vuelve a abrir.", "tono": "amable", "replica": "Ojalá, Diana. Ojalá." },
+        { "texto": "La guarda porque todavía tiene esperanza.", "tono": "seria", "replica": "Sí. Eso es. Gracias por decirlo bajito." }
+      ] },
+    { "id": "marleny_charla_polinizacion", "tipo": "charla", "tema": "pregunta", "texto": "A ver, una preguntica: ¿quién poliniza la flor del durazno? ¡Las abejas! Por eso no se matan. Eso va para el examen.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "¡Las abejas, profe!", "tono": "amable", "replica": "¡Excelente! Ya sabía yo que usted estudiaba." },
+        { "texto": "¿Y si se acaban las abejas?", "tono": "curiosa", "replica": "Se acaban los duraznos. Y el festival. Por eso se cuidan." }
+      ] },
+    { "id": "marleny_charla_enjambre", "tipo": "charla", "tema": "broma", "texto": "Ayer entró un enjambre por la ventana del salón. Nunca me pusieron tanta atención en la clase de abejas.", "cond": { "temporada": "veranillo" } },
+    { "id": "marleny_charla_zorro", "tipo": "charla", "tema": "consejo", "texto": "El zorro perruno es de aquí, ¿sabía? Come ratas, frutas y, si lo dejan, gallinas. Ciérrele bien la puerta.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "No sabía que era de aquí, profe.", "tono": "amable", "replica": "¡De aquí de toda la vida! Por eso no se mata: se encierran las gallinas." },
+        { "texto": "Por eso le reviso la malla por debajo todas las tardes.", "tono": "seria", "replica": "¡Excelente! Eso es convivir con la fauna, Diana." }
+      ] },
+    { "id": "marleny_charla_culebra", "tipo": "charla", "tema": "consejo", "texto": "Los niños me traen culebras en un frasco. Les digo que no: se dejan quietas en el monte. Y si muerde, al hospital.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "marleny_resentido", "tipo": "resentido", "tema": "molesto", "texto": "Buenas, Diana. Tengo mucho que hacer.", "cond": { "corazones_max": -1 } },
 
-    { "id": "marleny_regalo_ama", "tipo": "regalo_ama", "texto": "¡Excelente! ¿Cómo sabía? Esto va directo al cuaderno de cosas bonitas." },
-    { "id": "marleny_regalo_ama_clase", "tipo": "regalo_ama", "texto": "¡Ay, Diana! Mañana lo llevo a clase para que lo vean los niños. ¡Qué maravilla!" },
-    { "id": "marleny_regalo_gusta", "tipo": "regalo_gusta", "texto": "¡Muy bien! Gracias, Diana." },
-    { "id": "marleny_regalo_neutro", "tipo": "regalo_neutro", "texto": "Gracias. Muy amable." },
-    { "id": "marleny_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "Ehh… gracias. Lo pongo en el escritorio." },
-    { "id": "marleny_regalo_disgusta_dientes", "tipo": "regalo_disgusta", "texto": "¡Eso les daña los dientes a los niños! Ay… gracias, Diana, pero esto se queda en mi casa." },
-    { "id": "marleny_regalo_odia", "tipo": "regalo_odia", "texto": "No, Diana. Esto no. Usted sabe por qué." },
-    { "id": "marleny_cumpleanos", "tipo": "cumpleanos", "texto": "¡Mi cumpleaños! Los niños me hicieron una tarjeta y usted se acordó. ¡Qué día tan excelente!" },
+    { "id": "marleny_regalo_ama", "tipo": "regalo_ama", "tema": "pregunta", "texto": "¡Excelente! ¿Cómo sabía? Esto va directo al cuaderno de cosas bonitas.",
+      "respuestas": [
+        { "texto": "Me lo contó un pajarito. De la escuela.", "tono": "amable", "replica": "¡Los niños! Ya sabía yo. Gracias, Diana." },
+        { "texto": "Investigación de campo, profe.", "tono": "chistosa", "replica": "¡Excelente metodología! Le pongo un cinco." }
+      ] },
+    { "id": "marleny_regalo_ama_clase", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Ay, Diana! Mañana lo llevo a clase para que lo vean los niños. ¡Qué maravilla!" },
+    { "id": "marleny_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "¡Muy bien! Gracias, Diana." },
+    { "id": "marleny_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Gracias. Muy amable." },
+    { "id": "marleny_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ehh… gracias. Lo pongo en el escritorio." },
+    { "id": "marleny_regalo_disgusta_dientes", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "¡Eso les daña los dientes a los niños! Ay… gracias, Diana, pero esto se queda en mi casa." },
+    { "id": "marleny_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "No, Diana. Esto no. Usted sabe por qué." },
+    { "id": "marleny_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¡Mi cumpleaños! Los niños me hicieron una tarjeta y usted se acordó. ¡Qué día tan excelente!",
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, profe!", "tono": "amable", "replica": "¡Gracias! Le pongo un cinco en amistad." },
+        { "texto": "¿Y la tarjeta de los niños tenía ortografía?", "tono": "chistosa", "replica": "Tenía tres errores y mucho amor. Les puse cinco igual." }
+      ] },
 
-    { "id": "marleny_favor_pide_frutas", "tipo": "favor_pide", "texto": "¿Me trae frutas para la merienda de los niños? Las que tenga, de temporada.", "cond": { "confianza_max": 29 } },
-    { "id": "marleny_favor_pide_huevo", "tipo": "favor_pide", "texto": "¿Me presta un huevo para un experimento? Se lo devuelvo… bueno, no se lo devuelvo.", "cond": { "confianza_max": 29 } },
-    { "id": "marleny_favor_pide_charla", "tipo": "favor_pide", "texto": "¿Viene el jueves a hablarles a los niños de cómo cuida sus animales? Media horita, nada más.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "marleny_favor_pide_vaca", "tipo": "favor_pide", "texto": "¿Puedo llevar a los niños a ver una vaca de verdad? Muchos nunca han visto una de cerca.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "marleny_favor_pide_escuela", "tipo": "favor_pide", "texto": "Tengo que ir al municipio. ¿Me cuida la escuela un día? Los niños se portan bien. Casi siempre.", "cond": { "confianza_min": 60 } },
-    { "id": "marleny_favor_gracias", "tipo": "favor_gracias", "texto": "¡Excelente! Le pondría un cinco. A los grandes no se les pone nota, pero usted se lo ganó." },
-    { "id": "marleny_favor_vencido", "tipo": "favor_vencido", "texto": "Los niños la estuvieron esperando toda la mañana. Les dije que se le había presentado algo." },
+    { "id": "marleny_favor_pide_frutas", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me trae frutas para la merienda de los niños? Las que tenga, de temporada.", "cond": { "confianza_max": 29 } },
+    { "id": "marleny_favor_pide_huevo", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Me presta un huevo para un experimento? Se lo devuelvo… bueno, no se lo devuelvo.", "cond": { "confianza_max": 29 } },
+    { "id": "marleny_favor_pide_charla", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Viene el jueves a hablarles a los niños de cómo cuida sus animales? Media horita, nada más.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "marleny_favor_pide_vaca", "tipo": "favor_pide", "tema": "pedido", "texto": "¿Puedo llevar a los niños a ver una vaca de verdad? Muchos nunca han visto una de cerca.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "marleny_favor_pide_escuela", "tipo": "favor_pide", "tema": "pedido", "texto": "Tengo que ir al municipio. ¿Me cuida la escuela un día? Los niños se portan bien. Casi siempre.", "cond": { "confianza_min": 60 } },
+    { "id": "marleny_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "¡Excelente! Le pondría un cinco. A los grandes no se les pone nota, pero usted se lo ganó." },
+    { "id": "marleny_favor_vencido", "tipo": "favor_vencido", "tema": "molesto", "texto": "Los niños la estuvieron esperando toda la mañana. Les dije que se le había presentado algo." },
 
-    { "id": "marleny_extrana", "tipo": "extrana", "texto": "¡Diana! Ya la iba a poner en la lista de ausentes. ¿Dónde estaba metida?" },
-    { "id": "marleny_celos", "tipo": "celos", "texto": "Supe que llevó a los niños a la finca. Sin mí. Bueno. Ojalá alguien les haya explicado algo." },
+    { "id": "marleny_extrana", "tipo": "extrana", "tema": "carino", "texto": "¡Diana! Ya la iba a poner en la lista de ausentes. ¿Dónde estaba metida?" },
+    { "id": "marleny_celos", "tipo": "celos", "tema": "celos", "texto": "Supe que llevó a los niños a la finca. Sin mí. Bueno. Ojalá alguien les haya explicado algo." },
     { "id": "marleny_reaccion_amable", "tipo": "reaccion_amable", "texto": "¡Muy bien dicho! Así se habla, Diana." },
     { "id": "marleny_reaccion_amable_dia", "tipo": "reaccion_amable", "texto": "Ay, gracias. Hoy fue un día largo, y eso me lo arregló.", "cond": { "corazones_min": 4 } },
     { "id": "marleny_despedida", "tipo": "despedida", "texto": "Vaya, pues. Y estudie, que el lunes le hago una preguntica." },
     { "id": "marleny_despedida_ines", "tipo": "despedida", "texto": "Hasta luego, Diana. Salúdeme a doña Inés." },
-    { "id": "marleny_cierre", "tipo": "cierre", "texto": "Bueno, la dejo, que tengo treinta cuadernos esperándome. Treinta." }
+    { "id": "marleny_cierre", "tipo": "cierre", "texto": "Bueno, la dejo, que tengo treinta cuadernos esperándome. Treinta." },
+
+    { "id": "marleny_reencuentro_preguntica", "tipo": "reencuentro", "texto": "¡Diana otra vez! ¿Se le quedó una preguntica?" },
+    { "id": "marleny_reencuentro_asistencia", "tipo": "reencuentro", "texto": "¿Volvió? Le voy a poner asistencia perfecta." },
+    { "id": "marleny_replica_chistosa", "tipo": "replica", "texto": "¡Ja! Usted sería la chistosa del salón. Pero sacaría cinco.", "cond": { "tono": "chistosa" } },
+    { "id": "marleny_replica_seria", "tipo": "replica", "texto": "¡Muy bien pensado! Así se razona.", "cond": { "tono": "seria" } },
+    { "id": "marleny_replica_curiosa", "tipo": "replica", "texto": "¡Excelente pregunta! Así se aprende: preguntando.", "cond": { "tono": "curiosa" } },
+    { "id": "marleny_despedida_noche", "tipo": "despedida", "texto": "Duerma bien, Diana. Ocho horas, que el cerebro las necesita.", "cond": { "hora": [19, 24] } },
+    { "id": "marleny_despedida_lluvia", "tipo": "despedida", "texto": "Vaya con cuidado: con este barro se resbala hasta la profe.", "cond": { "clima": "lluvia" } },
+    { "id": "marleny_cierre_preguntica", "tipo": "cierre", "texto": "Ay, ya es la hora. ¡Mañana le hago la preguntica!" }
   ],
   "escenas": [
     {

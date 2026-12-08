@@ -39,6 +39,12 @@ class Relacion:
 	var descubiertos := {}
 	## Las últimas líneas que dijo, para no repetirlas.
 	var ultimas_lineas: Array[String] = []
+	## Cuándo dijo cada línea por última vez: id -> Fecha.dia_total(). Con esto
+	## rota las charlas (Dialogos.menos_recientes).
+	var lineas_dichas := {}
+	## Lo que Diana le ha dicho hoy en las charlas (y las réplicas generales que
+	## oyó): para no repetir la misma frase el mismo día.
+	var frases_hoy: Array[String] = []
 	var escenas_vistas := {}
 
 
@@ -170,6 +176,7 @@ func nuevo_dia() -> void:
 		r.regalo_hoy = false
 		r.escena_hoy = false
 		r.amable_hoy = false
+		r.frases_hoy.clear()
 		for animo in r.animos.keys():
 			r.animos[animo] -= r.perdon
 			if r.animos[animo] <= 0.0:
@@ -217,6 +224,8 @@ func guardar() -> Dictionary:
 			"regalos_temporada": _con_claves_texto(r.regalos_temporada),
 			"descubiertos": _con_claves_texto(r.descubiertos),
 			"ultimas_lineas": Array(r.ultimas_lineas),
+			"lineas_dichas": r.lineas_dichas.duplicate(),
+			"frases_hoy": Array(r.frases_hoy),
 			"escenas_vistas": _con_claves_texto(r.escenas_vistas),
 		}
 	return {"banderas": banderas.duplicate(true), "gente": gente}
@@ -250,6 +259,15 @@ func cargar(datos: Dictionary) -> void:
 		for objeto in descubiertos_guardados:
 			r.descubiertos[StringName(objeto)] = String(descubiertos_guardados[objeto])
 		r.ultimas_lineas.assign(d["ultimas_lineas"])
+		# La memoria de líneas dichas y las frases del día llegaron después (ronda 6):
+		# una partida vieja empieza sin ninguna.
+		r.lineas_dichas.clear()
+		var dichas: Variant = d.get("lineas_dichas", {})
+		if dichas is Dictionary:
+			for linea in dichas:
+				r.lineas_dichas[String(linea)] = int(dichas[linea])
+		var frases: Variant = d.get("frases_hoy", [])
+		r.frases_hoy.assign(frases if frases is Array else [])
 		r.escenas_vistas = d["escenas_vistas"].duplicate()
 		cambio.emit(StringName(id_texto))
 

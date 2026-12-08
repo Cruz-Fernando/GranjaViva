@@ -1,60 +1,169 @@
 {
   "personaje": "mateo",
   "lineas": [
-    { "id": "mateo_saludo_manana", "tipo": "saludo", "texto": "Uy, la de la ciudad madrugó. ¿Ya le dio comida a las gallinas o todavía las está buscando?", "cond": { "hora": [5, 12] } },
-    { "id": "mateo_saludo_tarde", "tipo": "saludo", "texto": "Quiubo. Estoy cuadrándole el motor a una moto. Si no explota, buena tarde.", "cond": { "hora": [12, 19] } },
-    { "id": "mateo_saludo_noche", "tipo": "saludo", "texto": "A esta hora solo quedamos los del tejo y los borrachos. ¿Usted de cuáles es?", "cond": { "hora": [19, 24] } },
-    { "id": "mateo_saludo_distante", "tipo": "saludo", "texto": "Uy, la doctora de la ciudad ensuciándose las botas.", "cond": { "corazones_max": 1} },
-    { "id": "mateo_saludo_cercano", "tipo": "saludo", "texto": "Quiubo, Diana. Ya no la puedo molestar con lo de la ciudad: usted ya tiene más barro que yo.", "cond": { "corazones_min": 4} },
-    { "id": "mateo_saludo_tejo", "tipo": "saludo", "texto": "¿Vino a ver cómo se juega o a perder? Aquí en la cancha la ciudad no le sirve de nada.", "cond": { "lugar": "cancha_tejo", "hora": [18, 22] } },
-    { "id": "mateo_saludo_parada", "tipo": "saludo", "texto": "Shh, que ya viene la chiva. Uno la oye antes de verla: Yeison pone la música a todo timbal.", "cond": { "lugar": "vereda", "hora": [11, 12] } },
-    { "id": "mateo_saludo_lluvia", "tipo": "saludo", "texto": "Con este aguacero no hay parcela que valga. Me tocó meterme a pelear con un carburador.", "cond": { "clima": "lluvia" } },
-    { "id": "mateo_saludo_molestia", "tipo": "saludo", "texto": "Ajá. Buenas. Estoy ocupado, ¿sí?", "cond": { "animo": "molestia" }, "peso": 4 },
-    { "id": "mateo_saludo_saliendo", "tipo": "saludo", "texto": "Quiubo, mona. ¿Me estaba buscando o fue casualidad? Diga que me estaba buscando.", "cond": { "romance": "saliendo" } },
-    { "id": "mateo_charla_motos", "tipo": "charla", "texto": "Esa moto de Yeison está fundida. Le digo y no me cree. Ya verá cuando lo deje en la curva.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_tejo", "tipo": "charla", "texto": "En el tejo nadie me gana. Bueno, don Efraín una vez. Pero porque es mi padrino.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_papa", "tipo": "charla", "texto": "Le ayudo a mi mamá con la papa y las gallinas. No es mucho, pero ahí vamos.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_ciudad", "tipo": "charla", "texto": "Yo me quiero ir a la ciudad a ser alguien. Usted hizo al revés. No le entiendo.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_chiva", "tipo": "charla", "texto": "Cada vez que pasa la chiva de Yeison, me dan ganas de subirme y no bajarme.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_padrino", "tipo": "charla", "texto": "Don Efraín habla poquito, pero cuando dice algo uno no tiene cómo contestarle. Así es mi padrino.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_gallinas_mama", "tipo": "charla", "texto": "Mi mamá les habla a las gallinas por el nombre. Dice que así ponen más. Yo creo que ponen igual, pero no le digo.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_cascadas", "tipo": "charla", "texto": "…A veces vengo a mirar las cascadas. No le diga a nadie.", "cond": { "corazones_min": 4} },
-    { "id": "mateo_charla_papa_murio", "tipo": "charla", "texto": "Mi papá arreglaba motos con alambre y paciencia. Se murió cuando yo tenía doce. De él aprendí todo lo del motor.", "cond": { "corazones_min": 3 } },
-    { "id": "mateo_charla_finca", "tipo": "charla", "texto": "Su finca ya no parece la de antes. Eso me tiene pensando… Bueno, no me haga caso.", "cond": { "corazones_min": 5 } },
-    { "id": "mateo_charla_noche", "tipo": "charla", "texto": "De noche se ven las luces del pueblo. Desde Bogotá deben verse más. O no sé, nunca he ido.", "cond": { "hora": [19, 22] } },
-    { "id": "mateo_charla_verano", "tipo": "charla", "texto": "En verano grande la papa pide agua y la quebrada no da. Mi mamá riega con baldes. Yo le digo que eso no es vida.", "cond": { "temporada": "verano_grande" } },
-    { "id": "mateo_charla_lluvias", "tipo": "charla", "texto": "Llegaron las lluvias y con ellas el barro. Ahí sí me llueven motos varadas: tengo trabajo para un mes.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "mateo_charla_veranillo", "tipo": "charla", "texto": "En veranillo es el Festival de cometas. De niño le ganaba a todo el mundo. Todavía tengo la mejor del pueblo.", "cond": { "temporada": "veranillo" } },
-    { "id": "mateo_charla_segundas", "tipo": "charla", "texto": "Con estos aguaceros el camino se derrumba y la chiva no sube. Uno se queda aquí, encerrado como gallina.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "mateo_charla_gallinas", "tipo": "charla", "texto": "¿Ya tiene gallinas? Recoja los huevos todos los días, que si se quedan, una los pica y les coge el vicio a todas.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "mateo_charla_lucero", "tipo": "charla", "texto": "¿Doña Inés le regaló a Lucero? Uy, esa vaca es fina. Ahora sí quedó amarrada a la vereda, la de la ciudad.", "cond": { "bandera": "lucero_regalada" } },
-    { "id": "mateo_charla_aurora", "tipo": "charla", "texto": "Supe que nació la ternera y que usted misma atendió el parto. Ahí sí me calló la boca, Diana.", "cond": { "bandera": "primer_parto" } },
-    { "id": "mateo_charla_fernando", "tipo": "charla", "texto": "¿Ya conoció al de la antena? El niño de ciudad. Con esos tenis no le dura una semana a la vereda.", "cond": { "bandera": "fernando_llego" } },
-    { "id": "mateo_charla_porqueriza", "tipo": "charla", "texto": "Estuve sacando cuentas de los cerdos. Con sus números, la porqueriza se paga en un año. Si me fío de sus números.", "cond": { "bandera": "mision_me_quedo_o_me_voy_abierta" } },
-    { "id": "mateo_charla_pasaje", "tipo": "charla", "texto": "Del pasaje, ni una palabra, ¿listo? Todavía no sé qué hacer con él.", "cond": { "bandera": "mateo_secreto_contado" } },
-    { "id": "mateo_charla_panal", "tipo": "charla", "texto": "Una vez le tiré piedra a un panal. Dos semanas con la cara como una arepa. No sea como yo, Diana.", "cond": { "corazones_min": 0 } },
-    { "id": "mateo_charla_zorro", "tipo": "charla", "texto": "El zorro ya le sacó tres gallinas a mi mamá. Ahora duermo con la ventana abierta pa' oírlo. Y nada, el muy vivo.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "mateo_saludo_manana", "tipo": "saludo", "tema": "pregunta", "texto": "Uy, la de la ciudad madrugó. ¿Ya le dio comida a las gallinas o todavía las está buscando?", "cond": { "hora": [5, 12] },
+      "respuestas": [
+        { "texto": "Ya comieron, Mateo. Y pusieron.", "tono": "amable", "replica": "Uy, la de la ciudad ya sabe de gallinas. Quién la vio.", "cond": { "bandera": "primera_gallina" } },
+        { "texto": "Todavía no tengo gallinas, Mateo.", "tono": "amable", "replica": "¿Una finca sin gallinas? Eso no es finca, es paisaje.", "cond": { "sin_bandera": "primera_gallina" } },
+        { "texto": "Las estoy buscando con GPS.", "tono": "chistosa", "replica": "Ja. Pídale ayuda al de la antena." }
+      ] },
+    { "id": "mateo_saludo_tarde", "tipo": "saludo", "tema": "broma", "texto": "Quiubo. Estoy cuadrándole el motor a una moto. Si no explota, buena tarde.", "cond": { "hora": [12, 19] },
+      "respuestas": [
+        { "texto": "Suerte con esa moto, Mateo.", "tono": "amable", "replica": "Suerte no: mano de mecánico. Pero gracias." },
+        { "texto": "Entonces me quedo lejitos, por si acaso.", "tono": "chistosa", "replica": "Ja. Cobarde, pero inteligente." }
+      ] },
+    { "id": "mateo_saludo_noche", "tipo": "saludo", "tema": "pregunta", "texto": "A esta hora solo quedamos los del tejo y los borrachos. ¿Usted de cuáles es?", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "De ninguno. Vine a saludarlo.", "tono": "amable", "replica": "¿A mí? Uy. Bueno… gracias." },
+        { "texto": "De los del tejo. Prepárese a perder.", "tono": "chistosa", "replica": "¿Usted? ¿Contra mí? Ja. El que pierde paga el tinto." }
+      ] },
+    { "id": "mateo_saludo_distante", "tipo": "saludo", "tema": "broma", "texto": "Uy, la doctora de la ciudad ensuciándose las botas.", "cond": { "corazones_max": 1 },
+      "respuestas": [
+        { "texto": "Y me encanta ensuciármelas, Mateo.", "tono": "amable", "replica": "Hmm. Ya veremos cuánto le dura el gusto." },
+        { "texto": "Las botas sí. La doctora todavía no se gradúa.", "tono": "chistosa", "replica": "Ja. Contestona. Me cae bien. Un poquito." }
+      ] },
+    { "id": "mateo_saludo_cercano", "tipo": "saludo", "tema": "carino", "texto": "Quiubo, Diana. Ya no la puedo molestar con lo de la ciudad: usted ya tiene más barro que yo.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Ese barro me lo gané, Mateo.", "tono": "amable", "replica": "Se lo ganó. Ya es de aquí, aunque a nadie le guste admitirlo." },
+        { "texto": "Más barro sí, pero menos grasa de moto.", "tono": "chistosa", "replica": "Ja. Eso no se lo discuto." }
+      ] },
+    { "id": "mateo_saludo_tejo", "tipo": "saludo", "tema": "pregunta", "texto": "¿Vino a ver cómo se juega o a perder? Aquí en la cancha la ciudad no le sirve de nada.", "cond": { "lugar": "cancha_tejo", "hora": [18, 22] },
+      "respuestas": [
+        { "texto": "A ver cómo se juega. Enséñeme.", "tono": "amable", "replica": "Mano firme y ojo en la mecha. Mire y aprenda, la de la ciudad." },
+        { "texto": "A ganarle, Mateo.", "tono": "chistosa", "replica": "Ja. Esa la quiero ver. Póngase." }
+      ] },
+    { "id": "mateo_saludo_parada", "tipo": "saludo", "tema": "noticia", "texto": "Shh, que ya viene la chiva. Uno la oye antes de verla: Yeison pone la música a todo timbal.", "cond": { "lugar": "vereda", "hora": [11, 12] } },
+    { "id": "mateo_saludo_lluvia", "tipo": "saludo", "tema": "queja", "texto": "Con este aguacero no hay parcela que valga. Me tocó meterme a pelear con un carburador.", "cond": { "clima": "lluvia" } },
+    { "id": "mateo_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Ajá. Buenas. Estoy ocupado, ¿sí?", "cond": { "animo": "molestia" }, "peso": 4 },
+    { "id": "mateo_saludo_saliendo", "tipo": "saludo", "tema": "coqueteo", "texto": "Quiubo, mona. ¿Me estaba buscando o fue casualidad? Diga que me estaba buscando.", "cond": { "romance": "saliendo" },
+      "respuestas": [
+        { "texto": "Lo estaba buscando, Mateo.", "tono": "amable", "replica": "Ja. Lo sabía. Bueno… a mí también me alegra." },
+        { "texto": "Fue casualidad. Una casualidad muy buscada.", "tono": "chistosa", "replica": "Eso me gusta. Casualidad con motor." }
+      ] },
+    { "id": "mateo_charla_motos", "tipo": "charla", "tema": "opinion", "texto": "Esa moto de Yeison está fundida. Le digo y no me cree. Ya verá cuando lo deje en la curva.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_tejo", "tipo": "charla", "tema": "broma", "texto": "En el tejo nadie me gana. Bueno, don Efraín una vez. Pero porque es mi padrino.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_papa", "tipo": "charla", "tema": "queja", "texto": "Le ayudo a mi mamá con la papa y las gallinas. No es mucho, pero ahí vamos.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Eso es mucho, Mateo. Su mamá tiene suerte.", "tono": "amable", "replica": "…Bueno. Ella dice lo mismo. Pero no es para tanto." },
+        { "texto": "¿Y cuánta papa sacan por cosecha?", "tono": "curiosa", "replica": "Unas cuarenta arrobas, si no llueve de más. Pa' vivir alcanza. Pa' más no." }
+      ] },
+    { "id": "mateo_charla_ciudad", "tipo": "charla", "tema": "opinion", "texto": "Yo me quiero ir a la ciudad a ser alguien. Usted hizo al revés. No le entiendo.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Aquí encontré lo que allá no tenía.", "tono": "amable", "replica": "¿Y qué es eso? …No, no me diga. Déjeme pensarlo." },
+        { "texto": "¿Y qué es 'ser alguien' para usted?", "tono": "curiosa", "replica": "No sé. Que sepan mi nombre. Que no me miren como al de la papa." },
+        { "texto": "En la ciudad uno también puede no ser nadie.", "tono": "seria", "replica": "…Hmm. Nunca lo había pensado así." }
+      ] },
+    { "id": "mateo_charla_chiva", "tipo": "charla", "tema": "triste", "texto": "Cada vez que pasa la chiva de Yeison, me dan ganas de subirme y no bajarme.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Algún día va a saber qué hacer, Mateo.", "tono": "amable", "replica": "Ojalá. Yo todavía no sé qué es hacer lo correcto." },
+        { "texto": "Súbase hasta Vega Caliente y vuelve. Así prueba.", "tono": "chistosa", "replica": "Ja. Con ese calor me devuelvo solito." }
+      ] },
+    { "id": "mateo_charla_padrino", "tipo": "charla", "tema": "opinion", "texto": "Don Efraín habla poquito, pero cuando dice algo uno no tiene cómo contestarle. Así es mi padrino.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_gallinas_mama", "tipo": "charla", "tema": "broma", "texto": "Mi mamá les habla a las gallinas por el nombre. Dice que así ponen más. Yo creo que ponen igual, pero no le digo.", "cond": { "corazones_min": 0 },
+      "respuestas": [
+        { "texto": "Su mamá tiene razón: tranquilas ponen mejor.", "tono": "amable", "replica": "No le vaya a decir, que se me crece." },
+        { "texto": "Yo también les hablo a mis animales.", "tono": "chistosa", "replica": "Ustedes las de finca son raras. Raras de la buena." }
+      ] },
+    { "id": "mateo_charla_cascadas", "tipo": "charla", "tema": "carino", "texto": "…A veces vengo a mirar las cascadas. No le diga a nadie.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Su secreto está a salvo, Mateo.", "tono": "amable", "replica": "…Gracias. Aquí uno piensa mejor." },
+        { "texto": "Son muy bonitas. Hay que cuidarlas.", "tono": "seria", "replica": "Cada año caen menos. Eso me tiene… no sé." }
+      ] },
+    { "id": "mateo_charla_papa_murio", "tipo": "charla", "tema": "triste", "texto": "Mi papá arreglaba motos con alambre y paciencia. Se murió cuando yo tenía doce. De él aprendí todo lo del motor.", "cond": { "corazones_min": 3 },
+      "respuestas": [
+        { "texto": "Lo siento mucho, Mateo. Él estaría orgulloso.", "tono": "amable", "replica": "…Puede ser. Gracias, Diana." },
+        { "texto": "¿Qué fue lo primero que le enseñó?", "tono": "curiosa", "replica": "A limpiar una bujía. Tenía siete años. Todavía me acuerdo del olor." }
+      ] },
+    { "id": "mateo_charla_finca", "tipo": "charla", "tema": "opinion", "texto": "Su finca ya no parece la de antes. Eso me tiene pensando… Bueno, no me haga caso.", "cond": { "corazones_min": 5 },
+      "respuestas": [
+        { "texto": "Si quiere, venga a verla. Le muestro.", "tono": "amable", "replica": "De pronto. Si no tengo motos. …Bueno, voy." },
+        { "texto": "¿Lo tiene pensando? Uy, eso es nuevo.", "tono": "chistosa", "replica": "Ja. No se acostumbre." }
+      ] },
+    { "id": "mateo_charla_noche", "tipo": "charla", "tema": "triste", "texto": "De noche se ven las luces del pueblo. Desde Bogotá deben verse más. O no sé, nunca he ido.", "cond": { "hora": [19, 22] },
+      "respuestas": [
+        { "texto": "Algún día va a ir a verlas, Mateo.", "tono": "amable", "replica": "Algún día. O me quedo aquí viéndolas de lejos." },
+        { "texto": "Allá las luces tapan las estrellas.", "tono": "seria", "replica": "Eso dice el de la antena. A lo mejor tienen razón." }
+      ] },
+    { "id": "mateo_charla_verano", "tipo": "charla", "tema": "queja", "texto": "En verano grande la papa pide agua y la quebrada no da. Mi mamá riega con baldes. Yo le digo que eso no es vida.", "cond": { "temporada": "verano_grande" },
+      "respuestas": [
+        { "texto": "Su mamá es una berraca, Mateo.", "tono": "amable", "replica": "Sí. Pero también se cansa." },
+        { "texto": "Con un reservorio de agua lluvia regarían mejor.", "tono": "seria", "replica": "¿Un reservorio? …No lo había pensado. ¿Me ayuda a sacar cuentas?" }
+      ] },
+    { "id": "mateo_charla_lluvias", "tipo": "charla", "tema": "broma", "texto": "Llegaron las lluvias y con ellas el barro. Ahí sí me llueven motos varadas: tengo trabajo para un mes.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "mateo_charla_veranillo", "tipo": "charla", "tema": "recuerdo", "texto": "En veranillo es el Festival de cometas. De niño le ganaba a todo el mundo. Todavía tengo la mejor del pueblo.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "Me encantaría verla volar, Mateo.", "tono": "amable", "replica": "En el festival. Y no se ría si se enreda en un árbol." },
+        { "texto": "¿Me la presta y le gano?", "tono": "chistosa", "replica": "Ja. Ni prestada. Esa cometa tiene historia." }
+      ] },
+    { "id": "mateo_charla_segundas", "tipo": "charla", "tema": "queja", "texto": "Con estos aguaceros el camino se derrumba y la chiva no sube. Uno se queda aquí, encerrado como gallina.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "mateo_charla_gallinas", "tipo": "charla", "tema": "consejo", "texto": "¿Ya tiene gallinas? Recoja los huevos todos los días, que si se quedan, una los pica y les coge el vicio a todas.", "cond": { "bandera": "primera_gallina" } },
+    { "id": "mateo_charla_lucero", "tipo": "charla", "tema": "broma", "texto": "¿Doña Inés le regaló a Lucero? Uy, esa vaca es fina. Ahora sí quedó amarrada a la vereda, la de la ciudad.", "cond": { "bandera": "lucero_regalada" },
+      "respuestas": [
+        { "texto": "Me quedé amarrada por gusto, Mateo.", "tono": "amable", "replica": "Eso dicen todos. Ya veremos en el primer invierno." },
+        { "texto": "Y usted sigue sin vaca y sin pasaje.", "tono": "chistosa", "replica": "Ja. Golpe bajo, Diana. Pero se lo acepto." }
+      ] },
+    { "id": "mateo_charla_aurora", "tipo": "charla", "tema": "agradece", "texto": "Supe que nació la ternera y que usted misma atendió el parto. Ahí sí me calló la boca, Diana.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Gracias, Mateo. Viniendo de usted, vale.", "tono": "amable", "replica": "No se crea mucho. Pero sí, estuvo berraco." },
+        { "texto": "Anoto la fecha: el día que Mateo se quedó callado.", "tono": "chistosa", "replica": "Ja. No se va a repetir." }
+      ] },
+    { "id": "mateo_charla_fernando", "tipo": "charla", "tema": "chisme", "texto": "¿Ya conoció al de la antena? El niño de ciudad. Con esos tenis no le dura una semana a la vereda.", "cond": { "bandera": "fernando_llego" },
+      "respuestas": [
+        { "texto": "Es buena gente, Mateo. Dele una oportunidad.", "tono": "amable", "replica": "Hmm. Una. Si se aguanta el primer invierno." },
+        { "texto": "Usted también tiene tenis, Mateo.", "tono": "chistosa", "replica": "¡Pero los míos sí tienen barro!" }
+      ] },
+    { "id": "mateo_charla_porqueriza", "tipo": "charla", "tema": "opinion", "texto": "Estuve sacando cuentas de los cerdos. Con sus números, la porqueriza se paga en un año. Si me fío de sus números.", "cond": { "bandera": "mision_me_quedo_o_me_voy_abierta" },
+      "respuestas": [
+        { "texto": "Fíese, Mateo. Los saqué con cuidado.", "tono": "amable", "replica": "Bueno. Si sale bien, le invito un tinto. Si sale mal, también." },
+        { "texto": "Los números dan si se aprovecha bien el estiércol.", "tono": "seria", "replica": "Pa' la compostera, ya sé. Usted no descansa." }
+      ] },
+    { "id": "mateo_charla_pasaje", "tipo": "charla", "tema": "carino", "texto": "Del pasaje, ni una palabra, ¿listo? Todavía no sé qué hacer con él.", "cond": { "bandera": "mateo_secreto_contado" },
+      "respuestas": [
+        { "texto": "Ni una palabra. Lo que decida, está bien.", "tono": "amable", "replica": "…Gracias, Diana. No sabe lo que me ayuda que alguien diga eso." },
+        { "texto": "¿Y si lo cambia por un repuesto para la moto?", "tono": "chistosa", "replica": "Ja. Tentador. Muy tentador." }
+      ] },
+    { "id": "mateo_charla_panal", "tipo": "charla", "tema": "broma", "texto": "Una vez le tiré piedra a un panal. Dos semanas con la cara como una arepa. No sea como yo, Diana.", "cond": { "corazones_min": 0 } },
+    { "id": "mateo_charla_zorro", "tipo": "charla", "tema": "queja", "texto": "El zorro ya le sacó tres gallinas a mi mamá. Ahora duermo con la ventana abierta pa' oírlo. Y nada, el muy vivo.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Si quiere, le ayudo con la malla del gallinero.", "tono": "amable", "replica": "¿En serio? Bueno… sí. El sábado." },
+        { "texto": "¿Y por dónde se le entra?", "tono": "curiosa", "replica": "Por debajo de la puerta. Ya le puse una piedra. Igual entra." }
+      ] },
     { "id": "mateo_reaccion_amable_1", "tipo": "reaccion_amable", "texto": "Bueno, bueno, no se ponga tan amable que me pongo nervioso." },
     { "id": "mateo_reaccion_amable_2", "tipo": "reaccion_amable", "texto": "Ja. Usted es rara, Diana. Pero rara de la buena." },
     { "id": "mateo_reaccion_amable_3", "tipo": "reaccion_amable", "texto": "Uy. Eso por aquí no me lo dice nadie. Gracias." },
     { "id": "mateo_despedida_1", "tipo": "despedida", "texto": "Vaya, pues. Y no se me pierda, que la vereda se pone aburrida." },
     { "id": "mateo_despedida_2", "tipo": "despedida", "texto": "Listo. Si se le vara algo, ya sabe dónde encontrarme." },
     { "id": "mateo_cierre", "tipo": "cierre", "texto": "Bueno, la dejo, que esta moto no se arregla sola. Otro día me sigue contando." },
-    { "id": "mateo_resentido", "tipo": "resentido", "texto": "Ajá. ¿Qué quiere?", "cond": { "corazones_max": -1} },
-    { "id": "mateo_extrana", "tipo": "extrana", "texto": "¡Ajá, apareció! Una semana sin verla. No es que la extrañara, es que nadie más me contesta las bromas." },
-    { "id": "mateo_celos", "tipo": "celos", "texto": "La vi muy amañada con el de la antena. Normal, ¿no? Yo qué voy a decir.", "cond": { "romance": "saliendo" } },
-    { "id": "mateo_favor_pide_repuesto", "tipo": "favor_pide", "texto": "Diana, ¿me hace un mandado? Tráigame un repuesto de donde Aurelio. A mí ya no me fía.", "cond": { "confianza_max": 29 } },
-    { "id": "mateo_favor_pide_papa", "tipo": "favor_pide", "texto": "Ayúdeme a sacar la papa de mi mamá. Solo no termino antes del aguacero.", "cond": { "confianza_min": 30 } },
-    { "id": "mateo_favor_gracias", "tipo": "favor_gracias", "texto": "Le quedó bien. No le voy a decir que mejor que a mí, pero bien." },
-    { "id": "mateo_regalo_ama", "tipo": "regalo_ama", "texto": "¿En serio? ¿Para mí? Uy, Diana… gracias. De verdad." },
-    { "id": "mateo_regalo_ama_2", "tipo": "regalo_ama", "texto": "¡Juepucha! ¿Cómo supo? No se lo cuente a nadie, que me daña la fama de bravo." },
-    { "id": "mateo_regalo_gusta", "tipo": "regalo_gusta", "texto": "Bacano. Gracias." },
-    { "id": "mateo_regalo_gusta_2", "tipo": "regalo_gusta", "texto": "Ve, qué bien. Esto sí sirve. Gracias, Diana." },
-    { "id": "mateo_regalo_neutro", "tipo": "regalo_neutro", "texto": "Ah, bueno. Gracias." },
-    { "id": "mateo_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Y esto? ¿Me lo mandó la de la ciudad o la tía?" },
-    { "id": "mateo_regalo_disgusta_2", "tipo": "regalo_disgusta", "texto": "Ehh… no es lo mío. Se lo doy a mi mamá, que a ella todo le gusta." },
-    { "id": "mateo_regalo_odia", "tipo": "regalo_odia", "texto": "No, ni de riesgos. Guárdeselo." },
-    { "id": "mateo_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Mi mamá y usted, nadie más se acordó. Gracias, Diana." }
+    { "id": "mateo_resentido", "tipo": "resentido", "tema": "molesto", "texto": "Ajá. ¿Qué quiere?", "cond": { "corazones_max": -1 } },
+    { "id": "mateo_extrana", "tipo": "extrana", "tema": "carino", "texto": "¡Ajá, apareció! Una semana sin verla. No es que la extrañara, es que nadie más me contesta las bromas." },
+    { "id": "mateo_celos", "tipo": "celos", "tema": "celos", "texto": "La vi muy amañada con el de la antena. Normal, ¿no? Yo qué voy a decir.", "cond": { "romance": "saliendo" } },
+    { "id": "mateo_favor_pide_repuesto", "tipo": "favor_pide", "tema": "pedido", "texto": "Diana, ¿me hace un mandado? Tráigame un repuesto de donde Aurelio. A mí ya no me fía.", "cond": { "confianza_max": 29 } },
+    { "id": "mateo_favor_pide_papa", "tipo": "favor_pide", "tema": "pedido", "texto": "Ayúdeme a sacar la papa de mi mamá. Solo no termino antes del aguacero.", "cond": { "confianza_min": 30 } },
+    { "id": "mateo_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Le quedó bien. No le voy a decir que mejor que a mí, pero bien." },
+    { "id": "mateo_regalo_ama", "tipo": "regalo_ama", "tema": "agradece", "texto": "¿En serio? ¿Para mí? Uy, Diana… gracias. De verdad." },
+    { "id": "mateo_regalo_ama_2", "tipo": "regalo_ama", "tema": "agradece", "texto": "¡Juepucha! ¿Cómo supo? No se lo cuente a nadie, que me daña la fama de bravo." },
+    { "id": "mateo_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Bacano. Gracias." },
+    { "id": "mateo_regalo_gusta_2", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Ve, qué bien. Esto sí sirve. Gracias, Diana." },
+    { "id": "mateo_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Ah, bueno. Gracias." },
+    { "id": "mateo_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "pregunta", "texto": "¿Y esto? ¿Me lo mandó la de la ciudad o la tía?",
+      "respuestas": [
+        { "texto": "Perdón, Mateo. La próxima pregunto.", "tono": "amable", "replica": "Pregunte. A mí me gustan las cosas que sirven." },
+        { "texto": "La de la ciudad. La tía no se atrevió.", "tono": "chistosa", "replica": "Ja. Bueno, se lo acepto por chistosa." }
+      ] },
+    { "id": "mateo_regalo_disgusta_2", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "Ehh… no es lo mío. Se lo doy a mi mamá, que a ella todo le gusta." },
+    { "id": "mateo_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "No, ni de riesgos. Guárdeselo." },
+    { "id": "mateo_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¿Mi cumpleaños? Mi mamá y usted, nadie más se acordó. Gracias, Diana.",
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, Mateo.", "tono": "amable", "replica": "Gracias… de verdad. No me haga poner sentimental." },
+        { "texto": "Para eso estamos los de la ciudad.", "tono": "chistosa", "replica": "Ja. Ya no es de la ciudad, Diana. Ya no." }
+      ] },
+
+    { "id": "mateo_reencuentro_aguanta", "tipo": "reencuentro", "texto": "¿Otra vez? Me va a hacer creer que no se aguanta sin verme." },
+    { "id": "mateo_reencuentro_varo", "tipo": "reencuentro", "texto": "Ajá, volvió. ¿Se le varó algo?" },
+    { "id": "mateo_replica_chistosa", "tipo": "replica", "texto": "Ja. La de la ciudad salió chistosa. Quién lo diría.", "cond": { "tono": "chistosa" } },
+    { "id": "mateo_replica_seria", "tipo": "replica", "texto": "…Hmm. Eso me deja pensando. No me gusta pensar tanto.", "cond": { "tono": "seria" } },
+    { "id": "mateo_despedida_noche", "tipo": "despedida", "texto": "Váyase con linterna, que la vereda de noche es oscura de verdad.", "cond": { "hora": [19, 24] } },
+    { "id": "mateo_despedida_lluvia", "tipo": "despedida", "texto": "No se moje, que si se resfría nadie me contesta las bromas.", "cond": { "clima": "lluvia" } }
   ],
   "escenas": [
     {

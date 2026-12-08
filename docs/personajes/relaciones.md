@@ -243,9 +243,39 @@ Cada personaje tiene un archivo `granja-viva/data/dialogos/<id>.json`. Cada lín
 }
 ```
 
-**Tipos de línea:** `saludo`, `charla` (lo que dice al hablarle), `regalo_ama`, `regalo_gusta`, `regalo_neutro`, `regalo_disgusta`, `regalo_odia`, `cumpleanos`, `favor_pide`, `favor_gracias`, `favor_vencido`, `tienda`, `coqueteo`, `celos`, `extrana`, `resentido`, `reaccion_amable`, `despedida` y `cierre`.
+**Tipos de línea:** `saludo`, `reencuentro` (el saludo cuando ya se vieron hoy: "¿Otra vez por aquí?"), `charla` (lo que dice al hablarle), `regalo_ama`, `regalo_gusta`, `regalo_neutro`, `regalo_disgusta`, `regalo_odia`, `cumpleanos`, `favor_pide`, `favor_gracias`, `favor_vencido`, `tienda`, `coqueteo`, `celos`, `extrana`, `resentido`, `reaccion_amable`, `replica` (lo que contesta a una respuesta de Diana, ver abajo), `despedida` y `cierre`.
 
-**Responder en una charla.** Después de un saludo, una charla o un regalo, Diana elige entre 3 respuestas: ser amable (+1 de cariño, una vez al día), seguir conversando (el vecino dice otra `charla`) o despedirse. El vecino contesta con `reaccion_amable`, `charla` o `despedida`; si la conversación se alarga, la cierra con `cierre`. Si un archivo no tiene esos tipos, el juego usa frases genéricas.
+**Tema de la línea.** Cada línea que Diana puede contestar (saludo, charla, regalos, cumpleaños…) lleva `tema`, que dice de qué va: `saludo`, `pregunta`, `consejo`, `queja`, `chisme`, `broma`, `noticia`, `triste`, `recuerdo`, `opinion`, `agradece`, `rechazo`, `molesto`, `celos`, `pedido`, `coqueteo` o `carino`. Si falta, se usa el del tipo (`saludo` para los saludos, `agradece` para los regalos que gustan, `rechazo` para los que no) o el general.
+
+**Respuestas propias.** Una línea que pregunta algo o pide opinión trae sus propias respuestas de Diana (de 1 a 3, con tonos distintos: `amable`, `curiosa`, `chistosa` o `seria`). Cada una puede traer la `replica` del vecino (un texto o una lista para variar), `efectos` (los mismos de las escenas), `sigue` (una escena del mismo archivo que continúa la charla) y `cond`:
+
+```json
+{
+  "id": "ines_saludo_manana",
+  "tipo": "saludo",
+  "tema": "pregunta",
+  "texto": "Buenos días, mija. ¿Ya desayunó? Mire que con el estómago vacío no se trabaja.",
+  "cond": { "hora": [6, 12] },
+  "respuestas": [
+    { "texto": "Sí, abuela: arepa y chocolate.", "tono": "amable", "replica": "Así me gusta. Barriga llena, corazón contento." },
+    { "texto": "Todavía no… ¿me invita a algo?", "tono": "chistosa", "replica": "Siéntese, que hay caldo. Pa' eso es la abuela." }
+  ]
+}
+```
+
+Una línea puede traer también `replica` sola (sin respuestas): es lo que contesta el vecino a cualquier respuesta de Diana que salga del banco.
+
+**Responder en una charla.** Después de un saludo, una charla o un regalo, Diana tiene 3 respuestas (y una cuarta, "Quiero comprar y vender", si el vecino atiende su tienda):
+
+1. **Amable**: suma cariño (+1, una vez al día).
+2. **De otro tono**: curiosa, chistosa o seria.
+3. **Despedirse**, con la frase que va con el momento (de noche "Que descanse", con lluvia "No se moje").
+
+Las dos primeras salen de las `respuestas` de la línea; si no trae, del banco de Diana (`diana.json`) según el `tema`. Diana no repite una frase que ya le dijo hoy a ese vecino mientras haya otra. El vecino contesta con la réplica que traiga la respuesta; si no trae, con una línea suya de tipo `replica` para ese tono y tema; si no, con la réplica general del tema (`diana.json`), con su `reaccion_amable` (si Diana fue amable) o con la réplica general del tono. Después sigue con otra `charla`. A la tercera respuesta cierra la conversación con `cierre`; si Diana se despide, contesta con `despedida`. Si ya se vieron hoy, la conversación empieza con un `reencuentro` y una `charla`, no con el saludo.
+
+**Según el momento.** Los saludos, reencuentros y despedidas tienen en cuenta la hora, el clima, si ya se vieron hoy (entonces es `reencuentro`), si Diana viene cansada (`energia_max`) o herida (`vida_max`) y si el vecino cumple años (`cumpleanos`). Hay líneas comunes para todo esto en `diana.json`, e Inés, Aurelio, Camila, Ruperta y Efraín tienen las suyas. Diana también cambia lo que dice: si está cansada contesta "Rendida, {trato}…" y se despide "Me voy a descansar…", y el día del cumpleaños felicita. En el banco de Diana, las frases con `cumpleanos`, `energia_max` o `vida_max` se prefieren a las demás cuando se cumplen.
+
+**Réplicas propias de un vecino.** Una línea de tipo `replica` dice en qué caso se usa con `tono` y `tema` en `cond` (por lo menos uno de los dos): `{"tipo": "replica", "texto": "¡Ja! Usted sí es la nieta de Ramón.", "cond": {"tono": "chistosa"}}`. Gana la más específica, como siempre.
 
 **Condiciones** (todas opcionales; sin tilde ni eñe en las claves):
 
@@ -262,15 +292,36 @@ Cada personaje tiene un archivo `granja-viva/data/dialogos/<id>.json`. Cada lín
 | `dia_semana` | `"domingo"` | Día de la semana, en minúscula y sin tilde: `lunes` … `miercoles` … `sabado`, `domingo` |
 | `bandera`, `sin_bandera` | `"primer_parto"` | Si pasó o no pasó algo en la historia |
 | `tiene_objeto` (con `cantidad` al lado) | `"leche_buena"`, `3` | Diana lleva en la mochila al menos esa cantidad de ese objeto (sin `cantidad`, uno). Lo usa `ruperta_cuajada` |
+| `tono`, `tema` | `"chistosa"`, `"consejo"` | Solo en las líneas `replica`: el tono de lo que respondió Diana y el tema de la línea a la que respondió |
+| `energia_max` | `0.25` | Diana está cansada: le queda esa fracción de energía o menos (de 0 a 1) |
+| `vida_max` | `0.5` | Diana está herida: le queda esa fracción de corazones de vida o menos (de 0 a 1) |
+| `cumpleanos` | `true` | Hoy cumple años el vecino que habla (según `personajes.json`) |
 
 **Cómo se elige una línea:**
 
 1. Se descartan las que no cumplen todas sus condiciones.
-2. De las que quedan, ganan las más específicas, las que tienen más condiciones.
-3. Entre empatadas se elige al azar según `peso` (1 si no lo dice).
-4. No se repiten las 3 últimas que dijo ese personaje.
+2. En las charlas (y los regalos, favores…) primero se rota: se quedan las que ese vecino no ha dicho, o que dijo hace 14 días o más. Si ya dijo todas, la que hace más tiempo no dice. Así no repite una charla hasta haber dicho las demás que cumplen. Lo que dijo cada vecino y qué día (`lineas_dichas`) se guarda con la partida.
+3. De las que quedan, ganan las más específicas, las que tienen más condiciones. `cumpleanos` cuenta por tres (ese día gana a cualquier otro saludo) y `energia_max` o `vida_max` por dos (se nota antes que la hora o el clima). En los tipos "del momento" (`saludo`, `reencuentro`, `despedida`, `cierre`, `replica`, `reaccion_amable`) esto va primero y la rotación después, para que con lluvia gane el saludo de lluvia.
+4. Entre empatadas se elige al azar según `peso` (1 si no lo dice).
+5. En una misma conversación no se repiten las 3 últimas que dijo.
 
-En el texto, `{diana}` se cambia por el nombre de la protagonista y `{regalo}` por el objeto.
+**Líneas comunes.** Las `comunes` de `diana.json` las puede decir cualquier vecino: se usan cuando su archivo no trae nada de ese tipo para el momento, y las que tienen condiciones compiten con las suyas si son igual de específicas o más. Son frases neutras (sin "mija"), para que le queden bien a cualquiera.
+
+### El archivo de Diana (`diana.json`)
+
+Está en la misma carpeta, pero no es un vecino:
+
+| Clave | Qué trae |
+| --- | --- |
+| `tratos` | Cómo le dice Diana a cada vecino: `"ines": "abuela"`, `"aurelio": "don Aurelio"`. En sus frases va `{trato}`; si no hay, se quita con su coma |
+| `respuestas` | Tema → tono → frases de Diana. El tema `_` sirve para todo. Cada tema necesita `amable` y por lo menos otro tono |
+| `despedidas` | Frases de Diana para irse. Con `cond` (hora, clima…) gana la más específica |
+| `replicas` | Tema → tono → lo que contesta cualquier vecino a una respuesta de ese tema y tono |
+| `comunes` | Líneas que puede decir cualquier vecino (ids `comun_…`) |
+
+Cada frase es un texto o un objeto `{"texto", "cond", "peso", "replica"}`. Una respuesta curiosa del banco que pregunta algo concreto trae su propia `replica` (la general no le contestaría bien): `{"texto": "¿Y eso quién se lo enseñó?", "replica": "La vida, {diana}. Uno aprende mirando y equivocándose."}`.
+
+En el texto, `{diana}` se cambia por el nombre de la protagonista, `{regalo}` por el objeto y, en las frases de Diana, `{trato}` por cómo le dice a ese vecino.
 
 ### Escenas
 
@@ -299,7 +350,7 @@ Las escenas son conversaciones de varios pasos con opciones. Se usan para evento
 
 **Efectos posibles:** `carino` (en puntos, no en corazones), `confianza`, `animo` (por ejemplo `{"molestia": 1}`; en una escena el ánimo queda fijo en ese número, así `{"molestia": 0}` la borra), `romance`, `bandera`, `abre_mision`, `da_objeto` (con `cantidad` al lado para dar varios: `{"da_objeto": "colino_platano", "cantidad": 2}`; sin ella da uno), `quita_objeto` (igual, pero se lo quita de la mochila: `{"quita_objeto": "leche_buena", "cantidad": 3}`; va en un paso distinto de `da_objeto` porque comparten `cantidad`), `carino_a` (cariño para otros vecinos, en puntos: `{"rosalba": 3}`), `da_animal` (por ejemplo `{"especie": "vaca", "raza": "blanco_orejinegro", "nombre": "Lucero", "dias_prenez": 7}`: el animal llega a la finca) y `reconcilia` (con `true`: deja el cariño en 0 corazones si estaba en negativo y borra la molestia; es el final de cada gesto de reconciliación).
 
-**Revisar los archivos:** `python3 herramientas/revisar_dialogos.py` comprueba todas estas reglas y el largo de cada texto antes de probar en el juego.
+**Revisar los archivos:** `python3 herramientas/revisar_dialogos.py` comprueba todas estas reglas y el largo de cada texto antes de probar en el juego: temas y tonos conocidos, de 1 a 3 respuestas con tonos distintos, `sigue` que apunte a una escena que existe, réplicas con texto, el archivo de Diana completo. Las líneas a las que Diana contesta (saludos, charlas, regalos, cumpleaños) tienen que traer `tema`, y si el tema es `pregunta` también sus respuestas propias (el banco no sabría qué contestar). Al final cuenta las charlas de cada vecino.
 
 ### Cómo hablan
 

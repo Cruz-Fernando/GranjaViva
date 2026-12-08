@@ -1,58 +1,219 @@
 {
   "personaje": "camila",
   "lineas": [
-    { "id": "camila_saludo_manana", "tipo": "saludo", "texto": "Buenos días. Si viene por algo urgente, dígalo rápido. Si no, siéntese.", "cond": { "hora": [7, 12] } },
-    { "id": "camila_saludo_tarde", "tipo": "saludo", "texto": "Colega. ¿Qué me trae hoy? Que no sea otra cabra con indigestión.", "cond": { "hora": [12, 19], "corazones_min": 4 } },
-    { "id": "camila_saludo_distante", "tipo": "saludo", "texto": "Buenas. Estoy ocupada, pero dígame.", "cond": { "corazones_max": 1 } },
-    { "id": "camila_saludo_noche", "tipo": "saludo", "texto": "¿A esta hora? Ojalá sea un parto, porque si es una visita me voy a dormir.", "cond": { "hora": [19, 24] } },
-    { "id": "camila_saludo_ronda", "tipo": "saludo", "texto": "Voy de ronda por la vereda. Si tiene algo que mostrarme, que sea en el camino.", "cond": { "lugar": "vereda" } },
-    { "id": "camila_saludo_panaderia", "tipo": "saludo", "texto": "Domingo. Mi único desayuno largo de la semana. No me hable de mastitis, por favor.", "cond": { "lugar": "panaderia_mogolla", "dia_semana": "domingo" } },
-    { "id": "camila_saludo_lluvia", "tipo": "saludo", "texto": "Con este barro me van a llegar cojeras toda la semana. Usted revise las pezuñas, ¿sí?", "cond": { "clima": "lluvia" } },
-    { "id": "camila_saludo_molestia", "tipo": "saludo", "texto": "Diana. Usted sabe más que eso. No me haga decirle qué.", "cond": { "animo": "molestia" }, "peso": 2 },
-    { "id": "camila_saludo_gratitud", "tipo": "saludo", "texto": "Todavía me acuerdo de lo de ayer. Gracias. No se acostumbre, no lo digo seguido.", "cond": { "animo": "gratitud" }, "peso": 2 },
+    { "id": "camila_saludo_manana", "tipo": "saludo", "tema": "saludo", "texto": "Buenos días. Si viene por algo urgente, dígalo rápido. Si no, siéntese.", "cond": { "hora": [7, 12] },
+      "respuestas": [
+        { "texto": "Nada urgente, doctora. Vine a saludarla.", "tono": "amable", "replica": "Bien. Siéntese. Tengo cinco minutos y un tinto frío." },
+        { "texto": "Solo una consulta rápida, si tiene tiempo.", "tono": "seria", "replica": "Rápida. Dígala mientras lleno este formulario." }
+      ] },
+    { "id": "camila_saludo_tarde", "tipo": "saludo", "tema": "pregunta", "texto": "Colega. ¿Qué me trae hoy? Que no sea otra cabra con indigestión.", "cond": { "hora": [12, 19], "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Nada de cabras, doctora. Solo vengo a saludar.", "tono": "amable", "replica": "Milagro. Siéntese antes de que llegue la cabra." },
+        { "texto": "No es una cabra. Es una vaca con indigestión.", "tono": "chistosa", "replica": "Peor. Cuatro compartimentos, cuatro problemas." },
+        { "texto": "¿Qué le pasó a la cabra?", "tono": "curiosa", "replica": "Se comió medio bulto de concentrado. Timpanismo. Sobrevivió, la muy terca." }
+      ] },
+    { "id": "camila_saludo_distante", "tipo": "saludo", "tema": "saludo", "texto": "Buenas. Estoy ocupada, pero dígame.", "cond": { "corazones_max": 1 } },
+    { "id": "camila_saludo_noche", "tipo": "saludo", "tema": "broma", "texto": "¿A esta hora? Ojalá sea un parto, porque si es una visita me voy a dormir.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Solo una visita corta, doctora. Ya la dejo dormir.", "tono": "amable", "replica": "Corta. Cronometrada. Siga." },
+        { "texto": "Es un parto… de ideas.", "tono": "chistosa", "replica": "Esos no los atiendo. Vuelva mañana." }
+      ] },
+    { "id": "camila_saludo_ronda", "tipo": "saludo", "tema": "saludo", "texto": "Voy de ronda por la vereda. Si tiene algo que mostrarme, que sea en el camino.", "cond": { "lugar": "vereda" },
+      "respuestas": [
+        { "texto": "La acompaño un trecho, doctora.", "tono": "amable", "replica": "Bien. Así me cuenta cómo van sus animales." },
+        { "texto": "¿Para dónde va hoy?", "tono": "curiosa", "replica": "Donde Efraín. Un ternero con tos. Ojalá no sea neumonía." }
+      ] },
+    { "id": "camila_saludo_panaderia", "tipo": "saludo", "tema": "broma", "texto": "Domingo. Mi único desayuno largo de la semana. No me hable de mastitis, por favor.", "cond": { "lugar": "panaderia_mogolla", "dia_semana": "domingo" },
+      "respuestas": [
+        { "texto": "Disfrute el desayuno, doctora. Hoy no hay mastitis.", "tono": "amable", "replica": "Gracias. Esa frase vale más que la mogolla." },
+        { "texto": "¿Y de cojeras sí podemos hablar?", "tono": "chistosa", "replica": "Tampoco. Hable del clima, como la gente normal." }
+      ] },
+    { "id": "camila_saludo_lluvia", "tipo": "saludo", "tema": "consejo", "texto": "Con este barro me van a llegar cojeras toda la semana. Usted revise las pezuñas, ¿sí?", "cond": { "clima": "lluvia" },
+      "respuestas": [
+        { "texto": "Sí, doctora. Hoy mismo las reviso.", "tono": "amable", "replica": "Bien. Limpie entre las pezuñas y déjelas secar. El barro es el problema." },
+        { "texto": "¿Qué busco en las pezuñas?", "tono": "curiosa", "replica": "Mal olor, calor, que no apoye la pata. Eso es pododermatitis. Me llama." }
+      ] },
+    { "id": "camila_saludo_molestia", "tipo": "saludo", "tema": "molesto", "texto": "Diana. Usted sabe más que eso. No me haga decirle qué.", "cond": { "animo": "molestia" }, "peso": 2 },
+    { "id": "camila_saludo_gratitud", "tipo": "saludo", "tema": "agradece", "texto": "Todavía me acuerdo de lo de ayer. Gracias. No se acostumbre, no lo digo seguido.", "cond": { "animo": "gratitud" }, "peso": 2,
+      "respuestas": [
+        { "texto": "No hay de qué, doctora. Para eso estamos.", "tono": "amable", "replica": "Ajá. Bueno. ¿Y sus animales cómo están?" },
+        { "texto": "Tarde: ya me acostumbré.", "tono": "chistosa", "replica": "Pues desacostúmbrese. Me costó trabajo decirlo." }
+      ] },
 
-    { "id": "camila_charla_lluvias", "tipo": "charla", "texto": "Primeras lluvias: parásitos y cojeras. Desparasite al empezar la temporada y no deje el ganado en el barro.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "camila_charla_verano", "tipo": "charla", "texto": "En verano el problema es el calor. Sombra, agua limpia y no los mueva al mediodía.", "cond": { "temporada": "verano_grande" } },
-    { "id": "camila_charla_veranillo", "tipo": "charla", "texto": "Veranillo. Buen momento para pesar a los animales y ver cómo va la condición corporal.", "cond": { "temporada": "veranillo" } },
-    { "id": "camila_charla_segundas", "tipo": "charla", "texto": "Con tanta lluvia, revise que el pasto no esté podrido. Un rumen enfermo cuesta más que un bulto de sal.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "camila_charla_sintomas", "tipo": "charla", "texto": "Un animal enfermo no se queja. Se queda quieto, come menos y la mira raro. Aprenda a verlo." },
-    { "id": "camila_charla_termometro", "tipo": "charla", "texto": "Una vaca normal está entre 38 y 39 grados. Si pasa de 39,5, me llama." },
-    { "id": "camila_charla_criollas", "tipo": "charla", "texto": "Las criollas dan menos leche, pero no se enferman con nada. Por algo sobrevivieron quinientos años aquí." },
-    { "id": "camila_charla_remedios", "tipo": "charla", "texto": "Respeto mucho a su abuela. Pero la penca de sábila no cura la mastitis. Eso cúrelo conmigo." },
-    { "id": "camila_charla_calostro", "tipo": "charla", "texto": "Si nace un ternero, calostro en las primeras seis horas. Sin eso no tiene defensas. No se le olvide." },
-    { "id": "camila_charla_bienestar", "tipo": "charla", "texto": "Un animal con miedo produce menos. Trátelos con calma. No es cariño, es ciencia. Bueno, también es cariño." },
-    { "id": "camila_charla_rural", "tipo": "charla", "texto": "Vine por un año. Llevo cinco. Nadie más quería el puesto, y las vacas no esperan.", "cond": { "corazones_min": 4 } },
-    { "id": "camila_charla_cansada", "tipo": "charla", "texto": "Anoche fueron dos partos. Si me ve dormida de pie, no me despierte.", "cond": { "corazones_min": 4 } },
-    { "id": "camila_charla_colega", "tipo": "charla", "texto": "Cuando se gradúe, colega, me ayuda. Esta vereda necesita dos como nosotras.", "cond": { "corazones_min": 6 } },
-    { "id": "camila_charla_fernando", "tipo": "charla", "texto": "Fernando vino a preguntarme si las gallinas muerden. Le dije que sí. Para que se cuide.", "cond": { "corazones_min": 4, "bandera": "fernando_llego" } },
-    { "id": "camila_charla_finca_bien", "tipo": "charla", "texto": "Revisé sus registros. Animales sanos, pesos al día. Así se hace.", "cond": { "bandera": "finca_sana_temporada" }, "peso": 3 },
-    { "id": "camila_charla_aurora", "tipo": "charla", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "primer_parto" } },
-    { "id": "camila_charla_culebra", "tipo": "charla", "texto": "Mordedura de culebra: quieta, sin torniquete, sin chupar, sin cortar. Derecho al hospital. Solo el suero sirve.", "cond": { "temporada": "primeras_lluvias" } },
-    { "id": "camila_charla_culebra_perro", "tipo": "charla", "texto": "Esta semana atendí dos perros mordidos por culebra en el rastrojo. Con lluvias salen. Usted no ande en chanclas.", "cond": { "temporada": "segundas_lluvias" } },
-    { "id": "camila_charla_picadura", "tipo": "charla", "texto": "Picadura de abeja: raspe el aguijón y trapo frío. Si se le hincha la boca o le cuesta respirar, al hospital, ya.", "cond": { "temporada": "veranillo" } },
-    { "id": "camila_charla_ratas", "tipo": "charla", "texto": "Las ratas en el gallinero traen salmonela y leptospira. Comida tapada, huevos recogidos y nada de veneno al alcance.", "cond": { "bandera": "primera_gallina" } },
-    { "id": "camila_charla_resentida", "tipo": "resentido", "texto": "Si viene por un animal, la atiendo. Si viene a conversar, tengo trabajo.", "cond": { "corazones_max": -1 } },
+    { "id": "camila_charla_lluvias", "tipo": "charla", "tema": "consejo", "texto": "Primeras lluvias: parásitos y cojeras. Desparasite al empezar la temporada y no deje el ganado en el barro.", "cond": { "temporada": "primeras_lluvias" } },
+    { "id": "camila_charla_verano", "tipo": "charla", "tema": "consejo", "texto": "En verano el problema es el calor. Sombra, agua limpia y no los mueva al mediodía.", "cond": { "temporada": "verano_grande" } },
+    { "id": "camila_charla_veranillo", "tipo": "charla", "tema": "consejo", "texto": "Veranillo. Buen momento para pesar a los animales y ver cómo va la condición corporal.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "Gracias, doctora. Esta semana los peso.", "tono": "amable", "replica": "Y lo anota. Un peso sin anotar es un peso perdido." },
+        { "texto": "¿Cómo mido la condición corporal?", "tono": "curiosa", "replica": "Del uno al cinco: costillas, cadera y base de la cola. Tres es lo ideal." }
+      ] },
+    { "id": "camila_charla_segundas", "tipo": "charla", "tema": "consejo", "texto": "Con tanta lluvia, revise que el pasto no esté podrido. Un rumen enfermo cuesta más que un bulto de sal.", "cond": { "temporada": "segundas_lluvias" } },
+    { "id": "camila_charla_sintomas", "tipo": "charla", "tema": "consejo", "texto": "Un animal enfermo no se queja. Se queda quieto, come menos y la mira raro. Aprenda a verlo." },
+    { "id": "camila_charla_termometro", "tipo": "charla", "tema": "consejo", "texto": "Una vaca normal está entre 38 y 39 grados. Si pasa de 39,5, me llama.",
+      "respuestas": [
+        { "texto": "Lo anoto, doctora. De treinta y ocho a treinta y nueve.", "tono": "amable", "replica": "Bien. Y el termómetro va por el recto, colega. No por la boca." },
+        { "texto": "¿Y si la vaca no se deja?", "tono": "chistosa", "replica": "Se deja. Usted es la que no se deja. Con calma y de lado." }
+      ] },
+    { "id": "camila_charla_criollas", "tipo": "charla", "tema": "opinion", "texto": "Las criollas dan menos leche, pero no se enferman con nada. Por algo sobrevivieron quinientos años aquí.",
+      "respuestas": [
+        { "texto": "Por eso las quiero en la finca.", "tono": "amable", "replica": "Bien pensado. La leche no es todo." },
+        { "texto": "Son patrimonio genético. Hay que conservarlas.", "tono": "seria", "replica": "Exacto. Ya habla como colega." }
+      ] },
+    { "id": "camila_charla_remedios", "tipo": "charla", "tema": "opinion", "texto": "Respeto mucho a su abuela. Pero la penca de sábila no cura la mastitis. Eso cúrelo conmigo.",
+      "respuestas": [
+        { "texto": "La abuela quiere ayudar. Pero usted tiene razón.", "tono": "amable", "replica": "Lo sé. Por eso la respeto. Pero una ubre infectada no se cura con fe." },
+        { "texto": "¿Y la sábila no sirve para nada?", "tono": "curiosa", "replica": "En la piel, algo. Para una mastitis, nada. Eso es ordeño limpio y tratamiento." },
+        { "texto": "Hay que hablar con la abuela, pero con respeto.", "tono": "seria", "replica": "Hable usted. A mí me mira como si le fuera a robar las gallinas." }
+      ] },
+    { "id": "camila_charla_calostro", "tipo": "charla", "tema": "consejo", "texto": "Si nace un ternero, calostro en las primeras seis horas. Sin eso no tiene defensas. No se le olvide." },
+    { "id": "camila_charla_bienestar", "tipo": "charla", "tema": "consejo", "texto": "Un animal con miedo produce menos. Trátelos con calma. No es cariño, es ciencia. Bueno, también es cariño." },
+    { "id": "camila_charla_rural", "tipo": "charla", "tema": "recuerdo", "texto": "Vine por un año. Llevo cinco. Nadie más quería el puesto, y las vacas no esperan.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "La vereda tiene suerte de tenerla, doctora.", "tono": "amable", "replica": "…Bueno. ¿Y su vaca cómo va?" },
+        { "texto": "¿Y no extraña Bucaramanga?", "tono": "curiosa", "replica": "Extraño el agua caliente. Lo demás, no tanto." }
+      ] },
+    { "id": "camila_charla_cansada", "tipo": "charla", "tema": "queja", "texto": "Anoche fueron dos partos. Si me ve dormida de pie, no me despierte.", "cond": { "corazones_min": 4 },
+      "respuestas": [
+        { "texto": "Siéntese un ratico. Yo le traigo un tinto.", "tono": "amable", "replica": "Un ratico. Uno. Y el tinto bien cargado." },
+        { "texto": "Si la veo dormida de pie, le pongo un letrero.", "tono": "chistosa", "replica": "Que diga 'no molestar'. Gracias, colega." }
+      ] },
+    { "id": "camila_charla_colega", "tipo": "charla", "tema": "carino", "texto": "Cuando se gradúe, colega, me ayuda. Esta vereda necesita dos como nosotras.", "cond": { "corazones_min": 6 },
+      "respuestas": [
+        { "texto": "Me encantaría trabajar con usted, doctora.", "tono": "amable", "replica": "Bien. Pero primero gradúese. Y sin trampas." },
+        { "texto": "Esa es la idea: volver graduada a la vereda.", "tono": "seria", "replica": "Eso. La gente que se queda es la que cambia las cosas." }
+      ] },
+    { "id": "camila_charla_fernando", "tipo": "charla", "tema": "chisme", "texto": "Fernando vino a preguntarme si las gallinas muerden. Le dije que sí. Para que se cuide.", "cond": { "corazones_min": 4, "bandera": "fernando_llego" },
+      "respuestas": [
+        { "texto": "Pobre Fernando. Ya aprenderá.", "tono": "amable", "replica": "Aprenderá. Las gallinas son buenas maestras." },
+        { "texto": "¿Y le contó que los gallos sí atacan?", "tono": "chistosa", "replica": "Eso no se lo dije. Que lo descubra solo." }
+      ] },
+    { "id": "camila_charla_finca_bien", "tipo": "charla", "tema": "agradece", "texto": "Revisé sus registros. Animales sanos, pesos al día. Así se hace.", "cond": { "bandera": "finca_sana_temporada" }, "peso": 3,
+      "respuestas": [
+        { "texto": "Gracias, doctora. Aprendí de usted.", "tono": "amable", "replica": "Aprendió sola. Yo solo regaño." },
+        { "texto": "Los registros me ayudan a ver los problemas a tiempo.", "tono": "seria", "replica": "Eso es medicina preventiva. Sale más barata que la curativa." }
+      ] },
+    { "id": "camila_charla_aurora", "tipo": "charla", "tema": "pregunta", "texto": "¿Aurora ya tomó calostro? Bien. ¿Y la madre expulsó la placenta? Tiene que revisar eso.", "cond": { "bandera": "primer_parto" },
+      "respuestas": [
+        { "texto": "Sí, doctora. Mamó en la primera hora.", "tono": "amable", "replica": "Bien. Esa ternera va a salir fuerte." },
+        { "texto": "¿Y si la placenta no sale?", "tono": "curiosa", "replica": "Retención. Si en doce horas no sale, me llama. Y no la jale nunca." },
+        { "texto": "Sí, la expulsó completa. La revisé yo misma.", "tono": "seria", "replica": "Bien hecho, colega. Así se hace." }
+      ] },
+    { "id": "camila_charla_culebra", "tipo": "charla", "tema": "consejo", "texto": "Mordedura de culebra: quieta, sin torniquete, sin chupar, sin cortar. Derecho al hospital. Solo el suero sirve.", "cond": { "temporada": "primeras_lluvias" },
+      "respuestas": [
+        { "texto": "Entendido. Nada de remedios caseros con eso.", "tono": "amable", "replica": "Nada. Ni rezos, ni ajo, ni aguardiente. Hospital." },
+        { "texto": "¿Por qué no se pone torniquete?", "tono": "curiosa", "replica": "Concentra el veneno y daña la pierna. Quieta y al hospital." }
+      ] },
+    { "id": "camila_charla_culebra_perro", "tipo": "charla", "tema": "consejo", "texto": "Esta semana atendí dos perros mordidos por culebra en el rastrojo. Con lluvias salen. Usted no ande en chanclas.", "cond": { "temporada": "segundas_lluvias" },
+      "respuestas": [
+        { "texto": "Gracias por avisar, doctora. Voy con botas.", "tono": "amable", "replica": "Bien. Y linterna de noche." },
+        { "texto": "Lo de las chanclas me lo dicen hasta en la casa.", "tono": "chistosa", "replica": "Pues hágale caso a la casa. Botas de caucho." }
+      ] },
+    { "id": "camila_charla_picadura", "tipo": "charla", "tema": "consejo", "texto": "Picadura de abeja: raspe el aguijón y trapo frío. Si se le hincha la boca o le cuesta respirar, al hospital, ya.", "cond": { "temporada": "veranillo" },
+      "respuestas": [
+        { "texto": "Gracias, doctora. Lo anoto en la libreta.", "tono": "amable", "replica": "Y tenga a mano el número del hospital. Por si acaso." },
+        { "texto": "¿Y cómo sabe uno si es alérgico?", "tono": "curiosa", "replica": "Ronchas en todo el cuerpo, ahogo, mareo. Ahí no se espera: al hospital." }
+      ] },
+    { "id": "camila_charla_ratas", "tipo": "charla", "tema": "consejo", "texto": "Las ratas en el gallinero traen salmonela y leptospira. Comida tapada, huevos recogidos y nada de veneno al alcance.", "cond": { "bandera": "primera_gallina" },
+      "respuestas": [
+        { "texto": "Gracias. Hoy mismo tapo el grano.", "tono": "amable", "replica": "Hoy mismo. Mañana ya tiene ratones con familia." },
+        { "texto": "¿La leptospira también le da a uno?", "tono": "curiosa", "replica": "Sí. Es zoonosis. Guantes al limpiar y nada de tocarse la cara." }
+      ] },
+    { "id": "camila_charla_resentida", "tipo": "resentido", "tema": "molesto", "texto": "Si viene por un animal, la atiendo. Si viene a conversar, tengo trabajo.", "cond": { "corazones_max": -1 } },
 
-    { "id": "camila_regalo_ama_miel", "tipo": "regalo_ama", "texto": "Miel. Para la garganta de tanto gritarle a la gente que vacune. Gracias, de verdad." },
-    { "id": "camila_regalo_ama", "tipo": "regalo_ama", "texto": "Esto… sí. Esto me gusta mucho. ¿Cómo supo?" },
-    { "id": "camila_regalo_gusta", "tipo": "regalo_gusta", "texto": "Gracias. Así me acuerdo de comer." },
-    { "id": "camila_regalo_neutro", "tipo": "regalo_neutro", "texto": "Ah. Gracias. Lo pongo por aquí." },
-    { "id": "camila_regalo_disgusta", "tipo": "regalo_disgusta", "texto": "¿Un remedio casero? Diana, por favor. Usted estudió esto." },
-    { "id": "camila_regalo_odia", "tipo": "regalo_odia", "texto": "¿Aguardiente? He visto lo que hace en las fincas. No, gracias." },
-    { "id": "camila_cumpleanos", "tipo": "cumpleanos", "texto": "¿Mi cumpleaños? Ni yo me acordaba. Bueno… gracias. Hoy cierro una hora más temprano." },
+    { "id": "camila_regalo_ama_miel", "tipo": "regalo_ama", "tema": "agradece", "texto": "Miel. Para la garganta de tanto gritarle a la gente que vacune. Gracias, de verdad." },
+    { "id": "camila_regalo_ama", "tipo": "regalo_ama", "tema": "pregunta", "texto": "Esto… sí. Esto me gusta mucho. ¿Cómo supo?",
+      "respuestas": [
+        { "texto": "Le pregunté a medio pueblo, doctora.", "tono": "amable", "replica": "Medio pueblo sabe más de mí que yo. Gracias." },
+        { "texto": "Observación clínica, colega.", "tono": "chistosa", "replica": "…Ja. Bien diagnosticado." }
+      ] },
+    { "id": "camila_regalo_gusta", "tipo": "regalo_gusta", "tema": "agradece", "texto": "Gracias. Así me acuerdo de comer." },
+    { "id": "camila_regalo_neutro", "tipo": "regalo_neutro", "tema": "agradece", "texto": "Ah. Gracias. Lo pongo por aquí." },
+    { "id": "camila_regalo_disgusta", "tipo": "regalo_disgusta", "tema": "rechazo", "texto": "¿Un remedio casero? Diana, por favor. Usted estudió esto.",
+      "respuestas": [
+        { "texto": "Perdón. Era de la abuela, quería compartirlo.", "tono": "amable", "replica": "Lo sé. Dele las gracias de mi parte. Y que no se lo dé a los terneros." },
+        { "texto": "Tiene razón. Fue más por cariño que por ciencia.", "tono": "seria", "replica": "El cariño se acepta. El remedio, no." }
+      ] },
+    { "id": "camila_regalo_odia", "tipo": "regalo_odia", "tema": "rechazo", "texto": "¿Aguardiente? He visto lo que hace en las fincas. No, gracias.",
+      "respuestas": [
+        { "texto": "Tiene razón, doctora. Perdón, no lo pensé.", "tono": "amable", "replica": "No pasa nada. Pero ese no se lo regale a nadie de la vereda." },
+        { "texto": "Era para desinfectar, doctora. ¿No?", "tono": "chistosa", "replica": "Para eso está el alcohol antiséptico. Este se lo toman. Llévelo." }
+      ] },
+    { "id": "camila_cumpleanos", "tipo": "cumpleanos", "tema": "agradece", "texto": "¿Mi cumpleaños? Ni yo me acordaba. Bueno… gracias. Hoy cierro una hora más temprano.",
+      "respuestas": [
+        { "texto": "¡Feliz cumpleaños, doctora! Descanse esa hora.", "tono": "amable", "replica": "La voy a dormir entera. Gracias, colega." },
+        { "texto": "¿Solo una hora? Pídase la tarde.", "tono": "chistosa", "replica": "Las vacas no saben que es mi cumpleaños. Una hora." }
+      ] },
 
-    { "id": "camila_favor_pide_frasco", "tipo": "favor_pide", "texto": "Necesito que le lleve este frasco a Ruperta. Es para la vaca pinta. Que no se lo eche al queso.", "cond": { "confianza_max": 29 } },
-    { "id": "camila_favor_pide_ternero", "tipo": "favor_pide", "texto": "Mañana vacuno un ternero donde Efraín. ¿Me ayuda a sostenerlo? Esos patean como mulas.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "camila_favor_pide_temperatura", "tipo": "favor_pide", "texto": "Tómeles la temperatura a sus animales dos días y anótela. Quiero ver si usted sabe hacerlo.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
-    { "id": "camila_favor_pide_cuidar", "tipo": "favor_pide", "texto": "Tengo una vaca convaleciente de un vecino. ¿Se la cuida en su finca una semana? Confío en usted.", "cond": { "confianza_min": 60 } },
-    { "id": "camila_favor_pide_llamada", "tipo": "favor_pide", "texto": "Si llaman de la vereda mientras estoy en el parto, atienda usted. Lo simple, nada de cirugías.", "cond": { "confianza_min": 60 } },
-    { "id": "camila_favor_gracias", "tipo": "favor_gracias", "texto": "Bien hecho. A tiempo y sin errores. Así da gusto." },
-    { "id": "camila_favor_gracias_2", "tipo": "favor_gracias", "texto": "Gracias, colega. Me salvó la tarde." },
-    { "id": "camila_favor_vencido", "tipo": "favor_vencido", "texto": "No vino. En este oficio, si uno no llega, el animal se muere. No vuelva a decirme que sí si no puede." },
+    { "id": "camila_favor_pide_frasco", "tipo": "favor_pide", "tema": "pedido", "texto": "Necesito que le lleve este frasco a Ruperta. Es para la vaca pinta. Que no se lo eche al queso.", "cond": { "confianza_max": 29 } },
+    { "id": "camila_favor_pide_ternero", "tipo": "favor_pide", "tema": "pedido", "texto": "Mañana vacuno un ternero donde Efraín. ¿Me ayuda a sostenerlo? Esos patean como mulas.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "camila_favor_pide_temperatura", "tipo": "favor_pide", "tema": "pedido", "texto": "Tómeles la temperatura a sus animales dos días y anótela. Quiero ver si usted sabe hacerlo.", "cond": { "confianza_min": 30, "confianza_max": 59 } },
+    { "id": "camila_favor_pide_cuidar", "tipo": "favor_pide", "tema": "pedido", "texto": "Tengo una vaca convaleciente de un vecino. ¿Se la cuida en su finca una semana? Confío en usted.", "cond": { "confianza_min": 60 } },
+    { "id": "camila_favor_pide_llamada", "tipo": "favor_pide", "tema": "pedido", "texto": "Si llaman de la vereda mientras estoy en el parto, atienda usted. Lo simple, nada de cirugías.", "cond": { "confianza_min": 60 } },
+    { "id": "camila_favor_gracias", "tipo": "favor_gracias", "tema": "agradece", "texto": "Bien hecho. A tiempo y sin errores. Así da gusto." },
+    { "id": "camila_favor_gracias_2", "tipo": "favor_gracias", "tema": "agradece", "texto": "Gracias, colega. Me salvó la tarde." },
+    { "id": "camila_favor_vencido", "tipo": "favor_vencido", "tema": "molesto", "texto": "No vino. En este oficio, si uno no llega, el animal se muere. No vuelva a decirme que sí si no puede." },
 
-    { "id": "camila_extrana", "tipo": "extrana", "texto": "Hace días no la veía. Pensé que se le había enfermado algo y no me había dicho. Me alegra que no." },
-    { "id": "camila_celos_oficio", "tipo": "celos", "texto": "Supe que compró el remedio donde Aurelio. Allá venden lo que sea sin preguntar. Usted verá." },
-    { "id": "camila_celos_vega", "tipo": "celos", "texto": "¿Llevó la vaca al veterinario de Vega Caliente? Bueno. Cuando se la dañen, me llama.", "cond": { "bandera": "fue_veterinario_vega" } }
+    { "id": "camila_extrana", "tipo": "extrana", "tema": "carino", "texto": "Hace días no la veía. Pensé que se le había enfermado algo y no me había dicho. Me alegra que no." },
+    { "id": "camila_celos_oficio", "tipo": "celos", "tema": "celos", "texto": "Supe que compró el remedio donde Aurelio. Allá venden lo que sea sin preguntar. Usted verá." },
+    { "id": "camila_celos_vega", "tipo": "celos", "tema": "celos", "texto": "¿Llevó la vaca al veterinario de Vega Caliente? Bueno. Cuando se la dañen, me llama.", "cond": { "bandera": "fue_veterinario_vega" } },
+
+    { "id": "camila_reencuentro_enfermo", "tipo": "reencuentro", "texto": "¿Otra vez? ¿Qué se le enfermó?" },
+    { "id": "camila_reencuentro_consulta", "tipo": "reencuentro", "texto": "Si viene tan seguido, me va a tocar cobrarle consulta." },
+    { "id": "camila_replica_chistosa", "tipo": "replica", "texto": "Ja. Bueno. Eso fue chistoso. No se lo diga a nadie.", "cond": { "tono": "chistosa" } },
+    { "id": "camila_replica_seria", "tipo": "replica", "texto": "Bien razonado, colega.", "cond": { "tono": "seria" } },
+    { "id": "camila_replica_consejo", "tipo": "replica", "texto": "Anótelo. La memoria falla; el cuaderno, no.", "cond": { "tono": "amable", "tema": "consejo" } },
+    { "id": "camila_reaccion_amable_algo_mas", "tipo": "reaccion_amable", "texto": "Ajá. Gracias. ¿Algo más?" },
+    { "id": "camila_reaccion_amable_cuesta", "tipo": "reaccion_amable", "texto": "Usted es amable. Me cuesta acostumbrarme." },
+    { "id": "camila_despedida_manos", "tipo": "despedida", "texto": "Vaya. Y lávese las manos después de tocar animales." },
+    { "id": "camila_despedida_llame", "tipo": "despedida", "texto": "Si pasa algo, me llama. A cualquier hora, menos a las tres." },
+    { "id": "camila_despedida_noche", "tipo": "despedida", "texto": "Duerma. Los animales madrugan aunque uno no.", "cond": { "hora": [19, 24] } },
+    { "id": "camila_despedida_lluvia", "tipo": "despedida", "texto": "Cuidado en el camino. Con este barro se resbala hasta una mula.", "cond": { "clima": "lluvia" } },
+    { "id": "camila_cierre_vaca", "tipo": "cierre", "texto": "Tengo una vaca esperando. Hablamos después, colega." },
+    { "id": "camila_cierre_minutos", "tipo": "cierre", "texto": "Se me acabaron los cinco minutos. Hasta luego." },
+
+    { "id": "camila_saludo_cansada", "tipo": "saludo", "tema": "consejo", "texto": "Tiene cara de agotamiento. Coma, tome agua y duerma ocho horas. Es una indicación médica.", "cond": { "energia_max": 0.25 },
+      "respuestas": [
+        { "texto": "Le hago caso, doctora.", "tono": "amable", "replica": "Bien. Una ganadera cansada se equivoca con los animales." },
+        { "texto": "¿Me formula vacaciones?", "tono": "chistosa", "replica": "Le formulo una siesta. Es lo que hay." }
+      ] },
+    { "id": "camila_saludo_herida", "tipo": "saludo", "tema": "consejo", "texto": "Muéstreme ese brazo. …Lávelo con agua y jabón. Y nada de emplastos de hierbas encima.", "cond": { "vida_max": 0.5 },
+      "respuestas": [
+        { "texto": "Gracias, doctora. Ya mismo lo lavo.", "tono": "amable", "replica": "Si se pone rojo o caliente, me busca. No espere." },
+        { "texto": "Fue un animal del monte. ¿Me debo preocupar?", "tono": "seria", "replica": "Si no fue un perro ni un murciélago, no. Igual vigílelo." }
+      ] },
+    { "id": "camila_saludo_cumpleanos", "tipo": "saludo", "tema": "noticia", "texto": "Hoy es mi cumpleaños. No me gustan las fiestas, por si acaso.", "cond": { "cumpleanos": true },
+      "respuestas": [
+        { "texto": "Feliz cumpleaños, doctora. Sin fiesta, prometido.", "tono": "amable", "replica": "Gracias. Un saludo así está bien." },
+        { "texto": "¿Ni una velita?", "tono": "chistosa", "replica": "Una. Pequeña. Y lejos del heno." }
+      ] },
+    { "id": "camila_despedida_cansada", "tipo": "despedida", "texto": "Vaya a descansar. Es una orden médica, no una sugerencia.", "cond": { "energia_max": 0.25 } },
+
+    { "id": "camila_charla_caso_no_come", "tipo": "charla", "tema": "pregunta", "texto": "A ver, colega: una vaca no come desde ayer. ¿Qué le revisa primero?",
+      "respuestas": [
+        { "texto": "La temperatura y que esté rumiando.", "tono": "amable", "replica": "Bien. Termómetro y oído en el flanco izquierdo. Así se empieza." },
+        { "texto": "Le pregunto qué le pasa.", "tono": "chistosa", "replica": "…Ella no le va a contestar. Revise la temperatura." },
+        { "texto": "¿Qué le revisa usted?", "tono": "curiosa", "replica": "Temperatura, rumia, ojos y lo que comió ayer. En ese orden." }
+      ] },
+    { "id": "camila_charla_bucaramanga", "tipo": "charla", "tema": "queja", "texto": "En Bucaramanga mi mamá todavía me pregunta cuándo voy a conseguir un trabajo de verdad.",
+      "respuestas": [
+        { "texto": "Este es el trabajo más de verdad que conozco, doctora.", "tono": "amable", "replica": "…Gracias. Eso no se lo voy a contar a ella, pero gracias." },
+        { "texto": "¿Y qué le contesta?", "tono": "curiosa", "replica": "Que cuando las vacas aprendan a pedir cita." }
+      ] },
+    { "id": "camila_charla_almuerzo", "tipo": "charla", "tema": "queja", "texto": "Hoy almorcé un pan. A las cuatro de la tarde. No me mire así.",
+      "respuestas": [
+        { "texto": "Tome, doctora, siéntese y coma algo.", "tono": "amable", "replica": "…Bueno. Cinco minutos. No le diga a nadie que me senté." },
+        { "texto": "Usted le exige a los animales comer bien y usted no.", "tono": "seria", "replica": "Touché. Los animales no tienen tres partos el mismo día." }
+      ] },
+    { "id": "camila_charla_vacunas", "tipo": "charla", "tema": "consejo", "texto": "El ciclo de aftosa es en mayo y noviembre. Si no vacuna, no vende. Y si no vende, no come.",
+      "respuestas": [
+        { "texto": "Gracias, doctora. Lo anoto en la libreta.", "tono": "amable", "replica": "Bien. Una libreta al día vale más que un diploma." },
+        { "texto": "¿Y quién vacuna en la vereda?", "tono": "curiosa", "replica": "El comité de ganaderos. Y yo, cuando no llegan. O sea, casi siempre yo." }
+      ] },
+    { "id": "camila_charla_noche", "tipo": "charla", "tema": "queja", "texto": "A estas horas es cuando llaman. Nadie se enferma a las diez de la mañana.", "cond": { "hora": [19, 24] },
+      "respuestas": [
+        { "texto": "Usted necesita un ayudante, doctora.", "tono": "amable", "replica": "Necesito una colega. Usted va bien encaminada." },
+        { "texto": "Las vacas tienen mala educación.", "tono": "chistosa", "replica": "Ja. Y los dueños, peor: llaman cuando ya es tarde." }
+      ] }
   ],
   "escenas": [
     {
