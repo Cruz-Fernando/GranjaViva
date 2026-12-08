@@ -145,7 +145,7 @@ Todas en `granja-viva/assets/sprites/temporal/` salvo que se diga otra cosa.
 | `../enemigos/zorro.png` | 32x32 | 4 columnas: 0-1 trota, 2-3 quieto moviendo la cola | `zorro()` | `data/enemigos/zorro.tres` |
 | `../ui/corazones.png` | 16x16 | 4 columnas: lleno, vacío, curándose (medio lleno con brillito verde), golpe (blanco y partido) | `corazones()` | `scenes/ui/corazones.gd` |
 | `../ui/hud_marco.png` | 20x20, nueve partes (márgenes 6, arriba 8; el medio se repite a lo ancho) | Madera con clavos, tira de ruana roja con franja amarilla y flecos arriba, centro crema | `arte_vida.py` `hud_marco()` | `StyleBoxTexture_marco` del reloj en `hud.tscn` |
-| `../ui/hud_ranura.png`, `../ui/hud_ranura_elegida.png` | 24x24, nueve partes (márgenes 5) | Madera con crema; la elegida bordeada de ruana con puntadas amarillas | `hud_ranura()` | `barra.gd` (si faltan, vuelve a los cuadros lisos) |
+| `../ui/hud_ranura.png`, `../ui/hud_ranura_elegida.png` | 24x24, nueve partes (márgenes 5) | Madera con crema; la elegida bordeada de ruana con puntadas amarillas | `hud_ranura()` | `barra.gd`, `EstiloHud.ranura()` (mochila, tienda); si faltan, vuelve a los cuadros lisos |
 | `../ui/hud_energia_fondo.png`, `../ui/hud_energia_relleno.png` | 10x16 (márgenes 3) y 10x8 (márgenes 2, arriba 1) | Canal de madera oscura; relleno verde con brillo, con 2 px vacíos a los lados y abajo para no tapar la madera | `hud_energia()` | `Energia` en `hud.tscn` |
 
 Si cambia la distribución de una hoja, se actualizan todos los `.tres` y escenas que
@@ -232,6 +232,36 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `llenar` | Llenar la regadera: burbujas que suben | `AGUA_CLA`, `ESPUMA`, `AGUA` |
 | `compost` | Echar compost en la tierra: granitos que caen | `ARADA_OSC`, `MOJADA_OSC`, `MOJADA_CLA` |
 
+## Interfaz
+
+Desde la ronda 6 (08/12/2026). Todo en `granja-viva/scenes/ui/`; los colores, marcos y
+botones salen de `EstiloHud` (`estilo_hud.gd`) para que las ventanas se vean como el reloj.
+
+**Dónde va cada cosa en los 640x360** (la prueba `test_interfaz.gd` revisa que no se encimen):
+
+| Zona | Qué | Medidas |
+| --- | --- | --- |
+| Arriba a la izquierda | Panel `Estado`: los corazones y, debajo, el rayo, la barra de energía horizontal y el número | (4, 4), 106x42 |
+| Arriba a la derecha | `Reloj`: clima y fecha; la hora en grande (letra 20) con el día de la semana; el durazno y la plata en verde | (506, 4), 130x58 |
+| Debajo del reloj | **Libre** para el panel de objetivos | x 502-636, y 66-176 |
+| Abajo al centro | La barra: 5 ranuras de 30x30 (4 px entre ellas) y el botón de la bolsa (22x30) | (224, 322), 192x33 |
+| Encima de la barra | Los avisos en fila (letra blanca con contorno; si es largo, dos renglones hacia arriba) | x 180-460, y 306-318 |
+| Abajo a la izquierda | La tira "H Controles"; con H o F1, el panel de controles encima | tira 50x14; panel 161x143 |
+| Sobre lo que está cerca | El indicador de acción: plaquita oscura con la tecla en un cuadrito crema | una sola a la vez |
+| Al centro | Las ventanas (mochila 428x238, tienda 402x313), con el juego en pausa | |
+
+**Reglas:**
+
+- **Marcos:** las ventanas usan `EstiloHud.marco()` (el `hud_marco.png` del reloj: madera, ruana arriba, centro crema). Lo de adentro (ranuras, ícono grande, plata) usa `hud_ranura.png`; lo elegido, `hud_ranura_elegida.png` (ruana con puntadas).
+- **Colores de letra:** tinta `#3d2614` sobre crema; títulos en madera `#6b4526`; precios y lo que sale bien en verde `#336628`; lo que no se puede en `TEJA_OSC` `#8d251b`; sobre el mundo, blanco con contorno `#291c14` de 3 px. El número de la ranura elegida, en `AMARILLO`.
+- **Letra:** Jersey 10 a tamaño 10 (la hora a 20). La fuente no trae flechas ni corazones: se escriben con palabras ("Flechas", "1 corazón").
+- **Iconitos del HUD** (`IconoPixel`): el durazno de la plata, el rayo de la energía y la bolsa de la mochila, dibujados píxel a píxel con la paleta. Si el artista los dibuja, se cambian por su textura.
+- **Teclas a la vista:** cada ranura lleva su número; las pestañas de la tienda dicen Q y E; la tira de abajo recuerda H. Lo que se puede hacer con el ratón también se puede con el teclado.
+- **Un solo aviso de acción:** los objetos del mundo no muestran carteles propios; su `Label` `Aviso` lo muestra el indicador del HUD (ver `docs/API_SISTEMAS.md`).
+- **Botones:** crema con borde de madera; la acción principal (comprar, vender) en ruana con letra blanca. Apagado, dice por qué al lado.
+- **Movimiento:** las ventanas aparecen en 0,12 s (se aclaran y crecen del 96 al 100 %, `EstiloHud.aparecer`). Nada de rebotes largos.
+- **Sonido:** los botones suenan con `pasar_pagina` (`EstiloHud.clic`); abrir y cerrar la mochila y la tienda con `mochila_abrir` y `mochila_cerrar`.
+
 ## Sonido
 
 - Efectos `.wav` cortos generados por código con `herramientas/sonidos.py` (solo
@@ -266,7 +296,7 @@ Los efectos están en `scenes/efectos/efectos.gd` (`Efectos.en(nodo, &"tipo", po
 | `echar_compost` | Echar compost en una casilla | por conectar |
 | `voltear_compost`, `recoger_boniga` | Voltear la compostera; recoger una boñiga | por conectar |
 | `chapoteo` | Al fabricar la cuajada | por conectar |
-| `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página; abrir una nota nueva | por conectar |
+| `abrir_libreta`, `pasar_pagina`, `lapiz` | Abrir o cerrar la libreta; pasar página (y el clic de los botones de las ventanas); abrir una nota nueva | `EstiloHud.clic()`; lo demás por conectar |
 | `grano`, `cacareo_huevo`, `recoger_huevos`, `chorrito` | Llenar un comedero; la gallina que puso; recoger del nidal; el flotador llenando | por conectar |
 | `golpe_diana`, `picadura` | A Diana le pegan; la pica una abeja o una avispa | ronda 3, por conectar (enemigos) |
 | `zumbido` | En bucle (0,5 s, `loop_mode` adelante en su `.import`) cerca de un enjambre | ronda 3, por conectar |

@@ -36,6 +36,7 @@ func _ready() -> void:
 	_cantidad.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(_cantidad)
 	_aviso = _etiqueta(10)
+	_aviso.name = "Aviso"  # así lo muestra el indicador de acción del HUD
 	_aviso.position = Vector2(-60, -26)
 	_aviso.size = Vector2(120, 12)
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

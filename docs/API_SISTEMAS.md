@@ -513,12 +513,17 @@ Hoy se guarda: fecha y hora, el clima de hoy y el pronóstico, energía, dinero,
 | `libreta` | L | |
 | `ranura_1` … `ranura_5` | 1 a 5 | clic en la ranura |
 | `barra_siguiente`, `barra_anterior` | | rueda |
+| `ayuda` | H o F1 | |
 
 Las acciones `ranura_6` a `ranura_12` (6 a 0, - e =) se quitaron el 08/12/2026 con la barra de 5. El diálogo sigue eligiendo respuestas con `ranura_1` a `ranura_4`.
+
+**El aviso de lo que se puede hacer** (`HUD/Indicador`, clase `IndicadorAccion`, `scenes/ui/indicador_accion.gd`). Cada objeto sigue teniendo su `Label` hijo llamado `Aviso` (o en el grupo `aviso_accion`) con un texto como `"E: hablar con Aurelio"` y lo prende o apaga según Diana esté cerca; el indicador los recoge al entrar al árbol (`SceneTree.node_added`), los deja transparentes (`self_modulate.a = 0`, así `visible` sigue diciendo si hay algo que hacer y las pruebas que lo miran siguen igual) y muestra **uno solo**: el del objeto más cercano a Diana (con `cercania_extra`), en una plaquita oscura con la tecla en un cuadrito crema y la acción con mayúscula ("E  Hablar con Aurelio"), donde salía el cartel. Si no hay ninguno y el cursor de casilla del campo está visible (grupo `cursor_herramienta`, lo pone `campo.gd`), dice qué hace C con lo de la mano (`IndicadorAccion.verbo_herramienta(item)`: Arar, Regar, Hachar, Picar, Machetear, Sembrar, Poner..., Echar compost). Se esconde con una ventana abierta (pausa) o si Diana está desmayada. `texto_actual` es lo que muestra (para las pruebas). Un objeto nuevo solo tiene que traer su `Label` `Aviso` con `"E: ..."`.
+
+**La ayuda de teclas** (`HUD/Ayuda`, clase `AyudaTeclas`): abajo a la izquierda siempre está la tira "H Controles"; H o F1 (acción `ayuda`) abren o cierran el panel con todos los controles (`FILAS`). No pausa ni toma el ratón. La primera vez que se juega se abre solo 9 s y queda anotado en `user://ajustes.cfg` (`[ayuda] vista=true`, no es parte de la partida); sin ventana (pruebas) no se abre solo ni escribe nada. `alternar()`, `mostrar_por(segundos)`, `esta_abierta()`.
 
 Un objeto que responde a `interactuar` debe usar `Cercania` (en `scenes/world/objetos/cercania.gd`) para que solo responda el más cercano, y marcar el evento como atendido. El cajón de envío y los recolectables son buenos ejemplos.
 
 ## Pruebas
 
 - Lógica pura (`sim/`): `cd granja-viva && godot --headless -s addons/gut/gut_cmdln.gd`
-- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.
+- Pruebas que juegan solas: `bash herramientas/pruebas_juego/correr.sh` (incluye `prueba_interfaz` (indicador de acción, barra con el ratón, mochila, ayuda y que todo quepa en 640x360), `prueba_caidos`, `prueba_cajon`, `prueba_guardado`, `prueba_lluvia`, `prueba_pesca`, `prueba_radio`, `prueba_vida`, `prueba_enemigos` y `prueba_plagas`). `prueba_un_mes` juega 28 días seguidos con todo prendido (bichos incluidos), revisa cada día que no haya valores imposibles, guarda y carga cada 5 días comparando todo lo guardado, llena la mochila el día 4 para que la miel caiga al suelo y la recoge el día 6, y vigila que no se acumulen nodos.

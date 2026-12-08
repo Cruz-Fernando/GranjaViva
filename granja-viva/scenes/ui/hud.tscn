@@ -9,6 +9,9 @@
 [ext_resource type="Script" path="res://scenes/ui/radio.gd" id="7_radio"]
 [ext_resource type="Script" path="res://scenes/ui/libreta.gd" id="8_libreta"]
 [ext_resource type="Script" path="res://scenes/ui/icono_clima.gd" id="9_clima"]
+[ext_resource type="Script" path="res://scenes/ui/icono_pixel.gd" id="10_icono"]
+[ext_resource type="Script" path="res://scenes/ui/indicador_accion.gd" id="11_indicador"]
+[ext_resource type="Script" path="res://scenes/ui/ayuda_teclas.gd" id="12_ayuda"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_marco.png" id="r3_hud_marco"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_energia_fondo.png" id="r3_hud_energia_fondo"]
 [ext_resource type="Texture2D" path="res://assets/sprites/ui/hud_energia_relleno.png" id="r3_hud_energia_relleno"]
@@ -46,23 +49,77 @@ texture_margin_bottom = 2.0
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
+[node name="Estado" type="PanelContainer" parent="."]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 110.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_marco")
+
+[node name="Lineas" type="VBoxContainer" parent="Estado"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HuecoCorazones" type="Control" parent="Estado/Lineas"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(84, 16)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="FilaEnergia" type="HBoxContainer" parent="Estado/Lineas"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="IconoEnergia" type="Control" parent="Estado/Lineas/FilaEnergia"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("10_icono")
+forma = &"rayo"
+
+[node name="Energia" type="ProgressBar" parent="Estado/Lineas/FilaEnergia"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(58, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxTexture_fondo_energia")
+theme_override_styles/fill = SubResource("StyleBoxTexture_relleno_energia")
+value = 100.0
+show_percentage = false
+
+[node name="TextoEnergia" type="Label" parent="Estado/Lineas/FilaEnergia"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.15, 0.08, 1)
+theme_override_font_sizes/font_size = 10
+text = "100"
+horizontal_alignment = 2
+
 [node name="Reloj" type="PanelContainer" parent="."]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -128.0
-offset_top = 6.0
-offset_right = -6.0
-offset_bottom = 50.0
+offset_left = -134.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 62.0
 grow_horizontal = 0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_marco")
 
 [node name="Lineas" type="VBoxContainer" parent="Reloj"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
 
 [node name="FilaFecha" type="HBoxContainer" parent="Reloj/Lineas"]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/separation = 3
 alignment = 1
 
@@ -71,6 +128,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(9, 9)
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 script = ExtResource("9_clima")
 
 [node name="Fecha" type="Label" parent="Reloj/Lineas/FilaFecha"]
@@ -81,53 +139,46 @@ theme_override_font_sizes/font_size = 10
 text = "Verano grande · Día 1"
 horizontal_alignment = 1
 
-[node name="Hora" type="Label" parent="Reloj/Lineas"]
+[node name="FilaHora" type="HBoxContainer" parent="Reloj/Lineas"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Hora" type="Label" parent="Reloj/Lineas/FilaHora"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.15, 0.08, 1)
-theme_override_font_sizes/font_size = 10
-text = "Lunes · 6:00 a. m."
+theme_override_font_sizes/font_size = 20
+text = "6:00 a. m."
 horizontal_alignment = 1
 
-[node name="Dinero" type="Label" parent="Reloj/Lineas"]
+[node name="Dia" type="Label" parent="Reloj/Lineas/FilaHora"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.24, 0.15, 0.08, 1)
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.42, 0.27, 0.15, 1)
+theme_override_font_sizes/font_size = 10
+text = "Lunes"
+
+[node name="FilaDinero" type="HBoxContainer" parent="Reloj/Lineas"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="IconoDinero" type="Control" parent="Reloj/Lineas/FilaDinero"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("10_icono")
+
+[node name="Dinero" type="Label" parent="Reloj/Lineas/FilaDinero"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.4, 0.16, 1)
 theme_override_font_sizes/font_size = 10
 text = "500 Dz"
-horizontal_alignment = 2
-
-[node name="Energia" type="ProgressBar" parent="."]
-unique_name_in_owner = true
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -18.0
-offset_top = -70.0
-offset_right = -8.0
-offset_bottom = -8.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_styles/background = SubResource("StyleBoxTexture_fondo_energia")
-theme_override_styles/fill = SubResource("StyleBoxTexture_relleno_energia")
-value = 100.0
-fill_mode = 3
-show_percentage = false
-
-[node name="LetraEnergia" type="Label" parent="Energia"]
-layout_mode = 1
-offset_left = -1.0
-offset_top = -15.0
-offset_right = 11.0
-offset_bottom = -1.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0.16, 0.11, 0.08, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 10
-text = "E"
-horizontal_alignment = 1
 
 [node name="Barra" type="Control" parent="."]
 anchors_preset = 7
@@ -151,9 +202,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -160.0
+offset_left = -140.0
 offset_top = -54.0
-offset_right = 160.0
+offset_right = 140.0
 offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -162,6 +213,22 @@ theme_override_colors/font_outline_color = Color(0.16, 0.11, 0.08, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 3
+
+[node name="Indicador" type="PanelContainer" parent="."]
+mouse_filter = 2
+script = ExtResource("11_indicador")
+
+[node name="Ayuda" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_ayuda")
 
 [node name="Mochila" type="PanelContainer" parent="."]
 script = ExtResource("3_mochila")

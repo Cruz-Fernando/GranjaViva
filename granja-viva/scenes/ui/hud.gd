@@ -1,5 +1,10 @@
 extends CanvasLayer
-## Interfaz fija en pantalla: reloj, energía, corazones (CorazonesHud), barra de objetos, mensajes y el fundido al dormir.
+## Interfaz fija en pantalla y lo que la ordena (ver "Interfaz" en docs/arte/GUIA_ESTILO.md):
+## arriba a la izquierda el panel Estado (corazones y energía), arriba a la derecha el
+## Reloj (fecha y clima, hora, plata) y debajo de él el espacio libre para los
+## objetivos; abajo al centro la barra y encima los avisos en fila; el indicador de
+## acción (IndicadorAccion) sobre lo que Diana tiene cerca; abajo a la izquierda la
+## ayuda de teclas (AyudaTeclas). También el fundido al dormir.
 
 const DURACION_FUNDIDO := 1.2
 ## Lo que tarda en desvanecerse el último aviso de la fila.
@@ -12,6 +17,9 @@ var cola := ColaMensajes.new()
 @onready var _hora: Label = %Hora
 @onready var _fundido: ColorRect = %Fundido
 @onready var _energia: ProgressBar = %Energia
+@onready var _texto_energia: Label = %TextoEnergia
+@onready var _dia: Label = %Dia
+@onready var _hueco_corazones: Control = %HuecoCorazones
 @onready var _mensaje: Label = %Mensaje
 @onready var _dinero: Label = %Dinero
 
@@ -30,11 +38,21 @@ func _ready() -> void:
 	_mensaje.modulate.a = 0.0
 	# El botón de la mochila de la barra abre la mochila como la tecla I.
 	$Barra.mochila_pedida.connect(_abrir_mochila)
-	# Los corazones de Diana, arriba a la izquierda (debajo de las ventanas).
+	# Los corazones de Diana, dentro del panel Estado (debajo de las ventanas).
 	var corazones := CorazonesHud.new()
 	corazones.name = "Corazones"
 	add_child(corazones)
-	move_child(corazones, 0)
+	move_child(corazones, $Estado.get_index() + 1)
+	EventBus.vida_cambio.connect(_acomodar_corazones.unbind(2))
+	_acomodar_corazones.call_deferred()
+
+
+## Los corazones van sobre el hueco que les deja el panel Estado.
+func _acomodar_corazones() -> void:
+	var corazones: Control = $Corazones
+	_hueco_corazones.custom_minimum_size = corazones.size
+	await get_tree().process_frame
+	corazones.position = _hueco_corazones.get_global_rect().position
 
 
 func _abrir_mochila() -> void:
@@ -97,6 +115,7 @@ func _al_empezar_dia(_fecha_nueva: Fecha) -> void:
 func _al_cambiar_energia(actual: int, maximo: int) -> void:
 	_energia.max_value = maximo
 	_energia.value = actual
+	_texto_energia.text = str(actual)
 
 
 func _al_cambiar_dinero(dinero: int) -> void:
@@ -112,4 +131,5 @@ func _al_cambiar_ranura(_indice: int) -> void:
 func _actualizar_reloj() -> void:
 	var fecha := TimeManager.fecha
 	_fecha.text = fecha.texto()
-	_hora.text = "%s · %s" % [fecha.dia_de_la_semana(), TimeManager.hora_texto()]
+	_hora.text = TimeManager.hora_texto()
+	_dia.text = fecha.dia_de_la_semana()
