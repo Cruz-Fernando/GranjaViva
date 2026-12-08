@@ -12,6 +12,14 @@ func _esperar(n: int) -> void:
 		await get_tree().physics_frame
 		await get_tree().process_frame
 
+func _texto(nodo: Node) -> String:
+	var texto := ""
+	for hijo in nodo.get_children():
+		if hijo is Label:
+			texto += hijo.text + "\n"
+		texto += _texto(hijo)
+	return texto
+
 func _pulsar(accion: String) -> void:
 	var ev := InputEventAction.new(); ev.action = accion; ev.pressed = true
 	Input.parse_input_event(ev)
@@ -55,6 +63,22 @@ func _ready() -> void:
 	await _pulsar("interactuar")
 	_ok(corral.crias()[0].tomo_calostro, "Aurora tomó el calostro")
 	_ok(Partida.inventario.cantidad(corral.objeto_leche()) == leche_antes, "no llegó leche a la mochila")
+
+	# --- La ficha de Aurora en la libreta: es cría, a ella no se la ordeña
+	var libreta: Control = main.get_node("HUD/Libreta")
+	libreta.abrir()
+	await _esperar(2)
+	var animales := Partida.animales.todos()
+	libreta.elegir(animales.find(corral.crias()[0]))
+	await _esperar(2)
+	var ficha := _texto(libreta._derecha)
+	_ok(ficha.contains("Aurora"), "la libreta muestra la ficha de Aurora")
+	_ok(not ficha.contains("ordeñ"), "la ficha de Aurora no habla de ordeñarla")
+	libreta.elegir(animales.find(lucero))
+	await _esperar(2)
+	_ok(_texto(libreta._derecha).contains("ordeñada hoy"), "la de Lucero sí dice que ya se ordeñó")
+	libreta.cerrar()
+	await _esperar(10)
 
 	print("RESULTADO: %s" % ("TODO BIEN" if fallos == 0 else "%d fallos" % fallos))
 	get_tree().quit(fallos)
