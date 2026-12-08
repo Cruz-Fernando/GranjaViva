@@ -37,7 +37,7 @@ Cada uno tiene su ficha en `data/enemigos/<id>.tres` (`EnemigoData`). Diana cami
 | --- | --- | --- | --- | --- |
 | Abejas (enjambre de 5) | panales en árboles del monte de la finca y del bosque de niebla | correr lejos, meterse al agua, humo | 52 | 110 px o 25 s |
 | Avispas (enjambre de 4) | avisperos en árboles | igual, pero son más bravas | 64 | 150 px o 35 s |
-| Culebra | zonas de pasto alto en el monte de la finca y del bosque | esquivarla; un golpe de hacha la espanta por hoy | 8 (30 al tirarse) | se tira 1,5 s |
+| Culebra | zonas de pasto alto en el monte de la finca y del bosque | esquivarla; un golpe de hacha o de machete la espanta por hoy | 8 (30 al tirarse) | se tira 1,5 s |
 | Ratas (2) | gallinero, de noche | un golpe de azadón, hacha o pico | 45 | 3 s |
 | Zorro | gallinero, de noche | dos golpes de azadón, hacha o pico | 55 | 4 s |
 
@@ -90,4 +90,5 @@ Archivos con estos nombres exactos (el código ya los busca; mientras no estén 
 - Si la culebra debería ser venenosa (hoy solo quita 1 corazón).
 - Si la miel debería salir también sin talar el árbol (cosechar el panal con humo), para no acabar con los árboles.
 - El agua: hoy basta con pararse en la orilla; ¿hace falta un vado o un charco que se pueda pisar?
-- Falta: el machete, los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).
+- **Machete** (Aurelio, 250 Dz): espanta a la culebra de un golpe, como el hacha, y además limpia la maleza de a tres casillas y tumba el plátano de un machetazo.
+- Falta: los avisperos en los aleros de las casas y los sonidos (`golpe_diana`, `zumbido`, `picadura`, `culebra`, `rata`, `zorro`, `desmayo`, `humo`).

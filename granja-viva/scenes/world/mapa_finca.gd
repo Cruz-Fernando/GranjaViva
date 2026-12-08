@@ -131,12 +131,15 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 	var es := func(h: ItemData.Herramienta) -> bool: return item.herramienta == h
 	var tile := objetos.get_cell_atlas_coords(celda)
 	if tile == MALEZA:
-		if not es.call(ItemData.Herramienta.REGADERA):
+		if es.call(ItemData.Herramienta.MACHETE):
+			_cortar_maleza(celdas_machete(celda, _frente_de_diana()))
+		elif not es.call(ItemData.Herramienta.REGADERA):
 			_quitar_tile(celda, {&"fibra": 1})
 			Efectos.en_celda(self, celda, &"hojas")
 		return true
 	if tile == ARBUSTO:
-		if es.call(ItemData.Herramienta.HACHA) and gastar_energia(item):
+		# El machete lo corta con menos energía que el hacha (su energia_por_uso).
+		if (es.call(ItemData.Herramienta.HACHA) or es.call(ItemData.Herramienta.MACHETE)) and gastar_energia(item):
 			_quitar_tile(celda, {&"lena": 1, &"fibra": 1})
 			Efectos.en_celda(self, celda, &"arbusto")
 		return true
@@ -167,6 +170,31 @@ func _trabajar_objeto(celda: Vector2i, item: ItemData) -> bool:
 			Efectos.en_celda(self, celda, &"tierra")
 		return true
 	return false
+
+
+## Las casillas que alcanza un machetazo: la de enfrente y las dos de los lados
+## (de través a donde mira Diana). Así la maleza se limpia de a tres.
+static func celdas_machete(celda: Vector2i, frente: Vector2i) -> Array[Vector2i]:
+	var lado := Vector2i(absi(frente.y), absi(frente.x))
+	return [celda, celda - lado, celda + lado]
+
+
+## Un machetazo a la maleza: corta la de todas esas casillas (sin gastar energía,
+## como arrancarla) y da una fibra por cada una.
+func _cortar_maleza(celdas: Array[Vector2i]) -> void:
+	var cortadas := 0
+	for c in celdas:
+		if contiene(c) and objetos.get_cell_atlas_coords(c) == MALEZA:
+			_borrar_tile(c)
+			Efectos.en_celda(self, c, &"hojas")
+			cortadas += 1
+	if cortadas > 0:
+		_recompensa({&"fibra": cortadas})
+
+
+func _frente_de_diana() -> Vector2i:
+	var jugador := get_tree().get_first_node_in_group("jugador") as Jugador
+	return jugador.frente() if jugador else Vector2i.DOWN
 
 
 ## Deja una cerca de madera en la casilla como si Diana la hubiera construido
@@ -209,13 +237,18 @@ func _poner(celda: Vector2i, item: ItemData) -> void:
 ## Quita un objeto hecho de tiles y lo recuerda: si lo construyó Diana se borra de
 ## lo construido; si venía con el mapa se anota como quitado.
 func _quitar_tile(celda: Vector2i, recompensa: Dictionary) -> void:
+	_borrar_tile(celda)
+	_recompensa(recompensa)
+
+
+## Quita el objeto de la casilla y lo anota en Partida.finca (sin dar nada).
+func _borrar_tile(celda: Vector2i) -> void:
 	var era_cerca := _es_cerca(objetos.get_cell_atlas_coords(celda))
 	objetos.erase_cell(celda)
 	if era_cerca:
 		_actualizar_cercas_vecinas(celda)
 	if Partida.finca.retirar(celda) == &"":
 		Partida.finca.quitar(FincaSim.clave_celda(celda))
-	_recompensa(recompensa)
 
 
 func _recompensa(objetos_ganados: Dictionary) -> void:

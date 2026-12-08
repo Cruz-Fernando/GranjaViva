@@ -37,7 +37,7 @@ Lo que sigue para terminar el MVP (Fase 1). Cada paso cierra algo jugable.
 - [x] Suelo vivo: fertilidad que baja al repetir cultivo y sube con fríjol o compost y la tierra rica y cansada se ve en el campo y en la libreta (07/12/2026)
 - [x] Clima: lluvia que riega sola, con la radio comunitaria (pronóstico y precios)
 - [ ] Temporadas por cultivo (por ahora todo crece en cualquier temporada)
-- [ ] Animación de Diana usando herramientas y sonidos
+- [ ] Animación de Diana usando herramientas y sonidos (el machete usa por ahora la del hacha: falta su golpe en `diana_acciones.png`)
 - [x] Guardado (SaveManager): cada mañana en `user://save.json`, con los animales y el clima
 
 ## Para los otros chats (mapas y personajes)

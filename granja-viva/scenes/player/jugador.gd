@@ -23,6 +23,12 @@ const ACCION_HERRAMIENTA := {
 	ItemData.Herramienta.HACHA: &"hacha",
 	ItemData.Herramienta.PICO: &"pico",
 	ItemData.Herramienta.REGADERA: &"regar",
+	# El machete usa el golpe del hacha hasta que el artista le haga el suyo.
+	ItemData.Herramienta.MACHETE: &"hacha",
+}
+## Sonido de la herramienta cuando no se llama como su animación.
+const SONIDO_HERRAMIENTA := {
+	ItemData.Herramienta.MACHETE: &"machete",
 }
 
 @export var velocidad: float = 80.0  # píxeles por segundo
@@ -160,7 +166,7 @@ func _animar_herramienta(item: ItemData) -> void:
 		ItemData.Tipo.HERRAMIENTA:
 			if ACCION_HERRAMIENTA.has(item.herramienta):
 				_jugar_accion(ACCION_HERRAMIENTA[item.herramienta])
-				Sonido.tocar(ACCION_HERRAMIENTA[item.herramienta])
+				Sonido.tocar(SONIDO_HERRAMIENTA.get(item.herramienta, ACCION_HERRAMIENTA[item.herramienta]))
 		ItemData.Tipo.SEMILLA, ItemData.Tipo.COLOCABLE:
 			_jugar_accion(&"agacharse")
 			Sonido.tocar(&"sembrar")

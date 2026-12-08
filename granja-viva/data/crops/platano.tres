@@ -18,4 +18,5 @@ numero_de_etapas = 5
 tamano_cuadro = Vector2i(32, 48)
 separacion = 1
 golpes_hacha = 2
+golpes_machete = 1
 al_tumbar = &"colino_platano"

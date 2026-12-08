@@ -87,6 +87,8 @@ Para agregar un objeto o un cultivo basta con crear su `.tres`; no hay que tocar
 
 **Alimentos.** Un objeto con `energia`, `proteina` o `fibra` mayores que 0 sirve para el comedero (`item.es_alimento()`). Hoy: maíz (la mazorca), maíz desgranado y concentrado de postura. La receta `desgranar_maiz` vuelve 1 mazorca en 3 de maíz desgranado (venta 12, los mismos nutrientes), para que alimentar con maíz propio salga más barato que el concentrado.
 
+**Machete (`machete`, `ItemData.Herramienta.MACHETE`).** Aurelio lo vende desde el día 1 a 250 Dz (`precio_compra` en `data/items/machete.tres`; ícono en (7, 4) de `iconos.png`). Gasta 1 de energía por golpe (el hacha 2). En la finca (`MapaFinca`): corta la maleza de la casilla de enfrente y de las dos de los lados, de través a donde mira Diana (`MapaFinca.celdas_machete(celda, frente)`), sin gastar energía y con una fibra por cada una; corta los arbustos como el hacha. Tumba el plátano de un golpe (`CultivoData.golpes_machete`; `CultivoData.golpes_para_tumbar(herramienta)` da los de cada herramienta: 2 con el hacha). Espanta a la culebra (está en `herramientas_que_ahuyentan` de `culebra.tres`). No tala árboles. Diana usa la animación del hacha y suena `machete` (`Jugador.SONIDO_HERRAMIENTA`).
+
 **Animales (`ItemData.Tipo.ANIMAL`).** Se compran en la tienda (tienen `precio_compra` y `raza`) pero **nunca entran a la mochila**: `Partida.comprar(id, cantidad, precio)` cobra y emite `EventBus.animal_llega` por cada uno; devuelve `false` y no cobra si no hay sitio en su instalación (`Partida.cabe_animal(ficha, cuantos)`). `Partida.dar()` con un animal tampoco lo mete a la mochila: lo manda a su instalación. No se venden ni se envían en el cajón. Hoy: `gallina` (gallina criolla). La vaca **no** se vende: Lucero solo llega como regalo de la abuela.
 
 ### Mochila y barra
@@ -117,7 +119,7 @@ La mochila (`Partida.inventario`, clase `Inventario` en `sim/inventario.gd`) tie
 | --- | --- |
 | `arar(celda)`, `desarar(celda)`, `regar(celda)`, `sembrar(celda, cultivo)` | devuelven `true` si hicieron algo |
 | `falta_espacio(celda, cultivo) -> bool` | hay otra mata del mismo cultivo a menos de `CultivoData.separacion` casillas (el plátano: las 8 vecinas). `sembrar()` devuelve `false` y el `Campo` avisa "El plátano necesita su espacio" |
-| `tumbar(celda) -> CultivoData` | quita la mata (la casilla queda arada). El `Campo` lo hace con el hacha cuando el cultivo tiene `golpes_hacha > 0`: cuenta los golpes en `Partida.finca` (clave `"mata:x,y"`), gasta la energía del hacha en cada uno y da `al_tumbar` (el colino) |
+| `tumbar(celda) -> CultivoData` | quita la mata (la casilla queda arada). El `Campo` lo hace con el hacha o el machete cuando el cultivo tiene golpes para esa herramienta (`golpes_hacha`, `golpes_machete`): cuenta los golpes en `Partida.finca` (clave `"mata:x,y"`), gasta la energía del hacha en cada uno y da `al_tumbar` (el colino) |
 | `esta_lista(celda)`, `cosechar(celda) -> CultivoData` | los que rebrotan (pasto, fresa) se quedan sembrados |
 | `nuevo_dia(llovio)` | lo llama Partida al terminar el día: crece lo regado, la tierra se seca y la vacía descansa |
 | `fertilidad(celda) -> int`, `banda(celda) -> SueloData.Banda` | el suelo vivo (ver abajo). Sirve para casillas aradas, desaradas y nunca aradas (65) |
